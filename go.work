@@ -37,6 +37,7 @@ use (
 	./yoke/external/ollama/src
 	./yoke/external/otel
 	./yoke/external/podman/src
+	./yoke/pkg/core
 	./yoke/pkg/llmgw
 	./yoke/pkg/oci
 	./yoke/pkg/provider
@@ -55,7 +56,7 @@ replace go.podman.io/podman/v6 v6.0.0-20260424181651-a8c36318565d => ./yoke/exte
 
 replace github.com/qiangli/ycode/examples/genie v0.0.0 => ./ycode/examples/genie
 
-// yoke's nested modules (pkg/oci, pkg/llmgw, pkg/provider) are required by yoke at the zero
+// yoke's nested modules (pkg/oci, pkg/llmgw, pkg/provider, pkg/core) are required by yoke at the zero
 // version and replaced there with ./pkg/... ; a standalone consumer (outpost)
 // must replace them with a published pseudo-version instead, or go list -m all
 // cannot resolve the zero version. In workspace mode those two replaces
@@ -66,6 +67,8 @@ replace github.com/qiangli/yoke/pkg/oci v0.0.0-00010101000000-000000000000 => ./
 replace github.com/qiangli/yoke/pkg/llmgw v0.0.0-00010101000000-000000000000 => ./yoke/pkg/llmgw
 
 replace github.com/qiangli/yoke/pkg/provider v0.0.0-00010101000000-000000000000 => ./yoke/pkg/provider
+
+replace github.com/qiangli/yoke/pkg/core v0.0.0-00010101000000-000000000000 => ./yoke/pkg/core
 
 replace github.com/go-git/go-billy/v5 => ./yoke/external/go-billy
 
