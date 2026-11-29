@@ -29,7 +29,7 @@ The claim holds on both cases. A one-file Bash# app and a surface built from two
 
 **V4, spec.** `shapeware-spec-v0.md` gained §2a (the one-file form and the pinned-only source rule), the module-version address in §4.3a, the `go.mod` default in §11, and the changed "not in MVP" line in §16. `conform spec check` still passes on the V1 expansion (the self-test).
 
-## Gaps found (not in MVP; nothing filed)
+## Gaps found (not in MVP; filed 2026-11-29 as Sprint 755, backlog, stories G1 to G7)
 
 1. The `~~~gomod` fence has no verb to download a module or print its directory, so a script that is not Go cannot reach a pinned dependency through the fence.
 2. `features` and `contract` are not built-in fence types; each one-file app carries a three-line text runner.
