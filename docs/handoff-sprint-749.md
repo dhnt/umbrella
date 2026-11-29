@@ -308,7 +308,58 @@ story or todo.
 - **Renamed story files.** When a story title is renamed, the old tracked file
   can linger: `git rm --cached` it.
 
-## 8. Related todos (filed, not in this sprint unless a story needs them)
+## 8. Conductor practices (learned 2026-11-29)
+
+The sprint stalled from 21:46 to 00:24 PST on 2026-11-28/29: 1/6 stories,
+nothing merged after M0a. A review against Sprint 743, which delivered with
+the same bashy tools and shapeware procedures, put the cause in how the sprint
+was conducted, not in the tools (bashy `docs/todo`, Sprint 753 stories closed
+`wontfix` with evidence). Follow these:
+
+1. **Stay in a wait loop.** Between actions, block on `bashy mb --wait <dur>`
+   or `weave wait <ids>`; never end a turn and wait for the operator to
+   type "status". A lane job you start must end in a post to the board, or
+   you must poll its output on a schedule. The STAGNANT line on
+   `bashy sprint show` means you have stopped moving.
+2. **Read the send result.** `bashy mb send` reports
+   `delivery UNVERIFIED — no read cursor yet` when nobody is reading. Treat
+   that as "the recipient is gone": check `weave status <run>` and reassign
+   the story, do not wait for a reply.
+3. **Push producer candidates.** Per §6, push the producer first. Push each
+   candidate to a named branch (`s749-<story>-<agent>`), pin the consumer to
+   it by pseudo-version and verify with `GOWORK=off`, no `GOFLAGS`, no local
+   replaces. Telling workers not to push forced the M0b worker into
+   `-modfile` and `go.work` workarounds: about 1 h and 41 false failures.
+4. **Workers commit inside their weave workspace.** Do not send them to a
+   separate worktree: weave then cannot count, salvage or pull the work (run
+   #21 showed `no-op` with a finished commit).
+5. **Recover from analysis, not from a diff.** When a run dies (agy ends at
+   40 min), start the next run from a clean base with the dead run's notes as
+   context. Do not hand on its uncommitted diff: the #18 snapshot moved 50+
+   files, and copying it carried that scope into M0b. Give agy stories under
+   30 min.
+6. **Answer a scope flag before the worker goes on.** Rule in one message:
+   which files move, which stay. Reject a delivery only for what the ruling
+   said.
+7. **Do not cap parallelism without a reason.** Independent stories (M3 next
+   to M0b) run at once; one worker per vendor is a budget rule only when the
+   operator sets it.
+8. **Check identity on every worker commit.** `Agent:` must name the worker,
+   not the conductor. Reject a mismatch at review until Sprint 753 story
+   `d5131dc3` finds and fixes the cause.
+9. **Put gate-1 packets to the owner.** A ready packet (M1, since 19:06 PST)
+   is a question for the operator, asked as plain text with the open choices,
+   not a note on the card.
+
+State after the stall (see the card's continuity for updates): M3 candidate
+bashy `77d1f077` (on `84915e26`) has two `agentos` regressions to classify
+(`TestStage0StatsAdapterEndToEndParity`: otel still resolves `custom/otel`;
+`TestToolShortcutE2E`: agy timeout) and needs an `optional` `go.mod` update.
+M0b candidates yoke `41f00415` and bashy `ae045cd1` are held for scope and
+attribution. Restarting M0b from yoke `3e94ae7c` with the nine named files is
+likely cheaper than narrowing them.
+
+## 9. Related todos (filed, not in this sprint unless a story needs them)
 
 - `bea57ff62d9b`: `bashy command` alias help bug.
 - `df4ee785c7b7`: ycode TUI PTY tests fail on the headless lane.
