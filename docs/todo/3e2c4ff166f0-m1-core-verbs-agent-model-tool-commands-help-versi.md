@@ -3,14 +3,17 @@ id: 3e2c4ff166f0
 kind: feature
 title: 'M1: core verbs = agent model tool commands help (version stays --version); core-contract surface; recertify command-kinds'
 seq: 869
-status: todo
+status: done
 priority: p1
 labels:
     - core
 created: 2026-11-28T21:18:35.484106Z
+assignee: codex-gpt6.2-sol
 sprint: 749
 sprint_id: 4c411c90-8521-5bd7-bafd-25fd2c4ef4cf
 sprint_title: 'Minimal stable core: core verbs = model tool agent commands help version; rest optional'
+closed: 2026-11-29T12:13:35.061325Z
+closed_by: agy-1ecc9197
 ---
 
 Plan: docs/sprint-749-minimal-core-plan.md (M1), docs/handoff-sprint-749.md (§5 M1, §6-§9), and docs/sprint-749-m1-gate1-review-packet.md (§2).
