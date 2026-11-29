@@ -496,6 +496,14 @@ Added 2026-11-29 after the overnight stall: §8 lists nine conductor practices f
 
 The gate-1 review packet for Sprint 749 M1, written by a worker before any build. It traces the class derivation for the ten verbs leaving the core verb set and shows that each one becomes `skill` with no behaviour change, gives the exact diffs to the verb list, its ratchet tests and docs, and shows that recertifying `command-kinds` is a prose-only contract change. It notes that `help` is both a bash builtin and a separate front-door command. It drafts the cross-OS `core-contract` surface with five open choices; the owner moved that surface out of M1 on 2026-11-29.
 
+## sprint-754-report.md
+
+Sprint 754 tested whether a script, an app in one repo and an app over several repos can be shaped by one workflow. A one-file Bash# app with its spec in fences, and a two-repository surface addressed by a module version, each reached a passing contract, a clean three-run cert and a full mutation kill with the unchanged judge. The report lists what was measured about pinned sources and seven gaps left out of the MVP.
+
+## sprint-754-master-execution-plan.md
+
+The plan for Sprint 754: the claim that the three kinds of subject differ only in the `source`, `build` and `install` steps, the operator rulings of 2026-11-29, the code inspected, four validation stories and what is not in the MVP.
+
 ## sprint-746-report.md
 
 The report of Sprint 746, utils versus tools. `bashy commands NAME --json` now says whether a command is a util (built in: shell builtins, Bash#, the POSIX 116, the 14 locked core verbs; derived from the invariant class with GNU-only coreutils excluded) or a tool (everything else registered with bashy, offerable as a service), and `--view kind` lists both. The new `command-kinds` shapeware surface pins it (test 22/22, cert, mutate 94/94, alone). bashsharp no longer depends on yoke, bashy or ycode: eight bashy-product tests moved to bashy unchanged and a ratchet keeps the module graph clean. The report gives the root cause, the evidence, the pre-existing failures and the owner's open questions.

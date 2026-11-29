@@ -55,7 +55,41 @@ The shapeware folder is wherever its `SKILL.md` is. The Agent Skills format does
 
 - Work copies never live in the skill folder or beside it. They go in `.shapeware/work/<name>-<YYYYMMDD-HHMMSS>/` under the agent's working directory: a new folder every time, never reused. `.shapeware/` is git-ignored.
 - The existing bashy names (`checks/`, `contract.bsh`, `shaped.json`) stay, because `bashy shape` and its verifier already use them.
-- A single `.bsh` holding all its faces remains an authoring form for tiny apps; projecting it into the folder is not in the MVP.
+- A single `.bsh` holding all its faces is a valid release, and the folder above is its expansion (§2a, adopted 2026-11-29).
+
+## 2a. The one-file form (adopted 2026-11-29, Sprint 754)
+
+A shapeware app may be one Bash# file. It is a release, not only an authoring form. The spec parts are fences named by alias, and the code after them is the script face.
+
+| Fence | Standard file |
+|---|---|
+| `~~~skill as guide` | `SKILL.md` |
+| `~~~dag as life` | `dag.md` |
+| `~~~<type> as features !<runner>` | `features.yaml` |
+| `~~~<type> as contract !<runner>` | `CONTRACT.md` |
+| `~~~gomod as mod` | `go.mod`, only when the app has a dependency (§11) |
+
+- **The folder is the file, expanded.** Expanding writes each fence to its standard file, the file itself to `scripts/<name>.bsh`, and a generic `checks/acceptance.bsh`. The result depends only on the file's bytes. The lifecycle (§5a) and the judge run on the expansion unchanged; nothing reads the fences a second way.
+- **The lifecycle fence is written for the expanded layout.** Its steps name `./scripts/<name>.bsh`.
+- **`build` writes a launcher named for the app.** The contract's commands are `<name> ARGS`, while the file runs as `bashy --bashsharp FILE`, and the judge shims one command name (§5b).
+- **One spec, several sizes.** The same spec may be kept as a file, an archive of the expanded folder, a folder, or a repository (§13). An app moves from one to the next as shaping needs it, and its name does not change. Growth is one-way: once an app is kept as a folder, the folder is canonical and the fenced copy is not kept beside it (§1, one canonical location).
+- **Why.** One file is the smallest unit that can be composed: an app made of sub-apps can carry each as one file. Composition itself is not in the MVP (§16).
+
+Reference: `examples/shapeware/one-file/` in bashy (`hello.bsh`, `shapeware-expand.bsh`, `selftest.sh`). Measured 2026-11-29 (Sprint 754 V1), with no change to `conform` or the engine: two expansions are byte-identical; `conform spec check` reports nothing; the contract passes 4 of 4; cert with 3 runs has no noisy assertion; mutation strength is 8 of 8.
+
+Not yet:
+- `features` and `contract` are not built-in fence types, so the file carries a three-line shell function as their text runner.
+- `conform` reads a folder; the expander is the bridge.
+- The generic `checks/acceptance.bsh` is written by the expander, not shipped by bashy.
+
+### Sources: pinned only
+
+A published release takes source from one of three places: a module version (`module@version` in `go.mod`), a URL with a `sha256`, or its own fences. A local folder (`replace => ../x`, `go.work`) and a link with no hash are for development only. A release that uses one is to fail the lint; that check is not written yet.
+
+Measured 2026-11-29 (Sprint 754 V3):
+- **Files from the module cache are read-only and lose the executable bit.** `unix/mkall.sh` in `golang.org/x/sys@v0.50.0` reads `-r--r--r--`. Run a script from a module as `bashy FILE`. The mode comparison in `candidate.bsh` (§4.3b) applies to git work copies.
+- **`go mod tidy` removes a require that nothing imports.** A project that only pins a dependency does not run `tidy`, or keeps a `pkg.go` that blank-imports a package of the dependency. `go mod download` and `go list -m -f '{{.Dir}}' MODULE` work with the require alone.
+- **The `~~~gomod` fence has the verbs `tidy`, `build`, `vet`, `test` and `run`.** None downloads a module or prints its directory, so a script that is not Go cannot yet reach a pinned dependency through the fence. It can after expansion, with the `go` command.
 
 ## 3. Frontmatter
 
@@ -204,6 +238,15 @@ Adopted 2026-11-27. A self-contained app ships its code in the folder; a surface
    5. offer, never self-approve (unchanged).
 
 **The folder-alone check.** A lifted surface is not done until an agent given only the folder (copied out, no checkout around it) reaches a passing **Check** using nothing but the folder's own text and lifecycle.
+
+**The address may be a module version (Sprint 754 V2).** `go.mod` is the dependency manifest of a bashy shapeware project, so a surface whose implementation spans repositories names one module and one version, and that module's `go.mod` pins the rest. `<repo>` at `<commit>` and `module@version` name the same thing. Measured 2026-11-29 on a gate lane for `github.com/bashsharp/bashsharp`, whose engine is the module `github.com/qiangli/bash` in another repository, from a folder with no checkout around it:
+
+- `go mod download -json MODULE@VERSION` resolves the implementation with no git clone. Its `Dir` is the implementation path; the copy is read-only and has no `.git`.
+- `GOWORK=off go build` inside that read-only directory works and builds at the pinned set.
+- `go install PKG@VERSION` is refused when the module's `go.mod` has `replace` lines (bashsharp has three; bashy and outpost have them too). It works for a module without them (`conform`).
+- The contract passes 3 of 3, cert with 3 runs has no noisy assertion, and mutation strength is 6 of 6.
+
+Limits: a module copy has no git history, so it cannot be the base of a work copy; a candidate still starts from a clone at the commit the version names. A change that edits two repositories is §4.3c.
 
 ### 4.3b Go-backed lifted surfaces: compiled code, a declared file set
 
@@ -439,6 +482,7 @@ Merge mechanics are `bashy shape`'s business, not this spec's. Not in the MVP: b
 | `metadata.features` / `checks` / `ui` | `features.yaml` / `checks/acceptance.bsh` / `assets/ui/` |
 | `<sha>` in `X.Y.Z+shaped.<sha>` | Printed by `checks/candidate.bsh` (§6); never computed by hand |
 | `assets/ui/` | No UI face |
+| `go.mod` | No dependencies. It is written when the project first takes one (Sprint 754). |
 | `dag.md` | A plain skill: no lifecycle claims. A published release must define all five steps (§5a). |
 
 ## 12. Release class (computed; fail closed)
@@ -518,7 +562,7 @@ A repo-enable generator is a follow-on; wide detection is not in the MVP.
 
 **Embedded sub-shapeware (review R4) is a future extension.** In v0.1 every folder stands alone; a root `SKILL.md` may link sub-apps, but nothing rolls up across them.
 
-Not in the MVP: composing sub-shapeware, projecting the single `.bsh`, UI acceptance by role, the `bashy-ui-v1` envelope, the allowlist, signing, the known-issue feed, background upgrades, data migration, and a repo-enable generator.
+Not in the MVP: composing sub-shapeware (the one-file form of §2a is its unit), UI acceptance by role, the `bashy-ui-v1` envelope, the allowlist, signing, the known-issue feed, background upgrades, data migration, and a repo-enable generator.
 
 ## 17. Vendor review 2026-11-25 (D20): finding → change
 
