@@ -504,6 +504,10 @@ Sprint 754 tested whether a script, an app in one repo and an app over several r
 
 The plan for Sprint 754: the claim that the three kinds of subject differ only in the `source`, `build` and `install` steps, the operator rulings of 2026-11-29, the code inspected, four validation stories and what is not in the MVP.
 
+## sprint-757-master-execution-plan.md
+
+The plan for Sprint 757, which consolidates the open stories of Sprints 748, 751, 753 and 755: the triage result (two merges, one parked spike), 22 stories in four tracks, the code inspected, four owner decisions that gate four stories, the wave order and the single final verification run.
+
 ## sprint-746-report.md
 
 The report of Sprint 746, utils versus tools. `bashy commands NAME --json` now says whether a command is a util (built in: shell builtins, Bash#, the POSIX 116, the 14 locked core verbs; derived from the invariant class with GNU-only coreutils excluded) or a tool (everything else registered with bashy, offerable as a service), and `--view kind` lists both. The new `command-kinds` shapeware surface pins it (test 22/22, cert, mutate 94/94, alone). bashsharp no longer depends on yoke, bashy or ycode: eight bashy-product tests moved to bashy unchanged and a ratchet keeps the module graph clean. The report gives the root cause, the evidence, the pre-existing failures and the owner's open questions.
