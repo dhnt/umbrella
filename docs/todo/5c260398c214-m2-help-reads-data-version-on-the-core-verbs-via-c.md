@@ -3,14 +3,19 @@ id: 5c260398c214
 kind: feature
 title: 'M2: help reads data; --version on the core verbs via cobra''s Version field (no new commands)'
 seq: 870
-status: todo
+status: done
 priority: p2
 labels:
     - core
 created: 2026-11-28T21:18:35.74745Z
+weave: 28
+assignee: claude-sonnet5.5
 sprint: 749
 sprint_id: 4c411c90-8521-5bd7-bafd-25fd2c4ef4cf
 sprint_title: 'Minimal stable core: core verbs = model tool agent commands help version; rest optional'
+closed: 2026-11-29T12:55:51.126009Z
+resolution: fixed
+closed_by: claude-sonnet5.5-b
 ---
 
 Plan: docs/sprint-749-minimal-core-plan.md (M2).
