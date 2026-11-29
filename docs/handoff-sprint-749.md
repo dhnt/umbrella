@@ -359,7 +359,61 @@ M0b candidates yoke `41f00415` and bashy `ae045cd1` are held for scope and
 attribution. Restarting M0b from yoke `3e94ae7c` with the nine named files is
 likely cheaper than narrowing them.
 
-## 9. Related todos (filed, not in this sprint unless a story needs them)
+## 9. Owner rulings 2026-11-29 (gate 1, scope, staffing)
+
+Decided by the owner in a review session with claude-opus5.5 after the stall.
+They bind the rest of the sprint, like §2.
+
+**Box.** Extended by 12 h to 2026-11-29 13:18 PST. Midpoint check: if M3 and
+M0b are not both accepted by 07:00 PST, stop new dispatch, checkpoint and
+report to the owner instead of pushing on.
+
+**Order.** M3 (classify and fix its two `agentos` regressions, the `optional`
+`go.mod` update), then M0b redone from yoke `3e94ae7c` with the nine named
+files and pushed candidate branches, then M1 and M2 on M0b's merged result,
+then M4.
+
+**M1 scope.**
+- The core verbs are five: `agent`, `model`, `tool`, `commands`, `help`;
+  version stays the existing `--version` flag (D4). The ten dropped verbs
+  (`skill self src git dag inspect secret ask claim resource`) only change
+  class to `skill`: no code moves, same behaviour, still linked. The exact
+  diffs are in the review packet,
+  [sprint-749-m1-gate1-review-packet.md](sprint-749-m1-gate1-review-packet.md)
+  §2.
+- **`self` stays out of the core.** It is 14 subcommands (fetch, install,
+  build, fixed-point, OCI images, recovery archives, offline seal); in the
+  core it would break the D1 dependency boundary (B-01) and change with every
+  release. Instead, add to `bashy/docs/commands-utils-tools.md`: "`self` is an
+  optional tool that ships in every full release build. A core-only bashy is
+  installed and repaired from outside, through the install script or a full
+  bashy."
+- **Add a protection check.** Path protection comes from the `pkg/src`
+  manifest (`PathClass`), not from the command class. Add one test that the
+  manifest keeps the source paths of `src`, `secret` and `self` core or
+  protected, and word the `skill` class in `docs/bashy-invariant-core.md` so
+  it does not imply those three are freely editable.
+- **`core-contract` is out of M1** (not in the MVP; the card's acceptance
+  does not ask for it). Filed as bashy todo `9c5f2bb8` (p3, no sprint) with
+  the five open choices.
+
+**Gate 1, approved ahead.** Valid only while the filed spec matches; any other
+change comes back to the owner.
+- `command-kinds` amendment: prose "14 core verbs" → "5 core verbs", version
+  0.3.0 → 0.4.0, `reference-commit` = the M1 candidate. No assertion changes.
+  Full gate run still required (test, cert, mutate, alone; mutate about 55
+  min).
+- M4 `release-pins-consistent`: exactly as the plan's M4 text. The check fails
+  today (ycode gap, todo `da93e20e0f6a`): close it inside 749 with pin bumps in
+  release order (siblings into bashy, ycode to that bashy, bashy's ycode pin).
+  **No tag**: tagging is a release-train step.
+
+**Staffing.** The one-worker-per-vendor cap (directive #1) is lifted: use the
+full fleet where stories are independent and the lanes can take the load
+(three Linux lanes; claim each). Keep agy stories under 30 min, review every
+delivery yourself, and follow §8.
+
+## 10. Related todos (filed, not in this sprint unless a story needs them)
 
 - `bea57ff62d9b`: `bashy command` alias help bug.
 - `df4ee785c7b7`: ycode TUI PTY tests fail on the headless lane.
