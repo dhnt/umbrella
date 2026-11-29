@@ -195,6 +195,7 @@ the ruling but stay linked and on by default.
   2. Bump a non-essential pin such as otel, and touch an optional package.
   3. `go test` of the core must still say `(cached)`, and `go build -x` must show no compile action for the core.
 - Add the module to the umbrella `go.work` by hand (never `go work sync`).
+- **Done 2026-11-28** (yoke 9a8cf9c7, bashy eed3b512) without the `assetring`/`ref` move and with the cache check by `go build -x` only. Both are carried into M0b; see [handoff-sprint-749.md](handoff-sprint-749.md).
 
 **M0b: records and their add/show/set/remove move into the core** (yoke, bashy). This is a move.
 - Move the record files of yoke `pkg/fleet` into `yoke/core`: `types catalog write setpath overlay resolve kind_records kind_verbs commands`, about 6k lines.
