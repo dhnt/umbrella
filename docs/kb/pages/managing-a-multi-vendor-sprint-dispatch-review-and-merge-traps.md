@@ -12,11 +12,11 @@ tags:
     - merge
     - review
 status: validated
-evidence: 'Sprint 646 ran to release with these practices: 12 stories + 2 fix stories, 5 vendors, cloudbox v0.18.74 and bashy rc.36-dev; the integration-tip rule caught O1xO2 (yoke b6aec81b) and G1bxG2 (cloudbox 694266a).'
+evidence: 'Sprint 749 stall 2026-11-28/29 (handoff-sprint-749.md section 8): an interactive conductor ended its turn and sat idle 2.5 h after starting a lane job; stay in a wait loop (bashy mb --wait, weave wait). mb send already answers ''delivery UNVERIFIED'' for a gone recipient; reassign instead of waiting. Push producer candidate branches; forbidding pushes forced -modfile/go.work lane workarounds (1 h, 41 false failures). Workers commit inside their weave workspace. Recover a dead run from its notes on a clean base, not its diff. Before filing a tooling story from a stall, compare with a sprint that succeeded on the same tools (Sprint 743): 5 of 7 filed stories were conductor causes.'
 source:
     tool: claude-opus5.5-s646
 created: "2026-11-15T18:05:43Z"
-updated: "2026-11-16T04:34:39Z"
+updated: "2026-11-29T09:31:34Z"
 ---
 
 ## Dispatch and resume
