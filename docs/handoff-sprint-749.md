@@ -1,121 +1,398 @@
 # Sprint 749 handoff: minimal stable core (after M0a)
 
-Written 2026-11-28 by the conductor, claude-opus5.5, for the next agent. The plan
-is [sprint-749-minimal-core-plan.md](sprint-749-minimal-core-plan.md): the owner
-ruling, its two amendments, decisions D1–D5 and stories M0a–M4. Read it first.
-The sprint card (`bashy sprint show 749`) is the authority; this note is the
-resume brief.
+Written 2026-11-28 by the outgoing conductor (claude-opus5.5) for the incoming
+conductor, the live codex session `codex-85af6304` started by the operator. From
+this handoff on, **you own Sprint 749**: conducting it, building M0b–M4, keeping
+the card current, and reporting to the operator. The sprint card
+(`bashy sprint show 749`) is the authority; the plan is
+[sprint-749-minimal-core-plan.md](sprint-749-minimal-core-plan.md) (ruling,
+amendments, decisions D1–D5, story text). This note is the resume brief: read
+it, then the plan, then start M0b.
 
-## State
+## 1. What the sprint is for
 
-- Sprint 749 (uuid `4c411c90-8521-5bd7-bafd-25fd2c4ef4cf`) is `doing`, with a
-  12 h box ending 2026-11-29 01:18 PST. 1/6 stories done.
-- Every repo it touched is clean and merged on its default branch. No branches,
-  worktrees, lane directories or claims are left.
+The owner ruled on 2026-11-28 that bashy's core must be minimal and stable like
+bash and Bash#. The core changes only when the bash or Bash# contract changes,
+and bash, Bash# and the core-only bashy are tagged at the same version. Adding
+or changing a tool needs no core change.
+
+- **Core**: the blank fleet nouns (`model`, `tool`, `agent`), command CRUD
+  (`commands`, the canonical name; `command` is an alias), `help`, and the
+  existing `--version` flag. Help reads from config and registry data.
+- **Everything else is optional**:
+  - builtin optional: stays linked for performance; the existing invariant
+    class `skill`;
+  - external optional: downloaded and exec'd; class `external`.
+- **`custom/`** holds only the adapter mechanism, never actual tools.
+- **Amendment 2**: core packages may depend only on the standard library, the
+  Bash# module graph and `gopkg.in/yaml.v3` (D1). The reason is that a pin bump
+  or edit in a non-essential package must never rebuild the core or invalidate
+  its build/test cache. The owner's framing: "all these efforts delineating
+  the pkgs to modularize and reduce the impact on each other."
+- **Why agents care**: bashy is for agents. Agents on every OS must be able to
+  count on a minimal set without probing:
+  - bash builtins;
+  - the POSIX-required coreutils (ar, nm, strip, ex, vi and ctags are
+    "guaranteed after install", D5);
+  - Bash# fenced code;
+  - `commands` CRUD;
+  - `model`, `tool` and `agent`;
+  - `help` and `--version`.
+
+## 2. Binding owner rulings (do not relitigate)
+
+- **Move, never invent.** Everything the core needs already exists; the sprint
+  only moves code to cut the core's dependencies.
+- **No new commands, verbs or options.**
+  - Version is the existing `--version` (bashsharp `cli/version.go`
+    `versionBanner()`, answered by the shell layer, not cobra).
+  - Discovery is the existing `commands --json`.
+  - Cobra gives `--version` only when `Command.Version` is set. M2 sets it on
+    agent/model/tool to the same banner; `commands` has its own parser.
+- **Dogfood shapeware for every new feature.** Use kb `shapeware-issue-to-spec`:
+  1. file the feature as `tbd` in the surface's `features.yaml`;
+  2. run `conform spec check`;
+  3. **gate 1: owner review before building**;
+  4. build the candidate on a branch;
+  5. commit the spec change (status `verified`, version bump,
+     `reference-commit` = the candidate SHA);
+  6. run the gates: test, cert, mutate, alone.
+
+  The spec change and its candidate are approved and reverted as one unit.
+  That is the undo story the operator asked for ("we could revert easily if
+  shapeware really works").
+- **Lockstep release order (M4)**:
+  1. bump the siblings into bashy;
+  2. bump ycode to that bashy;
+  3. bump bashy's ycode pin;
+  4. tag.
+
+  "The ycode thing needs to be fixed or the versioned bashy would break."
+
+## 3. State at handoff
+
+- **Sprint 749**: uuid `4c411c90-8521-5bd7-bafd-25fd2c4ef4cf`, status `doing`,
+  12 h box ending 2026-11-29 01:18 PST (the box keeps running; extend or
+  re-box with the operator if needed). The conductor lease is released: take
+  it. 1/6 stories done.
+- **Clean tree**: every repo is clean and merged on its default branch. No
+  branches, worktrees, lane directories or claims are left.
 
 | Repo | Head | What |
 |---|---|---|
-| yoke | `9a8cf9c7` | nested module `github.com/qiangli/yoke/pkg/core`: `CoreVerbs`, the bash builtin table, `IsCoreVerb`, `IsBuiltin`; `pkg/src` delegates to it |
-| bashy | `eed3b512` | yoke pins at 9a8cf9c7 (root + nested `yoke`, `custom`, `optional`, `toolchain` + `internal/agentos/src_mount.go`); B-01 `TestCoreModuleWithinBashSharpGraph`; command-kinds 0.3.0 + evidence |
-| ycode | `38cece7` | follows bashy eed3b512 (release order) |
-| umbrella | `594b6726b` | pins; `go.work` uses `./yoke/pkg/core` with the zero-version replace |
+| yoke | `9a8cf9c7` | nested module `github.com/qiangli/yoke/pkg/core` (`core.go`: `CoreVerbs`, the 61-name bash builtin table, `BuiltinNames`, `IsBuiltin`, `IsCoreVerb`); `pkg/src/class.go` delegates; census entry in `pkg/atlas/packages.go` |
+| bashy | `eed3b512` | yoke pins at 9a8cf9c7 in root and nested `yoke`, `custom`, `optional`, `toolchain` go.mod/go.sum + `internal/agentos/src_mount.go`; B-01 `internal/agentos/core_module_test.go`; command-kinds 0.3.0 + evidence |
+| ycode | `38cece7` | follows bashy eed3b512 |
+| umbrella | see `git log` | pins; `go.work` uses `./yoke/pkg/core` with the zero-version replace; this note |
 
-## Stories
+### Stories
 
-| Story | Id | State |
-|---|---|---|
-| M0a core module + ratchet + cache check | `0341c7477c14` (#868) | done |
-| M0b fleet record CRUD + resolver/registered exec into the core | `99381938bc0b` | todo, next |
-| M1 core verbs = agent model tool commands help; core-contract surface | `3e2c4ff166f0` | todo |
-| M2 help reads data; `--version` on the core verbs via cobra `Version` | `5c260398c214` | todo |
-| M3 `custom/` holds adapters only | `2acc0cc42eeb` | todo |
-| M4 lockstep release rule + release-pins surface | `791735df2789` | todo, needs gate 1 |
+| Story | Id | Pri | State |
+|---|---|---|---|
+| M0a core module + ratchet + cache check | `0341c7477c14` (#868) | p1 | done (with carry-over, §4) |
+| M0b fleet record CRUD + resolver/registered exec into the core | `99381938bc0b` | p1 | todo, **next** |
+| M1 core verbs = agent model tool commands help; core-contract surface | `3e2c4ff166f0` | p1 | todo |
+| M2 help reads data; `--version` on the core verbs via cobra `Version` | `5c260398c214` | p2 | todo |
+| M3 `custom/` holds adapters only | `2acc0cc42eeb` | p2 | todo |
+| M4 lockstep release rule + release-pins surface | `791735df2789` | p3 | todo, needs gate 1 |
 
-Order: M0b, then M1, then M2 and M3 in parallel, then M4.
+Order: M0b, then M1, then M2 and M3 in parallel, then M4. The card says
+PRIORITY-FIRST.
 
-## Carried over from M0a (open, do first in M0b)
+## 4. Carried over from M0a (do first, inside M0b)
 
-The plan's M0a also moves yoke `pkg/assetring` (698 lines) and `pkg/ref`
-(1196 lines) into `pkg/core`. **That move was not done**; M0a was accepted on the
-core-verb/builtin move, the ratchet and the cache check. Both packages are
-standard-library only. They have 51 and 129 importing files across yoke and
-bashy, so either update the callers in the same commit or leave thin aliases
-(plan M0a: "one implementation"). The B-01 ratchet covers them automatically
-once they live under `pkg/core`.
+1. **Move yoke `pkg/assetring` (698 lines, 2 files) and `pkg/ref` (1196
+   lines, 6 files) into `pkg/core`.**
+   - Both are standard-library only. They have 51 and 129 importing files
+     across yoke and bashy.
+   - They must move first: the fleet record files M0b moves (`types`,
+     `catalog`, `write`, `resolve`) import both.
+   - Either retarget the callers in the same commit or leave thin aliases in
+     the old paths. Either way there is one implementation (plan M0a).
+   - Check the census entries in `pkg/atlas/packages.go`: a moved or alias
+     package keeps or gets an entry.
+2. **Cache probe, the `go test` form.** M0a measured compile actions with
+   `go build -x`. The plan also asks that `go test` of the core say `(cached)`
+   after the non-essential touch and pin bump. Add that line to the probe.
 
-Also, the plan's cache check asks for `go test` to say `(cached)`. M0a measured
-compile actions with `go build -x` only. Add the `go test` form when M0b reruns
-the probe.
+## 5. Next stories in detail (from code inspection at handoff)
 
-## How M0a was run (reuse it)
+### M0b: records and their CRUD move into the core
 
-- **Method**: kb `shapeware-issue-to-spec`. File the feature `tbd`, take it to
-  gate 1 (the owner), build the candidate, then commit a spec change (status
-  verified, version bump, `reference-commit` = candidate). The gates are test,
-  cert, mutate and alone. The spec change and candidate are approved and
-  undone as one unit.
-- **Venue**: the Windows test host's Linux lanes, never the dev box. Run a
-  foreground script from a background task: `ssh <host> 'wsl -d Ubuntu-24.04
-  -- bash -s' < script`, which sources `/root/lanes/gate-lane.sh env`. Claim the
-  lane first (`bashy claim host:<host>-laneN --intent ...`), then release it.
-  The M0a script cloned yoke and bashy on the story branch and ran these steps
-  in order:
-  1. unit;
-  2. a negative probe (a forbidden import added to a clone of `pkg/core` must
-     fail B-01 and name the module);
-  3. the cache probe;
-  4. the dag gates;
-  5. full `pkg/src`, `pkg/fleet`, `internal/agentos` (`-json`, compared by
-     name) and `cmd/bashy`;
-  6. mutate and alone last.
-- **Wall clock**: about 85 min, of which mutate took 55 min (conform todo
-  `1fe89580`).
-- **Evidence**: `bashy/shapeware/command-kinds/evidence/`. The dag writes
-  `*-cert.json` and `*-mutate.log`. Copy the `*-gate.log` files from the step
-  logs and scrub paths to `<implementation>`, `<scratch>` and `<home>`.
+- **Move** these files from yoke `pkg/fleet` into `pkg/core` (or a sub-package
+  of it), about 5.5k lines. Line counts are at 9a8cf9c7:
 
-## Traps
+  | File | Lines |
+  |---|---|
+  | `types.go` | 1569 |
+  | `catalog.go` | 705 |
+  | `write.go` | 338 |
+  | `setpath.go` | 507 |
+  | `overlay.go` | 362 |
+  | `resolve.go` | 193 |
+  | `kind_records.go` | 455 |
+  | `kind_verbs.go` | 688 |
+  | `commands.go` | 645 |
+
+  Their imports are stdlib, `gopkg.in/yaml.v3`, `assetring` and `ref`. So once
+  §4 is done, B-01 should stay green; a failure names the leak.
+- **The binmgr leak**: `types.go`, `commands.go`, `clipin.go`, `managed.go` and
+  `service.go` reference `binmgr`. The `download.url` field stays as data in
+  the core. Installing moves behind an interface that `binmgr` implements
+  outside the core, through the existing option and interface points; invent
+  none.
+- **bashy side**: move `commandResolverFor` (`internal/agentos/dagmake.go:437`)
+  and `registeredHandler` (`internal/agentos/registered.go:331`) into the core,
+  or behind core-owned interfaces.
+  - These take `interp` types. `github.com/qiangli/bash/interp` is in the
+    Bash# graph, so it is allowed.
+  - Optional extensions register at init in today's middleware order.
+- **Unchanged**: behaviour and on-disk files.
+- **Acceptance**: the full `pkg/fleet`, `internal/agentos` and `cmd/bashy`
+  pass, compared test by test with the baseline (use `-json` and diff the
+  failing names); B-01 green; the cache probe green; drift clean.
+- **Shapeware**: the boundary already has feature `core-module-boundary`
+  (B-01). M0b adds no feature by itself, unless you want an assertion that the
+  record CRUD is in the core. If you do, it is a new feature and needs gate 1
+  first.
+
+### M1: the five core verbs
+
+- `CoreVerbs()` (yoke `pkg/core/core.go:12`) becomes
+  `agent model tool commands help`. The ten dropped verbs classify `skill` and
+  stay linked.
+- Tests that pin the list:
+  - yoke `pkg/src/class_test.go`;
+  - bashy `internal/agentos/atlas_views_test.go`;
+  - bashy `internal/agentos/commandkind_test.go`
+    (`TestCommandKindCoreVerbsMatchDoc` reads the `core-verbs` block of
+    `bashy/docs/commands-utils-tools.md`).
+- Amend and recertify `command-kinds`: C-/K- outputs that list the core verbs
+  change. Use the full method in §2 with gate 1.
+- Lift a new `core-contract` shapeware surface (kb `shapeware-lift-app`). It
+  asserts the agent-facing minimal set from §1 on Linux, macOS and Windows.
+
+### M2: help reads data
+
+- Make `versionBanner` reachable through an exported bashsharp function. Set
+  cobra `Version` on agent/model/tool; the `commands` parser also takes
+  `--version`.
+- `bashy help` topics come from records and name `commands --json` as the
+  discovery entry.
+- Ratchet: a tool registered in a temporary ring shows in
+  `commands --json` and in `help commands`, with no file under `yoke/pkg/core`
+  changed.
+- Note: the bashsharp change means a bashsharp → bashy → ycode pin chain
+  (release order).
+
+### M3: custom/ = adapters only
+
+- `custom/` today holds 47 tool adapters: act, act-runner, agent-cli, agy,
+  aider, aws, az, claude, codex, doctl, dsh, gam, gcloud, gh, gitea, glab,
+  govulncheck, grype, gws, helm, karmadactl, kcat, kopia, kubectl, loom, m365,
+  mongosh, mosquitto, muse, opencode, osv-scanner, otel, podman, psql,
+  rabbitmqadmin, rclone, rg, seaweedfs, sf, slack, snow, stripe, tofu,
+  twilio, valkey-cli, zcode, zot.
+- `git mv` each to `optional/<tool>`. Keep `custom/internal/adapter`,
+  `custom/internal/toolshortcut` and the README. Names and dispatch are
+  unchanged.
+- Add a test that `custom/` holds no tool. Check with `go list -deps` that
+  nothing outside bashy imports the moved paths.
+- This story may go to a worker.
+
+### M4: lockstep rule + release-pins surface
+
+- Write the rule in bashy docs, citing the M0a cache check and the M2 ratchet.
+- Lift `bashy/shapeware/release-pins` with feature `release-pins-consistent`
+  (`tbd`, **gate 1 first**). Acceptance:
+  `session gotest . TestSiblingPinsAgree => PASS`. With `GOWORK=off` at a fixed
+  commit, ycode's version of every shared sibling (bash, bashsharp, coreutils,
+  yoke, yoke `pkg/core`) must be no older than bashy's.
+- `bashy mod drift` shows bashy → ycode as `cycle` (pinned 2c7c7cf, ycode head
+  38cece7). That is expected until the tag step.
+
+## 6. How to work
+
+### Every story
+
+1. **Start on current heads** (umbrella CLAUDE.md): fetch, run
+   `bashy mod drift`, and check `bashy weave list`, `bashy claim list` and
+   `bashy inbox`.
+2. **Claim and work in a worktree.** Take a story claim. Work in a git worktree
+   under `.agents/` off `origin/main` for each repo, never in the shared
+   checkout.
+3. **Commit trailers**: `Sprint: #749`, `Story: #<seq>`, `Story-ID: <id>`,
+   `Agent: <your name>`. The commit-msg hook is fail-closed. Umbrella commits
+   use a pathspec (`git commit -- paths`); never `git add -A` at the root.
+4. **Merge in this order**: push the producer before the consumer (yoke →
+   bashy → ycode → umbrella pins). Fast-forward main; rebase if main moved.
+5. **Close the story**:
+   - `bashy sprint submit <id> -m "<evidence>"`, then
+     `bashy sprint accept <id> -m "verified: …"`;
+   - commit the updated `docs/todo` story file;
+   - announce with `bashy mb post --as <you> "…"`;
+   - `bashy sprint checkpoint 749 -m "…"` after each step.
+
+### Venue
+
+There are no builds or tests on the dev box. Use the Windows test host's Linux
+lanes (`lane1`–`lane3`):
+
+1. Claim the lane: `bashy claim host:<host>-laneN --intent "..."`.
+2. Run a foreground script from a background task:
+   `ssh <host> 'wsl -d Ubuntu-24.04 -- bash -s' < script > out`. The lane job
+   dies with the ssh session.
+3. The script sources `/root/lanes/gate-lane.sh env` and runs under
+   `/root/lanes/laneN/<dir>`.
+4. Remove that directory and release the claim after.
+
+The script used for M0a is in the appendix. Reuse it with the branch names and
+probes changed.
+
+### Gates and evidence
+
+- **Gates**: `bashy dag -f dag.md source|build|test|cert|mutate|alone` in
+  `bashy/shapeware/command-kinds`, plus `conform spec check .`. Run source and
+  build with the lane's installed bashy, then test onward with the freshly
+  built `.shapeware/bin/bashy`.
+- **Wall clock**: M0a took about 85 min, of which mutate took 55 min (conform
+  todo `1fe89580`). Run mutate and alone last.
+- **Evidence** goes in `bashy/shapeware/<surface>/evidence/`:
+  - the dag writes `*-cert.json` and `*-mutate.log`;
+  - copy the `*-gate.log` files from the step logs and scrub paths to
+    `<implementation>`, `<scratch>` and `<home>`;
+  - the README gives the result table, probes, regression and undo steps (see
+    the M0a README).
+
+### Root cause before any fix
+
+A red test that was green gets named, venue-checked, bisected and classified
+(product, test or environment) before any change. Record the cause on the
+story or todo.
+
+## 7. Traps learned in M0a
 
 - **Pin bumps.** A yoke bump in bashy touches the root and all four nested
   go.mod/go.sum files, plus the pin in `src_mount.go`
-  (`TestSrcPinsMatchLinkedModules`). Bump only real requires (yoke,
-  external/otel, pkg/llmgw, pkg/oci, pkg/provider, pkg/core). Never bump the
-  replace-target forks (errwrap, multierror, runewidth, securejoin, go-billy).
-- **The `cmd/bsh` module.** bashsharp `cmd/bsh` is its own module, so B-01
-  derives its allowed set from the import closure of bsh main's nine entry
-  packages. If bsh's main gains an import, update `bshEntryImports` in
-  `internal/agentos/core_module_test.go`.
+  (`TestSrcPinsMatchLinkedModules` fails otherwise). Bump only real requires
+  (yoke, external/otel, pkg/llmgw, pkg/oci, pkg/provider, pkg/core). Never bump
+  the replace-target forks (external/errwrap, multierror, runewidth,
+  securejoin, go-billy): a broad `go get` adds wrong requires.
+- **The `cmd/bsh` module.** bashsharp `cmd/bsh` is its own module that bashy
+  does not require, so B-01 derives its allowed set from the import closure of
+  bsh main's nine entry packages (`bshEntryImports`). If bsh main gains an
+  import, update that list.
 - **Nested module checks.** `go list -m all` fails in the nested
-  custom/optional/toolchain modules, on main too. Check them with
-  `go build ./...`.
-- **Cache probe.** It must *upgrade* a module the core does not link.
-  Downgrading below yoke's requirement drops yoke, and the control silently
-  shows 0 compiles.
-- **Pre-existing failure.** The yoke `pkg/atlas` census fails on `pkg/offer`
-  and `pkg/sharedfiles` (todo `5f0279c455c0`). Don't count it against a story.
-  A new package under `pkg/core` needs its census entry in
-  `pkg/atlas/packages.go`.
-- **Identity.** Commits need `Sprint: #749`, `Story:`, `Story-ID:` and
-  `Agent:`. A claim taken without `BASHY_AGENT` is held as `claude`, so release
-  it the same way. `bashy mb post` needs `--as <agent>`.
-- **Release order** (M4): bump the siblings into bashy, then ycode to that
-  bashy, then bashy's ycode pin, then tag. `bashy mod drift` shows bashy → ycode
-  as `cycle` (pinned 2c7c7cf, ycode head 38cece7). That is expected until the
-  tag step.
+  custom/optional/toolchain modules, on main too (zero-version oci/llmgw).
+  Check them with `go build ./...`.
+- **Negative probe.** Use an absolute `-modfile=$PWD/x.mod`; a relative path
+  breaks the test's own `go list`.
+- **Cache probe.**
+  - It must *upgrade* a module the core does not link (M0a used
+    `ProtonMail/go-crypto` 1.4.1 → 1.5.2; core 0 compiles, `pkg/fleet` 54).
+    Downgrading below yoke's requirement drops yoke, and the control silently
+    shows 0.
+  - Pick the control package by its imports.
+  - Capture build errors instead of piping them into `grep -c`.
+- **Census.** The yoke `pkg/atlas` census fails on `pkg/offer` and
+  `pkg/sharedfiles`. It is pre-existing (todo `5f0279c455c0`), so don't count
+  it against a story. Any new package needs a census entry.
+- **Text tools.** BSD `sed -i ''` fails in the bashy shell: use python or
+  GNU-style `sed -i`. The shell's `git` is pure Go and limited: use
+  `/usr/bin/git`.
+- **Identity.**
+  - A claim taken without `BASHY_AGENT` is held as `claude`, so release it the
+    same way.
+  - `bashy mb post` needs `--as <agent>`.
+  - Sprint verbs need your agent identity (`BASHY_AGENT`).
+- **Renamed story files.** When a story title is renamed, the old tracked file
+  can linger: `git rm --cached` it.
 
-## Owner rulings that bind the rest
-
-- Move, never invent. Everything the core needs already exists.
-- No new commands, verbs or options. Version is the existing `--version`;
-  discovery is the existing `commands --json` (`commands` is canonical).
-- The core may depend only on the standard library, the Bash# module graph and
-  `gopkg.in/yaml.v3` (D1, records stay YAML).
-- Each new feature goes through shapeware gate 1 before build.
-
-## Related todos
+## 8. Related todos (filed, not in this sprint unless a story needs them)
 
 - `bea57ff62d9b`: `bashy command` alias help bug.
-- `df4ee785c7b7`: ycode TUI PTY tests on the headless lane.
-- `936f3ad394b3`: first-run adapter cache unpack cost.
-- `eecddf98a8b0`: pure-Go ar, nm, strip, ex, vi, ctags.
+- `df4ee785c7b7`: ycode TUI PTY tests fail on the headless lane.
+- `936f3ad394b3`: first-run adapter cache unpack (about 100 MB, about 1 GB RSS).
+- `eecddf98a8b0`: pure-Go ar, nm, strip, ex, vi, ctags (D5 follow-up).
 - `5f0279c455c0`: the pre-existing census failure.
+- conform `1fe89580`: mutate wall time.
+
+## Appendix: the M0a lane script
+
+Run from a background task as described in §6. Change the branch names,
+probes and logs per story.
+
+```bash
+#!/usr/bin/env bash
+# Sprint 749 M0a gates on lane1. Sequential on purpose: no concurrent heavy jobs.
+set -uo pipefail
+. /root/lanes/gate-lane.sh env
+export GOWORK=off GOPRIVATE='github.com/qiangli/*,github.com/bashsharp/*' GONOSUMDB='github.com/qiangli/*,github.com/bashsharp/*'
+R=/root/lanes/lane1/s749
+rm -rf "$R"; mkdir -p "$R/logs"; cd "$R"
+L=$R/logs
+step() { local name=$1; shift; local t0=$(date +%s); ( "$@" ) >"$L/$name.log" 2>&1; local rc=$?; echo "STEP $name rc=$rc wall=$(( $(date +%s)-t0 ))s"; return 0; }
+
+git clone -q -b s749-m0a https://github.com/qiangli/yoke.git yoke
+git clone -q -b s749-m0a https://github.com/qiangli/bashy.git bashy
+
+# A. unit
+step yoke-vet bash -c 'cd yoke && go vet ./pkg/src && cd pkg/core && go vet ./... && go build ./...'
+step yoke-unit bash -c 'cd yoke && go test -count=1 ./pkg/src ./pkg/atlas'
+step bashy-vet bash -c 'cd bashy && go vet ./internal/agentos ./cmd/bashy'
+step bashy-boundary bash -c 'cd bashy && go test -count=1 -v -run "TestCoreModuleWithinBashSharpGraph|TestCommandKind|TestAtlasViews" ./internal/agentos'
+step bashy-xbuild bash -c 'cd bashy && for os in linux darwin windows; do CGO_ENABLED=0 GOOS=$os GOARCH=amd64 go build -o /dev/null ./cmd/bashy || exit 1; echo "$os ok"; done'
+step bashy-nested bash -c 'cd bashy && for d in yoke custom optional toolchain; do (cd $d && go build ./... ) || { echo "$d FAIL"; exit 1; }; echo "$d ok"; done'
+
+# B. negative: a forbidden import in the core must fail the boundary test, naming it.
+step negative bash -c '
+  set -e
+  cd yoke/pkg/core
+  printf "package core\n\nimport _ \"github.com/google/uuid\"\n" > forbidden.go
+  go get github.com/google/uuid@v1.6.0 >/dev/null 2>&1; go mod tidy >/dev/null 2>&1 || true
+  cd ../../../bashy
+  cp go.mod neg.mod; cp go.sum neg.sum
+  go mod edit -modfile=neg.mod -replace github.com/qiangli/yoke/pkg/core=../yoke/pkg/core
+  set +e
+  GOFLAGS=-modfile=$PWD/neg.mod go test -count=1 -run TestCoreModuleWithinBashSharpGraph ./internal/agentos
+  echo "negative-exit=$?"
+  rm -f neg.mod neg.sum'
+
+# C. cache: non-essential changes must not recompile the core; a control must.
+#    (M0a's final probe UPGRADED a module only pkg/fleet links; see section 7.)
+step cache bash -c '
+  set -e
+  cd bashy
+  cp go.mod c.mod; cp go.sum c.sum
+  go mod edit -modfile=c.mod -replace github.com/qiangli/yoke=../yoke
+  export GOFLAGS=-modfile=$PWD/c.mod
+  go build github.com/qiangli/yoke/pkg/core github.com/qiangli/yoke/pkg/fleet
+  echo "// cache probe" >> ../yoke/pkg/fleet/types.go
+  echo "after-touch core=$(go build -x github.com/qiangli/yoke/pkg/core 2>&1 | grep -c "/compile " || true)"
+  go get github.com/ProtonMail/go-crypto@latest
+  out=$(go build -x github.com/qiangli/yoke/pkg/core 2>&1); echo "after-bump core rc=$? compiles=$(grep -c "/compile " <<<"$out")"
+  out=$(go build -x github.com/qiangli/yoke/pkg/fleet 2>&1); echo "after-bump fleet rc=$? compiles=$(grep -c "/compile " <<<"$out")"
+  rm -f c.mod c.sum; git -C ../yoke checkout -q -- pkg/fleet/types.go'
+
+# D. shapeware gates
+cd "$R/bashy/shapeware/command-kinds"
+step sw-source /root/lanes/bin/bashy dag -f dag.md source
+step sw-build /root/lanes/bin/bashy dag -f dag.md build
+B=$(pwd -P)/.shapeware/bin/bashy
+step sw-check "$B" conform spec check .
+step sw-test "$B" dag -f dag.md test
+step sw-cert "$B" dag -f dag.md cert
+cd "$R"
+
+# E. full packages (regression, compared by name)
+step yoke-full bash -c 'cd yoke && go test -count=1 ./pkg/src ./pkg/atlas ./pkg/fleet 2>&1 | tail -20'
+step bashy-agentos-full bash -c 'cd bashy && go test -count=1 -timeout 30m -json ./internal/agentos > '"$L"'/agentos.json; rc=$?; grep "\"Action\":\"fail\"" '"$L"'/agentos.json | grep -o "\"Test\":\"[^\"]*\"" | sort -u; exit $rc'
+step bashy-cmd-full bash -c 'cd bashy && go test -count=1 -timeout 30m ./cmd/bashy'
+
+# F. mutate + alone last (long)
+cd "$R/bashy/shapeware/command-kinds"
+step sw-mutate "$B" dag -f dag.md mutate
+step sw-alone "$B" dag -f dag.md alone
+cp -R evidence "$L/evidence" 2>/dev/null || true
+echo DONE
+```
