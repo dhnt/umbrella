@@ -2,6 +2,22 @@
 
 Owner review 2026-11-29: cuts approved; KISS/MVP, rod not fish.
 
+## Goal (owner, 2026-11-29)
+
+Once an agentic tool knows how to run bashy, it never adds another tool,
+skill or MCP server itself. Every capability is added by extending bashy;
+what one agent adds, every other agent on the host can use at once, with
+no config change and no restart.
+
+Code inspected 2026-11-29 (bashy origin/main, yoke): the sharing half
+already exists. Registered commands are one host ring (`commands add`);
+`bashy mcp serve` watches the ring (`watchMCPRegistered`,
+`internal/agentos/mcp_registered.go`) and sends
+`notifications/tools/list_changed` through `yokemcp.NotifyToolsChanged`, so
+a connected agent sees a new command live; a shell agent reaches it as
+`bashy NAME`. The gap is only the adding: one command that turns an
+address into a ring entry.
+
 ## The rod
 
 One example command, `bashy toolbox`, under `bashy/examples/toolbox`
@@ -60,6 +76,9 @@ off-sprint (future input); F5 `139a0a0d3084` merged into A1; F7
    the candidate installed, Windows first; a cross-OS mismatch is a failure.
    Repairs go into F2 detection, never a per-vendor record. A1 is the sprint
    acceptance — no separate verifier.
+   A1 also runs the two-agent check: agent B connected to `bashy mcp serve`
+   before agent A runs `bashy toolbox add`; B sees the new tool without a
+   restart and calls it, and a shell agent runs it as `bashy NAME`.
 3. **Close:** one evidence record, checkpoint, announce.
 
 ## Not in MVP
