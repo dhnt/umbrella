@@ -5,6 +5,7 @@ Status: **draft v0.1, 2026-11-25** (Sprint 712, story b35b89620f88).
 - v0.1 applies the cross-vendor review (codex, agy, muse, GLM; all 28 findings accepted by the operator, record D20; §17 maps each finding to its change).
 - v0.1 adds the minimal lifecycle (operator, record D21): every release defines source, build, test, install and run as exact steps, so agents never guess (§5a).
 - Sprint 742 (stories ab766c146b32, fa74df82ef8a, 0a5eafd54350) adds: `resolves:` on a feature and `fixed-by:` on a known issue, so a bug's example and its fix are linked (§4.2, §5); the Go-backed lifted surface (§4.3b, Appendix D); and pinned go tests as acceptance lines (§6). `conform spec check` enforces the new keys.
+- Sprint 766 (story e8f65f6b83ce) adds superseding an assertion: the `Supersedes:` declaration, the `## Retired assertions` section and the resolution record (§6b).
 
 Plan only: no product code changed. It was validated with scratch walkthroughs on the dev box (§15).
 
@@ -408,6 +409,92 @@ A fix that changes pinned behaviour also changes the spec. The two are one chang
 - **Owner review first.** A spec change is gate 1: the owner reviews the `SPEC-CHANGE` section before the candidate is kept. A known issue fixed by the change is marked `fixed` with `fixed-by:` in the same change (§4.2).
 - **Under shaping (`bashy shape`).** The trusted verifier treats a candidate that edits or removes a required check as a spec change. It refuses that candidate until the owner records a review of exactly that spec (`bashy shape spec-review APP ID`, owner tier only, bound by the spec's digest). It then grades the candidate against its own checks, under the base's effect cap. Approval activates code and spec together. Every version records the digest of the spec it was verified against, and undo and restore grade the target version against the spec it carries, so undo after a spec-changing approval needs no manual step.
 - **Anchoring a lifted surface's spec.** The verifier freezes the app's root `checks/` files. A shaped app built from a lifted surface pins the surface spec from its root check (for example, `checks/installed.bsh` records a SHA-256 of the surface's `features.yaml`, `CONTRACT.md` and `examples/` and runs `candidate.bsh --spec-change`). A spec change then edits the root check and goes through the owner's review.
+
+### 6b. Superseding an assertion (Sprint 766)
+
+A newer owner request can contradict an older `CONTRACT.md` assertion. An existing assertion is never edited or deleted (trust rule 2), so the old one is **retired**: it moves word for word into a `## Retired assertions` section, with a resolution record that names what replaced it and the owner's ruling. Design: umbrella todo `f8690202`.
+
+The reference example is nanopipe's `shapeware/ui/CONTRACT.md` (2026-11-30, nanopipe commit `1be2d9a2859aff9ff65bed930c7a801400cc6102`; both recorded hashes recomputed from it and matching). It was written by hand before this section existed, and it is valid as it stands: UI-08 is retired whole, and UI-04 in part. The format below is that format.
+
+**The `Supersedes:` declaration.** A new assertion may carry, in its prose, one line per assertion it replaces:
+
+```
+Supersedes: <ID>
+Supersedes: <ID> [field,...]
+```
+
+- The first form supersedes the whole assertion. The second supersedes only the named parts.
+- A field is a label the author declares for a part of the old assertion, such as a key of its expected output (nanopipe: UI-04's `progress`). Labels are separated by commas. The spec does not restrict what a label names, and no tool infers from a label which behaviour it covers.
+- The line is written when the assertion is written. It is never added to an existing assertion, by hand or by a tool.
+- A declaration is a proposal. It is **unresolved** until a resolution record retires `<ID>` and names the declaring assertion under **By**.
+- A declaration that names an ID that is neither an active nor a retired assertion of this contract is an error.
+- A resolution record does not need a declaration. The nanopipe records have none, since UI-10 to UI-14 were written first.
+
+**The `## Retired assertions` section.** It is the last `## ` section of `CONTRACT.md`. It holds one resolution record per retired assertion, each followed by a blank line and the retired assertion as a markdown blockquote:
+
+- **The original text** is the assertion from its heading line (`### <ID>`) through its `exit:` line, each line ending in a newline, the last one included.
+- **Quoting** puts `> ` before each line of the original text (`>` alone for an empty line). Unquoting removes it. Nothing else changes: the text stays word for word.
+- **The runner never executes it.** A quoted heading is not an assertion heading, and neither is a `### Resolution:` heading, so `conform run`, `cert` and `mutate` skip the section.
+- **The hash** is the SHA-256 of the original text, in lowercase hex. A check unquotes the block, hashes it and compares.
+- A retired ID is never reused and never returns to the active part. Behaviour that comes back is a new assertion with a new ID.
+
+**The resolution record.** A `### Resolution:` heading and a list of fields, in this order:
+
+```markdown
+### Resolution: <ID> superseded by <NEW> [and <NEW>]
+### Resolution: <ID> superseded in part by <NEW>, restated as <RESTATED>
+- **Superseded:** <ID> (whole).
+- **Superseded:** <ID>, its `<field>` field only[: note].
+- **By:** <NEW> [(note)] [and <NEW> [(note)]].
+- **Still valid:** <which parts>, restated in <RESTATED>.
+- **Ruling (<approver>, <date>):** "<the ruling, quoted>".
+- **Ruling:** as for <ID> above.
+- **Original sha256:** <64 hex digits>
+```
+
+| Field | Required | Meaning |
+|---|---|---|
+| Superseded | always | The retired assertion's ID, then `(whole)` or the superseded parts. |
+| By | always | The active assertion or assertions that replace it. |
+| Still valid | partial only | The parts that still hold, and the active assertion that restates them. |
+| Ruling | always | The owner's words, quoted, with the approver and the date (`YYYY-MM-DD`) in the label. |
+| Original sha256 | always | The hash of the original text, as above. |
+
+- One heading line and one `Superseded` line are used: the first of each pair for a whole supersession, the second for a partial one.
+- In **By** and **Still valid**, the IDs are the words that are assertion IDs of this contract. The other words are notes for the reader.
+- The approver is named by role (`owner`), as in every public record.
+- Text after the quoted ruling on the same line is a note. The nanopipe record adds the owner's approval of the resolution there.
+- `Ruling: as for <ID> above.` takes the ruling, approver and date from the record that retires `<ID>`. That record must come earlier in the section, so a reference never forms a cycle.
+
+**Rules.**
+
+1. **Only the spec owner resolves.** The decision is the owner's: whether an assertion is superseded, by what, and which parts still hold.
+   - An agent may propose: it writes the new assertion with its `Supersedes:` line and offers it as a spec change (§6a).
+   - An agent may execute an explicit ruling the owner wrote: it runs `conform resolve` with the owner's words as `--ruling`, quoted in the record unchanged.
+   - An agent never decides a resolution. With no owner-written ruling for that supersession, it stops at the proposal.
+2. **The record attributes; it does not authenticate.** The approver and the ruling say who decided. The control is the owner's review of the spec change (§6a), where the `SPEC-CHANGE` section lists the retired ID as removed.
+3. **A partial supersession retires the whole assertion.** The parts that still hold are restated in an active assertion, new or existing, named under **Still valid**. The field labels and the restating assertion are declared, never inferred: a check confirms only that the restating assertion exists and is active.
+4. **A resolved assertion stays resolved.** A second, different resolution of a retired ID is refused.
+
+**The tools** (`conform`; stories M2 and M3 of Sprint 766).
+
+- `conform resolve CONTRACT.md <NEW> --supersede <ID> [--part field,...] [--restated-as <ID>] --by <approver> --ruling <quote> --date <YYYY-MM-DD>` moves the old assertion into the section, computes the hash and writes the record. It records a ruling; it does not make one (rule 1).
+  - It refuses without `--by` and `--ruling`, when `<ID>` is not an active assertion, or when `--part` is given without `--restated-as`.
+  - It changes nothing else: not the new assertion's prose (it never adds a `Supersedes:` line), and no other record.
+  - A repeat with the same arguments, when that record is already there, changes nothing and exits 0. Any other attempt on a retired ID is refused, and the file stays unchanged.
+- `conform run` reports `CONFLICT <NEW> vs <ID>` in place of `FAIL <ID>` when `<ID>` fails and a passing assertion carries an unresolved `Supersedes: <ID>`.
+  - A conflict is not a regression, and it is not a pass: the run still exits 1.
+  - Every other result is reported as before. If `<NEW>` fails too, both are `FAIL`.
+- `conform spec check` stays static (§6): it runs no command. It fails on:
+  - an unresolved `Supersedes:` declaration;
+  - a record with a missing field;
+  - a retired text whose hash does not match;
+  - a **By** or **Still valid** ID that is not an active assertion;
+  - a partial record with no **Still valid** assertion;
+  - a `Ruling: as for` reference with no earlier record.
+- `conform spec check --run` is the runtime check: it also runs the contract and fails when an assertion named under **By** does not pass. Execution is asked for by that flag, never implied. It takes the flags of `conform run`.
+
+Not in this MVP: a history command, and any check of which fields a restating assertion covers.
 
 ## 7. The effect cap
 
