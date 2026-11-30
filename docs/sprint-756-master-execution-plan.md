@@ -107,7 +107,8 @@ from `supervisord`); F6 `894029c9975c` returns trimmed as F3 `toolbox find`; F5 
    popular names spanning the kinds (an MCP server such as notion, a skill, a
    release-binary CLI, a Node or Python package), pick one each, `toolbox add`
    it and call it; refusals recorded with the reason; on fresh hosts, new HOME, only
-   the candidate installed, Windows first; a cross-OS mismatch is a failure.
+   the candidate installed — Windows native first, then macOS, then Linux,
+   all three required (owner 2026-11-29); a cross-OS mismatch is a failure.
    Repairs go into F2 detection, never a per-vendor record. A1 is the sprint
    acceptance — no separate verifier.
    A1 also runs the two-agent check: agent B connected to `bashy mcp serve`
