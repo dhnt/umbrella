@@ -1,9 +1,10 @@
 # Agentic constructs: the common thread
 
-Status: draft for owner review, 2026-11-30. A design note, not a plan. It
-adds no story, starts no sprint and changes no acceptance. It names the
-constructs the agentic era needs, the contract they share, and which
-existing sprint owns each piece.
+Status: v1, 2026-11-30. The owner ruled on the seven questions of Sprint 764
+story C1 the same day; the rulings are in section 8. A design note, not a
+plan. It adds no story and changes no acceptance. It names the constructs the
+agentic era needs, the contract they share, and which existing sprint owns
+each piece.
 
 ## 1. Thesis
 
@@ -139,17 +140,52 @@ and envelope are constructs and not policy added afterwards.
   errors.
 - The contract in section 5 comes before any construct syntax.
 
-## 8. Open questions for the owner
+## 8. Rulings (owner, 2026-11-30)
 
-1. The README says the interpreter never calls a model. An active construct
-   changes that. Lowering to a model route keeps the interpreter itself
-   model-free; the claim needs rewording either way.
-2. Where does the confidence threshold live: on each construct, in the
-   envelope, or globally?
-3. What do "run" and "stop" mean for a program of live constructs that does
-   not terminate?
-4. Who arbitrates when two goals disagree and no construct encloses both?
-5. How are the constructs measured? The agent experiment in
+Asked as a form (`s764-c1-rulings`), one choice and one comment box per
+question. The owner picked the proposed option on all seven. The comments are
+quoted as written; a reading marked "reading" is the conductor's, not the
+owner's.
+
+| # | Question | Ruling | Owner's comment |
+|---|---|---|---|
+| 1 | The promise that the interpreter never calls a model | Kept. A construct hands the work to a model route the owner has set up; the interpreter itself still never calls a model. | "bashy will have an embedded genie (agent) always active using local embedded models (e.g nanopipe/ollama)" |
+| 2 | How sure the local model must be, and who sets the bar | The owner sets one bar per run, with the other limits; a construct inside may only make it stricter. | "this is the answers nanopipe should provide" |
+| 3 | What run and stop mean | Every run ends: when its done-check passes, or its time or budget runs out. Long-lived work is started again by a schedule or a trigger. | "the nanopipe/jev should be designed to support this requirement" |
+| 4 | Who settles two goals that disagree | Whoever is above both, in order: the program, the sprint manager, then the owner. | "nanopipe/jev could apply?" |
+| 5 | What stays fixed if commands are written on the fly | The Bash engine, the POSIX utilities, the small core (model, tool, agent, commands, help, version) and the guard, approval and record machinery. Everything else may be generated. | "shapeware spec/versioning is the support." |
+| 6 | The unit of agency | Nested, like people: a construct inside a program inside an organisation; each level can act, and the one outside holds the budget and settles disputes. | (none) |
+| 7 | The eight shared rules of section 5 | Accepted as written. | "a nanopipe/jev enabled genie with software shaping/shapeware specs/versioning." |
+
+What the comments add, taken together (reading):
+
+- **The agent is inside bashy.** bashy carries an embedded genie that is
+  always active and runs on local embedded models, trained by nanopipe and
+  served locally. This is what makes a construct active without an outside
+  agent invoking it. It is consistent with ruling 1: the genie is the model
+  route the constructs hand work to; the interpreter stays model-free.
+- **The decision model carries more than the conditional.** The typed-decision
+  model (nanopipe Sprint 759, "jev") is expected to supply the confidence bar
+  of ruling 2 and to support the bounded run of ruling 3: is the work done,
+  continue or stop.
+- **Shapeware is how generated commands are kept.** A command written on the
+  fly is held as a shapeware spec with a version (ruling 5). That is the
+  "generated once, then pinned" condition of section 9, with the mechanism
+  named.
+- **The whole in one line** (comment 7): a genie enabled by the local
+  decision model, with software shaping and versioned shapeware specs.
+
+Still open:
+
+1. Ruling 4, the owner's question: could the decision model settle a conflict
+   between two goals before it goes up the chain? Not decided. It would be one
+   more typed decision (which goal goes first), bounded by the same rule that
+   a decision never widens its limits.
+2. Ruling 2, the comment: whether nanopipe supplies the bar's value (a
+   calibrated threshold per decision type) or only the confidence that is
+   compared with a bar the owner sets. The ruling says the owner sets it; the
+   comment suggests nanopipe proposes it. To confirm.
+3. How the constructs are measured (story C4). The agent experiment in
    `bashsharp/docs/claims.md` had the guard and fence arms far below plain
    Bash, traced to configuration. A construct can make agents worse until
    shown otherwise.
@@ -174,10 +210,11 @@ the invariant utilities is already a tool.
 Conditions this direction has to meet (the author's reading, for review):
 
 - **A fixed base remains.** The Bash 5.3 engine and the POSIX utilities are
-  certified as fixed artifacts and are not generated. Where the line between
-  the base and the generated part sits is an open question.
+  certified as fixed artifacts and are not generated. The owner ruled where
+  the line sits (section 8, ruling 5).
 - **Generated once, then pinned.** A command written on the fly is accepted
-  by program checks, cached and versioned. It is not rewritten on each call,
+  by program checks, cached and versioned, as a shapeware spec with a version
+  (owner, ruling 5). It is not rewritten on each call,
   or the same script would mean different things on different runs.
 - **The checks have to be sound first.** A generated command is only as
   trustworthy as the gate that accepts it (Sprint 763).

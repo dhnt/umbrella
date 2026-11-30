@@ -3,11 +3,12 @@ id: cfd92d50072f
 kind: requirement
 title: 'C1 Owner rulings: take the constructs note from draft to v1'
 seq: 3379
-status: todo
+status: assigned
 priority: p0
 labels:
     - agentic-constructs
 created: 2026-11-30T20:16:58.36162Z
+assignee: claude-fable5.2
 sprint: 764
 sprint_id: 6a566c3d-f839-54d5-bea5-a57433ceb615
 sprint_title: 'Agentic constructs: the design (contract, catalogue, measurement)'
