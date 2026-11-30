@@ -3,11 +3,12 @@ id: a96682f815c8
 kind: doc
 title: 'C2 Construct catalogue: one table, one row per construct'
 seq: 3380
-status: todo
+status: assigned
 priority: p1
 labels:
     - agentic-constructs
 created: 2026-11-30T20:16:58.655192Z
+assignee: claude-fable5.2
 sprint: 764
 sprint_id: 6a566c3d-f839-54d5-bea5-a57433ceb615
 sprint_title: 'Agentic constructs: the design (contract, catalogue, measurement)'

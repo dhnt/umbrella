@@ -1,0 +1,31 @@
+id	construct	class	bash_5_3	bashy	shape
+goal-decorator	goal	R	reject	reject	@autopilot(level: "approve", until: 'test -f out')
+goal-block-kw	goal	E	accept	accept	goal "ship the report" {
+goal-block-agentic	goal	E	accept	accept	agentic goal "ship the report" {
+goal-call-block	goal	R	reject	reject	agentic goal("ship the report") {
+goal-verb	goal	E	accept	accept	bashy autopilot run --goal "ship the report" --until 'test -f out'
+decide-if-verb	decision	E	accept	accept	if bashy decide "is it safe?"; then echo y; fi
+decide-short-call	decision	R	reject	reject	v := decide(Verdict, "is it safe?")
+decide-switch	decision	R	reject	reject	switch decide(Verdict, "is it safe?") {
+decide-if-call	decision	R	reject	reject	if decide("is it safe?") {
+decide-bare-word	decision	E	accept	accept	decide "is it safe?"
+until-shell	until	E	accept	accept	until test -f out; do bashy genie "write out"; done
+until-agentic-call	until	R	reject	reject	agentic until(test -f out) {
+until-agentic-word	until	E	accept	accept	agentic until test -f out {
+context-verb	context	E	accept	accept	bashy kb search "ssh to the build host"
+context-decorator	context	R	reject	reject	@recall("ssh to the build host")
+context-short-call	context	R	reject	reject	facts := recall("ssh to the build host")
+skill-short-call	skill	R	reject	reject	r := skill("resize the images", dir)
+skill-bare-call	skill	R	reject	reject	skill("resize the images", dir)
+skill-verb	skill	E	accept	accept	bashy skill run resize-images ./photos
+skill-word	skill	E	accept	accept	skill "resize the images" ./photos
+level-decorator	level	R	reject	reject	@autopilot(level: "auto", effects: "read,write", budget: "10m")
+level-builtin	level	E	accept	accept	autopilot approve
+level-verb	level	E	accept	accept	bashy autopilot level approve
+ask-short-call	ask	R	reject	reject	a := ask("which branch?", Branch)
+ask-bare-call	ask	R	reject	reject	ask("which branch?")
+ask-word	ask	E	accept	accept	ask "which branch?"
+ask-return-6	ask	E	accept	accept	return 6
+on-decorator	initiative	R	reject	reject	@on("file-changed", "./spec")
+on-word	initiative	E	accept	accept	on file-changed ./spec {
+on-verb	initiative	E	accept	accept	bashy schedule add --every 1h -- bashy autopilot run --goal x

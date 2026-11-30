@@ -56,6 +56,10 @@ inside an `agentic { }` scope, and the interpreter never calls a model.
 | (no ancestor) | level, envelope and safe stop | `@autopilot`, the autonomy dial | Sprint 762 D5 to D7 |
 | (no ancestor) | ask | exit status 6, approval requests | Sprint 762 D1 to D3 |
 
+The catalogue, one row per construct with its measured candidate shapes, is
+[agentic-constructs-catalogue.md](agentic-constructs-catalogue.md) (Sprint 764
+C2).
+
 Two supporting pieces sit under the table. Sprint 760 N5 and N7 record
 decisions and gate, promote and roll back the models that make them. Sprint
 763 repairs the typed core the constructs return values through: in mixed
