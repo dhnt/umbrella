@@ -504,6 +504,10 @@ Sprint 754 tested whether a script, an app in one repo and an app over several r
 
 The plan for Sprint 754: the claim that the three kinds of subject differ only in the `source`, `build` and `install` steps, the operator rulings of 2026-11-29, the code inspected, four validation stories and what is not in the MVP.
 
+## sprint-760-master-execution-plan.md
+
+The plan for Sprint 760 (backlog, owner review first): what nanopipe gives bashy. Five stories: a run-anywhere GPU job verb (`bashy gpu run`, aws and host venues, hard spend stop, self-terminating instance, caches, zone retry) generalised from nanopipe's runners; the built-in git shallow-fetch bug nanopipe met; and three gated spikes: typed local decisions at bashy's decision points (after nanopipe Sprint 759), a local bash/Bash# model route (after the pass-1 report), and an opt-in local usage-data export.
+
 ## sprint-757-master-execution-plan.md
 
 The plan for Sprint 757, which consolidates the open stories of Sprints 748, 751, 753 and 755: the triage result (two merges, one parked spike), 22 stories in four tracks, the code inspected, four owner decisions that gate four stories, the wave order and the single final verification run.
