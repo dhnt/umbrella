@@ -98,16 +98,17 @@ from `supervisord`); F6 `894029c9975c` returns trimmed as F3 `toolbox find`; F5 
 The sprint follows the shapeware workflow standard
 (`docs/shapeware-workflow-standard.md`, a new app via the instructions step):
 
-1. **Stage 1, spec from instructions:** done as a draft. bashy branch
-   `s756-toolbox-spec` (`c82f175f`), `examples/toolbox/`: SKILL.md with
-   decisions and 8 open questions, features.yaml (8 features, all `tbd`),
-   CONTRACT.md (14 offline assertions), dag.md, three fixture folders.
+1. **Stage 1, spec from instructions:** done. bashy main `8c13b73c`,
+   `examples/toolbox/` spec v0.2: SKILL.md with decisions and the owner
+   review, features.yaml (8 features, all `tbd`), CONTRACT.md (15 offline
+   assertions), dag.md, four fixture folders. Shapeware is detected first;
+   every other route follows today's conventions (owner).
 2. **Stage 2, compile:** `bashy conform spec check examples/toolbox`: three
    `example-unreferenced` findings from one judge gap (a fixture folder
    named by its folder path), conform todo `5813a99b5b6f`. Fix the judge,
    not the spec, before the build.
-3. **Gate 1, owner review:** the owner settles the 8 open questions; the
-   spec merges to bashy main.
+3. **Gate 1, owner review:** done 2026-11-29: all 8 recommendations
+   accepted; spec merged to bashy main.
 4. **Stage 3, first build** against the visible contract (an engineering
    run): F1 to F3 are built from the spec alone; the first passing build the
    owner keeps is the reference. Then hidden cases by a judge of another
