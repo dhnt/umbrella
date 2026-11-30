@@ -14,6 +14,8 @@ sprint_id: 7890e2f6-a70b-5111-9008-9ca57a43d8eb
 sprint_title: 'bashy front door: any popular MCP server, skill or tool through one toolbox'
 ---
 
+EARLY FINDINGS (conductor smoke after F2, 2026-11-29, dry runs): github.com/github/github-mcp-server detects as kind mcp, route registry-remote, commit pinned, licence LICENSE — ok. github.com/anthropics/skills is REFUSED: a skills collection (skills/<name>/SKILL.md, plugin marketplace convention) is not detected — repair in F2 detection. A github.com .../blob/.../SKILL.md URL is REFUSED (fetched the HTML page, 'missing YAML frontmatter'): follow the convention and read the raw file — repair in F2 detection.
+
 Host order (owner 2026-11-29): Windows native first, then macOS, then Linux; all three required, each a fresh host with a new home and only the candidate installed; a name that adds on one OS and fails on another is a failure.
 
 Owner ruling 2026-11-29: no top-50 list or alias file is kept. A person asks for a name (say, notion), toolbox find searches GitHub, the person picks one, toolbox add registers it; a top 50 is just a find query result. A1 replaces the top-50 dry run and alias data: toolbox find for a handful of names spanning the kinds (an MCP server such as notion, a skill, a release-binary CLI, a Node or Python package), pick one each, add and call it; refusals recorded with the reason.
