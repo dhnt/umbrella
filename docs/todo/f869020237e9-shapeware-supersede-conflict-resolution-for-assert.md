@@ -8,6 +8,9 @@ priority: p1
 labels:
     - shapeware
 created: 2026-11-30T21:31:26.44315Z
+sprint: 766
+sprint_id: 18a17f23-8120-571f-acab-1e0d20da0896
+sprint_title: 'shapeware: supersede/conflict resolution MVP (declare, resolve, retire verbatim, check)'
 ---
 
 Owner 2026-11-30, while shaping the nanopipe console (Sprint 758): "this could be a common case and shapeware should have a conflict resolution mechanism in place, just like git commit conflict resolutions?"
