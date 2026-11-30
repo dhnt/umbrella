@@ -1,7 +1,7 @@
 ---
 id: 4f0c1c347b5e
 kind: feature
-title: 'A1: acceptance run — toolbox add over the top 50 (dry run → alias data + refusals), then real adds on fresh hosts'
+title: 'A1: acceptance run — find a few popular names, pick, add and call them on fresh hosts; two-agent and share checks'
 seq: 894
 status: todo
 priority: p2
@@ -13,6 +13,8 @@ sprint: 756
 sprint_id: 7890e2f6-a70b-5111-9008-9ca57a43d8eb
 sprint_title: 'bashy front door: any popular MCP server, skill or tool through one toolbox'
 ---
+
+Owner ruling 2026-11-29: no top-50 list or alias file is kept. A person asks for a name (say, notion), toolbox find searches GitHub, the person picks one, toolbox add registers it; a top 50 is just a find query result. A1 replaces the top-50 dry run and alias data: toolbox find for a handful of names spanning the kinds (an MCP server such as notion, a skill, a release-binary CLI, a Node or Python package), pick one each, add and call it; refusals recorded with the reason.
 
 Owner rulings 2026-11-29 (docs/sprint-756-master-execution-plan.md): a tool is an app — a locally run tool becomes a bashy service unit (supervisord keeps it up) with expose.app + require_login, and is shared with members through the existing outpost apps share list, one share per tool, enforced by the outpost proxy; a member attaches it via bashy toolbox add NAME -- bashy mcp connect URL. A1 adds the share check in the sandbox with fake accounts: the owner adds and shares one tool; a member on another outpost attaches and calls it; an unshared member is refused; the tool survives a restart of its unit.
 

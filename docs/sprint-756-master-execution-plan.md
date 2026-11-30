@@ -72,8 +72,10 @@ bashy toolbox serve NAME                           # HTTP endpoint for one tool 
 (Sprint 745). F2 detection decides tool, skill or MCP server from what the
 repository offers.
 
-Shaping hook: the address is the extension point, and the top-50 alias file
-is plain data an owner edits; a missing row is one `toolbox add`, never code.
+Shaping hook: the query and the address are the extension points. No name
+list is kept: a person asks for a name (say, notion), `toolbox find` searches
+GitHub, the person picks one, and `toolbox add` registers it. A "top 50" is
+just a `find` query result (owner ruling 2026-11-29), never a committed file.
 
 ## Stories (4)
 
@@ -82,27 +84,26 @@ is plain data an owner edits; a missing row is one `toolbox add`, never code.
 | F1 `b77105107fc9` | toolbox MCP client + bridge | `add` for an MCP URL or local command, `list`, `call`, `serve`; served through `bashy mcp serve` |
 | F2 `f3fdfdb16f90` | toolbox add by address | detection for repo / URL / skill → existing verbs; writes the service unit with `expose.app`; MCP manifests route to F1 |
 | F3 `894029c9975c` | toolbox find | GitHub search → candidates → `toolbox add` on approval |
-| A1 `4f0c1c347b5e` | acceptance run (F3 + F5 merged) | top-50 dry run → alias data + refusals; real adds on fresh hosts |
+| A1 `4f0c1c347b5e` | acceptance run | `find` a few popular names → pick → `add` on fresh hosts; two-agent and share checks |
 
 Cut by owner 2026-11-29: F4 `fba8f4796ded` off-sprint (keep-alive now comes
-from `supervisord`); F6 `894029c9975c` returns trimmed as F3 `toolbox find`; F5 `139a0a0d3084` merged into A1; F7
-`97c633a374da` won't do (mysql is an A1 row, not a story).
+from `supervisord`); F6 `894029c9975c` returns trimmed as F3 `toolbox find`; F5 `139a0a0d3084` won't do (no alias list: names resolve through
+`find`); F7 `97c633a374da` won't do (`toolbox find mysql` covers it).
 
 ## Order
 
 0. **Preflight (conductor):** `sprint take 756`; check peers; bump bashy/yoke
    to heads, `bashy mod drift` clean; re-inspect F1/F2 notes at head (stories
-   inspected at bashy `41d2d05c`); commit the top-50 list as
-   `bashy/examples/toolbox/top50.yaml` (name, address, kind; exclusions
-   Vercel and Sequential Thinking with reasons). **Blocker: the comparison
-   list is not in any repo — the owner supplies it.**
+   inspected at bashy `41d2d05c`). No blocker.
 1. **Wave 1, parallel:** F1, F2 and F3 (F3 calls F2's `add`, so it codes against the same CLI) against the fixed contract
    `bashy toolbox call NAME TOOL [JSON]`. Unit tests only: in-process fake
    MCP server over stdio and HTTP; fixture repositories per detection case
    plus the no-manifest refusal; un-granted effect refused; pinned commit in
    the record.
-2. **Wave 2, A1** after both merge to main: dry run over the top 50 →
-   `aliases.yaml` + refusal list; real adds on fresh hosts, new HOME, only
+2. **Wave 2, A1** after F1–F3 merge to main: `toolbox find` for a handful of
+   popular names spanning the kinds (an MCP server such as notion, a skill, a
+   release-binary CLI, a Node or Python package), pick one each, `toolbox add`
+   it and call it; refusals recorded with the reason; on fresh hosts, new HOME, only
    the candidate installed, Windows first; a cross-OS mismatch is a failure.
    Repairs go into F2 detection, never a per-vendor record. A1 is the sprint
    acceptance — no separate verifier.

@@ -14,6 +14,8 @@ sprint_id: 7890e2f6-a70b-5111-9008-9ca57a43d8eb
 sprint_title: 'bashy front door: any popular MCP server, skill or tool through one toolbox'
 ---
 
+Owner ruling 2026-11-29: no top-50 list or alias file is kept. A person asks for a name (say, notion), toolbox find searches GitHub, the person picks one, toolbox add registers it; a top 50 is just a find query result. F3 is therefore the entry point for an unknown name: a misspelt or partial name (noton) still returns candidates through the GitHub search.
+
 Rescope (owner 2026-11-29): the convenience step before add. toolbox find QUERY searches GitHub with the managed gh, prints candidates as JSON (licence, last push, archived, owner, stars) and, after the person approves through bashy approve (Sprint 745), runs bashy toolbox add on the chosen address; F2 detection decides tool, skill or MCP server. No effects granted on add. Verification: a fake gh fixture returns candidates; no add happens without an approval record; the added record carries the fetched commit. Not in MVP: the deeper evaluation below (install-script, hook and injected-instruction scan, bashy vuln), sources other than GitHub, ranking.
 
 --- original F6 ---
