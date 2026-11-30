@@ -154,7 +154,37 @@ and envelope are constructs and not policy added afterwards.
    Bash, traced to configuration. A construct can make agents worse until
    shown otherwise.
 
-## 9. Not in scope
+## 9. Direction: the constructs as the core
+
+Owner note, 2026-11-30: the agentic constructs could be the core, and every
+command and tool supported today, the yoke commands included, could be
+written on the fly in the form of tools, skills and the like.
+
+This inverts today's arrangement. Now the commands are the core and the
+agentic parts are annotations around them. In this direction the core is the
+constructs plus a small fixed base, and a command is something a construct
+produces when it is needed: generated, checked, then kept.
+
+What already points this way: `bashy commands add` and `bashy shape` (a
+missing command is registered, an ill-fitting one is shaped), skill-scripts,
+the converter of nanopipe Sprint 761 K5, per-outpost skill variants (Sprint
+760 N6), and the util and tool split of Sprint 746, where everything outside
+the invariant utilities is already a tool.
+
+Conditions this direction has to meet (the author's reading, for review):
+
+- **A fixed base remains.** The Bash 5.3 engine and the POSIX utilities are
+  certified as fixed artifacts and are not generated. Where the line between
+  the base and the generated part sits is an open question.
+- **Generated once, then pinned.** A command written on the fly is accepted
+  by program checks, cached and versioned. It is not rewritten on each call,
+  or the same script would mean different things on different runs.
+- **The checks have to be sound first.** A generated command is only as
+  trustworthy as the gate that accepts it (Sprint 763).
+- **The generator needs tools itself.** Whatever writes commands runs on
+  something; that something is part of the fixed base.
+
+## 10. Not in scope
 
 Grammar or syntax for any construct, implementation, new stories, and any
 change to a story's acceptance.
