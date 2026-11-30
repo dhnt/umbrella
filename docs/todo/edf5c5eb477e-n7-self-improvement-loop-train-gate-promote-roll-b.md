@@ -1,0 +1,29 @@
+---
+id: edf5c5eb477e
+kind: spike
+title: 'N7: self-improvement loop - train, gate, promote, roll back local models (design + MVP story)'
+seq: 906
+status: todo
+priority: p2
+labels:
+    - bashy
+    - genie
+    - nanopipe
+created: 2026-11-30T04:29:45.044588Z
+sprint: 760
+sprint_id: b09d9004-eb2f-5410-919c-cf9321f48aa9
+sprint_title: 'bashy x nanopipe: fast local decisions, run-anywhere GPU jobs, a local domain model'
+---
+
+Owner goal (2026-11-29): bashy and genie learn and improve on their own, using small local models (ollama) trained by nanopipe, at no cost: owned machines, open weights, the open teacher.
+
+The missing piece across N1-N6 and nanopipe Sprints 758, 759 and 761 is the loop that decides when a new model replaces the current one:
+1. Collect: opt-in local outcomes (N5) and ambience facts (N6) accumulate into a training set.
+2. Train: on a schedule or once enough new rows exist, run a nanopipe job on an owned GPU host through `bashy gpu run --venue host` (N1). The cloud is used only with the owner's go. Usually a cheap update: decider recalibration, LoRA or SFT on the latest checkpoint.
+3. Gate: the candidate replaces the current model only if it beats it on a fixed held-out set and regresses on nothing pinned (domain sets, permutation flips, calibration). Results are kept as evidence.
+4. Promote: the candidate is registered as the ollama or `bashy model` route the decision points and genie use. The previous model stays one command away (rollback).
+5. Watch: live outcomes after promotion. An automatic rollback happens when they fall below the old model's.
+
+Rules: guards stay authoritative; no premium-vendor output as training data; nothing leaves the machine without opt-in; every promotion and rollback is logged and reversible.
+
+Output: a design note (schedule, data thresholds, gate metrics, route switch, rollback trigger) and one MVP story. The suggested MVP is the decider only: recalibrate, gate and promote on one decision point. Depends on: N1, N3, N5; nanopipe Sprint 759. Commit trailers Sprint: #760, Story: #<seq>, Story-ID: <id>, Agent: <your agent name>.
