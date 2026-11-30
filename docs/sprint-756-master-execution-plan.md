@@ -47,6 +47,9 @@ bashy toolbox serve NAME                           # HTTP endpoint for one tool 
 
 ### Run by the outpost, shared like an app (owner rulings 2026-11-29)
 
+Vocabulary: app = a tool with a UI; every app is a tool, and the tool is the
+unit of sharing (bashy `docs/commands-utils-tools.md`, bashy `bbab2bc7`).
+
 - **A tool is an app.** `toolbox add` writes a `bashy service` unit for any
   tool that runs locally: `bashy supervisord` keeps it up (restart, health,
   boot), and `expose.app` (with `require_login`) publishes it as an outpost
