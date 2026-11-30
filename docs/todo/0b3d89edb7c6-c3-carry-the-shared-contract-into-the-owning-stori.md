@@ -3,14 +3,17 @@ id: 0b3d89edb7c6
 kind: task
 title: C3 Carry the shared contract into the owning stories
 seq: 3381
-status: todo
+status: done
 priority: p1
 labels:
     - agentic-constructs
 created: 2026-11-30T20:16:58.947875Z
+assignee: claude-fable5.2
 sprint: 764
 sprint_id: 6a566c3d-f839-54d5-bea5-a57433ceb615
 sprint_title: 'Agentic constructs: the design (contract, catalogue, measurement)'
+closed: 2026-11-30T23:54:14.459293Z
+closed_by: claude-fable5.2
 ---
 
 ## Outcome

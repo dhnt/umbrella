@@ -26,3 +26,5 @@ Design, per outpost, local by default:
 Output: a design note covering the fact schema, the observation sources (which OTel signals exist today), where variants live, the guard and consent path, and a first MVP story (suggested: directional reachability facts from ssh/relay outcomes, plus one adapted connect skill). Depends on: N3, N5; nanopipe Sprint 761 K3 and K5 for the learned parts (rules-only MVP possible first).
 
 Rules: bashy is all you need; guards keep an explicit, logged override; private facts (host names, addresses) never enter a public repo or a shared corpus. Commit trailers Sprint: #760, Story: #<seq>, Story-ID: <id>, Agent: <your agent name>.
+
+Owner-approved amendment, 2026-11-30 (form s764-c3-amendments, applied as written). Shared contract (Sprint 764 C3; docs/agentic-constructs.md section 5). Skill resolution order, the agentic counterpart of PATH: the outpost's own variant first, then the shared skill, then a newly generated one. A generated skill is a proposal and passes the checks of item 3 before it is used. Once accepted it is kept with a version and is not regenerated on each call.

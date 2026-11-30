@@ -217,9 +217,14 @@ Still open:
    `bashsharp/docs/claims.md` had the guard and fence arms far below plain
    Bash, traced to configuration. A construct can make agents worse until
    shown otherwise.
-2. When the model has taken over a decision, what the owner still sees of it:
-   every decision, a summary, or only the ones it was unsure of. Not asked
-   yet.
+
+Settled since (owner, 2026-11-30, form `s764-c3-amendments`): once the model
+has taken over a decision the owner used to make, the owner sees only the
+decisions it was unsure of, plus a periodic summary.
+
+The same form approved, as written, the paragraphs that carry section 5 into
+the owning stories (Sprint 764 C3): Sprint 760 N3, N5, N6 and N7, Sprint 762
+D5, and nanopipe Sprint 761 K2 (handed to that sprint's conductor).
 
 ## 9. Direction: the constructs as the core
 
