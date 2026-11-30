@@ -8,6 +8,7 @@ priority: p1
 labels:
     - mcp
 created: 2026-11-30T07:04:11.57925Z
+assignee: codex-gpt6.2-sol
 sprint: 756
 sprint_id: 7890e2f6-a70b-5111-9008-9ca57a43d8eb
 sprint_title: 'bashy front door: any popular MCP server, skill or tool through one toolbox'
