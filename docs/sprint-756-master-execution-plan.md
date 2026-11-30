@@ -141,6 +141,42 @@ The sprint follows the shapeware workflow standard
    member is refused; the tool survives a restart of its unit.
 3. **Close:** one evidence record, checkpoint, announce.
 
+## Result (2026-11-30, closed)
+
+Delivered on bashy main (`examples/toolbox`, spec v0.7, 20 assertions):
+F1 MCP client and bridge, F2 add by address (shapeware first, then today's
+conventions), F3 `find`, G1/G2 grant through `bashy approve` (an agent never
+decides its own request), W1–W4 Windows parity and `find` without a GitHub
+login, MCP servers in npm and Python packages, `--name`. Final candidate
+bashy `bdfe26b8`; conform pin `f6d4b9a` (`76a5de20`).
+
+- **Contract:** 20/20 on Windows native, Linux and macOS. Hidden cases
+  (third-vendor judge, private) 10/10; `conform cert` PASS; `conform mutate`
+  72/73 (the survivor is an equivalent mutant).
+- **Share check** (existing TaaS e2e, `TAAS_TOOLBOX=1`): 59/59 in 79 s. The
+  owner adds two tools and approves each grant; each runs as an outpost app
+  that requires login; the member reaches the shared one, a non-member and
+  the unshared tool are refused (403), and the shared tool survives a
+  restart of its unit.
+- **A1, fresh HOME on Windows native, macOS and Linux:** `find notion`
+  without a GitHub login; Notion's MCP server through `npx` (tools listed, a
+  call reaches Notion); the Anthropic PDF skill; ripgrep's release binary;
+  `simonw/llm` through `uvx` as `--name llm-cli`; an agent sees every added
+  tool through `bashy mcp tools`. Refused with a reason: `httpie/cli`
+  (legacy `setup.py` only).
+- **Windows found five toolbox defects**, each root-caused and fixed in the
+  toolbox: `/c/` drive paths, the inherited `Path` spelling (fixed at
+  bashy's boundary), no host git (clone with `bashy git`), the `/c/` home
+  and launcher folder, and a 5 s deadline that killed the first
+  `bashy gh`, which provisions it.
+
+Follow-ups (backlog todos, bashy): `f4d17319` a partial source clone breaks
+every Go-backed tool (core), `e4d40017` `timeout` cannot start an
+extensionless launcher on Windows (core), `d59082b0` record the SPDX licence
+id, `89fa38b5` `conform mutate` slower than the fix; earlier `fbc146d0`,
+`8fecbad3`; engine `c86667e4e2b2`; umbrella `420693b4e563` app/CLI parity
+audit.
+
 ## Not in MVP
 
 OAuth browser flows (bearer token only), MCP resources and prompts, exposing

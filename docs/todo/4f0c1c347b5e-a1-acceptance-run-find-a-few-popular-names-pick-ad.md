@@ -3,15 +3,18 @@ id: 4f0c1c347b5e
 kind: feature
 title: 'A1: acceptance run — find a few popular names, pick, add and call them on fresh hosts; two-agent and share checks'
 seq: 894
-status: todo
+status: done
 priority: p2
 labels:
     - mcp
 reporter: claude-fable5.2
 created: 2026-11-29T11:22:02.328301Z
+assignee: claude-opus5.5
 sprint: 756
 sprint_id: 7890e2f6-a70b-5111-9008-9ca57a43d8eb
 sprint_title: 'bashy front door: any popular MCP server, skill or tool through one toolbox'
+closed: 2026-11-30T21:39:26.854641Z
+closed_by: claude-opus5.5
 ---
 
 EARLY FINDINGS (conductor smoke after F2, 2026-11-29, dry runs): github.com/github/github-mcp-server detects as kind mcp, route registry-remote, commit pinned, licence LICENSE — ok. github.com/anthropics/skills is REFUSED: a skills collection (skills/<name>/SKILL.md, plugin marketplace convention) is not detected — repair in F2 detection. A github.com .../blob/.../SKILL.md URL is REFUSED (fetched the HTML page, 'missing YAML frontmatter'): follow the convention and read the raw file — repair in F2 detection.

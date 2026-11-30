@@ -3,14 +3,17 @@ id: 5a13d4e12938
 kind: bug
 title: 'W4: toolbox find works on a fresh host with no GitHub login; an npm or Python MCP server is detected as kind mcp'
 seq: 3365
-status: todo
+status: done
 priority: p1
 labels:
     - mcp
 created: 2026-11-30T10:43:16.835933Z
+assignee: codex-gpt6.2-sol
 sprint: 756
 sprint_id: 7890e2f6-a70b-5111-9008-9ca57a43d8eb
 sprint_title: 'bashy front door: any popular MCP server, skill or tool through one toolbox'
+closed: 2026-11-30T21:39:56.967366Z
+closed_by: claude-opus5.5
 ---
 
 ALSO IN W4: spec v0.7 adds toolbox add ADDRESS --name N (CONTRACT.md 'Choosing the name', T-20). Done when all 20 contract assertions pass.
