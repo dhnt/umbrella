@@ -3,15 +3,18 @@ id: 894029c9975c
 kind: feature
 title: 'F3: bashy toolbox find QUERY — search GitHub, add the chosen repo as tool, skill or MCP server on approval'
 seq: 897
-status: todo
+status: done
 priority: p1
 labels:
     - mcp
 reporter: claude-fable5.2
 created: 2026-11-29T11:36:30.307598Z
+assignee: claude-fable5.2
 sprint: 756
 sprint_id: 7890e2f6-a70b-5111-9008-9ca57a43d8eb
 sprint_title: 'bashy front door: any popular MCP server, skill or tool through one toolbox'
+closed: 2026-11-30T04:55:21.436476Z
+closed_by: claude-opus5.5
 ---
 
 BUILD BRIEF (conductor, 2026-11-29). You are the builder (shapeware stage 3, kb runbook shapeware-source-from-spec): build from the spec folder bashy examples/toolbox (spec v0.3, CONTRACT.md + features.yaml + SKILL.md + dag.md) and the judge only. Step 0: bashy conform spec check examples/toolbox — the five example-unreferenced findings are a known judge gap (conform story C0), read them as no defect. Deliver toolbox.bsh (Bash# skill-script, Go fence and go.mod where Go is needed), bin/toolbox (the launcher the contract finds on PATH), and register.sh (dag install). The judge: cd examples/toolbox && bashy conform run CONTRACT.md --dir . --fresh-home --path ./bin. The fixture MCP server is bashy mcp serve --tools echo; bashy's Go MCP SDK (github.com/modelcontextprotocol/go-sdk) is the client library to reuse.
