@@ -3,14 +3,17 @@ id: fd5cc15a59d9
 kind: spike
 title: 'C4 Measurement plan: show a construct helps before it is admitted'
 seq: 3382
-status: todo
+status: done
 priority: p2
 labels:
     - agentic-constructs
 created: 2026-11-30T20:16:59.242743Z
+assignee: claude-fable5.2
 sprint: 764
 sprint_id: 6a566c3d-f839-54d5-bea5-a57433ceb615
 sprint_title: 'Agentic constructs: the design (contract, catalogue, measurement)'
+closed: 2026-11-30T23:57:24.927085Z
+closed_by: claude-fable5.2
 ---
 
 ## Outcome

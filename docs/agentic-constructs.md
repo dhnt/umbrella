@@ -213,10 +213,10 @@ How this fits what is already planned (reading):
 
 Still open:
 
-1. How the constructs are measured (story C4). The agent experiment in
-   `bashsharp/docs/claims.md` had the guard and fence arms far below plain
-   Bash, traced to configuration. A construct can make agents worse until
-   shown otherwise.
+1. How the constructs are measured. The plan is
+   [agentic-constructs-measurement.md](agentic-constructs-measurement.md)
+   (story C4). Nothing has been run: the venue, the agent, the size and the
+   spend are the owner's to name, and the admission bars in it are proposals.
 
 Settled since (owner, 2026-11-30, form `s764-c3-amendments`): once the model
 has taken over a decision the owner used to make, the owner sees only the
