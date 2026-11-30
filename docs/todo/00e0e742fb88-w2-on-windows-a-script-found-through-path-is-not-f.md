@@ -3,14 +3,17 @@ id: 00e0e742fb88
 kind: bug
 title: 'W2: on Windows, a script found through PATH is not found in a pipeline stage'
 seq: 3362
-status: todo
+status: done
 priority: p1
 labels:
     - windows
 created: 2026-11-30T09:46:35.49913Z
+assignee: claude-fable5.2
 sprint: 756
 sprint_id: 7890e2f6-a70b-5111-9008-9ca57a43d8eb
 sprint_title: 'bashy front door: any popular MCP server, skill or tool through one toolbox'
+closed: 2026-11-30T17:59:42.609856Z
+closed_by: claude-opus5.5
 ---
 
 DECISION (conductor, owner delegated, 2026-11-30): keep the frozen engine (bash module) and the Bash# CLI (bashsharp/cli) unchanged. Fix at the boundary bashy owns: in cmd/bashy, before cli.Main() (cmd/bashy/main.go:95), on Windows only, re-spell an inherited Path variable as PATH in the process environment (take the value of the first case-insensitive match, unset that spelling, set PATH), so the engine sees PATH and every pipeline stage and & job resolves commands. Put the logic in a small pure function over an env slice with an injected goos, called from a windows build-tagged file; unit tests: Windows-style env with Path=... becomes exactly one PATH=...; an env already spelled PATH is unchanged; non-windows goos is unchanged. Verify: GOWORK=off go test ./cmd/bashy/ -run <your test names> (focused, no full suite). The conductor confirms on the Windows host with a rebuilt candidate (s756hi | cat prints hi; toolbox T-17). Also file a backlog todo (no sprint, --sprint 0) for the engine: expand.ListEnviron.Each does not upper-case names on case-insensitive systems as its doc says (bash/interp/vars.go:27 newOverlayEnviron copies them case-sensitively).
