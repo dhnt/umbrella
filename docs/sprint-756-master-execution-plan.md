@@ -93,6 +93,27 @@ Cut by owner 2026-11-29: F4 `fba8f4796ded` off-sprint (keep-alive now comes
 from `supervisord`); F6 `894029c9975c` returns trimmed as F3 `toolbox find`; F5 `139a0a0d3084` won't do (no alias list: names resolve through
 `find`); F7 `97c633a374da` won't do (`toolbox find mysql` covers it).
 
+## Shapeware workflow (owner, 2026-11-29)
+
+The sprint follows the shapeware workflow standard
+(`docs/shapeware-workflow-standard.md`, a new app via the instructions step):
+
+1. **Stage 1, spec from instructions:** done as a draft. bashy branch
+   `s756-toolbox-spec` (`c82f175f`), `examples/toolbox/`: SKILL.md with
+   decisions and 8 open questions, features.yaml (8 features, all `tbd`),
+   CONTRACT.md (14 offline assertions), dag.md, three fixture folders.
+2. **Stage 2, compile:** `bashy conform spec check examples/toolbox`: three
+   `example-unreferenced` findings from one judge gap (a fixture folder
+   named by its folder path), conform todo `5813a99b5b6f`. Fix the judge,
+   not the spec, before the build.
+3. **Gate 1, owner review:** the owner settles the 8 open questions; the
+   spec merges to bashy main.
+4. **Stage 3, first build** against the visible contract (an engineering
+   run): F1 to F3 are built from the spec alone; the first passing build the
+   owner keeps is the reference. Then hidden cases by a judge of another
+   vendor, `conform cert` and `conform mutate`.
+5. **A1** stays the network and fresh-host proof (stages 5 to 7).
+
 ## Order
 
 0. **Preflight (conductor):** `sprint take 756`; check peers; bump bashy/yoke
