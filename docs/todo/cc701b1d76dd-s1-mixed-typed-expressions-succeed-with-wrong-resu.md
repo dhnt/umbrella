@@ -21,6 +21,10 @@ A typed expression in a mixed script yields its Go value or a positioned refusal
 2. Out-of-range index: `func f() int {` / `a := []int{1, 2}` / `return a[3]` / `}` / `r := f()` prints `r=a[3] status=0`; expected an index-out-of-range failure. The same code in a package-led unit panics correctly.
 3. Method body: `func (j Job) Key() int {` / `return j.ID * 2` / `}` / `k := j.Key()` prints `return: too many arguments` and an empty k; expected 14.
 4. Unspaced composite literal as an argument: `sum([]int{1,2,3})` where sum adds its slice prints 1001 with a range loop body and 233 with an indexed loop body; expected 6. Bound first (`xs := []int{1,2,3}`) the literal projects correctly as [1,2,3].
+5. Integer division: `c := 7 / 2` prints `7/2`; `func q() int { return 7 / 2 }` returns `7/2`; `func d(a int, b int) int { return a / b }` with `d(7, 2)` returns `7/2`; `var x int = 7` then `s := x / 2` fails with BASHPP-EEXPR-CONVERT "cannot convert Float to int". Expected 3 in every case; a package-led unit prints `3 3 3.5` for `7/2, x/2, 7.0/2`. `+`, `*` and `%` gave correct results.
+6. Unknown or failed callee: `r := nosuch(3)` binds the text `nosuch(3)` with status 0. The same happens after a declaration is refused: a non-exhaustive enum switch reports BASHPP-EENUM-NONEXHAUSTIVE, then `n := name(Blue)` binds the text `name(Blue)` with status 0.
+
+Also observed, to classify at root-cause time (defect or intended boundary rule): after `var n int = 5`, the shell assignment `n=hello` succeeds with status 0 and the typed binding then holds a string; the failure appears only at the next typed use.
 
 ## Acceptance
 - One fixture per reproducer; each prints the Go value or a positioned refusal and non-zero status.

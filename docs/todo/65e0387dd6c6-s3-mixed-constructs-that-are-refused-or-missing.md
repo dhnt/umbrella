@@ -21,10 +21,13 @@ The Go constructs a script author reaches for inside a typed function work in mi
 - M11: a union constraint `[T int | float64]` is a syntax error.
 - Probe-found, not in the delta table: `return 0, errors.New("boom")` in a `(int, error)` function is a syntax error at the call (the M03 fixture covers only `return 1, nil`).
 - Probe-found, not in the delta table: a spaced composite literal as a call argument, `sum([]int{1, 2, 3})`, is a syntax error.
+- Probe-found, not in the delta table: a command substitution inside a call argument, `up("$(echo hi)")`, is a syntax error.
+- Probe-found, not in the delta table: a conversion at the top level, `t := int(7) / 2`, is a syntax error.
+- Probe-found, not in the delta table: `var n int = 7 / 2` is refused with "invalid var statement; use command var to invoke a shell command".
 
 ## Acceptance
-- All four work and have fixtures; malformed variants refuse with a position.
-- The two probe-found cases get delta table rows.
+- All seven work and have fixtures; malformed variants refuse with a position.
+- The five probe-found cases get delta table rows.
 - M09 (top-level Go if/for among shell commands) stays a refusal with its workaround; not fixed by adding lookahead.
 
 Depends on S1. Supersedes Sprint 610 S7 (edc345bf78b8).
