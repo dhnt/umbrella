@@ -166,8 +166,9 @@ What the comments add, taken together (reading):
   route the constructs hand work to; the interpreter stays model-free.
 - **The decision model carries more than the conditional.** The typed-decision
   model (nanopipe Sprint 759, "jev") is expected to supply the confidence bar
-  of ruling 2 and to support the bounded run of ruling 3: is the work done,
-  continue or stop.
+  of ruling 2, to support the bounded run of ruling 3 (is the work done,
+  continue or stop) and to settle the conflicts of ruling 4, each learned
+  from the decisions people made first (see the clarification below).
 - **Shapeware is how generated commands are kept.** A command written on the
   fly is held as a shapeware spec with a version (ruling 5). That is the
   "generated once, then pinned" condition of section 9, with the mechanism
@@ -175,20 +176,46 @@ What the comments add, taken together (reading):
 - **The whole in one line** (comment 7): a genie enabled by the local
   decision model, with software shaping and versioned shapeware specs.
 
+Clarification of rulings 2 and 4 (owner, 2026-11-30, after the form):
+
+> "for both 2/4 nanopipe/jev should be trained/continuously and be used to
+> make the decisions. starting with owner sets the bars, which will be the
+> training data for future decisions. and use chain of commands and again
+> this decision will be train data for nanopipe"
+
+So both rulings describe where the decision starts, not where it stays:
+
+- **Ruling 2, the bar.** At first the owner sets the bars. Each bar the owner
+  sets is training data. The decision model is trained continuously on them
+  and comes to make that decision itself.
+- **Ruling 4, conflict.** At first a conflict goes up the chain of command.
+  Each decision made there is training data. The decision model is trained
+  continuously on them and comes to settle such conflicts itself.
+
+The general rule this states: a decision a person makes today is the training
+data for the model that makes it tomorrow. A person's answer is used twice,
+once as the answer and once as a labelled example.
+
+How this fits what is already planned (reading):
+
+- Sprint 762 D3 turns a person's answer into a rule so it is not asked twice.
+  This adds the second use: the same answer is also a training row.
+- Sprint 760 N5 is where those rows are recorded (the decision, who or what
+  decided, the outcome), and N7 is the loop that trains, gates, promotes and
+  rolls back. A newly trained model takes over a decision only through that
+  gate, and the previous one stays one step away.
+- The rule that a decision never widens its limits still holds while the
+  model takes over: it decides inside the envelope the owner set.
+
 Still open:
 
-1. Ruling 4, the owner's question: could the decision model settle a conflict
-   between two goals before it goes up the chain? Not decided. It would be one
-   more typed decision (which goal goes first), bounded by the same rule that
-   a decision never widens its limits.
-2. Ruling 2, the comment: whether nanopipe supplies the bar's value (a
-   calibrated threshold per decision type) or only the confidence that is
-   compared with a bar the owner sets. The ruling says the owner sets it; the
-   comment suggests nanopipe proposes it. To confirm.
-3. How the constructs are measured (story C4). The agent experiment in
+1. How the constructs are measured (story C4). The agent experiment in
    `bashsharp/docs/claims.md` had the guard and fence arms far below plain
    Bash, traced to configuration. A construct can make agents worse until
    shown otherwise.
+2. When the model has taken over a decision, what the owner still sees of it:
+   every decision, a summary, or only the ones it was unsure of. Not asked
+   yet.
 
 ## 9. Direction: the constructs as the core
 
