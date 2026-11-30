@@ -31,6 +31,12 @@ acceptable.
    when experts disagree - sprint manager, host steward, the account's
    personal assistant, then the person. Agents get structured questions with
    their context attached; people get plain words.
+   This order is only the default for a novice agent, like a new hire. Every
+   agent learns: each routing decision is recorded with its cost and outcome,
+   and a ranker trained locally by nanopipe (Sprints 759/760) makes routing
+   dynamic, fitted to the time and place of the decision (who is live, what
+   this host can reach, quota and price now, what worked before). The asking
+   rule on questions to people stays authoritative.
 4. **Answers become rules.** Each answer a person gives is offered back as a
    rule (knowledge-base page, budget file, guard, scope test), so the same
    question is not asked twice.
