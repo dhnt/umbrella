@@ -3,14 +3,17 @@ id: f869020237e9
 kind: feature
 title: 'shapeware: supersede/conflict resolution for assertions (detect, declare, resolve by owner, retire verbatim, history)'
 seq: 3383
-status: todo
+status: done
 priority: p1
 labels:
     - shapeware
 created: 2026-11-30T21:31:26.44315Z
+assignee: codex-gpt6-astra
 sprint: 766
 sprint_id: 18a17f23-8120-571f-acab-1e0d20da0896
 sprint_title: 'shapeware: supersede/conflict resolution MVP (declare, resolve, retire verbatim, check)'
+closed: 2026-11-30T22:35:36.785164Z
+closed_by: codex-gpt6-astra
 ---
 
 Owner 2026-11-30, while shaping the nanopipe console (Sprint 758): "this could be a common case and shapeware should have a conflict resolution mechanism in place, just like git commit conflict resolutions?"
@@ -38,3 +41,6 @@ Trigger case: nanopipe ui UI-08 ("a progress bar on the running and paused circl
   - a tampered retired text that fails check;
   - a partial supersession with a missing restatement that fails check.
 - First consumer: nanopipe ui UI-04 and UI-08 (Sprint 758 P7).
+
+## Acceptance evidence and scope
+The owner bounded Sprint 766 to M1-M4. This overrides the broader proposed acceptance above: conform resolve is the chosen command; a history command and inferred partial-field coverage are excluded. Partial validation checks declared restatement IDs only. M1 spec merged a863a2d51; M2/M3 integrated conform main 52ab73c with independent reviews and full remote vet/fresh tests/build passing; M4 nanopipe main 05237a3 passed static and execution-aware checks for 14 active assertions with unchanged UI-04/UI-08. Fixture demonstrates conflict, verbatim retirement/hash, passing replacement and exact retry. The bounded MVP is delivered; the broader design remains recorded, not implemented. Normal release path only, no deploy.
