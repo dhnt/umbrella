@@ -14,6 +14,8 @@ sprint_id: 7890e2f6-a70b-5111-9008-9ca57a43d8eb
 sprint_title: 'bashy front door: any popular MCP server, skill or tool through one toolbox'
 ---
 
+Owner rulings 2026-11-29 (docs/sprint-756-master-execution-plan.md): a tool is an app — a locally run tool becomes a bashy service unit (supervisord keeps it up) with expose.app + require_login, and is shared with members through the existing outpost apps share list, one share per tool, enforced by the outpost proxy; a member attaches it via bashy toolbox add NAME -- bashy mcp connect URL. A1 adds the share check in the sandbox with fake accounts: the owner adds and shares one tool; a member on another outpost attaches and calls it; an unshared member is refused; the tool survives a restart of its unit.
+
 Two-agent check (owner goal 2026-11-29): agent B is connected to bashy mcp serve before agent A runs bashy toolbox add; B sees the new tool via tools/list_changed (existing watchMCPRegistered) with no restart and calls it; a shell agent runs it as bashy NAME.
 
 Rescope (owner 2026-11-29, docs/sprint-756-master-execution-plan.md): one example command, bashy toolbox (add ADDRESS | add NAME -- CMD | list | call NAME TOOL [JSON]); the agent connects only to bashy mcp serve, whose default profile serves the registered commands, so attached servers are proxied with no core change. A1 merges F3 and F5 (139a0a0d3084): dry run over bashy/examples/toolbox/top50.yaml produces aliases.yaml and the refusal list; real adds on fresh hosts, Windows first; repairs go into F2 detection. Dropped: the proposed runtime-set analysis. This run is the sprint acceptance.

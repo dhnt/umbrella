@@ -29,6 +29,8 @@ bashy toolbox add ADDRESS [--name N] [--dry-run]   # repo, URL, skill, or MCP se
 bashy toolbox add NAME -- CMD ARGS...              # a local MCP server command
 bashy toolbox list [NAME]                          # attached servers / their tools
 bashy toolbox call NAME TOOL [JSON]                # call one tool, JSON out
+bashy toolbox find QUERY                           # search GitHub, add the pick on approval
+bashy toolbox serve NAME                           # HTTP endpoint for one tool (run by a service unit)
 ```
 
 - `ADDRESS` is a git repository, a release or skill URL, or an MCP endpoint
@@ -43,19 +45,47 @@ bashy toolbox call NAME TOOL [JSON]                # call one tool, JSON out
 - Pinned commit and artifact hash recorded; no effects granted by default;
   tokens only from the secret store; `--dry-run` prints the record.
 
+### Run by the outpost, shared like an app (owner rulings 2026-11-29)
+
+- **A tool is an app.** `toolbox add` writes a `bashy service` unit for any
+  tool that runs locally: `bashy supervisord` keeps it up (restart, health,
+  boot), and `expose.app` (with `require_login`) publishes it as an outpost
+  app while active. A stdio MCP server runs behind `toolbox serve NAME`, a
+  stdio-to-HTTP bridge holding one child for all sessions; a CLI tool or
+  skill-script runs behind the existing
+  `bashy mcp serve --transport http --tools NAME`.
+- **One share list.** Sharing a tool is `outpost apps share NAME --email M`
+  or `--circle C`: the same share rules as any app, enforced by the outpost
+  proxy. No second list, no per-tool code. The unit of sharing is the tool.
+- **Member side.** A member attaches a shared tool with
+  `bashy toolbox add NAME -- bashy mcp connect https://SATELLITE/matrix/h/HOST/app/NAME/mcp`;
+  `mcp connect` already does the satellite token exchange and refuses an
+  unshared app. Their agents still connect only to their own bashy.
+- **Hosted MCP endpoints** (Figma, Notion, …) are not re-shared: each person
+  attaches them with their own token.
+
+### Find on GitHub
+
+`toolbox find QUERY` searches GitHub with the managed `gh`, prints candidates
+(licence, last push, archived, owner), and adds the chosen one with
+`toolbox add` only after the person approves through `bashy approve`
+(Sprint 745). F2 detection decides tool, skill or MCP server from what the
+repository offers.
+
 Shaping hook: the address is the extension point, and the top-50 alias file
 is plain data an owner edits; a missing row is one `toolbox add`, never code.
 
-## Stories (3)
+## Stories (4)
 
 | # | Story | Delivers |
 |---|---|---|
-| F1 `b77105107fc9` | toolbox MCP client | `add` for an MCP URL or local command, `list`, `call`; served through `bashy mcp serve` |
-| F2 `f3fdfdb16f90` | toolbox add by address | detection for repo / URL / skill → existing verbs; MCP manifests route to F1 |
+| F1 `b77105107fc9` | toolbox MCP client + bridge | `add` for an MCP URL or local command, `list`, `call`, `serve`; served through `bashy mcp serve` |
+| F2 `f3fdfdb16f90` | toolbox add by address | detection for repo / URL / skill → existing verbs; writes the service unit with `expose.app`; MCP manifests route to F1 |
+| F3 `894029c9975c` | toolbox find | GitHub search → candidates → `toolbox add` on approval |
 | A1 `4f0c1c347b5e` | acceptance run (F3 + F5 merged) | top-50 dry run → alias data + refusals; real adds on fresh hosts |
 
-Cut by owner 2026-11-29: F4 `fba8f4796ded` and F6 `894029c9975c` deferred
-off-sprint (future input); F5 `139a0a0d3084` merged into A1; F7
+Cut by owner 2026-11-29: F4 `fba8f4796ded` off-sprint (keep-alive now comes
+from `supervisord`); F6 `894029c9975c` returns trimmed as F3 `toolbox find`; F5 `139a0a0d3084` merged into A1; F7
 `97c633a374da` won't do (mysql is an A1 row, not a story).
 
 ## Order
@@ -66,7 +96,7 @@ off-sprint (future input); F5 `139a0a0d3084` merged into A1; F7
    `bashy/examples/toolbox/top50.yaml` (name, address, kind; exclusions
    Vercel and Sequential Thinking with reasons). **Blocker: the comparison
    list is not in any repo — the owner supplies it.**
-1. **Wave 1, parallel:** F1 and F2 against the fixed contract
+1. **Wave 1, parallel:** F1, F2 and F3 (F3 calls F2's `add`, so it codes against the same CLI) against the fixed contract
    `bashy toolbox call NAME TOOL [JSON]`. Unit tests only: in-process fake
    MCP server over stdio and HTTP; fixture repositories per detection case
    plus the no-manifest refusal; un-granted effect refused; pinned commit in
@@ -78,12 +108,16 @@ off-sprint (future input); F5 `139a0a0d3084` merged into A1; F7
    acceptance — no separate verifier.
    A1 also runs the two-agent check: agent B connected to `bashy mcp serve`
    before agent A runs `bashy toolbox add`; B sees the new tool without a
-   restart and calls it, and a shell agent runs it as `bashy NAME`.
+   restart and calls it, and a shell agent runs it as `bashy NAME`. And the
+   share check in the sandbox with fake accounts: the owner adds and shares
+   one tool; a member on another outpost attaches and calls it; an unshared
+   member is refused; the tool survives a restart of its unit.
 3. **Close:** one evidence record, checkpoint, announce.
 
 ## Not in MVP
 
 OAuth browser flows (bearer token only), MCP resources and prompts, exposing
 each upstream tool as its own MCP tool, lazy start / idle stop of proxied
-servers, dependency pre-install and runtime-range policy, auto-update,
-search/evaluate/approve (F6).
+servers (supervisord keeps them up), re-sharing hosted endpoints with the
+owner's token, sharing single tools inside one MCP server, the deeper F6
+repository evaluation (install-script, hook and injection scan), dependency pre-install and runtime-range policy, auto-update.
