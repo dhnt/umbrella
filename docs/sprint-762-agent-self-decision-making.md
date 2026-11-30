@@ -114,7 +114,7 @@ declared envelope for a whole run, and no defined safe stop.
 |---|---|---|
 | `observe` | reads only; every other operation is described, not run | a report of what would be done |
 | `approve` | operations inside the envelope; each high-impact one waits in the approval queue | approval requests in plain words |
-| `auto` | everything inside the envelope, with no questions | only what falls outside the envelope, and the final report |
+| `auto` | everything inside the envelope, with no questions; high-impact operations still wait for a person | high-impact requests, what falls outside the envelope, and the final report |
 
 With no level set, behaviour is exactly today's. A nested level can only
 narrow the one above it, as nested guards do.
@@ -187,19 +187,21 @@ suggest); a model that classifies actions; dashboards; the collaborative
 levels of the five-level scheme (those are an attended session, not a mode);
 any change to Bash or POSIX behaviour when no level is set.
 
-### Open decisions for the owner
+### Decisions (owner, 2026-11-30)
 
-1. Level names: `observe` / `approve` / `auto` as above, or reuse the agent
-   permission words (`deny` / `ask` / `auto`).
-2. Whether `auto` may ever include the high-impact atoms (`destroy`,
-   `spend`, `cred`, `priv`) when the owner lists them in the envelope, or
-   whether those always wait for a person.
-3. The bare `autopilot` builtin name in a Bash session: it would shadow a
-   program of the same name on `PATH`. Alternative: only `bashy autopilot`.
-4. Engine changes. The decorator and the decision point live in bashy's
-   agentic layer, where `@guard` and `@confirm` are registered. If D5 finds
-   the session builtin needs a change inside the shell engine, that needs an
-   explicit go under the frozen-baseline policy.
+1. Level names are `observe`, `approve` and `auto`.
+2. In the MVP the high-impact atoms (`destroy`, `spend`, `cred`, `priv`) and
+   unknown commands always wait for a person, at every level. An envelope
+   cannot list them for `auto`.
+3. The Bash session gets a bare `autopilot` builtin only where bashy's
+   agentic extensions are on, so a plain Bash or POSIX script still finds a
+   program of that name on `PATH`. `bashy autopilot` works everywhere. D5
+   confirms the gating in the code; if it cannot be done that way, only
+   `bashy autopilot` ships.
+4. The decorator and the decision point live in bashy's agentic layer. A
+   change inside the shell engine is not authorized; if D5 finds one is
+   needed, it stops and asks for an explicit go under the frozen-baseline
+   policy.
 
 ## Stories
 
@@ -210,7 +212,7 @@ any change to Bash or POSIX behaviour when no level is set.
 | D2 decision events | Keep approval questions with their answers; emit usage-limit switch events and guard allow/deny/override events; link outcomes and reversals back |
 | D3 answers become rules | After a person answers, offer the answer back as a rule in the right place |
 | D4 decision inventory | A public kb page listing the kinds of decisions agents meet, who decides each, and the rule or source that lets an agent decide alone |
-| D5 autonomy design | Design note: levels, envelope, safe stop, mapped onto shipped mechanisms; settles the open decisions with the owner |
+| D5 autonomy design | Design note: levels, envelope, safe stop, mapped onto shipped mechanisms; applies the owner's decisions and confirms the builtin gating |
 | D6 autonomy dial | The level and envelope enforced at the existing guard/confirm point; `bashy autopilot level` and the session builtin; logged override |
 | D7 `@autopilot` | The Bash# decorator composing guard, confirm, timeout and a done-check |
 | D8 autopilot run | `bashy autopilot run|status|stop`: goal, done-check, budget, safe stop, resume brief; queues go to `weave autopilot` |
