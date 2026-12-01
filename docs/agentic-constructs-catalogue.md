@@ -59,7 +59,7 @@ it, when it is done, what it decides alone, what it keeps.
 | A3 | work until done | Shipped in Bash: until CHECK; do STEP; done, with the steps spelled out. Planned: the done-check of bashy autopilot run (762 D8), where the steps are not given. | Same as the goal it belongs to. | Same as the goal it belongs to. |
 | A4 | context | Shipped: bashy kb (search, retro). Planned: per-outpost ambience facts (N6 (todo 74e500777fa5, no sprint)) and decision records (760 N5). | Private facts stay on the machine unless the owner opts in (760 N5). It takes no action, so it has no safe stop; it is bounded by expiry. | With no model: a keyword search of the kb. |
 | A5 | skill | Shipped: skill-scripts (the skill fence), bashy skill, bashy commands add, bashy shape, @require, @ensure and @guard. Planned: the selector (nanopipe 761 K3, optional) and the resolution order (N6 (todo 74e500777fa5, no sprint)). The converter (761 K5) was descoped 2026-11-30; writing a skill has no owner. | The @guard effect cap. A generated or adapted skill is used only after --check, the sandbox and a guarded dry run pass; it is kept as a shapeware spec with a version (ruling 5). Stop: no skill fits, ask. | With no model: lookup by exact name, as today. |
-| A6 | level and envelope | Shipped: @guard, @confirm, @contain, @limit, @timeout, the per-agent permission modes, the approval queue. Planned: @autopilot (762 D7), the autonomy dial (762 D6). | It is the envelope: effect cap, working tree, budget, done-check. The high-impact effects always wait for a person. | Needs no model. |
+| A6 | level and envelope | Shipped: @guard, @confirm, @contain, @limit, @timeout, the per-agent permission modes, the approval queue. Planned: @autopilot (D7, todo 5c8541375bc0, no sprint), the autonomy dial (762 D6). | It is the envelope: effect cap, working tree, budget, done-check. The high-impact effects always wait for a person. | Needs no model. |
 | A7 | ask | Shipped: status 6 with a resume form, bashy approve, bashy form. Planned: the who-to-ask route (762 D1), decision events (D2), answers become rules (D3). | The asking rule: only what the person surely can and alone can answer, in plain words. It ends in an answer, or stays yielded with a resume brief. | Needs no model: the question goes to a person. |
 | A8 | trigger | Shipped: bashy schedule (cron, interval, at). Not found on the inspected build: a trigger on an event other than time. | A firing spends from the budget of the run it starts; with none left it does not start. | Needs no model: the schedule fires and the run asks. |
 
@@ -89,12 +89,12 @@ on paper here; none of this is implemented.
 
 | id | construct | first_slice | status | owner |
 | --- | --- | --- | --- | --- |
-| A1 | goal | bashy autopilot run --goal TEXT --until CMD (a verb, no grammar) | planned | 762 D8, D7 |
+| A1 | goal | bashy autopilot run --goal TEXT --until CMD (a verb, no grammar) | planned | 762 D8 |
 | A2 | decision | if bashy decide QUESTION; then ... with status 0 yes, 1 no, 6 unsure (no grammar) | planned | nanopipe 759; 760 N3 |
 | A3 | work until done | None of its own: the --until of the goal's first slice | planned; probably not a separate construct, it is a goal that is tried more than once | 762 D8 |
 | A4 | context | bashy kb search TEXT, as today | partly shipped | N6 (todo 74e500777fa5, no sprint), N5 |
 | A5 | skill | bashy skill by name, as today; by meaning after 761 K3 | partly shipped | nanopipe 761 K6 (gaps in shipped skill support), K3; N6 (todo 74e500777fa5, no sprint) |
-| A6 | level and envelope | The autonomy dial at the existing guard and confirm point (762 D6) | planned on shipped parts | 762 D5, D6, D7 |
+| A6 | level and envelope | The autonomy dial at the existing guard and confirm point (762 D6) | planned on shipped parts | 762 D5, D6 |
 | A7 | ask | Status 6 and bashy approve, as today | core shipped | 762 D1, D2, D3 |
 | A8 | trigger | bashy schedule add ... -- bashy autopilot run ..., once the goal's first slice exists | partly shipped; added to the catalogue because ruling 3 needs it | none yet |
 

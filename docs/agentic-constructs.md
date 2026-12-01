@@ -53,7 +53,7 @@ inside an `agentic { }` scope, and the interpreter never calls a model.
 | loop | work until the done-check passes, inside an envelope | autopilot | Sprint 762 D8 |
 | variable | context and memory, including what an outpost has observed of its surroundings | the kb, ambience facts | N6 (todo 74e500777fa5, no sprint) |
 | function and command lookup | a skill found by meaning, with a typed signature | the skill selector and converter | nanopipe Sprint 761 K6, K3 (K2 and K5 descoped, see section 7) |
-| (no ancestor) | level, envelope and safe stop | `@autopilot`, the autonomy dial | Sprint 762 D5 to D7 |
+| (no ancestor) | level, envelope and safe stop | `@autopilot`, the autonomy dial | Sprint 762 D5, D6 |
 | (no ancestor) | ask | exit status 6, approval requests | Sprint 762 D1 to D3 |
 
 The catalogue, one row per construct with its measured candidate shapes, is
@@ -157,6 +157,12 @@ Changed 2026-11-30 (owner): Sprint 760 was cut to what Sprint 762 needs. N3,
 N5 and N7 stay, each as an MVP. N1, N2, N4 and N6 were taken off the sprint
 and stay open with no sprint. So the context construct (N6) has a story but
 no sprint.
+
+Changed 2026-11-30 (owner): Sprint 762 was cut to an MVP of seven stories
+(D1 to D6 and D8). D0 (the trace collector bug), D7 (the `@autopilot`
+decorator) and D9 (autonomous shaping) were taken off and stay open with no
+sprint. So the first form of level and envelope is the `bashy autopilot
+level` verb, with no decorator and no grammar.
 
 ## 8. Rulings (owner, 2026-11-30)
 

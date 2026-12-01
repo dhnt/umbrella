@@ -2,6 +2,27 @@
 
 Status: backlog, filed 2026-11-30; owner review before start.
 
+## Descoped to an MVP, 2026-11-30 (owner)
+
+Seven stories, each cut to its smallest useful form. The story files carry the exact MVP text.
+
+| ID | State | MVP |
+|---|---|---|
+| D2 | Kept | One decision record, kept locally, for approval questions and guard decisions. It includes what Sprint 760 N5 adds for training. |
+| D4 | Kept | The kb page of the decisions agents meet. Sprint 760 N3 reads it. |
+| D1 | Kept | One who-to-ask command: recorded rules and the kb first, then the sprint manager or the person; the asking rule enforced. The local model is a slot Sprint 760 N3 fills. |
+| D3 | Kept | A person's answer becomes a kb rule, and a labelled row in the record. |
+| D5 | Kept | The autonomy design note; it confirms D6 and D8 only. |
+| D6 | Kept | The level and envelope through `bashy autopilot level`. No bare session builtin. |
+| D8 | Kept | `bashy autopilot run` and `stop`, a command as the done-check, the recorded safe stop. |
+| D0 | Off the sprint | The collector bug stays open on its own; D2 does not wait for it. |
+| D7 | Off the sprint | The `@autopilot` decorator; follows a measured D6. |
+| D9 | Off the sprint | Autonomous shaping; follows a working D6 and D8. |
+
+Order: D5 and D2 first, then D4, D1, D3, then D6, then D8. The three stories taken off are not cancelled. The
+sections below are the original spec, kept for the record; where they describe D0, D7, D9 or the parts cut
+from the others, they are not in this MVP.
+
 ## Why
 
 Today's agentic tools hand the hard questions back to people: which

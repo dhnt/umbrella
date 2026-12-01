@@ -10,11 +10,10 @@ labels:
     - shaping
     - autopilot
 created: 2026-11-30T17:40:56.387441Z
-sprint: 762
-sprint_id: a440cdaf-aa82-59dc-900c-6d9f27a5821c
-sprint_title: 'Agent self-decision-making: agents decide what they can, ask the right party, and bring people only what is theirs'
 ---
 
 After D6. Owner, 2026-11-30: autonomy also applies to software shaping. Level per app and per represented user, set by the owner of the app. observe: suggestions and incident findings are reported with a proposed change and nothing is activated. approve: today. auto: a candidate that passes verification inside the envelope the app spec already declares (effect cap, checks contract judged by the independent certifier, computed release class verified, per-app budget) is activated through the same sealed activation gate without asking, and the person is told what changed and how to undo it. Sources of work at auto: incidents and issue feeds (the field loop) and accepted suggestions; a new goal or change of scope is always a person wish. Safe stop: undo to the last version that worked plus an incident record; an activation that raises an incident is undone first, investigated after. Always a person: submit, release, offer, adopt, spending, credentials. Fix the method, not one app: the app is the test case. Acceptance (sandbox e2e with fake accounts, minutes): at auto a passing candidate activates and is reported; a failing or out-of-envelope candidate is not activated and one plain-words approval is raised; a post-activation incident triggers undo; at approve and with no level set, behaviour is unchanged. Spec: docs/sprint-762-agent-self-decision-making.md, section "Autonomy and autopilot" (Sprint 762, backlog: owner review before start). Rules: bashy is all you need; reuse the shipped mechanisms, no second effect list and no policy engine; an agent never raises its own level; every guard keeps an explicit, logged override; no change to Bash or POSIX behaviour when no level is set; start every story on current heads (CLAUDE.md); root cause before any fix; inspect the current code and record "Code inspected" here before changing anything. Commit trailers Sprint: #762, Story: #<seq>, Story-ID: <id>, Agent: <your agent name>. Public repo: no host names, addresses, home paths, personal names, account ids or credentials.
 
 Owner decision, 2026-11-30: at auto a candidate whose change needs a high-impact atom still waits for a person.
+
+Taken off Sprint 762 on 2026-11-30 (owner: descope to an MVP). Not cancelled: it stays an open item with no sprint, and nothing in it changed. It applies the level to shaped apps, so it follows a working level and a working run (D6, D8).
