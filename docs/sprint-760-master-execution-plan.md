@@ -2,6 +2,25 @@
 
 Status: backlog, planning only (filed 2026-11-29). Owner review before any story starts.
 
+## Descoped 2026-11-30 (owner): only what Sprint 762 needs
+
+Sprint 762 (agent self-decision-making and autonomy) asks a recorded rule first, then a local model, then an
+agent, then a person. This sprint now supplies only the local-model step and what keeps it trained.
+
+| ID | State | Why |
+|---|---|---|
+| N3 | Kept, MVP | The one decision route, `bashy decide`, and an MVP story for a single decision point. The inventory is Sprint 762 D4's, not redone here. |
+| N5 | Kept, MVP | The record is Sprint 762 D2's. This adds only what training needs (model or rule version, replay, a person's answer as a labelled row) and the opt-in export. |
+| N7 | Kept, MVP | The decider only, on N3's one decision point: refit, gate, promote, roll back. No GPU. |
+| N1 | Off the sprint | A GPU job verb; Sprint 762 does not use one. |
+| N2 | Off the sprint | A bug in the built-in git. |
+| N4 | Off the sprint | A go or no-go on a local domain model route. |
+| N6 | Off the sprint | The outpost ambience loop; Sprint 762 does not depend on it. |
+
+The four stories taken off are not cancelled. They stay open with no sprint. Order of the three kept: N5 with or
+after Sprint 762 D2; N3 after the nanopipe Sprint 759 report and an owner go; N7 after N3 and N5. The sections
+below are the original plan, kept for the record.
+
 ## Context
 
 nanopipe (github.com/dhnt/nanopipe) is a small LLM training pipeline written in Bash# on bashy. Running it

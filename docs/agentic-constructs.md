@@ -51,7 +51,7 @@ inside an `agentic { }` scope, and the interpreter never calls a model.
 | command | a goal with a done-check | `bashy autopilot run` | Sprint 762 D8 |
 | conditional | a typed decision that returns an enum member | the typed-decision stage, enums and the exhaustive `switch` | nanopipe Sprint 759, Sprint 760 N3 |
 | loop | work until the done-check passes, inside an envelope | autopilot | Sprint 762 D8 |
-| variable | context and memory, including what an outpost has observed of its surroundings | the kb, ambience facts | Sprint 760 N6 |
+| variable | context and memory, including what an outpost has observed of its surroundings | the kb, ambience facts | N6 (todo 74e500777fa5, no sprint) |
 | function and command lookup | a skill found by meaning, with a typed signature | the skill selector and converter | nanopipe Sprint 761 K6, K3 (K2 and K5 descoped, see section 7) |
 | (no ancestor) | level, envelope and safe stop | `@autopilot`, the autonomy dial | Sprint 762 D5 to D7 |
 | (no ancestor) | ask | exit status 6, approval requests | Sprint 762 D1 to D3 |
@@ -150,8 +150,13 @@ are won't do, so the second rule above has nothing to order for now. The
 sprint instead runs public skills through the skill support bashy already
 ships and files what is missing (K6). Two consequences: writing or adapting a
 skill by a model has no owning story, and the typed skill signature of
-section 5 has no story that produces it. Sprint 760 N6 names the converter
+section 5 has no story that produces it. N6 (todo 74e500777fa5, no sprint) names the converter
 for adapting a skill; its rules-only first step does not need it.
+
+Changed 2026-11-30 (owner): Sprint 760 was cut to what Sprint 762 needs. N3,
+N5 and N7 stay, each as an MVP. N1, N2, N4 and N6 were taken off the sprint
+and stay open with no sprint. So the context construct (N6) has a story but
+no sprint.
 
 ## 8. Rulings (owner, 2026-11-30)
 
@@ -248,8 +253,7 @@ produces when it is needed: generated, checked, then kept.
 
 What already points this way: `bashy commands add` and `bashy shape` (a
 missing command is registered, an ill-fitting one is shaped), skill-scripts,
-the converter of nanopipe Sprint 761 K5, per-outpost skill variants (Sprint
-760 N6), and the util and tool split of Sprint 746, where everything outside
+the converter of nanopipe Sprint 761 K5, per-outpost skill variants (N6, todo 74e500777fa5), and the util and tool split of Sprint 746, where everything outside
 the invariant utilities is already a tool.
 
 Conditions this direction has to meet (the author's reading, for review):

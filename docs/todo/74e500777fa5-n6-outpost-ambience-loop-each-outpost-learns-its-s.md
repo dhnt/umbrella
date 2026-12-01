@@ -10,9 +10,6 @@ labels:
     - outpost
     - nanopipe
 created: 2026-11-30T04:28:18.252501Z
-sprint: 760
-sprint_id: b09d9004-eb2f-5410-919c-cf9321f48aa9
-sprint_title: 'bashy x nanopipe: fast local decisions, run-anywhere GPU jobs, a local domain model'
 ---
 
 Owner vision (2026-11-29): training and conversion are an ongoing activity specific to each outpost and its view of its surroundings, so over time bashy is aware of its environment, like a person whose relationship to the outside world is their own. Illustration: host A cannot reach B over ssh while B can reach A, so the same skill needs a different connection on each side.
@@ -28,3 +25,5 @@ Output: a design note covering the fact schema, the observation sources (which O
 Rules: bashy is all you need; guards keep an explicit, logged override; private facts (host names, addresses) never enter a public repo or a shared corpus. Commit trailers Sprint: #760, Story: #<seq>, Story-ID: <id>, Agent: <your agent name>.
 
 Owner-approved amendment, 2026-11-30 (form s764-c3-amendments, applied as written). Shared contract (Sprint 764 C3; docs/agentic-constructs.md section 5). Skill resolution order, the agentic counterpart of PATH: the outpost's own variant first, then the shared skill, then a newly generated one. A generated skill is a proposal and passes the checks of item 3 before it is used. Once accepted it is kept with a version and is not regenerated on each call.
+
+Taken off Sprint 760 on 2026-11-30 (owner: keep only what Sprint 762 needs). Not cancelled: it stays an open item with no sprint, and nothing in it changed. Sprint 762 does not depend on it. Its skill-adaptation step also lost its supplier when nanopipe Sprint 761 dropped the converter (K5); the facts and the rules-only step stand on their own when this is taken up.
