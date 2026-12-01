@@ -54,3 +54,12 @@ Under the headline and core line, three cards (detected OS opens its commands; a
 Under all three: "Mix and match anytime: start with your assistant, join a friend's satellite later, add
 your own computers when you want." Words stay in sync with kb `what-is-dhnt-and-bashy` (three versions).
 Honest labels: never "installs everything" for chat-only assistants; "coming soon" for unshipped flows.
+
+## Delivery note (conductor, 2026-12-01)
+
+Hosted repo: fresh private cloudbox worktree off origin/dev (bc43362 or later; K1 /kb and K5 next_steps are
+merged), branch s770-k3-get-started, push it and report. Server-render the landing sections in
+hub/internal/publicsite (the O1/O2/O4 sections exist; reorganize into the headline + core line + three
+option cards above them, keep O1 sign-up, O2 extension and O4 desktop as details under the right cards),
+SPA parity in ui/src/features/launcher, markdown twin, page tests; route goldens and hub tests on the gate
+host (Linux only); rebuild nothing in ui.zip (the train does that). Copy exactly as above.
