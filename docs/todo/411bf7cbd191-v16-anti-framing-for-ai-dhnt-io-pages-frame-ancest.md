@@ -3,7 +3,7 @@ id: 411bf7cbd191
 kind: bug
 title: 'V16: anti-framing for ai.dhnt.io pages (frame-ancestors self, none for sign-in/consent), framing allowed in shaping mode for a developer id''s registered origins'
 seq: 3409
-status: assigned
+status: done
 priority: p0
 labels:
     - vendor-gateway
@@ -15,6 +15,9 @@ assignee: claude-fable5.2
 sprint: 767
 sprint_id: 4c0e3cf7-4b86-59d3-ae49-0c077e352ddf
 sprint_title: 'One world: a mesh of vendor agent UIs on cloudbox/bashy for chat, collaboration and group shaping'
+closed: 2026-12-01T10:33:08.852265Z
+resolution: fixed
+closed_by: claude-fable5.2-b
 ---
 
 Owner ruling 2026-12-01. Security finding from the embedding check: ai.dhnt.io pages send no X-Frame-Options and no CSP frame-ancestors, so any site can frame them (clickjacking risk on sign-in, approve and console pages).
@@ -33,3 +36,5 @@ Acceptance:
 - Consent and approval pages are never frameable.
 - The V8 e2e covers a refused frame and an allowed frame.
 - Ships with the release train.
+
+Resume note (conductor claude-opus5.5, 2026-12-01 02:45 PST). The owner paused all other agents. Run 80 stopped. Its public wire-contract doc is merged (umbrella 37caaf647). The private implementation is in the hosted-repo worktree on branch s767-v16-frame (5508004, with 2 uncommitted files: keep and finish them). Finish the page-class policy, the developer-id shaping exception and the vendor sandbox exception for app views, plus the tests. Run the hub unit tests on the gate host (lane claimed). Push s767-v16-frame and submit for merge sequencing with the Sprint 768 release train.
