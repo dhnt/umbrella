@@ -21,3 +21,46 @@ MVP, 2026-11-30 (owner: descope). run and stop only. The done-check is a command
 D5 corrections, 2026-12-01 (docs/autonomy-design.md, section 10; for the conductor to confirm). (1) In the MVP a step that yields (exit 6) is the cause 'envelope left': the run ends in the safe stop and the one item raised names the pending operation. (2) 'Done-check never passing' is a maximum step count reached with the check still failing; the runner runs the check after each step under the same envelope. (3) The MVP budget is wall time and step count; tokens and dollars only where the worker reports them, after yoke/pkg/llmbudget is inspected. (4) A run sets one stable session id for all its steps, so a decision made in the queue matches the operation when it is run again. The safe-stop item uses the approval queue with a new source value, autopilot.
 
 Conductor brief, wave 3, 2026-12-01 (plan: docs/sprint-762-master-execution-plan.md). Read docs/autonomy-design.md sections 4.3 and 10 first and apply the four corrections exactly. Build on D6 (merged: bashy internal/agentos/autopilot.go, autopilot_command.go; `bashy autopilot level LEVEL [envelope] -- COMMAND`) and D2 (yoke/pkg/decision; write `stop` rows: choice done|envelope|budget|done-check|requested|forced). Deliver `bashy autopilot run --level L [--cap ATOMS] [--tree DIR] --until 'CHECK CMD' [--max-steps N] [--time DUR] -- STEP CMD` and `bashy autopilot stop RUN`: each step runs the step command under D6's level and envelope; the runner (never the worker) runs the done-check after each step, under the same envelope; the run ends clean when it passes. Safe stop on the four causes (a step yield = envelope left; budget = --time or --max-steps; done-check never passing = max steps with the check still failing; stop request): start no new side effects, leave the work where it is (never merge, push or deploy), write a resume brief (markdown, under the bashy home autopilot/<run>/brief.md, naming the cause, the last step, the pending approval if any and the resume command), release claims the run took, raise one plain-words item with ask.Raise source `autopilot`. stop is graceful first (context cancel), forced only if ignored (process group). One stable session id for all steps of a run. Not in MVP: status, a different agent as judge, resuming from the brief, weave autopilot handoff. Go in bashy's agentic layer is allowed (owner exception for the dial); no sh engine edits. PUSH producers yourself (bashy to origin main; yoke first if touched), then stage the umbrella gitlinks in your workspace; do not push the umbrella. Acceptance: fake-step tests that finish in minutes: done-check passes and the run ends clean; each of the four causes ends in a safe stop with a brief and one stop row. Commit trailers Sprint: #762, Story: #3374, Story-ID: cd493d66e683, Agent: <the assignee name>.
+
+## Delivery evidence — D8 MVP
+
+Code inspected before changes: D6 `autopilot.go` and `autopilot_command.go`,
+D2 `yoke/pkg/decision`, `ask.Raise` and session approvals, the attached claim
+store, handoff persistence, and `llmbudget` reported-usage adapters. The gap
+was the bounded run lifecycle; no new effect vocabulary, queue runner, policy
+engine or interpreter change was needed.
+
+Bashy delivery: `e8d9ce24`, rebased without conflicts onto origin `e9f674a8`.
+Implements `run` and `stop`, command checks through D6, stable session IDs,
+time and step limits, safe-stop briefs, one autopilot approval item, D2 stop
+rows, own-claim release and graceful/process-group cancellation. Nested runs
+are explicitly refused and logged rather than receiving an independent budget.
+The runner leaves work in the supplied tree; use an isolated branch/workspace.
+Automatic resume, status, agent judging and weave handoff remain out of scope.
+
+Final gate, against the committed source and published pins:
+
+```sh
+GOWORK=off CGO_ENABLED=0 go test -ldflags='-w -s' ./internal/agentos \
+  -run '^(TestAutopilot|TestGuardDecisionRecord)' -count=1
+```
+
+PASS, 6.282 seconds. Fake workers cover completion, step and check yields,
+wall budget, a failing check at the step limit, stop requests, stable session
+IDs, one stop row, safe-stop approval links, briefs, claim release, invalid
+inputs, malformed checks and graceful/forced cancellation. Existing D6 and
+D2 guard tests also pass.
+
+The broader normal-CGO `Autopilot|Level|Decision` selection passed the D8,
+D6 and guard tests individually, but failed overall at the unrelated
+`TestACPProcessLevelInitializeSessionPrompt`: its isolated adapter warm-up
+ran out of disk space compiling dependencies. Earlier default test links also
+failed for insufficient disk. Root cause: environment capacity, not a code or
+test change. No shared caches or other agents' scratch were removed, and no
+failure was skipped or reported as a pass. The standalone focused gate above
+is the final acceptance evidence; the ACP environment failure remains open.
+
+Both producer and umbrella changes are committed locally for conductor pickup,
+following the final worker contract. No push, merge, deployment or shared
+binary installation was performed. The conductor retains the integrated
+installation and broader release gate.
