@@ -12,3 +12,17 @@ sprint: 771
 sprint_id: d8f51a0f-509c-53d3-8aa1-e6be98a8a528
 sprint_title: 'Vendor ranking and integration plan: identify, rank and integrate assistants and services (catalog-driven)'
 ---
+
+## Delivery note (conductor, 2026-12-01)
+
+Output: `docs/vendor-ranking-2026-12.md` (umbrella, public: no hostnames or private data) with one scored
+row per vendor (reach, openness, free access, collaboration fit, effort, risk; weights per the plan), the
+facts behind each score with source URLs and `verified: docs|live YYYY-MM-DD`, and the starting level
+(L0-L5). Assistants: at least ChatGPT/dots, Claude/Duet, Gemini/Spark/Antigravity, Meta AI/Muse,
+Microsoft Copilot (consumer), Mistral Le Chat, Perplexity, Grok, DeepSeek, Qwen, Kimi, OpenCode, VS Code
+Copilot, Cursor, Goose, Kiro, Kilo, Cline, Codex CLI, Claude Code. Services: Google, GitHub, Microsoft
+(Outlook/OneDrive), Apple iCloud, Dropbox, Notion, Slack, WhatsApp. Verify from official vendor pages;
+mark secondary sources; unknown stays unknown. Then add or update vendor catalog entries in bashy
+`internal/agentos/connect_recipes.yaml` using the EXISTING fields only (settings, steps, free_tier,
+automation, desktop, reference, cli) for assistants that support a custom connector, with the catalog
+tests passing; rank/score/level fields are P2's. Commit trailers Sprint 771 / Story P1.

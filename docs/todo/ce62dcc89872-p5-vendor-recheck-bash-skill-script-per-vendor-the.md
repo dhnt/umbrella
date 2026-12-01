@@ -12,3 +12,15 @@ sprint: 771
 sprint_id: d8f51a0f-509c-53d3-8aa1-e6be98a8a528
 sprint_title: 'Vendor ranking and integration plan: identify, rank and integrate assistants and services (catalog-driven)'
 ---
+
+## Delivery note (conductor, 2026-12-01)
+
+A Bash# skill-script `bashy/examples/vendor-recheck/vendor-recheck.bsh` (guide fence + body; registered as a
+default command in examples/defaults with its test fake, like inventory). Read-only. For each vendor in
+the catalog (`bashy connect --gateway` data / connect_recipes.yaml): fetch every `sources`/`reference`/
+download URL (status, final URL, content digest of the main text), compare with the last report, and flag
+entries whose `verified` date is older than 31 days. Output: a dated report (markdown + `--json`) listing
+OK / CHANGED / UNREACHABLE / STALE per fact, and suggested catalog edits as a diff for a person to review;
+it never edits the catalog itself. Where a check needs a live account (L1 connector test), list it as a
+person-run item with the exact step. Tests with fake HTTP and a fake catalog. Note: examples/ is compiled
+into bashy (adapterembed): regenerate it and keep its tests green.
