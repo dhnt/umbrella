@@ -27,3 +27,30 @@ assistant safely work on your own computer, and with the people you work with, w
 You approve what matters."), then Get started in the three versions of kb page `what-is-dhnt-and-bashy`
 (knows nothing: someone sets it up; can install with help; handles it all), each linking its kb pages.
 Source of truth for the words: that kb page.
+
+## Get started: three options, by what the person does (owner + conductor, 2026-12-01)
+
+Under the headline and core line, three cards (detected OS opens its commands; all OSes in the HTML):
+
+1. **Let your assistant set it up** (default, marked recommended)
+   - "Already use ChatGPT, Claude, Gemini or Meta AI? Let it set everything up for you. You just approve."
+   - Copy button with the prompt: "Read https://ai.dhnt.io/kb/start-here.md and set up dhnt for me. Ask me
+     before each step." Note: desktop and CLI assistants can run the installs; chat-only assistants guide
+     you through them.
+   - You need: an assistant app, about 5 minutes. No assistant yet? "Get a free one in two commands"
+     (links to card 3's first step).
+2. **Have someone set it up for you**
+   - "A family member, friend, tutor or IT person sets it up once. You scan a QR code, then just ask and
+     tap OK."
+   - "If they run a satellite for their circle (family, team or clients), they invite you; you join with
+     your own account, and your computer is optional."
+   - For the helper: links to kb `start-here`, the satellite pages, and "show them a QR code with
+     `bashy share qr URL`". You need: someone you trust.
+3. **Set it up yourself**
+   - "Two commands. A free agent included. Your machines, your rules."
+   - The install one-liner for the detected OS, then `bashy opencode --model big-pickle`, then
+     `bashy inventory`. Links: /connect, /kb, GitHub. You need: a terminal, about 2 minutes.
+
+Under all three: "Mix and match anytime: start with your assistant, join a friend's satellite later, add
+your own computers when you want." Words stay in sync with kb `what-is-dhnt-and-bashy` (three versions).
+Honest labels: never "installs everything" for chat-only assistants; "coming soon" for unshipped flows.
