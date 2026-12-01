@@ -47,6 +47,21 @@ client attribution added, under the existing one agent model. It is never a rost
      `ui/open-link`;
    - framing and sign-in rules for embedding.
 
+7. **Rod, with a few fish for proof.** Every agentic UI is supported only through the standard protocols:
+   MCP, OAuth (CIMD and DCR) and MCP Apps. There is no vendor-specific code. Vendor differences are
+   configuration: allowed sandbox origins, and which ladder steps a host supports.
+
+   A few selected targets are the proof of concept and the test set, not the scope:
+
+   | Fish | Choice | Why |
+   |---|---|---|
+   | Vendors | Claude and ChatGPT | Both take custom remote MCP with OAuth and render MCP Apps |
+   | Fake hosts | The standard MCP Apps test host and a fake MCP client | Used in the e2e; they prove standards conformance without vendor accounts |
+   | Apps | The shaping site, Notepad, Page and Form | The first three already carry the kit revision store; Form adds a different card shape |
+
+   Other vendors (Gemini, IDE agents, dots, Duet) and the remaining apps need no new code. They work if
+   they follow the standards and the app has a manifest. No reshuffle of this sprint (owner).
+
 ## What already ships, and is reused
 
 - **The Sprint 646 gateway** (docs/vendor-chat-gateway-mvp.md):
