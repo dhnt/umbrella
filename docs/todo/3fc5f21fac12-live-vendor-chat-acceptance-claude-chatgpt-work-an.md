@@ -8,6 +8,9 @@ priority: p1
 labels:
     - vendor-gateway
 created: 2026-11-16T04:31:50.242295Z
+sprint: 767
+sprint_id: 4c0e3cf7-4b86-59d3-ae49-0c077e352ddf
+sprint_title: 'Vendor agent UIs to shapeware: typed shape tools, MCP Apps preview, CIMD, skill package, live vendor acceptance'
 ---
 
 Carry-over from Sprint 646 E1 (a0a72ad338de). The automated half is done: the gateway-mvp fleet scenario passed (162 checks) and production v0.18.74 answers discovery and the /mcp 401 challenge. This half needs the operator's own vendor accounts.
@@ -19,3 +22,5 @@ Steps, following docs/client-setup-claude.md, docs/client-setup-chatgpt-work.md 
 4. Record the open live checks listed in the guides: the ChatGPT callback, Gemini DCR acceptance, and mobile reuse.
 
 Record evidence (no tokens) and any gaps as follow-up stories.
+
+V1 of Sprint 767 (2026-11-30). This live run is the baseline for the vendor-to-shapeware sprint and runs before V2-V5 change anything. Added check: whether an always-on vendor agent session (OpenAI dots, Claude Duet, Gemini Spark) sees and can call the connector its host account configured. Record per vendor: connector added, consent done, which tools are visible, a read call, a gated call. Any failure becomes a story with its root cause recorded. Spec: docs/sprint-767-master-execution-plan.md.
