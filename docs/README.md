@@ -590,3 +590,16 @@ Owner-ruled direction (2026-11-30, inside Sprint 767): third-party vendor agenti
 ## google-connected-apps-submission-pack.md
 
 The Google companion to the Muse submission pack (2026-11-30, owner-authorized PoC): Gemini and Spark reach the gateway either as a custom app added by URL (no review; enough for the owner's final test) or as a listed app submitted through the Google Connected Console (approval required). Draft registration fields (endpoint, OAuth metadata, legal URLs, example prompts), tool classes from bashy effects, the MCP Inspector → custom app → developer mode test plan, and four open live checks.
+
+## vendor-ranking-2026-12.md
+
+Sprint 771 story P1 (2026-12-01): the plan's ranking criteria applied. Twenty-one assistants and eight
+services, each scored 0-3 on reach, openness, free access, collaboration fit, effort and risk with the
+plan's weights (max 36), every input fact carrying its source and a `docs|live YYYY-MM-DD` date, secondary
+sources marked and unknowns left unknown. Records the starting integration level per vendor and six
+findings that change the plan: Claude outranks ChatGPT on the free plan's one custom connector, VS Code
+Copilot is the highest-scoring row, consumer Microsoft Copilot cannot reach L1 at all (no custom MCP on
+personal accounts) and leaves P3's candidate list, Apple iCloud has no public Drive API so P4's iCloud leg
+is local-filesystem or nothing, OpenCode's free models need an account, and P3's next three are Grok,
+Mistral Le Chat and Perplexity. Lists the seven catalog entries added and, for each vendor left out, the
+reason.

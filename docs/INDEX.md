@@ -192,3 +192,4 @@
 - `google-connected-apps-submission-pack.md` — Google Connected Apps (Gemini app, Spark) PoC submission pack: custom-app vs listed route, registration fields, tool classes, test plan, open live checks
 - [sprint-770-plan.md](sprint-770-plan.md) — Sprint 770: easy onboarding P0, free first agent and one kb everywhere
 - [plan-vendor-integration-ranking.md](plan-vendor-integration-ranking.md) — rank vendor assistants and services; integration levels L0-L5; Sprint 771
+- [vendor-ranking-2026-12.md](vendor-ranking-2026-12.md) — Sprint 771 P1: 21 assistants and 8 services scored with sourced, dated facts and a starting level; next three picks

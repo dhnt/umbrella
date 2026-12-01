@@ -58,6 +58,8 @@ The research in the stories of those four sprints stays as reference. The disput
    | `cancel` | Cancels a task and records the outcome. |
 
    - Shaping is `run shape wish …` → candidate → `approve` → activate/undo.
+   - Sprint 767 V2 adds eight typed `shape_*` tools on the same router; see
+     "Typed shape tools".
    - A new bashy verb becomes reachable from chat with no change to the gateway.
 
    **Desktop tools (Sprint 641 J7).** A person with no machine has no host for
@@ -114,7 +116,7 @@ G2 writes this contract and O1 reads it. Both build against it independently.
 
 | Verb | `args` |
 |---|---|
-| `run` | `{argv}` |
+| `run` | `{argv}`, plus `tool` and `client` for a typed shape tool (see "Typed shape tools") |
 | `delegate` | `{worker, prompt}`, where worker is `claude`, `codex`, `agy`, `muse` or empty for the host default |
 | `approve` | `{approval_id, digest, decision: "approve"\|"deny"}` |
 | `cancel` | `{reason}` |
@@ -178,6 +180,97 @@ digest-bound approval there.
    reason `denied`. An approval nobody answers is denied after the bounded
    wait (`DenyUnanswered`) and the task ends as `cancelled` with reason
    `approval-unanswered`. Either way the candidate never executes.
+
+## Typed shape tools (Sprint 767 V2)
+
+The walkthrough above stays as it is: `run shape …` keeps the verb's gate.
+Beside it the gateway lists eight typed tools, because a model fills a typed
+tool better than an argv, and because a typed tool can carry the gate of its
+own subcommand. They are a second way in to the same shaping service, not a
+second implementation: on the host every one of them is the per-site MCP
+shape handler (bashy `internal/agentos/mcp_site.go`) over yoke `pkg/shape`.
+
+| Tool | Arguments | Effects | Gate |
+|---|---|---|---|
+| `shape_list` | `host, app` | read | none |
+| `shape_show` | `host, app, id` | read | none |
+| `shape_diff` | `host, app, id` | read | none |
+| `shape_preview` | `host, app, id` | read, exec | none |
+| `shape_verify` | `host, app, id` | read, exec | none |
+| `shape_wish` | `host, app, request` (`page`, `element`, `agent` optional) | read, write, net, exec, spend, persist | none: the spend is admitted by the owner's inference budget when the shaping agent is launched |
+| `shape_approve` | `host, app, id` | read, write, destroy, persist | digest-bound approval |
+| `shape_undo` | `host, app` | read, write, destroy, persist | digest-bound approval |
+
+The table is one Go value, yoke `atlas.TypedTools`, read by both routes, so
+a tool has the same effects and the same gate whichever route carries it.
+This adds no gating: it states per tool what the per-subcommand effects
+(todo `1d91d26edc7c`) already imply, and `shape reject`, `restore`,
+`release` and the rest stay reachable through `run` only.
+
+**Who may call what.** As on the per-site MCP, the caller's tier and shape
+scope come from the outpost relationship stamp, here signed with the gateway
+app's key. The owner may call all eight. A member whose circle and group are
+in the app's `shape` scope may call `shape_show`, `shape_preview`,
+`shape_verify` and `shape_wish`, and gets the member view (no host paths, no
+other person's address). A member outside the scope is refused those three
+inspection tools; their `shape_wish` is filed as a request on the owner's
+queue. An account holder, an anonymous caller and a caller with no
+relationship stamp are refused every tool. A refusal names the caller, the
+tier and the tool.
+
+**Sync route.** `bashy mcp serve --outpost` serves the eight tools next to
+`run_tool`. The master forwards a typed call with three headers:
+
+| Header | Value |
+|---|---|
+| `X-Gateway-Task-Id`, `X-Gateway-Idempotency-Key` | as for every sync call |
+| `X-Gateway-Client` | the calling client's name: the OAuth client name the vendor registered (or its Client ID Metadata Document name). One line, at most 64 characters; the host cleans it and treats it as attribution, never as identity |
+
+The host answers in this order, and the order is the security property:
+
+1. The tier and scope check. A refused caller gets `refused: …` and the
+   call ends here: nothing is claimed and nothing is handed to the pull
+   route.
+2. The gate. `shape_approve` and `shape_undo` answer
+   `{state: "gated", effects: ["destroy"]}`, execute nothing and claim
+   nothing, exactly like a gated `run_tool` call.
+3. Otherwise the call claims its idempotency key and runs. The reply is
+   `{app, verb, principal, result}`.
+
+**Pull route.** A typed call is a `run` directive that names its tool:
+
+```json
+{"verb":"run","task_id":"…","idempotency_key":"…","host":"<host name>","caller":"<opaque profile id>",
+ "args":{"tool":"shape_approve","argv":["shape","approve","<app>","<id>","--json"],"client":"<client name>"}}
+```
+
+- `argv` must be exactly the tool's own command line:
+  `shape <subcommand> <app> [<id>|<request>] --json`. The conductor refuses
+  anything else (`gated-effect`, exit 126), so a tool name cannot lend its
+  gate to another subcommand or to an extra flag. `page`, `element` and
+  `agent` of a wish are sync-only.
+- With `tool` set the conductor uses the tool's effects and gate. Without
+  it the directive is the plain `run` of the walkthrough, with the verb's
+  gate.
+- The approval is unchanged: `digest = sha256(argv, host, task_id)`, raised
+  by the conductor, settled by `approve` through `ask.ApplyRemote`.
+- `client`, when present on any `run` directive, is passed to the command
+  as `BASHY_SHAPE_CLIENT`.
+
+The conductor runs as the host owner and cannot see a relationship stamp.
+So **the master sends a typed shape call over the pull route only for the
+owner of the host.** A member's typed call is sync-only: when the sync
+route is unavailable it is refused with that reason, and a `gated` answer
+is the only sync reply the master re-dispatches. A `refused` answer is
+final.
+
+**Attribution.** Every decision line a typed call writes carries the client
+name, and the shape ledger lists the clients of each attempt in order of
+first appearance: who wished, who verified, who activated, who undid.
+`bashy shape ledger APP` prints them as a `client` line and
+`--json` as `clients`. Read-only calls write no decision line; they are in
+the MCP audit log like every other call. A change made on the host itself
+has no client and the field is absent.
 
 ## Hosted route (Sprint 691 H3)
 
