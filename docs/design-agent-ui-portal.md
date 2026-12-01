@@ -98,7 +98,14 @@ Notepad.
 ## Tools as a service through agent UIs (owner, 2026-11-30)
 
 Every bashy tool offered through TaaS (Sprint 739: typed offers, gated apps, `bashy://` references,
-metering) works from any vendor agent UI. The same generic path covers all of them:
+metering) works from any vendor agent UI. The same generic path covers all of them.
+
+**Directly via MCP first:** each offered tool is a native tool in the gateway's `tools/list`. It
+carries its typed schema, it is filtered by the offer's audience, and `tools/list_changed` announces new
+offers. Results use standard MCP content: structured output, plus resource links to outputs. This works
+in any MCP client, cards or not.
+
+The rest of the path:
 
 - Offered tools appear with their typed schema.
 - Outputs return as references and render as an artifact card chosen by media type. The card loads the
