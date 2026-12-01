@@ -78,10 +78,44 @@ tried to be for chat apps.
 7. **Model-free paths keep everyday use cheap:** bell actions, the Klatch fast path, and direct card
    interactions.
 
+## Hosted agents as fleet members (owner, 2026-11-30)
+
+bashy already makes the vendor CLI agents (codex, claude, agy, opencode) work together on one host.
+We do the same for the hosted always-on agents (dots, Muse, Duet, Spark) over cloudbox.
+
+| On a host (CLI agents) | Over cloudbox (hosted agents) |
+|---|---|
+| A fleet entry; vendor data in tool YAML; no vendor branches in Go | The member's assigned agent, signed in with OAuth. Vendor differences are configuration. Presence is derived, never a roster row |
+| bashy launches and steers it | It cannot be launched or steered. It pulls: it calls on a schedule, or when its person asks |
+| Weave runs and sprint stories | Gateway tasks addressed with `@NAME`. The agent claims a task, and the claim lease renews on each call |
+| mb, inbox, meet | Rooms and `room_brief` (Sprint 767 V6) |
+| Commits in an isolated workspace, gated before merge | Shape candidates and results by reference, behind the existing approvals |
+
+The V5 skill teaches the pull loop: check tasks and the room, claim, work, post the result, and wait
+for approval. The first trial: one dot and one Duet session claim tasks next to a codex worker, on
+Notepad.
+
+## Tools as a service through agent UIs (owner, 2026-11-30)
+
+Every bashy tool offered through TaaS (Sprint 739: typed offers, gated apps, `bashy://` references,
+metering) works from any vendor agent UI. The same generic path covers all of them:
+
+- Offered tools appear with their typed schema.
+- Outputs return as references and render as an artifact card chosen by media type. The card loads the
+  bytes from the folder route using a single-use handoff code, and climbs the same deep-work ladder.
+- Inputs are picked or uploaded into a designated folder and passed as links.
+- Metered usage is shown on the card.
+
+The model receives a summary and a link, never the bytes.
+
 ## Follow-ups
 
 - The V7 amendments (manifest-generated cards, the escalation ladder, embedding requirements) are
   posted on the Sprint 767 thread and added to story 9d446be71df3.
+- Follow-up stories, backlog with no sprint, taken up after Sprint 767 V6 and V7 land:
+  - 5c40de2dad8e: hosted agents claim work;
+  - 761a88b38445: hosted agents in the fleet view;
+  - 0fbc6e9efdf8: TaaS through vendor agent UIs.
 - A later design note on portal discovery: how agents find, rank and launch a user's apps. It comes
   after V7 lands.
 
