@@ -1,4 +1,4 @@
-# ask-route: who to ask (Sprint 762 D1)
+# ask-route: who to ask, and answers that become rules (Sprint 762 D1 + D3)
 
 Choosing who to ask is itself a decision. `ask-route` is the Bash#
 default custom command that makes it: it returns the chosen source and
@@ -76,15 +76,71 @@ carries the question, the candidate options, the choice, the reason,
 the question kind (in `replay`), and the authority relied on
 (`kb:<page>#<key>`, `owner`, `asking-rule`, or `override`).
 
+## Answers become rules (Sprint 762 D3)
+
+A person's answer is training data and the next agent's rule. Two
+more verbs on the same command, no core Go, finish the loop:
+
+```sh
+ask-route answer [--kind KIND] [--by WHO] [--via VIA] [--option ID] \
+    (--answer TEXT | --from-record ID) QUESTION...
+ask-route accept-rule KEY [--by WHO]
+```
+
+`answer` runs when a person has answered: an `answer` given to a
+question the route sent them, or an approval they decided through the
+queue (`--from-record ID` reads that D2 approval row; the answer row
+carries `ref: ID`). It does two things, in order:
+
+1. **The labelled row.** One `answer` row through `decision.Append`:
+   `decider.kind=person`, `labelled=true`, `authority=owner`, `via` the
+   queue's value (default `human`), the same `key` as the route row
+   (same question, same candidate options). `choice` is the option id
+   when the person picked one, else `answered`; the text is in
+   `replay.answer` with the question kind.
+2. **The draft.** One rule page `rule-<key prefix>.md` at the D1
+   location (the first rule directory: the host ring by default), with
+   `type: rule`, `rule_key`, `status: candidate`, the question as the
+   description and the answer as the body. The command prints the one
+   action that accepts it. A key that already has an accepted rule is
+   reported, never overwritten.
+
+`accept-rule KEY` is that one action: it sets the draft's status to
+`validated` in place, keeping `rule_key`, and writes a second `answer`
+row with `choice=rule`, `authority=kb:<page>#<key>` and `ref` pointing
+at the draft's row. From then on the route's step 1 finds the page and
+answers without asking anyone.
+
+Two findings fixed the shape. The route's rule lookup now skips
+`status: candidate` pages, so a draft the person has not accepted never
+answers a question; D1's lookup had no status check because no draft
+existed yet. And `bashy kb validate` is not an accept path: it
+rewrites the page frontmatter and drops `rule_key` (code inspected
+2026-12-01), so the route could no longer find the page. `kb add`
+also rejects `type: rule`, so the command writes the page itself; `kb
+doctor` reports it as resolvable by slug only (no id/seq), which is a
+warning, not a defect. The row id is minted in the fence before
+`decision.Append`, which takes the record by value and would otherwise
+keep the id it generates; D1 printed none, D3 links rows by it.
+
+Not in the MVP (owner descope 2026-11-30): budget or cap files, guards,
+scope tests and the naming glossary as destinations; one destination,
+the kb rule the route finds.
+
 ## Use and verification
 
 ```sh
 ask-route [--kind KIND] [--to-person] [--override REASON] QUESTION...
+ask-route answer ... QUESTION...
+ask-route accept-rule KEY
 ```
 
-`go test ./examples/ask-route/` is the fake-run suite (fake `bashy`,
-temp `BASHY_HOME`, no network): a rule hit answers without asking, a
-question failing the asking rule is refused, the override is logged
-as a route row, and no rule falls through to manager/person. The
-command registers through `bashy-defaults apply` like the other
-default Bash# commands.
+`GOWORK=off go test ./examples/ask-route/` is the fake-run suite (fake
+`bashy` for the kb search, temp `BASHY_HOME`, no network): a rule hit
+answers without asking, a question failing the asking rule is refused,
+the override is logged as a route row, no rule falls through to
+manager/person, and the D3 acceptance: the same question asked twice
+reaches the person once, the second ask answered from the accepted
+rule with a route row `choice=rule`; a draft does not answer until
+accepted; an approval row drafts with `ref`. The command registers
+through `bashy-defaults apply` like the other default Bash# commands.

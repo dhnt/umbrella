@@ -519,7 +519,7 @@ The design note of Sprint 762 story D5. One owner-set level (observe, approve, a
 
 ## ask-route.md
 
-The design note of Sprint 762 story D1. Who to ask is a decision: the `ask-route` Bash# default command checks recorded rules and the kb first, leaves the local-model slot empty for Sprint 760 N3, then names the sprint manager or the person. Recorded rules are kb pages keyed by D2's `decision.KeyOf` (`rule_key`, `type: rule`) — the contract D3 writes to. Questions to a person pass the four-part asking rule or are refused with one line why; `--override REASON` proceeds and is logged on the D2 route row every choice writes.
+The design note of Sprint 762 stories D1 and D3. Who to ask is a decision: the `ask-route` Bash# default command checks recorded rules and the kb first, leaves the local-model slot empty for Sprint 760 N3, then names the sprint manager or the person. Recorded rules are kb pages keyed by D2's `decision.KeyOf` (`rule_key`, `type: rule`) — the contract D3 writes to. Questions to a person pass the four-part asking rule or are refused with one line why; `--override REASON` proceeds and is logged on the D2 route row every choice writes. D3 adds `answer` (a person's answer kept as a labelled `answer` row and drafted as a candidate rule page) and `accept-rule` (the one action that validates the draft, so the next route answers from it); the same question reaches the person once.
 
 ## sprint-760-master-execution-plan.md
 

@@ -222,7 +222,7 @@ Values of `choice` by kind:
 | `approval` | the option id; `allow` or `deny` for a yes/no |
 | `guard` | `allow`, `deny`, `yield`, `override` |
 | `route` | the source chosen: `rule`, `kb`, `model`, `agent`, `manager`, `person`; `refused` when the asking rule stopped it |
-| `answer` | the answer's option id, or `rule` when it was accepted as a rule |
+| `answer` | the answer's option id (`answered` for a free-text answer, kept in `replay.answer`), or `rule` on the row that accepted it (D3, 2026-12-01) |
 | `level` | `set`, `narrow`, `raise`, `refuse` |
 | `stop` | `done`, `envelope`, `budget`, `done-check`, `requested`, `forced` |
 
