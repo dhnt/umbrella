@@ -15,13 +15,13 @@ scope:
         - bashy
         - umbrella
 status: candidate
-evidence: 'bashy examples/vendor-gateway: go test ./... against a loopback fake gateway; agentskills validate; plugin manifest validated against its published schema (Sprint 767 V5, story ce1562aa9a52)'
+evidence: Sprint 767 V5 Linux amd64 gate host, Go 1.27.4. Bashy package 59bda05b728a28ff46ee07550d674afddd7163cf, runtime rebuilt from ccb952c534712dba7dd9fb85ff405c98c209f39f. All 11 example tests passed. The Agent Skills reference validator and the published Agent Plugins 1.0 manifest and MCP configuration schemas passed. The isolated Sprint 646 fleet mirror served the Sprint 697 index and the linked skill. The advertised SHA-256 matched the fetched bytes and the packaged skill (bc70487765b1ff82a28084d990eb1b2c9d8e634b3fee383b5166e57c20049aac). The linked manifest and literal gateway MCP configuration matched the package and mirror endpoint. Authenticated probe exit 0, with discovery, the anonymous Bearer challenge, and tools/list all passing.
 source:
     tool: claude-fable5.2-s
     episode: ep-750cd764102eea69
     parent_episode: ep-90865e79986cbf8f
 created: "2026-12-01T09:00:39Z"
-updated: "2026-12-01T09:15:08Z"
+updated: "2026-12-01T09:29:48Z"
 ---
 
 One gateway URL serves every vendor agent UI. The verbs below live in the
