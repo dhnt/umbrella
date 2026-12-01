@@ -11,9 +11,6 @@ labels:
 reporter: claude-opus5.5
 created: 2026-12-01T06:40:45.450802Z
 assignee: qiangli
-sprint: 767
-sprint_id: 4c0e3cf7-4b86-59d3-ae49-0c077e352ddf
-sprint_title: 'One world: a mesh of vendor agent UIs on cloudbox/bashy for chat, collaboration and group shaping'
 ---
 
 Owner-run (authorized 2026-11-30, PoC level). Not a developer story; the sprint manager tracks it only.
@@ -22,3 +19,5 @@ Steps (owner, signed in with own accounts; accepting each vendor's developer ter
 1. Meta: muse.ai/platform -> Submit a connector (work email) -> Overview, Technical specs, Review, with the pack values; business verification; data questionnaire; reviewer test account (credentials via the portal only). Expect weeks.
 2. Google: Google Connected Console -> register a cloud-hosted MCP server, test with MCP Inspector and Gemini developer mode, choose Gemini (Search off), submit. Record GOOG-LC-01..04.
 3. Record submission dates, ids and reviewer feedback here (no tokens, no account ids in this public file; private details go to the private docs repo).
+
+Deferred by the owner 2026-11-30: like a browser extension, list only after bashy is validated through MCP custom connectors. Starts after the final test V12 (ed458cabd7f8) passes at PoC level; until then nothing is submitted. Off the sprint, backlog. The packs stay ready.

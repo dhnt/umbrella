@@ -98,7 +98,6 @@ story per app or per vendor.
 | V10 | f6075e9f9e3d (#3399) | bell: notifications and status for every user | V3 (V11 for quick replies) | Routes are the user's choice. The phone route is story 46433a7796d3, now relinked to this sprint. Status lists exactly the pending items. Approve, Deny and quick replies need no model |
 | V11 | 16005c7892b0 (#3400) | Klatch as the realtime room backend via cloudbox | V6 | A quick reply fans out in realtime and appears once in the room transcript. Builds on private stories e7f2d0be4fd1 and ea31ee9674f6 |
 | V12 | ed458cabd7f8, owner | Final acceptance: dots, Duet, Muse and Spark in one bashy meeting, with a brainstorm, a form and a viewer | V1, V6, V7, V10, V11 | All four sign in through a custom connector. For each agent the record shows whether it connected, which ladder step worked, and any gap. A vendor gap is recorded with evidence, not counted as a product failure. PoC level is accepted |
-| - | 3df13882b716, owner | Vendor listing submissions (PoC): Meta Muse Connector Platform and Google Connected Console | - | Submitted with the packs. Dates and reviewer feedback recorded. The final test does not depend on the listings |
 
 ## Order
 
@@ -108,6 +107,9 @@ story per app or per vendor.
 4. Then V7, V9, V10 and V11.
 5. Then V8.
 6. Finally V12, the owner's final test.
+
+Listing submissions (todo 3df13882b716, owner, backlog) start only after V12 validates bashy through
+custom connectors. Like a browser extension, the product is proven first and listed later.
 
 ## Not in the MVP
 
