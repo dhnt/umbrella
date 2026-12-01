@@ -3,11 +3,13 @@ id: 67f3a029c6b2
 kind: feature
 title: 'D3: answers become rules - offer each answer a person gives back as a rule so it is not asked twice'
 seq: 3369
-status: todo
+status: assigned
 priority: p2
 labels:
     - bashy
 created: 2026-11-30T17:14:09.868238Z
+weave: 62
+assignee: claude-fable5.1
 sprint: 762
 sprint_id: a440cdaf-aa82-59dc-900c-6d9f27a5821c
 sprint_title: 'Agent self-decision-making and autonomy: agents decide what they can, work inside owner-set limits, and bring people only what is theirs'
