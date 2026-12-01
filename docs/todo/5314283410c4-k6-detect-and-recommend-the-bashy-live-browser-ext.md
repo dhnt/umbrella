@@ -13,3 +13,12 @@ sprint: 770
 sprint_id: 197a5dd2-41c4-5e21-a619-fb8dc8667075
 sprint_title: 'Easy onboarding P0: free first agent and one kb everywhere (ai.dhnt.io/kb = bashy kb = GitHub = local)'
 ---
+
+## Priority order (owner 2026-12-01: once outpost is installed, detection is easier)
+
+Primary path: outpost runs `bashy inventory --json` (bashy 2026-12-01, schema bashy-inventory-v1: the
+extension row is installed-vs-connected from the local profiles and hub) and includes it in its host
+status report; cloudbox stores the latest per host; gateway `next_steps` (K5) merges it with account state
+and recommends exactly: not installed -> install (store link), installed but not connected -> start the hub
+and Connect this tab. Signals (1) page ping and (2) account record are for people without outpost yet;
+they need extension v0.13.0 and the owner's store re-publish, so they come after.
