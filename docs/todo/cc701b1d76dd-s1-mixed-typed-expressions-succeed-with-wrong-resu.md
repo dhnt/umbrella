@@ -3,14 +3,17 @@ id: cc701b1d76dd
 kind: bug
 title: S1 Mixed typed expressions succeed with wrong results
 seq: 3376
-status: todo
+status: done
 priority: p0
 labels:
     - bashsharp
 created: 2026-11-30T19:35:15.340764Z
+assignee: claude-sonnet5.5
 sprint: 763
 sprint_id: 288c42d1-18e0-5939-a2fd-6adb6ee3db6c
 sprint_title: 'Bash# mixed mode: correct value or refusal, never source text'
+closed: 2026-12-01T00:45:25.620881Z
+closed_by: codex-gpt6.2-sol
 ---
 
 ## Outcome
@@ -36,4 +39,12 @@ Supersedes Sprint 610 S2 (bc046b6bf7fc).
 Probe build: installed bashy dev 345f01d (2026-11-27), 150 commits behind bashy HEAD at filing. Probes ran as `bashy --bashsharp -c`.
 Code inspected: Bash# docs, the delta grammar (sh/grammar) and Go delta table, plus runtime probes only. The evaluator source in sh/interp was NOT read.
 First step: reproduce on current heads and record the root cause on this story before any fix. The cause may be one fallback path or several.
-Change lands in the engine (sh), fixtures in bashsharp-tests/tests/go-delta, table in bashsharp/godelta/go-delta.tsv.
+Change lands in the product engine (bash, the module pinned by Bashy), fixtures in bashsharp-tests/tests/go-delta, table in bashsharp/godelta/go-delta.tsv.
+
+
+
+## Final S1 integration over concurrent Bashy documentation
+
+All S1 code and fixtures passed the exact Linux gate and independent grade in Weave 51. Production source is already published at engine 380c765397ae97a7105049421b3721f2bcd04271, Bash# 6cbac8c280635a1c4f0859f35fac48371d5b02e5, and fixtures 59d200574a1c17667f0316e595d9a02f505af997. Do not edit code, tests or those three modules. Fetch exact main refs into your submodules and check out those commits for the umbrella gitlinks.
+
+Bashy main advanced with Sprint 762 KB documentation b9677d72 during the Linux gate. Fetch its latest canonical origin/main, check out that current base, and cherry-pick the published S1 pin-only Bashy commit 8c721d7599017cc04c8fd82cddad0887a2ebad17 onto it. Keep its authored provenance and both histories. Verify GOWORK=off resolves the exact proposed engine/Bash# versions. Push only the resulting Bashy commit to topic s763-s1-bashy-rebase, then commit the exact four gitlinks in the fresh umbrella Weave workspace and report the new Bashy and root SHAs. Write an explicit Agent trailer with your actual BASHY_AGENT alongside Sprint/Story/Story-ID on the umbrella commit. Leave main, tags and deployment for the conductor. The conductor runs the final Linux gate.
