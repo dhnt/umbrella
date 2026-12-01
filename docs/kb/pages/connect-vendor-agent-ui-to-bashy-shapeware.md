@@ -1,0 +1,79 @@
+---
+id: 01a230d5-abbc-71f4-af3e-7e5d90299ac0
+seq: 34
+form: page
+type: runbook
+title: Connect any vendor agent UI to bashy shapeware and probe the gateway
+description: 'WHEN a user wants to reach bashy shapeware from Claude, ChatGPT, Gemini or any MCP client, or a connector fails to add: probe the gateway (discovery, 401 challenge, tools/list), print the per-vendor checklist, install the bashy-shapeware skill and plugin; with the exit codes, the token rule and the directory-submission rule'
+tags:
+    - shapeware
+    - vendor-gateway
+    - mcp
+    - skill
+scope:
+    repos:
+        - bashy
+        - umbrella
+status: candidate
+evidence: 'bashy examples/vendor-gateway: go test ./... against a loopback fake gateway; agentskills validate; plugin manifest validated against its published schema (Sprint 767 V5, story ce1562aa9a52)'
+source:
+    tool: claude-fable5.2-s
+    episode: ep-750cd764102eea69
+    parent_episode: ep-90865e79986cbf8f
+created: "2026-12-01T09:00:39Z"
+---
+
+One gateway URL serves every vendor agent UI. The verbs below live in the
+bashy repository under `examples/vendor-gateway`.
+
+## The verbs
+
+Run each as `bashy --bashsharp connect.bsh VERB` from that directory.
+
+| Verb | Use it to |
+|---|---|
+| `checklist [claude\|chatgpt\|gemini\|any\|all] [--origin ORIGIN]` | print the connect steps for one vendor or all; every vendor gets the same URL, `ORIGIN/mcp` |
+| `probe ORIGIN` | check a gateway before or after adding a connector: discovery, the 401 challenge, `tools/list` |
+| `index` | print the bashy-shapeware entry for a site's `/.well-known/agent-skills/index.json` |
+
+## Procedure
+
+1. Probe first, without a token: `connect.bsh probe https://ORIGIN`. Exit 3
+   with steps 1 and 2 ok means an agent UI can discover the gateway and start
+   the sign-in. Exit 1 names the failing step; fix that before touching any
+   vendor settings page, because the connector will fail the same way.
+   - step 1 fails: `/.well-known/oauth-protected-resource` is not served or
+     does not name `resource` and `authorization_servers`.
+   - step 2 fails: `POST /mcp` with no token must answer 401 with
+     `WWW-Authenticate: Bearer`; a 200, a 403 or a missing header means the
+     client never learns where to sign in.
+2. Print the vendor's checklist with the real origin and follow it:
+   `connect.bsh checklist claude --origin https://ORIGIN`. The full guides are
+   `docs/client-setup-claude.md`, `docs/client-setup-chatgpt-work.md` and
+   `docs/client-setup-gemini.md`. Vendor settings pages change; when a click
+   path differs, follow the vendor's page and record the difference.
+3. Complete the round trip with a token:
+   `BASHY_GATEWAY_TOKEN=... connect.bsh probe https://ORIGIN`. Exit 0 lists the
+   gateway tools and counts the typed `shape_*` tools. Zero shape tools means
+   the gateway predates them and shaping goes through `run ["shape", ...]`.
+4. In the agent UI, ask "what hosts are reachable on my gateway?". That is a
+   read call and needs no approval.
+5. For an MCP client that takes plugins, install `plugin/` and enter the
+   gateway origin when asked. The skill inside it teaches the agent the
+   lifecycle: `shape_wish`, `shape_verify`, `shape_diff`, `shape_preview`,
+   then `shape_approve` settled by the owner with the approval id and digest,
+   and `shape_undo` to step back.
+
+## Guardrails
+
+- Pass the token in `BASHY_GATEWAY_TOKEN`. A `--token` argument shows in the
+  process list. The probe never prints the token.
+- The origin is a public HTTPS origin with no path. Plain http is accepted
+  for loopback test gateways only.
+- A refusal is an answer. Report the status and the challenge; do not retry
+  with variations.
+- Submitting the connector to a vendor directory is outward-facing. Each
+  submission needs the owner's explicit approval and is not part of
+  connecting.
+- After editing `SKILL.md`, rerun `connect.bsh index`: the digest in a served
+  index must match the served file or clients reject the skill.
