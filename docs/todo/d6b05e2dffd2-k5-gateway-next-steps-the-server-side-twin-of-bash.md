@@ -39,3 +39,23 @@ When the account already owns a satellite or is a member of one (the tech-savvy 
 contractor, employee, the family's techie), `next` leads with circle actions instead of setup: invite
 members, accept pending invitations, share an app or machine with the circle, the room. Setup items for the
 person's own laptop still come first if missing.
+
+## Delivery record (2026-12-01)
+
+Hosted branch `s770-k5-next-steps`, one commit `53739f0` on hosted `dev` at `4942766`; pushed, not merged.
+
+- Fresh run on the gate host (Ubuntu-24.04 lane 1, root, Go 1.27.4) at `53739f0`:
+  `go test -short -count=1` on the hub packages api, handlers, middleware, server and auth, all `ok`.
+  By name: `TestNextStepsLadder` (six fake states: no host paired, host offline, host and no
+  satellite, satellite and no shared apps, everything in place, member with no computer),
+  `TestMCPNextStepsFromAccountState`, `TestMCPNextStepsHints`, `TestMCPGatewayToolsScopesAndBearer`,
+  `TestOAuthClientNameOf` pass.
+- Not run: the gateway-mvp fleet scenario. The gate host was busy (another lane running K1; load
+  average above 15). The scenario pins the exact tool set, so the branch updates it: it now expects
+  `next_steps`, the hint on an empty `hosts` result, and a `next_steps` call. That edit is unverified
+  until the scenario runs.
+- Not verified: the satellite-tag build of the handlers tests does not type-check on `dev`
+  (`oauth_reject_log_test.go`: `setupOAuthEnv` undefined), in a file this story does not touch.
+  Tracked separately, not repaired here.
+- The connected client is named from the OAuth grant of the caller's access token (the client's
+  registered name); a personal token shows "this assistant".
