@@ -52,7 +52,7 @@ inside an `agentic { }` scope, and the interpreter never calls a model.
 | conditional | a typed decision that returns an enum member | the typed-decision stage, enums and the exhaustive `switch` | nanopipe Sprint 759, Sprint 760 N3 |
 | loop | work until the done-check passes, inside an envelope | autopilot | Sprint 762 D8 |
 | variable | context and memory, including what an outpost has observed of its surroundings | the kb, ambience facts | Sprint 760 N6 |
-| function and command lookup | a skill found by meaning, with a typed signature | the skill selector and converter | nanopipe Sprint 761 K2, K3, K5 |
+| function and command lookup | a skill found by meaning, with a typed signature | the skill selector and converter | nanopipe Sprint 761 K6, K3 (K2 and K5 descoped, see section 7) |
 | (no ancestor) | level, envelope and safe stop | `@autopilot`, the autonomy dial | Sprint 762 D5 to D7 |
 | (no ancestor) | ask | exit status 6, approval requests | Sprint 762 D1 to D3 |
 
@@ -143,6 +143,15 @@ and envelope are constructs and not policy added afterwards.
   the training reward for K5; today that check passes scripts with type
   errors.
 - The contract in section 5 comes before any construct syntax.
+
+Changed 2026-11-30 (owner): nanopipe Sprint 761 was descoped. Converting
+public skills with a model and training a converter on the result (K2, K5)
+are won't do, so the second rule above has nothing to order for now. The
+sprint instead runs public skills through the skill support bashy already
+ships and files what is missing (K6). Two consequences: writing or adapting a
+skill by a model has no owning story, and the typed skill signature of
+section 5 has no story that produces it. Sprint 760 N6 names the converter
+for adapting a skill; its rules-only first step does not need it.
 
 ## 8. Rulings (owner, 2026-11-30)
 
