@@ -9,6 +9,9 @@ labels:
     - communications
     - software-shaping
 created: 2026-11-12T16:17:25.257347Z
+sprint: 767
+sprint_id: 4c0e3cf7-4b86-59d3-ae49-0c077e352ddf
+sprint_title: 'One world: a mesh of vendor agent UIs on cloudbox/bashy for chat, collaboration and group shaping'
 ---
 
 Deferred from Sprint 620 on 2026-11-25. This is an unscheduled communications proposal. The previous design below is retained for review if the channel is selected. Current shaping scope is in docs/comms-strategy.md.
@@ -33,3 +36,5 @@ Implement two-way phone push in `bashy/examples/comms/ntfy/` using ntfy (Apache-
 - Both directions work (agent push with Approve/Deny/Open/Copy actions -> phone -> reply or button tap -> `meet dm` / `/approve`).
 - `ntfy.bsh --skill`, `ntfy.bsh --contract`, and standalone `poll --once --json` pipeline composition work on macOS, Windows, and Linux.
 - CLI and web parity (C1 Channels & Composer call `ntfy.bsh status|setup|send --json`); Windows+macOS client, Linux service, iPhone+Android via official ntfy app or PWA; paired member allowed, unpaired sender gets a pair code, non-member denied; destructive verbs gated by `/approve`; new deps pass `bashy/docs/licensing-supply-chain-policy.md`; lands in `bashy/examples/comms/` only. Spec: `docs/comms-strategy.md`.
+
+Relinked to Sprint 767 on 2026-11-30 as the phone route of V10 bell (f6075e9f9e3d). Owner direction: chat apps are a pre-AI legacy; ntfy is a delivery route for bell alerts and quick actions, not a chat channel. The comms web UI parts above are superseded by the V3 card framework and V10 status; keep the send/poll verbs and the Approve/Deny/Open actions.

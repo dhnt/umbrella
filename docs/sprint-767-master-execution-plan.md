@@ -28,6 +28,13 @@ client attribution added, under the existing one agent model. It is never a rost
 2. Decision 6 of docs/vendor-chat-gateway-mvp.md is lifted. In-chat UI (MCP Apps) is supported
    wherever the host renders it, not only for the shape preview. The text fallback stays the default.
 3. Scope widened from shapeware alone to chat, collaboration, group shaping and productivity apps.
+4. The research in docs/research-agentic-ui-as-messenger.md is folded in. User M on Muse can chat with
+   user O on dots.
+5. Chat apps are a pre-AI legacy (see the docs/comms-strategy.md ruling):
+   - the agent UIs are the messenger;
+   - Klatch is the model-free realtime backend, reached via cloudbox;
+   - bell (working name) is bashy's own notification and status channel;
+   - Telegram, Discord and Matrix are only optional bridges.
 
 ## What already ships, and is reused
 
@@ -58,23 +65,26 @@ story per app or per vendor.
 | V3 | 2d98925fd9fa (#3392) | In-chat UI card framework (MCP Apps), first card: shape preview | V2 | One `ui://` template with shared chrome and standard `ui/` messages only. The text fallback is built from the same payload and works inline on mobile |
 | V4 | 57160913bb32 (#3393) | Client ID Metadata Documents on the gateway authorization server | - | A client using only CIMD completes the flow. A mismatched client is refused. Dynamic client registration still passes. Built in the hosted repository; this sprint records the public wire contract only |
 | V5 | ce1562aa9a52 (#3394) | bashy-shapeware skill, plugin manifest and connect-any-vendor probe | V2 | The skill and manifest validate and the probe passes. Each directory listing needs explicit owner approval |
-| V6 | e57b504c7e07 (#3395) | Shared rooms on the gateway: `room_list/brief/read/post/ask/join` | V2 | Two fake clients who are members of one circle chat with `@mentions`. A non-member is refused. Each transcript entry carries the member and the client. A room card on V3 |
+| V6 | e57b504c7e07 (#3395) | Shared rooms and DMs on the gateway: `room_list/brief/read/post/ask/join`, rooms as subscribable resources, and the posting modes relay, draft and delegate | V2 | Two fake clients who are members of one circle chat with `@mentions`. A non-member is refused. Each transcript entry carries the member and the client. A room card on V3 |
 | V7 | 9d446be71df3 (#3396) | Shared apps on the gateway: `apps_list`, `app_open` (app card), `app_call` | V2, V3 | Only shared apps are listed. The Notepad card renders. Two clients co-edit, then undo. An unshared app is refused |
-| V8 | dce5e16afa36 (#3397) | One-world e2e: cross-vendor group shaping | V2, V3, V6, V7 (V4 if delivered) | Three fake vendor clients plus one Klatch member. Room chat, then wish, preview, approve and undo on a shared app. Full attribution. A member of another circle is refused. Runs in minutes |
+| V8 | dce5e16afa36 (#3397) | One-world e2e: cross-vendor group shaping and a cross-vendor DM | V2, V3, V6, V7, V10, V11 (V4, V9 if delivered) | Three fake vendor clients plus one Klatch member. Room chat, then wish, preview, approve and undo on a shared app. A DM from "muse" to "dots" in relay and draft mode, a bell alert, and a model-free quick reply. Full attribution. A member of another circle is refused. Runs in minutes |
+| V9 | f78fd7caea60 (#3398) | Disclosure policy for delegate mode (spike) | V6 | A design note and one MVP story. Disclosure limits and a commitment gate are enforced at the gateway, not in prompts. Both members can read the transcript |
+| V10 | f6075e9f9e3d (#3399) | bell: notifications and status for every user | V3 (V11 for quick replies) | Routes are the user's choice. The phone route is story 46433a7796d3, now relinked to this sprint. Status lists exactly the pending items. Approve, Deny and quick replies need no model |
+| V11 | 16005c7892b0 (#3400) | Klatch as the realtime room backend via cloudbox | V6 | A quick reply fans out in realtime and appears once in the room transcript. Builds on private stories e7f2d0be4fd1 and ea31ee9674f6 |
 
 ## Order
 
 1. V1 (owner) is the baseline before anything changes.
 2. V2 and V4 run in parallel.
 3. Next V3, V5 and V6.
-4. Then V7.
+4. Then V7, V9, V10 and V11.
 5. Finally V8.
 
 ## Not in the MVP
 
 - Calling vendor agents outward. herald covers A2A and `commands add` covers REST, both as data, once a
   vendor publishes an official API.
-- Push into vendor UIs. `room_brief` and the existing notify path are the pull answer.
+- Push into vendor UIs. Rooms are subscribable resources where the client supports it; otherwise `room_brief` is polled, and people get alerts through V10 bell.
 - Meta AI. It has no custom connectors; it stays on todo 3a958d1596b8.
 - Per-app adapters, and live merge beyond whiteboard.
 - An always-on personal agent of our own (the AIC), which is a separate future plan.

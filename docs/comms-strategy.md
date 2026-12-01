@@ -138,6 +138,23 @@ Open stories this strategy builds on (linked, not duplicated):
 - `ad1db13b585f`: deferred channels.
 - `42f89d1069ee`: herald inbound gateway.
 
+## Owner ruling 2026-11-30: look forward, chat apps are pre-AI legacy
+
+This supersedes any part of this page that presents a chat app as the product people choose.
+
+- **People's agent UIs are the messenger.** Claude, ChatGPT, dots, Muse, Gemini and IDE agents reach
+  the room as a tool, through the Sprint 767 gateway. The meet room on the hosting outpost stays the
+  conversation of record (layer 1 below).
+- **Klatch is the backend.** It carries fast, model-free messages and realtime fan-out behind the scene,
+  via cloudbox (Sprint 767 V11). It is not a chat app we ask people to adopt.
+- **bell, a bashy-owned notification and status channel, closes the push gap** (Sprint 767 V10). It
+  covers alerts, "what is waiting for me" and quick actions. ntfy and the Klatch push relay are its
+  delivery routes.
+- **Telegram, Discord and Matrix stay only as optional bridges** in `yoke/pkg/feed`. No further work on
+  the self-hosted Matrix homeserver.
+
+Research: `research-agentic-ui-as-messenger.md`.
+
 ## Strategy: three layers
 
 ### Layer 1: the conversation belongs to bashy
