@@ -572,3 +572,7 @@ The plan for Sprint 767 (backlog), the one-world vision of bashy: a mesh of vend
 ## research-agentic-ui-as-messenger.md
 
 Research note (2026-11-30, input to Sprint 767 V6/V8): can a person in one vendor's agent (Muse) chat with a person in another's (dots) through cloudbox/bashy? State of the art: vendor group chats are retreating and agents join existing human platforms one vendor at a time, the always-on agents are personal inboxes, MCP has no arbitrary push (resource subscriptions or polling by always-on agents), Beeper bridges messengers over MCP, and 2026 benchmarks show agent-to-agent exchanges leak private data unless disclosure and consent are enforced outside the model. Proposes a neutral room reached as a tool, three posting modes (relay, draft, delegate) on the autopilot levels, and a disclosure-policy spike.
+
+## design-agent-ui-portal.md
+
+Owner-ruled direction (2026-11-30, inside Sprint 767): third-party vendor agentic UIs replace the browser-centric UI as the portal and app launcher of cloudbox/bashy, which becomes the backing service. Rules: no single vendor is the portal; every shared app has a verb, a manifest-generated card and a full view; deep work escalates inline → fullscreen → the real web app embedded through MCP Apps `frameDomains` → `ui/open-link`; data loads from the outpost, not through the vendor model; embedding needs per-vendor `frame-ancestors` on the app proxy and a one-time sign-in handoff; the web console becomes the guest door, deep-work host and admin surface.

@@ -159,6 +159,9 @@ This supersedes any part of this page that presents a chat app as the product pe
 
 Research: `research-agentic-ui-as-messenger.md`.
 
+Agent UIs are also the portal and app launcher; the web console becomes the guest door, deep-work host and
+admin surface (`design-agent-ui-portal.md`).
+
 ## Strategy: three layers
 
 ### Layer 1: the conversation belongs to bashy

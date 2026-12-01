@@ -1,0 +1,94 @@
+# Design note: vendor agent UIs as the portal and app launcher (2026-11-30)
+
+Status: direction recorded by owner ruling, 2026-11-30. It applies inside Sprint 767. No new sprint.
+
+## Ruling
+
+Third-party vendor agentic UIs are more than a chat window onto cloudbox/bashy. In the agentic era
+they replace the browser-centric UI as the **portal and app launcher**. The vendor UIs in scope:
+- Claude and Duet;
+- ChatGPT and dots;
+- Gemini and Spark;
+- IDE agents.
+
+Cloudbox/bashy becomes the backing service behind any of them. It provides:
+- identity;
+- rooms;
+- apps;
+- shaping;
+- data and compute on the user's own machines.
+
+This continues the bridge framing in comms-strategy.md: cloudbox/bashy is to agent UIs what Matrix
+tried to be for chat apps.
+
+## Why it holds
+
+- The vendors are building the launcher themselves:
+  - MCP Apps renders app UI in Claude, ChatGPT and VS Code;
+  - each vendor has a connector or app directory;
+  - Agent Plugins packages skills together with MCP servers;
+  - always-on agents act like a personal OS.
+- bashy is already agent-first:
+  - there is a verb behind every web action (UI-to-CLI parity);
+  - an app is a tool with a UI;
+  - shaping happens in words.
+- Sprint 767 already builds the parts:
+
+  | Part | Story |
+  |---|---|
+  | Launcher (`apps_list`, `app_open`) | V7 |
+  | Status bar | V10 bell |
+  | Install path | V5 skill and plugin |
+  | Window system | V3 cards |
+
+## Rules
+
+1. **No single vendor is the portal.** Routes stay user choices. Vendor UIs gate by review and region,
+   and they retire features. We keep a door we own.
+2. **Every shared app has three faces:**
+   - a **verb** (for agents);
+   - a **card**, generated from the app's manifest, never hand-built per app;
+   - a **full view** for deep work.
+3. **Deep work escalates on a ladder**, each step a standard MCP Apps mechanism:
+   1. an inline card;
+   2. fullscreen (`ui/request-display-mode`; Claude shows a side panel);
+   3. the real web app embedded in the card (`_meta.ui.csp.frameDomains` naming the app's origin; the
+      host must not allow undeclared origins and may restrict further);
+   4. the browser (`ui/open-link` with the existing handoff link: an opaque reference, sign-in still
+      required).
+
+   Each vendor's support for steps 2 to 4 is checked live. A host that refuses a step falls back to
+   the next one.
+4. **Data stays out of the vendor's model by default.** A card or embedded app loads its data directly
+   from the outpost. The model receives only the summary it needs.
+5. **Embedding requirements on our side:**
+   - The outpost app proxy allows the vendor sandbox origins to frame shared apps (CSP
+     `frame-ancestors`, per vendor, as configuration).
+   - Sign-in inside the frame uses a short-lived, one-time handoff code, because browsers block
+     third-party session cookies in iframes.
+   - Normal audience and role checks apply unchanged.
+6. **The web console's role changes.** It is no longer the portal. It becomes:
+   - the guest door for people without a paid agent (receivers never pay);
+   - the deep-work host;
+   - the admin surface.
+
+   We do not invest further in launcher or navigation chrome. We invest in being found by agents:
+   `apps_list`, cards and the skill. The comms rule "a web UI is required for every operation" stays,
+   as the fallback, not the main door.
+7. **Model-free paths keep everyday use cheap:** bell actions, the Klatch fast path, and direct card
+   interactions.
+
+## Follow-ups
+
+- The V7 amendments (manifest-generated cards, the escalation ladder, embedding requirements) are
+  posted on the Sprint 767 thread and added to story 9d446be71df3.
+- A later design note on portal discovery: how agents find, rank and launch a user's apps. It comes
+  after V7 lands.
+
+## Sources
+
+- MCP Apps specification 2026-01-26 (`_meta.ui.csp` with `connectDomains`, `resourceDomains`,
+  `frameDomains` and `baseUriDomains`; the sandbox proxy; `ui/open-link`; `ui/request-display-mode`):
+  https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx
+- Claude MCP Apps design guidelines (inline and fullscreen; fullscreen opens the side panel):
+  https://claude.com/docs/connectors/building/mcp-apps/design-guidelines

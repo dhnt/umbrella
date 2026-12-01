@@ -40,6 +40,13 @@ client attribution added, under the existing one agent model. It is never a rost
    - bell (working name) is bashy's own notification and status channel;
    - Telegram, Discord and Matrix are only optional bridges.
 
+6. Vendor agent UIs are also the **portal and app launcher**, replacing the browser-centric UI.
+   This is recorded in docs/design-agent-ui-portal.md. The V7 amendments follow from it:
+   - cards generated from each app's manifest;
+   - the deep-work ladder: inline, then fullscreen, then embedded through `frameDomains`, then
+     `ui/open-link`;
+   - framing and sign-in rules for embedding.
+
 ## What already ships, and is reused
 
 - **The Sprint 646 gateway** (docs/vendor-chat-gateway-mvp.md):
