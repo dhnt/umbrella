@@ -95,6 +95,38 @@ The V5 skill teaches the pull loop: check tasks and the room, claim, work, post 
 for approval. The first trial: one dot and one Duet session claim tasks next to a codex worker, on
 Notepad.
 
+## dhnt is a thin hub: requests in, references out (owner, 2026-12-01)
+
+dhnt.io stays a thin coordination layer, the connecting hub of the person's own services. It routes
+requests and holds relationship data; it is never the storage and never the service. Data moves directly
+between the person's services and the assistant, as references that expire.
+
+Illustration (owner): a large file sits in the person's Google Drive and Muse wants to read it.
+
+1. Muse calls the dhnt connector ("read this file").
+2. The gateway routes the request to the person's paired host, as it routes every task.
+3. The host, with the person's own Drive access, creates a read-only share of that one file and returns
+   the link.
+4. Muse reads the file from Drive directly. dhnt carried a request and a link, not the file.
+5. The host removes the share when its time box ends.
+
+Rules for such references:
+
+- Read-only, one object, the least access the store offers.
+- Time-boxed always; one-time where the store can enforce it (signed URLs). Where the store cannot
+  expire or count a share (consumer Drive links), the host enforces the box by revoking the share itself
+  and records that it did.
+- Issued by the person's own host with the person's own credentials; dhnt never holds the store's
+  credentials or the bytes.
+- Fallback order when no store link exists: the host's own endpoint (through its satellite or a direct
+  route), then the dhnt relay only as a last resort, size-capped and never stored (the operator forbids
+  routine data transfer through cloudbox).
+- Whatever the assistant reads, its vendor's model sees. Reading a file is the person's choice; the
+  default remains summaries, with the file behind a link the person approves.
+
+This governs the TaaS "folder route" below: prefer store-native and host-issued links over bytes through
+dhnt.
+
 ## Tools as a service through agent UIs (owner, 2026-11-30)
 
 Every bashy tool offered through TaaS (Sprint 739: typed offers, gated apps, `bashy://` references,
