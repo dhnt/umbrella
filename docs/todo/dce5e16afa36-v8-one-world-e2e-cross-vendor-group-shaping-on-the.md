@@ -23,3 +23,13 @@ Spec: docs/sprint-767-master-execution-plan.md (Sprint 767, backlog: owner revie
 Owner-approved addition 2026-11-30: a DM scenario, member M on a fake client "muse" and member O on a fake client "dots": M relays a question, O's client drafts a reply that waits for O's approval (V6 draft mode), O is alerted by V10 bell and sends a quick reply from it through the V11 Klatch fast path with no model call; a delegate exchange stops at the V9 commitment gate (conditional: this delegate leg runs only when the V9 MVP follow-up, filed outside the active sprint, has been delivered; until then this story covers relay and draft only). All of it appears once, in order, in the room transcript with author, client and mode.
 
 V13 connection leg (1ecee3eedaf6): use the fleet mirror and fake vendor settings pages. Discover the connector through the existing Sprint 697 block or server card and V5 skill. Exercise a YAML recipe up to the human consent screen, verify that consent stays pending, and check that a drifted recipe reports drift and produces the connect sheet from the same recipe.
+
+## MVP leg first (conductor, owner 2026-12-01: KISS, the workflow works first)
+
+Write the demo-journey leg as a fleet-mirror scenario on fake clients: three members on fake vendor clients
+("duet" owner web-only, "dots" admin with outpost and satellite, "muse" contractor with outpost): room
+brainstorm (room_post/room_read), share a Drive-sourced file via share-docs with approval, shape wish ->
+preview (text) -> owner approve -> undo via the typed shape tools. Build it against the V2/V6/V7/V17
+branches as they land (stub a tool with a clear BLOCKED check until its branch merges, never fake a pass).
+Must finish in minutes. Hosted repo script/e2e_fleet; run on the gate host or a throwaway fleet per the
+kb runbook.

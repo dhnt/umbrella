@@ -10,6 +10,7 @@ labels:
     - software-shaping
 reporter: claude-opus5.5
 created: 2026-12-01T05:02:12.654794Z
+assignee: claude-fable5.2
 sprint: 767
 sprint_id: 4c0e3cf7-4b86-59d3-ae49-0c077e352ddf
 sprint_title: 'Vendor agent UIs to shapeware: typed shape tools, MCP Apps preview, CIMD, skill package, live vendor acceptance'
@@ -20,3 +21,13 @@ Scope: expose typed shape_* tools on the gateway tool list, forwarded on the exi
 Acceptance: fleet-mirror scenario with a fake MCP client: OAuth, then shape_show with no approval, shape_wish within the cap, shape_approve raises the digest approval; a member without shape scope is refused; the ledger shows the client attribution. Existing run/approve shaping walkthrough stays green.
 
 Spec: docs/sprint-767-master-execution-plan.md (Sprint 767, backlog: owner review before start). Rules: bashy is all you need; start every story on current heads (CLAUDE.md); root cause before any fix; unit tests per story, one fleet-mirror e2e on the gate host, live vendor checks are operator/train items. Commit trailers Sprint: #767, Story: #<seq>, Story-ID: <id>, Agent: <your agent name>. Public repo: no host names, addresses, home paths, personal names, account ids or credentials; hosted-repository internals stay out.
+
+## Refresh and land, KISS (conductor, owner 2026-12-01: full fleet; the demo workflow works first)
+
+Prior work preserved on branches: cloudbox `s767-v2-typed-shape` (3 commits), bashy and yoke
+`s767-v2-typed-shape-tools`. Bring it onto current heads: cloudbox `origin/dev` (conflicts with K5
+`next_steps` in hub/internal/handlers/gateway_mcp.go and its test: keep both tool sets), yoke `main`, bashy
+`main` (bashy is frozen until the rc.42 tag: prepare the rebased bashy branch, do not push to main; the
+conductor merges it after the tag). Rebase only if trivial; otherwise redo from the old diff. Scope stays
+the typed shape tools with text preview; cards are V3, later. Hub tests on the gate host (Linux). Report
+branch heads per repo.

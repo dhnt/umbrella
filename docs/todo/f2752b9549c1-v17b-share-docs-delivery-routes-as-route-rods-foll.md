@@ -13,3 +13,10 @@ sprint: 767
 sprint_id: 4c0e3cf7-4b86-59d3-ae49-0c077e352ddf
 sprint_title: 'One world: a mesh of vendor agent UIs on cloudbox/bashy for chat, collaboration and group shaping'
 ---
+
+## MVP (conductor, owner 2026-12-01: KISS)
+
+Only the `satellite` route: a registered command `share-route-satellite` that publishes one approved file
+to one member through the owner's satellite (outpost apps add/share, time-boxed, revoked on expiry), using
+the contract in examples/share-docs (branch s767-v17-share-docs). Tests with fakes. bashy main frozen until
+rc.42: work on a branch off s767-v17-share-docs.

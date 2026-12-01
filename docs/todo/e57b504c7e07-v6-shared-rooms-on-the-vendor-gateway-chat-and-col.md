@@ -23,3 +23,12 @@ Acceptance: fleet-mirror scenario with two fake clients (distinct OAuth client i
 Spec: docs/sprint-767-master-execution-plan.md (Sprint 767, backlog: owner review before start). Rules: bashy is all you need; one group model (the hosting app audience on the outpost, Klatch model) and one agent model (assigned agents carry their member identity; never a roster agent); no cloudbox schema change unless a gap is filed first; start every story on current heads (CLAUDE.md); root cause before any fix; unit tests per story, one fleet-mirror e2e on the gate host. Commit trailers Sprint: #767, Story: #<seq>, Story-ID: <id>, Agent: <your agent name>. Public repo: no host names, addresses, home paths, personal names, account ids or credentials; hosted-repository internals stay out.
 
 Owner-approved additions 2026-11-30 (docs/research-agentic-ui-as-messenger.md): (1) rooms and DMs are also MCP resources (room://...) so clients that support resource subscriptions get updated notices; room_brief stays the pull answer for the rest, and always-on vendor agents (dots, Muse) poll it on a schedule. (2) Every post is marked by mode: relay (the person wrote it, the agent carried it), draft (the agent wrote it, the person approved), delegate (agent to agent, gated by V9). (3) A per-member posting level maps to the autopilot levels observe/approve/auto. (4) Members not in a vendor UI are told through V10 bell; posts that need no model go through the V11 Klatch fast path. Acceptance adds: a DM between two fake clients; a draft post waits for approval; mode markers in the transcript.
+
+## MVP for the demo (conductor, owner 2026-12-01: KISS, the workflow works first)
+
+Only `room_list`, `room_read` and `room_post` on the gateway, backed by the existing bashy meet rooms of the
+caller's circle, with membership enforced and each post attributed to member + client (vendor). No
+subscriptions, no posting modes, no delegate (later). A non-member is refused. Two fake clients ("dots",
+"muse") post and read in one room: the V8 leg. Hosted gateway work in a fresh private cloudbox worktree off
+`origin/dev`; bashy side only if a verb is missing (bashy main frozen until rc.42: branch only). Tests on
+the gate host.
