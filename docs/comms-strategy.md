@@ -173,6 +173,15 @@ Avoid these names, because each collides with an existing term:
 
 Positioning: vendor assistants are the front ends; cloudbox/bashy is the back end they share. It gives them a neutral shared space (account mode, the trove), plus the person's own machine and private data (outpost), plus their own mesh and compute (satellites).
 
+**Owner follow-up (2026-12-01): painless integration and a catalog.** Because vendor assistants are bashy's front end, connecting any third-party assistant must be as painless as the technology allows. Over time we build a **catalog of the top vendor assistants**: one public data file (one entry per assistant) holding:
+- how it connects (custom connector by URL, a listing, or no option yet);
+- its settings path and the consent steps the person must take;
+- which deep-work ladder steps it supports;
+- prompt prefill support;
+- its status (works, coming soon, or blocked) with the date it was last verified live.
+
+That one file feeds the V13 connect recipes and sheets, the V15 launch templates, the landing page's assistant list and the kb page. Adding an assistant is a data change. A live check updates its status, and a stale date marks it for re-check.
+
 ## Strategy: three layers
 
 ### Layer 1: the conversation belongs to bashy
