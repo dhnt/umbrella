@@ -46,6 +46,7 @@ connectors. The map is the kb page `start-here` (bashy kb/defaults, 7b582186).
 | K2 (c6e9e10f) | hosted | Discovery: agents.txt, llms.txt, the landing agent block and the server card link `/kb`. The gateway adds read-only `kb_search` and `kb_show` |
 | K3 (a4a234c0) | hosted | Landing Get started in the newcomer's order: get an agent (vendor assistant, or free OpenCode desktop or TUI), then sign up, then the kb |
 | K5 (d6b05e2d) | hosted | Gateway `next_steps`: once any assistant connects, the gateway returns the next setup step from the account's real state (no host paired, then install bashy and pair; host but no satellite, then what a satellite adds; then shared apps and shaping), with the same step names and kb slugs as `bashy inventory`. `initialize` instructions and empty results hint at it |
+| K6 (53142834) | yoke, outpost, hosted | Detect and recommend the bashy live extension: (1) extension v0.13.0 answers a `ping` from ai.dhnt.io pages with `{name, version, connected_to_bashy}` (owner re-publishes to the Chrome Web Store); (2) a signed-in page records it on the person's own account; (3) outpost reports the local hub's extension state per host (no store release needed). `next_steps` and `bashy inventory` recommend it after pairing and the connector |
 | K4 (95a00875) | bashy | `bashy kb show` prints the page's web URL. Validate this session's candidate pages after the R fresh-host run |
 
 Order: R first, because K1 renders the released kb. Then K1 and K2, then K3. K4 runs alongside.
