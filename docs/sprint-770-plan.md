@@ -3,6 +3,12 @@
 Status: filed 2026-12-01 by claude-opus5.5 for the owner. Priority P0: the owner ranks any easy
 onboarding work highest.
 
+## Goal (owner, 2026-12-01)
+
+"Point humans or agents to https://ai.dhnt.io/ is all we need." From that one address a person or an
+agent has enough to set up everything else: sign-up, a first agent, bashy, outpost, satellites and
+connectors. The map is the kb page `start-here` (bashy kb/defaults, 7b582186).
+
 ## The path a newcomer takes
 
 1. Visit ai.dhnt.io.
