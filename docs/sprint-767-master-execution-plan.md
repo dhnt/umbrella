@@ -1,7 +1,7 @@
 # Sprint 767 plan: one world, a mesh of vendor agent UIs on cloudbox/bashy
 
-Status: backlog. Filed 2026-11-30, then widened the same day by owner rulings. The card still needs a
-manager before it starts.
+Status: active. Filed 2026-11-30 as backlog, then widened the same day by owner rulings; since
+started under a manager (owner review corrections to individual stories still apply).
 
 ## Goal
 
