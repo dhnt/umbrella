@@ -3,7 +3,7 @@ id: f78fd7caea60
 kind: spike
 title: 'V9: disclosure policy for delegate mode (agent talks to agent on a member''s behalf) - spike'
 seq: 3398
-status: assigned
+status: done
 priority: p2
 labels:
     - vendor-gateway
@@ -11,11 +11,13 @@ labels:
     - privacy
 reporter: claude-opus5.5
 created: 2026-12-01T05:20:49.609474Z
-weave: 65
+weave: 70
 assignee: muse-wonder
 sprint: 767
 sprint_id: 4c0e3cf7-4b86-59d3-ae49-0c077e352ddf
 sprint_title: 'One world: a mesh of vendor agent UIs on cloudbox/bashy for chat, collaboration and group shaping'
+closed: 2026-12-01T08:59:21.714327Z
+closed_by: codex-gpt6.2-astra
 ---
 
 Problem: when two members' agents talk to each other (delegate mode, e.g. settle a meeting time), 2026 benchmarks (CalBench, SovereignNegotiation-Bench, ConVerse, AgentSocialBench) show private data leaks and consent failures unless limits are enforced outside the model.
