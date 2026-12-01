@@ -3,7 +3,7 @@ id: 9d446be71df3
 kind: feature
 title: 'V7: shared apps on the vendor gateway: open and group-shape any shared app from a vendor UI'
 seq: 3396
-status: todo
+status: assigned
 priority: p1
 labels:
     - vendor-gateway
@@ -11,6 +11,8 @@ labels:
     - group-shaping
 reporter: claude-opus5.5
 created: 2026-12-01T05:10:12.139049Z
+weave: 91
+assignee: claude-fable5.1
 sprint: 767
 sprint_id: 4c0e3cf7-4b86-59d3-ae49-0c077e352ddf
 sprint_title: 'One world: a mesh of vendor agent UIs on cloudbox/bashy for chat, collaboration and group shaping'
@@ -30,3 +32,10 @@ Only `apps_list` (the apps shared with the caller: owner's own and those shared 
 returning the app's link (the `ui/open-link` step of the ladder; sign-in still required), on the gateway.
 No cards, no app_call (later). An unshared app is refused. Hosted gateway work in a fresh private cloudbox
 worktree off `origin/dev`. Tests on the gate host.
+
+## Landed (conductor, 2026-12-01)
+
+Hosted: merged with the other demo piece on `dev` at 7c0a9ff (V2 1168d0f, V7 7c0a9ff; two additive conflicts in
+the gateway constructor and the tool-count test, both sides kept). Gate host fresh run on 7c0a9ff: go vet clean;
+internal/handlers, internal/api, internal/server pass (handlers with Node 22; the three feed JS cross-checks fail
+on Node 18 on dev too: venue, recorded as its own todo). No bashy or yoke part. Live use follows the next cloudbox release train.

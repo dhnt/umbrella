@@ -3,13 +3,14 @@ id: 41bb56dd2737
 kind: feature
 title: 'V2: typed shapeware tools on the vendor gateway (shape_list/show/diff/wish/preview/verify/approve/undo) with vendor attribution'
 seq: 3391
-status: todo
+status: assigned
 priority: p1
 labels:
     - vendor-gateway
     - software-shaping
 reporter: claude-opus5.5
 created: 2026-12-01T05:02:12.654794Z
+weave: 89
 assignee: claude-fable5.2
 sprint: 767
 sprint_id: 4c0e3cf7-4b86-59d3-ae49-0c077e352ddf
@@ -31,3 +32,10 @@ Prior work preserved on branches: cloudbox `s767-v2-typed-shape` (3 commits), ba
 conductor merges it after the tag). Rebase only if trivial; otherwise redo from the old diff. Scope stays
 the typed shape tools with text preview; cards are V3, later. Hub tests on the gate host (Linux). Report
 branch heads per repo.
+
+## Landed (conductor, 2026-12-01)
+
+Hosted: merged with the other demo piece on `dev` at 7c0a9ff (V2 1168d0f, V7 7c0a9ff; two additive conflicts in
+the gateway constructor and the tool-count test, both sides kept). Gate host fresh run on 7c0a9ff: go vet clean;
+internal/handlers, internal/api, internal/server pass (handlers with Node 22; the three feed JS cross-checks fail
+on Node 18 on dev too: venue, recorded as its own todo). yoke: main fast-forwarded to 4d839521. bashy (4a99d9d3, db7fb9ba) waits for the rc.42 tag. Live use follows the next cloudbox release train.
