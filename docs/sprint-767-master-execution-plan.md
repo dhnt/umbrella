@@ -115,6 +115,17 @@ story per app or per vendor.
 Listing submissions (todo 3df13882b716, owner, backlog) start only after V12 validates bashy through
 custom connectors. Like a browser extension, the product is proven first and listed later.
 
+## Demo journey and what comes next (owner, 2026-12-01)
+
+The demo journey is a Drive document shared from a Muse user to a dots user: one sentence in Muse, a
+bashy Form with the file and the recipient pre-filled, one click to approve, then the dots user's
+assistant sees it in their shared room and reads a read-only, time-boxed link. It is V8's cross-vendor
+leg run with V17, on fake vendor clients in the e2e and live with the owner's accounts at V12.
+
+After onboarding and the mesh, the priority is real use cases for team and circle collaboration among
+members who use different vendor assistants. That is the key value for a group: working together
+seamlessly whatever assistant each member uses.
+
 ## Not in the MVP
 
 - Calling vendor agents outward. herald covers A2A and `commands add` covers REST, both as data, once a
