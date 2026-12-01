@@ -391,6 +391,30 @@ no second inventory. A user who also has a laptop may instead run
 `bashy google auth-login` there and push the credential with
 `bashy google auth-export --to-vault`.
 
+## Shared Meet rooms for the Sprint 767 demo
+
+| Tool | Arguments | Result text |
+|---|---|---|
+| `room_list` | `host` | JSON array of open Meet rooms available to the signed-in member |
+| `room_read` | `host`, `room`, optional `after` sequence | JSON page with `events`, `next` and `more` |
+| `room_post` | `host`, `room`, `text`, `idempotency_key` | JSON transcript entry for the post |
+
+Use the durable `id` from `room_list` as `room`. A leading `@NAME` uses
+Meet’s existing addressee resolver. Room posts carry the authenticated
+member as the speaker and the OAuth registration as `oauth_client`
+with `id` and `name`. Reuse the same idempotency key when retrying a post
+from the same OAuth client.
+
+The hosting outpost checks the Meet app audience at execution. Room access
+also follows the room’s existing human attendees. A vendor connection
+acts on behalf of its signed-in member and needs no agent seat.
+
+The gateway uses the existing sync/pull router for these calls. A live
+authorized satellite can carry the member’s identity and OAuth client to
+the hosting outpost. Other calls settle through the hosting outpost’s
+conductor. An accepted call may return a queued task. Use `task` with that
+`task_id` to retrieve the result.
+
 ## Clients in the MVP
 
 | Vendor | A: UI | B: outpost worker |
