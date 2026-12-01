@@ -11,7 +11,7 @@ labels:
     - group-shaping
 reporter: claude-opus5.5
 created: 2026-12-01T05:10:11.824855Z
-weave: 90
+weave: 95
 assignee: codex-gpt6.2-sol
 sprint: 767
 sprint_id: 4c0e3cf7-4b86-59d3-ae49-0c077e352ddf
@@ -52,3 +52,11 @@ Rework, KISS:
 4. Rebase the hosted branch onto current `dev` (V2 and V7 landed at 7c0a9ff; keep both tool sets).
 bashy main is frozen until the rc.42 tag: bashy changes on a branch. Hub handler tests need Node 22 on
 the gate lane (todo a2b0b705).
+
+## Landed (conductor, 2026-12-01)
+
+Rework run 95 (codex-gpt6.2-sol) added the host side. Gate host fresh runs: yoke 69b7ac6 (pkg/meet, pkg/weave,
+pkg/fleet ok), bashy 27809c8 (agentos gateway/room/MCP tests ok), hosted 7c269e1 (handlers with Node 22,
+api ok; vet clean). Landed: hosted `dev` 7c269e1, yoke `main` 69b7ac6f. bashy `s767-v6-room-host` (27809c8b)
+waits for the rc.42 tag. The unrelated security fix is split to its own branch and todo for review. Live use
+follows the next cloudbox release and the bashy release that carries 27809c8b.
