@@ -78,12 +78,12 @@ tried to be for chat apps.
 7. **Model-free paths keep everyday use cheap:** bell actions, the Klatch fast path, and direct card
    interactions.
 
-## Hosted agents as fleet members (owner, 2026-11-30)
+## Always-on vendor assistants as fleet members (owner, 2026-11-30)
 
 bashy already makes the vendor CLI agents (codex, claude, agy, opencode) work together on one host.
-We do the same for the hosted always-on agents (dots, Muse, Duet, Spark) over cloudbox.
+We do the same for the always-on vendor assistants (dots, Muse, Duet, Spark) over cloudbox. Term: "vendor assistants" (owner ruling 2026-12-01 in comms-strategy.md).
 
-| On a host (CLI agents) | Over cloudbox (hosted agents) |
+| On a host (CLI agents) | Over cloudbox (vendor assistants) |
 |---|---|
 | A fleet entry; vendor data in tool YAML; no vendor branches in Go | The member's assigned agent, signed in with OAuth. Vendor differences are configuration. Presence is derived, never a roster row |
 | bashy launches and steers it | It cannot be launched or steered. It pulls: it calls on a schedule, or when its person asks |

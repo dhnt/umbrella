@@ -162,6 +162,17 @@ Research: `research-agentic-ui-as-messenger.md`.
 Agent UIs are also the portal and app launcher; the web console becomes the guest door, deep-work host and
 admin surface (`design-agent-ui-portal.md`).
 
+## Owner ruling 2026-12-01: the term "vendor assistants"
+
+The general term for an AI assistant that a vendor runs for one person in the vendor's cloud is **vendor assistant**. It covers chat UIs (ChatGPT, Claude, Gemini, Meta AI) and their always-on agents (dots, Duet, Spark, Muse). Say **always-on vendor assistant** when the difference matters: the ones that keep working while the person is away.
+
+Avoid these names, because each collides with an existing term:
+- "hosted agents" (the hosted mode, and bashy hosts);
+- "personal assistant" or "PA" (the deferred approval-chain role);
+- plain "agents" (the CLI fleet: codex, claude, opencode and the rest).
+
+Positioning: vendor assistants are the front ends; cloudbox/bashy is the back end they share. It gives them a neutral shared space (account mode, the trove), plus the person's own machine and private data (outpost), plus their own mesh and compute (satellites).
+
 ## Strategy: three layers
 
 ### Layer 1: the conversation belongs to bashy
