@@ -3,13 +3,15 @@ id: 411bf7cbd191
 kind: bug
 title: 'V16: anti-framing for ai.dhnt.io pages (frame-ancestors self, none for sign-in/consent), framing allowed in shaping mode for a developer id''s registered origins'
 seq: 3409
-status: todo
-priority: p1
+status: assigned
+priority: p0
 labels:
     - vendor-gateway
     - shape-button
 reporter: claude-opus5.5
 created: 2026-12-01T10:07:50.192049Z
+weave: 80
+assignee: claude-fable5.2
 sprint: 767
 sprint_id: 4c0e3cf7-4b86-59d3-ae49-0c077e352ddf
 sprint_title: 'One world: a mesh of vendor agent UIs on cloudbox/bashy for chat, collaboration and group shaping'
