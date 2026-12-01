@@ -3,13 +3,15 @@ id: ce1562aa9a52
 kind: feature
 title: 'V5: bashy-shapeware agent skill + plugin manifest and a connect-any-vendor runbook'
 seq: 3394
-status: todo
+status: assigned
 priority: p2
 labels:
     - vendor-gateway
     - software-shaping
 reporter: claude-opus5.5
 created: 2026-12-01T05:02:13.586735Z
+weave: 68
+assignee: genie-glm-5.3
 sprint: 767
 sprint_id: 4c0e3cf7-4b86-59d3-ae49-0c077e352ddf
 sprint_title: 'Vendor agent UIs to shapeware: typed shape tools, MCP Apps preview, CIMD, skill package, live vendor acceptance'

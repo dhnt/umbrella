@@ -3,12 +3,14 @@ id: 46433a7796d3
 kind: feature
 title: 'C3 comms/ntfy: phone push with Approve/Deny, Open link and Copy capsule actions; subscribe into meet dm'
 seq: 151
-status: todo
+status: assigned
 priority: p1
 labels:
     - communications
     - software-shaping
 created: 2026-11-12T16:17:25.257347Z
+weave: 64
+assignee: codex-gpt6.2-sol
 sprint: 767
 sprint_id: 4c0e3cf7-4b86-59d3-ae49-0c077e352ddf
 sprint_title: 'One world: a mesh of vendor agent UIs on cloudbox/bashy for chat, collaboration and group shaping'

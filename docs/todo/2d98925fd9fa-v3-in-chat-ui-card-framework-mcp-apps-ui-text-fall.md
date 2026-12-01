@@ -3,13 +3,15 @@ id: 2d98925fd9fa
 kind: feature
 title: 'V3: in-chat UI card framework (MCP Apps ui://, text fallback), first card: shape preview'
 seq: 3392
-status: todo
+status: assigned
 priority: p2
 labels:
     - vendor-gateway
     - software-shaping
 reporter: claude-opus5.5
 created: 2026-12-01T05:02:12.959166Z
+weave: 66
+assignee: claude-sonnet5.5
 sprint: 767
 sprint_id: 4c0e3cf7-4b86-59d3-ae49-0c077e352ddf
 sprint_title: 'Vendor agent UIs to shapeware: typed shape tools, MCP Apps preview, CIMD, skill package, live vendor acceptance'

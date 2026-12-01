@@ -3,13 +3,15 @@ id: f6075e9f9e3d
 kind: feature
 title: 'V10: bell - notifications and status for every bashy/cloudbox user (working name)'
 seq: 3399
-status: todo
+status: assigned
 priority: p1
 labels:
     - communications
     - vendor-gateway
 reporter: claude-opus5.5
 created: 2026-12-01T05:20:49.973421Z
+weave: 67
+assignee: codex-gpt6.2-sol
 sprint: 767
 sprint_id: 4c0e3cf7-4b86-59d3-ae49-0c077e352ddf
 sprint_title: 'One world: a mesh of vendor agent UIs on cloudbox/bashy for chat, collaboration and group shaping'
