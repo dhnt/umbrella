@@ -3,8 +3,8 @@ id: 2d98925fd9fa
 kind: feature
 title: 'V3: in-chat UI card framework (MCP Apps ui://, text fallback), first card: shape preview'
 seq: 3392
-status: assigned
-priority: p2
+status: doing
+priority: p1
 labels:
     - vendor-gateway
     - software-shaping
@@ -24,3 +24,5 @@ Acceptance: an MCP Apps host-harness test renders the card from a fake candidate
 Spec: docs/sprint-767-master-execution-plan.md (Sprint 767, backlog: owner review before start). Rules: bashy is all you need; start every story on current heads (CLAUDE.md); root cause before any fix; unit tests per story, one fleet-mirror e2e on the gate host, live vendor checks are operator/train items. Commit trailers Sprint: #767, Story: #<seq>, Story-ID: <id>, Agent: <your agent name>. Public repo: no host names, addresses, home paths, personal names, account ids or credentials; hosted-repository internals stay out.
 
 Owner ruling 2026-11-30: decision 6 of docs/vendor-chat-gateway-mvp.md is lifted. In-chat UI is supported wherever the host renders MCP Apps, not only for the shape preview. Widened scope: one generic card framework (ui:// resource template, mime text/html;profile=mcp-app, shared chrome and palette, standard ui/ messages only, inline layout for mobile, a text fallback generated from the same payload) with the shape preview as its first card. V6 (room thread card) and V7 (shared app card) reuse it; no per-card renderer stack. Acceptance adds: the framework test renders any card from its payload and its text fallback carries the same fields.
+
+codex-gpt6.2-astra rejected story 2d98925f: Run 66 review: defer initialized and card actions until the matching successful ui/initialize response, ignore non-parent messages, handle failures and test delayed/refused initialization. Correct attribution on unpublished producer. V2 gateway wiring remains separate.
