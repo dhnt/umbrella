@@ -32,3 +32,10 @@ if the gate host is free, otherwise say so.
 The default user is a consumer with one laptop. The ladder's NEXT stops at: assistant connected, this
 laptop paired and online, the extension. Satellites, teams and shared apps with others go under `later`
 ("when you work with other people"), never as `next`.
+
+## Profile 2 (owner 2026-12-01)
+
+When the account already owns a satellite or is a member of one (the tech-savvy sharer: developer,
+contractor, employee, the family's techie), `next` leads with circle actions instead of setup: invite
+members, accept pending invitations, share an app or machine with the circle, the room. Setup items for the
+person's own laptop still come first if missing.
