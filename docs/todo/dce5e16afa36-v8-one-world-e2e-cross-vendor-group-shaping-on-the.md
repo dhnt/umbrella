@@ -42,3 +42,17 @@ The contractor's client is Muse Code (Meta's CLI) connected to the gateway as a 
 entry `muse` cli: .muse/settings.json mcpServers streamable_http), not the hosted Meta AI app (connectors in
 early access). Live set for the real demo: Claude web (owner), ChatGPT/dots (admin), Muse Code CLI
 (contractor); Gemini/Spark and agy later.
+
+## Review of run 93 (conductor, 2026-12-01): partial, not accepted yet
+
+Branch bashy `s767-v8-mvp` (da4d2e3f, b97910eb; carries V17 f74ffe54). Good: the shape leg on three fake
+clients (muse wish, duet preview/approve/undo, ledger order and attribution, member approve refused,
+outsider refused) and a room leg on the real meet backend (attributed posts, outsider refused). Gaps before
+acceptance:
+1. The share-docs leg is only a file-existence check (`os.Stat`); that proves nothing. Run the share-docs
+   flow (or its test) from this leg, or log BLOCKED.
+2. All legs run on the per-site MCP and bashy internals, not through the gateway `https://ai.dhnt.io/mcp`
+   that the vendor assistants use. Once V2/V6/V7 merge, add the gateway leg in the hosted fleet scenario
+   (the brief's `script/e2e_fleet`), reusing these assertions.
+3. Add the visitor wish leg (signed-in visitor wish, then owner approve).
+Parked with the other bashy branches until the rc.42 tag.
