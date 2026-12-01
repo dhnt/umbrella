@@ -3,14 +3,17 @@ id: 65e0387dd6c6
 kind: bug
 title: S3 Mixed constructs that are refused or missing
 seq: 3378
-status: todo
+status: done
 priority: p2
 labels:
     - bashsharp
 created: 2026-11-30T19:35:15.953408Z
+assignee: claude-fable5.2
 sprint: 763
 sprint_id: 288c42d1-18e0-5939-a2fd-6adb6ee3db6c
 sprint_title: 'Bash# mixed mode: correct value or refusal, never source text'
+closed: 2026-12-01T01:43:40.018443Z
+closed_by: codex-gpt6.2-sol
 ---
 
 ## Outcome

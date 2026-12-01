@@ -31,3 +31,21 @@ The malformed slice argument probe produced a positioned diagnostic, left the re
 Bashy main received a concurrent KB documentation commit during verification. The integrated build at `13b22402584b` was rebuilt and reran Go delta 32/32 and both sealed Classic modes at 86/86 with the same fixture names. Binary SHA-256 was `4b39d127b96aa6d27679b76964a72d4add265af1495971249f16a1891a65e6b5`. The umbrella pins are published at `a7adbee395c2`. Native Git applied the graded pins because the managed merge adapter does not support gitlinks.
 
 S2 and S3 implementation can overlap on this accepted S1 base. S2 lands first. S3 rebases its engine and fixtures on S2 before the final integrated gate.
+
+## S2 verification
+
+S2 is published at umbrella `1c0a8434338b`, Bashy `9d35f296b4c7`, engine `c783d4052062`, Bash# `e6668493113d`, and fixtures `653b7b45147e`. The exact Linux amd64 Go 1.27.4 Bashy binary SHA-256 was `0e45788e0b2aed2c3ec1502a536ed610a50615303726bfd48892d58707a11592`. Go delta passed 37/37.
+
+The invalid initializer, argument, and undefined return name exited 2 in both file and `-c` forms. Their diagnostics were at 2:13, 3:10, and 2:23. No side-effect markers were created under `--check`. Shell-only and accepted S1 typed scripts still check successfully, and the runtime continued with status 2 after a failed initializer. Arithmetic-bound and cross-function `eval`-bound names both check successfully and evaluate to 6.
+
+The source review and independent clean-room grade passed as well. The direct fast-forwards preserved worker attribution and the previously integrated Sprint 762 Bashy changes.
+
+## S3 and final candidate
+
+S3 is published at umbrella `915af409cecd`, Bashy `e9f674a8f62e`, engine `1e0f072dcd43`, Bash# `0f03da9f304b`, and fixtures `ef991dfffa55`. The exact Linux amd64 Go 1.27.4 binary SHA-256 was `1fcd47cc620acf26af724a5a4c280d2bf293fc3f431313cc39f62897476d9b2d`. Bashy main incorporated Sprint 762 D3 while verification ran. The final candidate preserves D3 as its parent and replays the worker's identical module files with its original attribution.
+
+Go delta passed 42/42. It covered all seven mixed interpreter constructs, homogeneous int and float64 union calls, tuple operand order and continuation after a refused call. Positioned malformed-syntax tests passed in the clean-room grade and M09 retained its expected refusal. The mixed int/float generic inference case remains an explicit status-2 refusal. Both sealed Classic modes passed the same 86 fixture names with zero failures, skips, and timeouts. The final candidate also passed the S2 controls in both file and command forms.
+
+The standalone manifest still references the wrong module. A separate execution of emitted Go used the exact engine checkout. The range, conversion, and initializer probes yielded the expected values. The lowered spaced composite probe retained a nil-guard refusal, the substitution probe retained an unsupported shell-expansion refusal, and the tuple probe printed an empty error value. The interpreter assertions are covered by the Go delta results above.
+
+The Sprint 763 changes were integrated directly. No release tag was cut.
