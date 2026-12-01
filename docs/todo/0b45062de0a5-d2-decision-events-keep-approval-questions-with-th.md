@@ -3,7 +3,7 @@ id: 0b45062de0a5
 kind: feature
 title: 'D2: decision events - keep approval questions with their answers; record usage-limit switches and guard decisions'
 seq: 3368
-status: doing
+status: done
 priority: p1
 labels:
     - bashy
@@ -14,6 +14,8 @@ assignee: codex-gpt6.2-astra
 sprint: 762
 sprint_id: a440cdaf-aa82-59dc-900c-6d9f27a5821c
 sprint_title: 'Agent self-decision-making and autonomy: agents decide what they can, work inside owner-set limits, and bring people only what is theirs'
+closed: 2026-12-01T00:50:10.299462Z
+closed_by: claude-opus5.5
 ---
 
 Found 2026-11-30 (read-only check of local records): approval requests are deleted once answered, so only the command and its exit code remain (the question, the options and the reason are lost); a switch to another model or vendor after a usage limit is not an event (the limit signal and the reaction sit in separate stores with no link); guard allow, deny and override are not recorded at all. Deliver: one decision record (question, options, choice, reason, who decided, authority relied on, trace link) emitted at these three points, kept locally, with the outcome and any later reversal linked back. Use the schema N5 (Sprint 760, 37a7e97b0ffd) designs; if N5 has not started, define the minimal record here and hand it to N5. Acceptance: each of the three points emits a record in a fake-run test; an answered approval can be read back with its question; nothing leaves the machine. Depends on D0 for the OTel path; a local JSONL fallback is fine until D0 lands. Spec: docs/sprint-762-agent-self-decision-making.md (Sprint 762, backlog: owner review before start). Rules: bashy is all you need; new verbs are default Bash# custom commands, never core Go; every guard keeps an explicit, logged override; start every story on current heads (CLAUDE.md); root cause before any fix. Commit trailers Sprint: #762, Story: #<seq>, Story-ID: <id>, Agent: <your agent name>. Public repo: no host names, addresses, home paths, personal names, account ids or credentials.
