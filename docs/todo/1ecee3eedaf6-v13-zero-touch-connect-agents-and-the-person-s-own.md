@@ -4,7 +4,7 @@ kind: feature
 title: 'V13: zero-touch connect: agents and the person''s own browser add the cloudbox/bashy MCP connector to any vendor UI'
 seq: 3406
 status: assigned
-priority: p1
+priority: p0
 labels:
     - vendor-gateway
     - software-shaping
