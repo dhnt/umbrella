@@ -98,7 +98,7 @@ story per app or per vendor.
 | V10 | f6075e9f9e3d (#3399) | bell: notifications and status for every user | V3 (V11 for quick replies) | Routes are the user's choice. The phone route is story 46433a7796d3, now relinked to this sprint. Status lists exactly the pending items. Approve, Deny and quick replies need no model |
 | V11 | 16005c7892b0 (#3400) | Klatch as the realtime room backend via cloudbox | V6 | A quick reply fans out in realtime and appears once in the room transcript. Builds on private stories e7f2d0be4fd1 and ea31ee9674f6 |
 | V12 | ed458cabd7f8, owner | Final acceptance: dots, Duet, Muse and Spark in one bashy meeting, with a brainstorm, a form and a viewer | V1, V6, V7, V10, V11 | All four sign in through a custom connector. For each agent the record shows whether it connected, which ladder step worked, and any gap. A vendor gap is recorded with evidence, not counted as a product failure. PoC level is accepted |
-| V13 | 1ecee3eedaf6 | Zero-touch connect: agents and the person's own browser add the connector to any vendor UI | V5 (V4 for CIMD) | An agent given only a dhnt URL finds the gateway from the Sprint 697 agent block or server card. A CLI agent adds itself after one confirmation. `bashy connect` fills a vendor's settings page from a YAML recipe in the person's browser and stops at the OAuth consent, which the person clicks. A drifted recipe falls back to a generated connect sheet. No vendor names in Go code |
+| V13 | 1ecee3eedaf6 | Zero-touch connect: agents and the person's own browser add the connector to any vendor UI | V5 (V4 for CIMD) | An agent given only a dhnt URL finds the gateway from the Sprint 697 agent block or server card. A CLI agent adds itself after one confirmation. `bashy connect --gateway` fills a vendor's settings page from a YAML recipe in the person's browser and stops at the OAuth consent, which the person clicks. A drifted recipe falls back to a generated connect sheet. No vendor names in Go code |
 
 ## Order
 
@@ -126,7 +126,7 @@ custom connectors. Like a browser extension, the product is proven first and lis
 
 - Unit tests run per story.
 - V8 is the sprint's single fleet-mirror e2e on the gate host, using fake MCP clients and a fake
-  MCP Apps host. It should finish in minutes.
+  MCP Apps host. It should finish in minutes. Run the [V13 discovery and fake-vendor connect leg](gateway-connect.md#v8-gate-leg) as part of V8.
 - The Sprint 646 gateway scenario stays green.
 - Live vendor sign-ins and card renders are run by the owner as release-train items, not sprint
   acceptance.

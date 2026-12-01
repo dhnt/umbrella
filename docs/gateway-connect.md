@@ -1,0 +1,84 @@
+# Connect an agent to the Bashy gateway
+
+Give the agent `https://ai.dhnt.io` or the URL of a shapeware site. The
+site’s **For agents** block and MCP server card identify the gateway.
+A CLI agent asks once before registering the server with its own MCP
+configuration command. The client starts OAuth and the person reviews
+permissions and signs in.
+
+```sh
+bashy connect --gateway CLIENT --cli
+bashy connect --gateway CLIENT
+bashy connect --gateway CLIENT --guide
+```
+
+The first command prompts once before writing local client configuration.
+The second opens a fresh settings tab in the signed-in browser when the
+recipe supports live mode. Use `--browser edge` or `--browser brave` when
+using that browser’s hub. When the browser is unavailable, a selector has
+drifted, or the recipe calls for a guided setup, Bashy opens a sheet with
+the exact clicks and a **Copy** button. Use `--no-open` to print the sheet
+path without opening it. The third command opens the sheet directly.
+
+Vendor recipe and account behavior live in Bashy’s
+`internal/agentos/connect_recipes.yaml`. The browser runs only the
+initial steps that open settings or fill public connector fields. Bashy
+leaves the first permission prompt and any subsequent vendor or OAuth
+approval to the person. The account’s vendor may require multiple distinct
+prompts. Use the authorization server’s advertised OAuth capabilities
+instead of supplying credentials to Bashy.
+
+## Public discovery for the release train
+
+The Sprint 697 page block at `https://ai.dhnt.io` includes the master
+endpoint, Streamable HTTP, OAuth 2.1, CIMD discovery, and the V5 skill and
+index. The portal at `https://dhnt.io` redirects to the gateway with the
+requested path and query. The gateway also serves the connection metadata at `/.well-known/mcp/server-card.json` in a `connect`
+object. A shapeware site keeps its own top-level `endpoint` and
+`authentication`, and the nested object describes the master gateway.
+
+```json
+{
+  "connect": {
+    "endpoint": "https://ai.dhnt.io/mcp",
+    "transport": "streamable-http",
+    "authentication": "OAuth 2.1",
+    "oauth_protected_resource": "https://ai.dhnt.io/.well-known/oauth-protected-resource",
+    "client_registration": "Use CIMD when advertised by the authorization server and supported by the client. Discover registration using OAuth metadata.",
+    "skill": "https://ai.dhnt.io/.well-known/agent-skills/bashy-shapeware/SKILL.md",
+    "skills_index": "https://ai.dhnt.io/.well-known/agent-skills/index.json"
+  }
+}
+```
+
+Use the V5 skill index digest to verify the skill. The client follows the
+MCP Bearer challenge and authorization server metadata for the available
+OAuth registration method. Sign-in and release-train checks use the owner’s
+V12 workflow.
+
+## V8 gate leg
+
+On the Linux gate host, from the exact Bashy candidate, run the live
+extension against a fake vendor settings page with Chrome for Testing
+and a temporary profile. Supply the gate’s Chromium executable in
+`BASHY_BROWSER_EXT_CHROME`.
+
+```sh
+GOWORK=off go test ./internal/agentos -count=1 -run '^TestGatewayConnect' -v
+(cd examples/shaping/site/template && GOWORK=off go test ./... -count=1)
+```
+
+Require an explicit `PASS` for `TestGatewayConnectV8` with no skip.
+The fixture checks endpoint submission, zero consent clicks, and a stale
+selector that produces a drift report and a copy sheet. From the umbrella
+checkout, give the discovery probe a public origin. The optional mirror
+arguments route requests to the corresponding fleet-mirror origins.
+
+```sh
+python3 script/v8-connect-discovery.py https://ai.dhnt.io --mirror "$V8_GATEWAY_MIRROR"
+python3 script/v8-connect-discovery.py https://dhnt.io \
+  --mirror "$V8_PORTAL_MIRROR" --gateway-mirror "$V8_GATEWAY_MIRROR"
+```
+
+The probe reads the server card, follows its OAuth resource metadata and
+skill index, and checks the served V5 skill against the advertised digest.
