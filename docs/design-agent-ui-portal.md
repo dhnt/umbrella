@@ -124,6 +124,10 @@ Rules for such references:
 - Whatever the assistant reads, its vendor's model sees. Reading a file is the person's choice; the
   default remains summaries, with the file behind a link the person approves.
 
+The same rule is what keeps dhnt free to run: storage, inference, compute and data transfer stay with
+services the person already uses (their drive, their assistant or a free model tier, their own machines),
+so dhnt's own cost is control traffic that scales with requests, not with data or model use.
+
 This governs the TaaS "folder route" below: prefer store-native and host-issued links over bytes through
 dhnt.
 
