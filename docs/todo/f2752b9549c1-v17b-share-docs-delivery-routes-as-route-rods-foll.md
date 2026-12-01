@@ -9,7 +9,7 @@ labels:
     - share
     - composability
 created: 2026-12-01T19:19:03.949105Z
-weave: 92
+weave: 96
 assignee: codex-gpt5.6-terra
 sprint: 767
 sprint_id: 4c0e3cf7-4b86-59d3-ae49-0c077e352ddf
@@ -29,3 +29,11 @@ Run 92 ended as a no-op (no commits). Start explicitly: `cd bashy && git fetch o
 git checkout -B s767-v17b-satellite FETCH_HEAD` (share-docs lives on that branch until the rc.42 tag). Add
 the `satellite` route rod there, with tests on fakes, and push the branch `s767-v17b-satellite`. Do not
 touch bashy main.
+
+## Review (conductor, 2026-12-01): accepted
+
+Run 96 (codex-gpt5.6-terra) ended in state "failed" with its work committed: bashy 68fa8c05 on branch
+`s767-v17b-satellite` (base 4993ce3f). `share-route-satellite offer|revoke`: publishes one approved file
+(digest and size checked) as a login-gated outpost app with one email audience rule; revoke removes exactly
+that rule; refuses a changed or unconfigured file. Gate host fresh run: examples/share-route-satellite,
+examples/share-docs, examples/defaults `go test ./...` ok. Folded into the rc.43 integration.
