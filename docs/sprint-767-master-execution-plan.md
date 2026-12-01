@@ -101,7 +101,7 @@ story per app or per vendor.
 
 ## Order
 
-1. V1 (owner) is the baseline before anything changes. Run it early, with all four always-on agents (dots, Duet, Muse, Spark) plus Claude and ChatGPT, because vendor access is the main risk.
+1. V1 (owner) is an optional early probe of the already-deployed Sprint 646 gateway: can each vendor UI, and the always-on agents dots, Duet, Muse and Spark, add the connector and sign in? It never gates a story (owner, 2026-12-01). The Sprint 646 gateway scenario is the regression guard.
 2. V2 and V4 run in parallel.
 3. Next V3, V5 and V6.
 4. Then V7, V9, V10 and V11.
