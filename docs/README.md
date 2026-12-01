@@ -513,6 +513,10 @@ The spec of Sprint 762: the asking rule, the routes rule, the who-to-ask order, 
 
 The plan for Sprint 762: what the code shows (guard decisions are already audited, approval questions are lost after one hour), the record shared by five kinds of decision, the wave order (D5, D2 and D4; then D1 and D3 beside D6; then D8) and one integrated gate that proves nothing changes with no level set.
 
+## autonomy-design.md
+
+The design note of Sprint 762 story D5. One owner-set level (observe, approve, auto), one envelope (effect cap, working tree, budget, done-check) and one recorded safe stop, each mapped to the shipped mechanism and the exact code point it reuses, with a short list of what is new. It records what the code inspection found (the level needs no shell-engine change; the handlers do not exist under `--posix`; `approve` and `auto` act the same on a plain script once high-impact operations always wait), states the decision-record schema for all five kinds, is the home of the contract the agentic constructs share, applies the owner's four decisions, and confirms D6 and D8 with corrections.
+
 ## sprint-760-master-execution-plan.md
 
 The plan for Sprint 760 (backlog, owner review first): what nanopipe gives bashy. Five stories: a run-anywhere GPU job verb (`bashy gpu run`, aws and host venues, hard spend stop, self-terminating instance, caches, zone retry) generalised from nanopipe's runners; the built-in git shallow-fetch bug nanopipe met; and three gated spikes: typed local decisions at bashy's decision points (after nanopipe Sprint 759), a local bash/Bash# model route (after the pass-1 report), and an opt-in local usage-data export.
