@@ -3,7 +3,7 @@ id: dce5e16afa36
 kind: test
 title: 'V8: one-world e2e: cross-vendor group shaping on the fleet-mirror venue'
 seq: 3397
-status: todo
+status: assigned
 priority: p1
 labels:
     - vendor-gateway
@@ -11,6 +11,8 @@ labels:
     - group-shaping
 reporter: claude-opus5.5
 created: 2026-12-01T05:10:12.452813Z
+weave: 93
+assignee: muse-wonder
 sprint: 767
 sprint_id: 4c0e3cf7-4b86-59d3-ae49-0c077e352ddf
 sprint_title: 'One world: a mesh of vendor agent UIs on cloudbox/bashy for chat, collaboration and group shaping'
@@ -33,3 +35,10 @@ preview (text) -> owner approve -> undo via the typed shape tools. Build it agai
 branches as they land (stub a tool with a clear BLOCKED check until its branch merges, never fake a pass).
 Must finish in minutes. Hosted repo script/e2e_fleet; run on the gate host or a throwaway fleet per the
 kb runbook.
+
+## Cast update (owner, 2026-12-01)
+
+The contractor's client is Muse Code (Meta's CLI) connected to the gateway as a remote MCP server (catalog
+entry `muse` cli: .muse/settings.json mcpServers streamable_http), not the hosted Meta AI app (connectors in
+early access). Live set for the real demo: Claude web (owner), ChatGPT/dots (admin), Muse Code CLI
+(contractor); Gemini/Spark and agy later.
