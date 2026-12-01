@@ -3,9 +3,11 @@ id: 28b8e9a04934
 kind: task
 title: 'bashy google: youtube-upload crashes with a traceback on an expired youtube-slot refresh token (invalid_grant); auth-status ignores slot= and reports ready. Expected: YOUTUBE_REFUSED reason=reauth_required with the auth-login command; auth-status checks the slot with a refresh probe. Seen 2026-12-01 (slot from 11-18; OAuth client likely in Testing mode, 7-day refresh tokens).'
 seq: 3432
-status: todo
+status: assigned
 priority: p1
 created: 2026-12-01T20:21:12.449048Z
+weave: 94
+assignee: codex-gpt5.6-terra
 sprint: 771
 sprint_id: d8f51a0f-509c-53d3-8aa1-e6be98a8a528
 sprint_title: 'Vendor ranking and integration plan: identify, rank and integrate assistants and services (catalog-driven)'
@@ -29,3 +31,12 @@ Found while uploading the showcase animatic with `bashy google youtube-upload`:
    confirm `channelId` after upload. Generic examples only (alice@example.com).
 Tests with a fake token endpoint and a fake upload endpoint; no live Google calls in tests. Public bashy:
 branch off main (bashy main is frozen until the rc.42 tag; the conductor merges after it).
+
+## Review of run 94 (conductor, 2026-12-01): accepted, parked until the rc.42 tag
+
+bashy cffbe32f on branch `fix-28b8e9a0-youtube-route`. All five scope items present: slot-aware auth-status
+with a refresh probe and granted scopes (no token printed), `reauth_required` refusal with the exact
+command, the account/checkbox hint on SCOPE_NOT_GRANTED, `channelId` in the upload result, and the kb
+(Testing-mode 7-day expiry, Brand Accounts, check the slot, confirm the channel). The adapterembed copy is in
+sync. Fresh local unit run: examples/google test_cli_wrapper 26/26 OK (hermetic fake token and upload
+endpoints). Merge to bashy main after the rc.42 tag with the other parked branches.
