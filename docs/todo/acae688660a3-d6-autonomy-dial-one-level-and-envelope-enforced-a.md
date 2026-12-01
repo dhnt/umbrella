@@ -3,12 +3,14 @@ id: acae688660a3
 kind: feature
 title: 'D6: autonomy dial - one level and envelope enforced at the existing guard/confirm point (bashy autopilot level, session builtin)'
 seq: 3372
-status: todo
+status: assigned
 priority: p2
 labels:
     - bashy
     - autopilot
 created: 2026-11-30T17:40:55.774102Z
+weave: 59
+assignee: codex-gpt6-astra
 sprint: 762
 sprint_id: a440cdaf-aa82-59dc-900c-6d9f27a5821c
 sprint_title: 'Agent self-decision-making and autonomy: agents decide what they can, work inside owner-set limits, and bring people only what is theirs'
@@ -26,4 +28,3 @@ Conductor brief, wave 2, 2026-12-01 (plan: docs/sprint-762-master-execution-plan
 
 D6: `bashy autopilot level LEVEL [envelope] -- COMMAND` and `bashy autopilot level` (print). Front-door verb in bashy's agentic layer (Go allowed: the owner's exception for the dial). Apply docs/autonomy-design.md sections 4.1, 4.2, 9 exactly, including the five corrections: approve and auto act the same on a plain script (differ in agent permission mode and auto refusing a high-impact envelope); refuse --posix with a level set; under a level a command is known only via atlas or operator-registered commands; abnormal inputs (eval, command, env, absolute path, background job, pipeline, write-redirection at observe writes nothing, redirection outside the tree refused, child cannot widen); level/guard rows into the D2 record (level set|narrow|raise|refuse; guard yield|override). No sh (engine) edits. With no level set both handlers return through today's first branch. Acceptance per the story, fake-run tests; the "no level = unchanged" proof is the wave-4 sealed gate, not this story.
 Verify: cd bashy && go test ./internal/agentos/ -run 'Autopilot|Level|Decision' -count=1
-

@@ -3,12 +3,14 @@ id: db0e72528f13
 kind: feature
 title: 'D1: who to ask - route each question to the cheapest source that surely has the answer (self, peers, research, chain of command)'
 seq: 3367
-status: todo
+status: doing
 priority: p2
 labels:
     - bashy
     - genie
 created: 2026-11-30T17:13:19.302267Z
+weave: 58
+assignee: muse-wonder
 sprint: 762
 sprint_id: a440cdaf-aa82-59dc-900c-6d9f27a5821c
 sprint_title: 'Agent self-decision-making and autonomy: agents decide what they can, work inside owner-set limits, and bring people only what is theirs'
@@ -22,3 +24,5 @@ Conductor brief, wave 2, 2026-12-01 (plan: docs/sprint-762-master-execution-plan
 
 D1: Bash# default custom command `ask-route` (no core Go): bashy/examples/ask-route/ask-route.bsh, registered as a default in bashy/examples/defaults/bashy-defaults.bsh (its list and its test, examples/defaults/bashy_defaults_test.go), following a sibling such as examples/outpost-profile. Input: a question (plain text) plus --kind and --to-person flag. Order: (1) recorded rules: kb pages that D3 writes, keyed by the record's `key` (stable hash of the normalised question; reuse D2's key function via a small CLI if one exists, else compute it identically and say so in Code inspected); (2) the kb (`bashy kb search`, the D4 page should-i-ask-or-decide-alone); (3) local-model slot: empty, documented as filled by Sprint 760 N3; (4) the sprint manager, then the person. Asking-rule check on a question to a person (four parts: surely can answer, only they have it, plain terms, self-contained): refuse (exit 1, one line why) unless --override REASON, which is logged. Every choice is a `route` row (choice rule|kb|model|agent|manager|person|refused). DEFINE and document where D3's rules live: a kb page per rule under the repo or host kb ring with frontmatter `rule_key: <key>`, type rule. Deliver a short design note section in docs/autonomy-design.md or a new docs/ask-route.md (index it). Acceptance: fake-run tests (no network): a rule hit answers without asking; a question failing the asking rule is refused; the override is logged as a route row; no rule falls through to manager/person.
 Verify: the custom command's own test (bashy test or the Bash# test runner used by sibling default commands) plus `go test` for any Go helper.
+
+claude-opus5.5 rejected story db0e7252: Review (conductor): one defect. On no hit, real 'bashy kb search --brief --min-coverage' exits 0 and prints 'kb: N of M pages in scope ... no matching kb pages ...', which matches none of the script's miss patterns, so every question routes to kb and manager/person are unreachable; the fake bashy in the test hides it. Fix: call 'kb search --json --k 1 --min-coverage 0.5' and treat a hit only when .pages is non-empty (take .pages[0].slug); make the test's fake bashy emit the real JSON shapes for hit and miss. Then push bashy to origin main yourself and re-pin the umbrella gitlink.
