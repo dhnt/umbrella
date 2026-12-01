@@ -53,3 +53,7 @@
 {"op":"add","slug":"shapeware-from-a-module-version-download-then-build-never-go-ins","id":"01a226d4-62d4-7ee0-9481-f53a9cb9811a","tool":"claude","at":"2026-11-29T10:23:02.870476Z"}
 {"op":"validate","slug":"conducting-a-sprint-with-weave-workers-merge-mechanics-that-bite","id":"01a20fea-ee67-7ef8-8d1f-91cea6a8ef7d","tool":"codex-gpt6-astra","at":"2026-11-30T22:37:52.091104Z"}
 {"op":"update","slug":"conducting-a-sprint-with-weave-workers-merge-mechanics-that-bite","id":"01a20fea-ee67-7ef8-8d1f-91cea6a8ef7d","tool":"claude","at":"2026-12-01T03:55:38.343743Z"}
+{"op":"add","slug":"connect-vendor-agent-ui-to-bashy-shapeware","id":"01a230d5-abbc-71f4-af3e-7e5d90299ac0","tool":"claude-fable5.2-s","episode":"ep-750cd764102eea69","parent_episode":"ep-90865e79986cbf8f","at":"2026-12-01T09:00:39.230147Z"}
+{"op":"update","slug":"connect-vendor-agent-ui-to-bashy-shapeware","id":"01a230d5-abbc-71f4-af3e-7e5d90299ac0","tool":"codex-gpt6.2-sol-v","episode":"ep-f72f245ad804b578","parent_episode":"ep-90865e79986cbf8f","at":"2026-12-01T09:15:08.964836Z"}
+{"op":"update","slug":"connect-vendor-agent-ui-to-bashy-shapeware","id":"01a230d5-abbc-71f4-af3e-7e5d90299ac0","tool":"codex-gpt6.2-sol-v","episode":"ep-f72f245ad804b578","parent_episode":"ep-90865e79986cbf8f","at":"2026-12-01T09:29:48.047416Z"}
+{"op":"update","slug":"connect-vendor-agent-ui-to-bashy-shapeware","id":"01a230d5-abbc-71f4-af3e-7e5d90299ac0","tool":"codex-gpt6.2-sol-v","episode":"ep-f72f245ad804b578","parent_episode":"ep-90865e79986cbf8f","at":"2026-12-01T09:43:13.603351Z"}
