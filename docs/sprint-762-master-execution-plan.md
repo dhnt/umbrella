@@ -139,3 +139,44 @@ each of the four causes ending in the safe stop.
 
 None block the start. Two readings are proposed and go ahead unless the owner objects: D4's "N3 links to it"
 (finding 3), and the wave changes for D4 and D6 (Order).
+
+## Result (2026-12-01)
+
+All seven MVP stories accepted. D0, D7 and D9 stay open with no sprint, as the owner decided.
+
+| Story | Agent | Delivered |
+|---|---|---|
+| D4 decision inventory | muse-wonder | bashy `b9677d72` (kb page `should-i-ask-or-decide-alone-…`) |
+| D5 autonomy design | claude-fable5.2 | `docs/autonomy-design.md` (umbrella `ecc74ab99`) |
+| D2 decision record | codex-gpt6.2-astra | yoke `5181afcf`, `af0d22f4` (`pkg/decision`, approval rows kept past retention); bashy `92752692`, `d03f3d54` (guard rows) |
+| D1 who to ask | muse-wonder | bashy `b072d213`, `8a05d8bb` (`examples/ask-route`, `docs/ask-route.md`) |
+| D6 autonomy dial | codex-gpt6-astra | yoke `83e3deab`, bashy `28e4bf89` (`bashy autopilot level`) |
+| D3 answers become rules | claude-fable5.1 | bashy `1cd4ac92` (`ask-route answer`, `accept-rule`) |
+| D8 autopilot run and stop | codex-gpt6-astra | bashy `e8d9ce24` (`bashy autopilot run`, `stop`) |
+
+Candidate: bashy `e8d9ce24`, yoke `83e3deab`, umbrella `f42f80ec3`.
+
+Evidence, one record for the candidate:
+
+- Fresh, on the second build host (bashy VM, go1.27.4, `GOWORK=off`, exact commits): yoke `pkg/ask`, `pkg/decision`,
+  `pkg/chat -run Autopilot` ok; `examples/ask-route` 9/9; `examples/defaults` ok; `internal/agentos -run
+  'Autopilot|Level|Decision|Confirm|Guard'`: every test passes except five, all identical at the pre-sprint baseline
+  bashy `48a29d8a` in the same venue. Four `@confirm` tests fail only when the test temp directory is under `$HOME`
+  (the output redaction rewrites it) and pass with `TMPDIR` outside `$HOME`. `TestACPProcessLevelInitializeSessionPrompt`
+  misses its handshake deadline on a cold adapter build; it is the known venue failure recorded in todos `389edc3a`
+  and `3043a867`. Classification: pre-existing, venue; not repaired here.
+- Reused, unchanged inputs: the no-level path is identical between `e9f674a8` and `e8d9ce24` (D8 changes only code
+  reached under a level and the `autopilot` verb). Sprint 763's exact Linux gate on bashy `e9f674a8` (umbrella
+  `915af409`) passed Classic 86/86 in both modes with matching fixture names and zero skips and timeouts, and the Go
+  delta 42/42. That run covers D1 to D6 and the "no level set = unchanged" criterion.
+
+What went wrong, for the record:
+
+- The dev box disk reached 100% twice. Worker test builds ran there against the rule that the dev box only edits and
+  conducts; two verify runs failed with "no space left on device". The Go build cache was cleared each time; the final
+  evidence was taken on a build host.
+- Three weave defects were met and filed as todos with no sprint: `b18d042d` (merge commit without an Agent
+  trailer), `dd5dcc93` (`--resume` on a submitted run hangs), `c6992f31` (pull fails on a rebased submodule commit).
+  D2, D3, D6 and D8 were merged by hand in a clean worktree for the last reason.
+- agy could not take work: every Gemini binding was at its quota. GLM was excluded by the assign's cached probe. The
+  fleet used was codex, claude and muse, one agent per vendor at a time.
