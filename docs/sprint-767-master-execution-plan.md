@@ -17,6 +17,10 @@ From any of those UIs, a member can:
 
 Members of one circle can each sit in a different vendor's UI and still work together.
 
+Framing (owner, 2026-11-30): Matrix tried to bridge chat apps, and cloudbox/bashy is now that bridge
+for agentic tool UIs. Each vendor UI is one more client of the same rooms, apps and shaping, not a silo
+we integrate one by one.
+
 We are the service that vendor agents call; we never drive them. None of the always-on vendor agents
 has an official inbound API, and unofficial bridges are out of scope. A vendor UI that signs in with
 OAuth becomes that member's **assigned agent**. It carries the member's exact identity, with a

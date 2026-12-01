@@ -150,6 +150,10 @@ This supersedes any part of this page that presents a chat app as the product pe
 - **bell, a bashy-owned notification and status channel, closes the push gap** (Sprint 767 V10). It
   covers alerts, "what is waiting for me" and quick actions. ntfy and the Klatch push relay are its
   delivery routes.
+- **cloudbox/bashy is to agentic tool UIs what Matrix tried to be for chat apps: the bridge layer.**
+  Matrix federated and bridged chat apps. Cloudbox/bashy bridges the agent UIs, over open standards
+  (MCP, OAuth, MCP Apps, A2A when a vendor offers it), with one identity, one room record and one
+  audience model behind every vendor's UI.
 - **Telegram, Discord and Matrix stay only as optional bridges** in `yoke/pkg/feed`. No further work on
   the self-hosted Matrix homeserver.
 
