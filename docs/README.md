@@ -576,3 +576,7 @@ Research note (2026-11-30, input to Sprint 767 V6/V8): can a person in one vendo
 ## design-agent-ui-portal.md
 
 Owner-ruled direction (2026-11-30, inside Sprint 767): third-party vendor agentic UIs replace the browser-centric UI as the portal and app launcher of cloudbox/bashy, which becomes the backing service. Rules: no single vendor is the portal; every shared app has a verb, a manifest-generated card and a full view; deep work escalates inline → fullscreen → the real web app embedded through MCP Apps `frameDomains` → `ui/open-link`; data loads from the outpost, not through the vendor model; embedding needs per-vendor `frame-ancestors` on the app proxy and a one-time sign-in handoff; the web console becomes the guest door, deep-work host and admin surface. Also: hosted always-on agents (dots, Muse, Duet, Spark) join the fleet over cloudbox the way CLI agents do on a host, pulling `@NAME` tasks instead of being steered; every TaaS tool works from agent UIs with outputs as artifact cards and links.
+
+## google-connected-apps-submission-pack.md
+
+The Google companion to the Muse submission pack (2026-11-30, owner-authorized PoC): Gemini and Spark reach the gateway either as a custom app added by URL (no review; enough for the owner's final test) or as a listed app submitted through the Google Connected Console (approval required). Draft registration fields (endpoint, OAuth metadata, legal URLs, example prompts), tool classes from bashy effects, the MCP Inspector → custom app → developer mode test plan, and four open live checks.

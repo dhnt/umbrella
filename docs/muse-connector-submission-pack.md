@@ -181,3 +181,28 @@ The following live checks moved from the MVP spec require explicit operator auth
 | `META-LC-02` | **Connector Review Turnaround SLA** | Meta Review Pipeline | Benchmark turnaround duration across Stages 1, 2, and 3 during staging submission. | Pending Operator Authorization |
 | `META-LC-03` | **Contributor Mode Headless Persistence** | Outpost Muse Code Worker | Verify that `--contributor-mode off` persists across headless worker process restarts and CLI auto-updates. | Pending Operator Authorization |
 | `META-LC-04` | **Muse Portal Connector Submission Flow** | `platform.muse.ai` Portal | Verify current submission UI flow and form fields per the vendor's current connector settings. | Pending Operator Authorization |
+
+## 7. Addendum 2026-11-30: PoC submission authorized (Sprint 767)
+
+The owner authorized starting the submission at PoC level. Live checks META-LC-01, 02 and 04 are now authorized.
+
+- **The final test does not need the listing.** The owner can add `https://ai.dhnt.io/mcp` as a **custom connector** in the Muse app; Meta does not review custom connectors. The platform listing is for reach.
+- **Platform form (per 2026 developer reports; confirm in the portal):**
+  - Start at `muse.ai/platform` → "Submit a connector", and sign in with a work email.
+  - Three steps: Overview, Technical specs, Review.
+  - The form asks for:
+    - the hosted MCP endpoint;
+    - auth setup;
+    - branding, support and legal URLs;
+    - example prompts;
+    - a reviewer test account;
+    - business verification;
+    - the data processing questionnaire (section 4).
+  - Expect weeks: Meta reported more than 1,500 applications in its first week.
+- **Values:**
+  - endpoint `https://ai.dhnt.io/mcp`;
+  - privacy `https://tessaro.sh/privacy`;
+  - terms `https://tessaro.sh/terms`;
+  - tool classes per section 2, plus the Sprint 767 tools (rooms, apps, shape).
+  - Example prompts are shared with `google-connected-apps-submission-pack.md`.
+- **Reviewer test account:** a dedicated member account on a fake satellite (section 3). Its credentials go to Meta only through the portal, never into this repo.
