@@ -21,6 +21,7 @@ source:
     episode: ep-750cd764102eea69
     parent_episode: ep-90865e79986cbf8f
 created: "2026-12-01T09:00:39Z"
+updated: "2026-12-01T09:15:08Z"
 ---
 
 One gateway URL serves every vendor agent UI. The verbs below live in the
@@ -36,9 +37,22 @@ Run each as `bashy --bashsharp connect.bsh VERB` from that directory.
 | `probe ORIGIN` | check a gateway before or after adding a connector: discovery, the 401 challenge, `tools/list` |
 | `index` | print the bashy-shapeware entry for a site's `/.well-known/agent-skills/index.json` |
 
+## Discover and install the plugin
+
+Fetch `/.well-known/agent-skills/index.json` on the gateway origin and find
+the entry named `bashy-shapeware`. Follow its `url` and compare the SHA-256
+of the returned bytes with the entry's `digest`. The skill response links
+the Agent Plugins 1.0 `plugin.json` and `mcp.json`. The MCP configuration
+contains the gateway's literal endpoint.
+
+For a client that imports an Agent Plugins directory, put the two JSON files
+at its root and put the verified skill at `skills/bashy-shapeware/SKILL.md`.
+For a client with a custom connector UI, use the vendor checklist below.
+The client handles the OAuth consent.
+
 ## Procedure
 
-1. Probe first, without a token: `connect.bsh probe https://ORIGIN`. Exit 3
+1. Probe first, without a token: `bashy --bashsharp connect.bsh probe https://ORIGIN`. Exit 3
    with steps 1 and 2 ok means an agent UI can discover the gateway and start
    the sign-in. Exit 1 names the failing step; fix that before touching any
    vendor settings page, because the connector will fail the same way.
@@ -48,19 +62,17 @@ Run each as `bashy --bashsharp connect.bsh VERB` from that directory.
      `WWW-Authenticate: Bearer`; a 200, a 403 or a missing header means the
      client never learns where to sign in.
 2. Print the vendor's checklist with the real origin and follow it:
-   `connect.bsh checklist claude --origin https://ORIGIN`. The full guides are
+   `bashy --bashsharp connect.bsh checklist claude --origin https://ORIGIN`. The full guides are
    `docs/client-setup-claude.md`, `docs/client-setup-chatgpt-work.md` and
    `docs/client-setup-gemini.md`. Vendor settings pages change; when a click
    path differs, follow the vendor's page and record the difference.
 3. Complete the round trip with a token:
-   `BASHY_GATEWAY_TOKEN=... connect.bsh probe https://ORIGIN`. Exit 0 lists the
+   `BASHY_GATEWAY_TOKEN=... bashy --bashsharp connect.bsh probe https://ORIGIN`. Exit 0 lists the
    gateway tools and counts the typed `shape_*` tools. Zero shape tools means
    the gateway predates them and shaping goes through `run ["shape", ...]`.
 4. In the agent UI, ask "what hosts are reachable on my gateway?". That is a
    read call and needs no approval.
-5. For an MCP client that takes plugins, install `plugin/` and enter the
-   gateway origin when asked. The skill inside it teaches the agent the
-   lifecycle: `shape_wish`, `shape_verify`, `shape_diff`, `shape_preview`,
+5. Use the installed skill for the shaping lifecycle: `shape_wish`, `shape_verify`, `shape_diff`, `shape_preview`,
    then `shape_approve` settled by the owner with the approval id and digest,
    and `shape_undo` to step back.
 
@@ -75,5 +87,5 @@ Run each as `bashy --bashsharp connect.bsh VERB` from that directory.
 - Submitting the connector to a vendor directory is outward-facing. Each
   submission needs the owner's explicit approval and is not part of
   connecting.
-- After editing `SKILL.md`, rerun `connect.bsh index`: the digest in a served
+- After editing `SKILL.md`, rerun `bashy --bashsharp connect.bsh index`: the digest in a served
   index must match the served file or clients reject the skill.
