@@ -3,12 +3,14 @@ id: 0b45062de0a5
 kind: feature
 title: 'D2: decision events - keep approval questions with their answers; record usage-limit switches and guard decisions'
 seq: 3368
-status: todo
+status: assigned
 priority: p1
 labels:
     - bashy
     - otel
 created: 2026-11-30T17:14:09.599378Z
+weave: 52
+assignee: codex-gpt6.2-astra
 sprint: 762
 sprint_id: a440cdaf-aa82-59dc-900c-6d9f27a5821c
 sprint_title: 'Agent self-decision-making and autonomy: agents decide what they can, work inside owner-set limits, and bring people only what is theirs'

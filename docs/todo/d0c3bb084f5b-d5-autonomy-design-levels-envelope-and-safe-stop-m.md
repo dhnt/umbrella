@@ -3,12 +3,14 @@ id: d0c3bb084f5b
 kind: spike
 title: 'D5: autonomy design - levels, envelope and safe stop mapped onto the shipped guard, confirm, approval and autopilot mechanisms'
 seq: 3371
-status: todo
+status: assigned
 priority: p1
 labels:
     - bashy
     - autopilot
 created: 2026-11-30T17:40:55.558289Z
+weave: 53
+assignee: claude-fable5.2
 sprint: 762
 sprint_id: a440cdaf-aa82-59dc-900c-6d9f27a5821c
 sprint_title: 'Agent self-decision-making and autonomy: agents decide what they can, work inside owner-set limits, and bring people only what is theirs'
