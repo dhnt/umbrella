@@ -1,0 +1,23 @@
+---
+id: 9d446be71df3
+kind: feature
+title: 'V7: shared apps on the vendor gateway: open and group-shape any shared app from a vendor UI'
+seq: 3396
+status: todo
+priority: p1
+labels:
+    - vendor-gateway
+    - software-shaping
+    - group-shaping
+reporter: claude-opus5.5
+created: 2026-12-01T05:10:12.139049Z
+sprint: 767
+sprint_id: 4c0e3cf7-4b86-59d3-ae49-0c077e352ddf
+sprint_title: 'One world: a mesh of vendor agent UIs on cloudbox/bashy for chat, collaboration and group shaping'
+---
+
+Goal: the productivity and collaboration apps a member can use (desk kit apps page, notepad, session, form, brainstorm, chart, viewer; any tool on the outpost app share list, since an app is a tool with a UI) are reachable from any vendor UI, and group shaping of an app works the same from any of them.
+Scope: one generic mechanism, never per app: apps_list (the one share list, filtered by the caller's audience), app_open returning an app card on the V3 framework that embeds the app's own web UI through the outpost app proxy for that member (text fallback: link plus the app's own summary), and app_call for the app's registered tool verbs. Group shaping of an app goes through the V2 shape_* tools with the app argument and the kit revision store (history, undo); no second revision model. Audience and role checks stay with the hosting app.
+Acceptance: fleet-mirror scenario: apps_list shows only shared apps; app_open renders the Notepad card in the MCP Apps test host; two fake clients co-edit a Notepad item and a revision undo restores the earlier text; an unshared app is refused.
+
+Spec: docs/sprint-767-master-execution-plan.md (Sprint 767, backlog: owner review before start). Rules: bashy is all you need; one group model (the hosting app audience on the outpost, Klatch model) and one agent model (assigned agents carry their member identity; never a roster agent); no cloudbox schema change unless a gap is filed first; start every story on current heads (CLAUDE.md); root cause before any fix; unit tests per story, one fleet-mirror e2e on the gate host. Commit trailers Sprint: #767, Story: #<seq>, Story-ID: <id>, Agent: <your agent name>. Public repo: no host names, addresses, home paths, personal names, account ids or credentials; hosted-repository internals stay out.

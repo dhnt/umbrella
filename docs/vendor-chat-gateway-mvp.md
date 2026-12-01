@@ -97,6 +97,9 @@ The research in the stories of those four sprints stays as reference. The disput
    - Credentials never pass through the gateway.
 6. **No push.** The model is poll plus task id. MCP Apps cards (approval, diff) are a follow-up, and the text
    fallback carries the same facts.
+   **Amended 2026-11-30 (owner, Sprint 767):** the MCP Apps deferral is lifted. In-chat UI is supported
+   wherever the host renders MCP Apps, through one card framework (Sprint 767 V3). The text fallback stays
+   the default and carries the same facts. "No push" still holds: room_brief is the pull answer.
 
 ## Task wire contract (the pull route, and the record kept on both routes)
 

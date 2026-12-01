@@ -1,0 +1,23 @@
+---
+id: e57b504c7e07
+kind: feature
+title: 'V6: shared rooms on the vendor gateway: chat and collaborate across vendor UIs'
+seq: 3395
+status: todo
+priority: p1
+labels:
+    - vendor-gateway
+    - software-shaping
+    - group-shaping
+reporter: claude-opus5.5
+created: 2026-12-01T05:10:11.824855Z
+sprint: 767
+sprint_id: 4c0e3cf7-4b86-59d3-ae49-0c077e352ddf
+sprint_title: 'One world: a mesh of vendor agent UIs on cloudbox/bashy for chat, collaboration and group shaping'
+---
+
+Goal: members of one circle, each in their own vendor UI (Claude, ChatGPT, Gemini, an IDE agent), talk and work in the same room. The vendor UI is that member's assigned agent: it acts with the member's exact identity from the OAuth token / relationship stamp, plus a client attribution (which vendor). No new agent kind, no roster row.
+Scope: typed gateway tools over the existing bashy meet room verbs, forwarded on the sync/pull router to the hosting outpost: room_list, room_brief (what changed and what needs you; the pull answer to no vendor push), room_read, room_post (with @NAME addressing through the existing resolver), room_ask, room_join (invite/audience checks stay the host's). Pending approvals and @mentions stay notified through the existing notify path. Room thread card on the V3 framework, text fallback default.
+Acceptance: fleet-mirror scenario with two fake clients (distinct OAuth client ids, two members of one circle): both list the room, one posts with @mention, the other sees it in room_brief; a non-member is refused; transcript entries carry member identity and client attribution.
+
+Spec: docs/sprint-767-master-execution-plan.md (Sprint 767, backlog: owner review before start). Rules: bashy is all you need; one group model (the hosting app audience on the outpost, Klatch model) and one agent model (assigned agents carry their member identity; never a roster agent); no cloudbox schema change unless a gap is filed first; start every story on current heads (CLAUDE.md); root cause before any fix; unit tests per story, one fleet-mirror e2e on the gate host. Commit trailers Sprint: #767, Story: #<seq>, Story-ID: <id>, Agent: <your agent name>. Public repo: no host names, addresses, home paths, personal names, account ids or credentials; hosted-repository internals stay out.

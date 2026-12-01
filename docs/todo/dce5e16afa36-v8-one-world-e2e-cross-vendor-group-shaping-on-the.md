@@ -1,0 +1,21 @@
+---
+id: dce5e16afa36
+kind: test
+title: 'V8: one-world e2e: cross-vendor group shaping on the fleet-mirror venue'
+seq: 3397
+status: todo
+priority: p1
+labels:
+    - vendor-gateway
+    - software-shaping
+    - group-shaping
+reporter: claude-opus5.5
+created: 2026-12-01T05:10:12.452813Z
+sprint: 767
+sprint_id: 4c0e3cf7-4b86-59d3-ae49-0c077e352ddf
+sprint_title: 'One world: a mesh of vendor agent UIs on cloudbox/bashy for chat, collaboration and group shaping'
+---
+
+One scenario proving the mesh, after V2, V3, V6 and V7: three members of one circle on three fake vendor clients (distinct OAuth client ids, one using CIMD from V4 when delivered) plus one Klatch member. Steps: room chat with @mentions across all four; member A wishes a change to a shared app through shape_wish; member B previews it through the card and approves; member C undoes it; the shape ledger and room transcript show every step with member identity and client attribution; a member of another circle is refused everywhere. Runs in minutes with fakes; no live vendor accounts. Live cross-vendor rerun is an owner train item.
+
+Spec: docs/sprint-767-master-execution-plan.md (Sprint 767, backlog: owner review before start). Rules: bashy is all you need; one group model (the hosting app audience on the outpost, Klatch model) and one agent model (assigned agents carry their member identity; never a roster agent); no cloudbox schema change unless a gap is filed first; start every story on current heads (CLAUDE.md); root cause before any fix; unit tests per story, one fleet-mirror e2e on the gate host. Commit trailers Sprint: #767, Story: #<seq>, Story-ID: <id>, Agent: <your agent name>. Public repo: no host names, addresses, home paths, personal names, account ids or credentials; hosted-repository internals stay out.
