@@ -80,6 +80,29 @@ The research in the stories of those four sprints stays as reference. The disput
    Refusals carry a `code`: `invalid_change`, `revision_conflict`,
    `allowance_exhausted`, `not_configured`, `allowance_off`,
    `pool_unreachable` or `pool_error`.
+
+   **Shared apps (Sprint 767 V7, MVP for the demo).** The one share list,
+   reachable from any vendor UI, with no per-app code on the master. Both
+   tools are read-only (`mcp:read`, `readOnlyHint`), served by the master
+   with no route, and audited as `mcp-apps_list` / `mcp-app_open` with the
+   outcome only (never app names, links or result text).
+
+   | Tool | Arguments | What it does |
+   |---|---|---|
+   | `apps_list` | none | The apps the caller can open: those on their own hosts (the host's reported apps, then the builtin panes) and every grant that admits them, the same rows as the desktop tile catalog. One row per `(host, app)`: `host`, `app`, `owner`, `shared` (false for the caller's own hosts), `require_login`, `url`. |
+   | `app_open` | `host`, `app` from `apps_list` | The `ui/open-link` step of the deep-work ladder: returns the same row as JSON text plus a `resource_link` content item whose `uri` is the app's link. Sign-in still happens at the app proxy; audience and role checks stay with the hosting app. |
+
+   - `url` is absolute on the origin the client reached the gateway on, and
+     is the app proxy link (`/matrix/h/<host>/app/<app>/<index_path>`; the
+     builtin panes `shell`, `desktop` and `ssh` keep their SPA routes), the
+     same link the SPA launcher builds.
+   - Refusals follow the proxy: an unknown host is `api: not found`; a host
+     the caller cannot reach for that app (no grant, or a revoked one) is
+     `api: forbidden`; an app the owner's host does not carry is `api: not
+     found`; a name with a path separator is `api: invalid argument`.
+   - Later steps of the ladder (manifest-generated cards, fullscreen, the
+     embedded app through `frameDomains`, the handoff code) and `app_call`
+     are the rest of story 9d446be71df3, not this MVP.
 4. **Direct verbs first; agents only when asked.**
    - A deterministic operation never needs a reasoning agent.
    - `delegate` picks a worker through a vendor-neutral adapter: the Sprint 584 tool YAML plus `auth.check_exec`
