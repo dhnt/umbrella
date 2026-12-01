@@ -191,3 +191,4 @@
 - `design-agent-ui-portal.md` — Design note (owner ruling 2026-11-30): vendor agent UIs as the portal and app launcher of cloudbox/bashy — three faces per app (verb, manifest-generated card, full view), the deep-work ladder (inline, fullscreen, embedded via MCP Apps frameDomains, open-link), data out of the vendor model, the web console as guest door and deep-work host
 - `google-connected-apps-submission-pack.md` — Google Connected Apps (Gemini app, Spark) PoC submission pack: custom-app vs listed route, registration fields, tool classes, test plan, open live checks
 - [sprint-770-plan.md](sprint-770-plan.md) — Sprint 770: easy onboarding P0, free first agent and one kb everywhere
+- [plan-vendor-integration-ranking.md](plan-vendor-integration-ranking.md) — rank vendor assistants and services; integration levels L0-L5; Sprint 771
