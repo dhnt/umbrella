@@ -43,7 +43,6 @@ entry `muse` cli: .muse/settings.json mcpServers streamable_http), not the hoste
 early access). Live set for the real demo: Claude web (owner), ChatGPT/dots (admin), Muse Code CLI
 (contractor); Gemini/Spark and agy later.
 
-<<<<<<< ours
 ## Gateway mirror verdict (2026-12-02)
 
 Gate candidate `cc29aab` with Bashy `d3e06475`, Yoke `f1e2d025`, and Outpost
@@ -55,7 +54,7 @@ the shared app. Gateway and shape unit checks passed.
 `shape: host owner identity is not configured`. The gateway run stopped before
 preview, approval, undo, and the typed shape refusal checks. The separate
 shaped-app fixture check passed the local lifecycle. V8 stays open.
-=======
+
 ## Gateway owner identity failure (2026-12-02)
 
 The failed contractor wish on gate candidate `cc29aab` reached the shape
@@ -71,7 +70,6 @@ and retains legacy owner lookup for legacy-only outposts. All four focused
 owner lookup cases passed locally. The signed MCP regression and the
 `gateway-mvp` fleet rerun with the shaped app are pending the gate release
 window. The gateway MVP remains open.
->>>>>>> theirs
 
 ## Review of run 93 (conductor, 2026-12-01): partial, not accepted yet
 
