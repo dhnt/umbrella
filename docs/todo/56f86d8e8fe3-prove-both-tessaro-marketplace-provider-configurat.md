@@ -12,3 +12,5 @@ sprint_title: Tessaro marketplace readiness for OpenAI and Anthropic
 ---
 
 Demonstrate request, generation, verification, diff, isolated preview, owner approval, and rollback on a sample app. Use OpenAI defaults for every model-backed role in the OpenAI demo and Claude defaults in the Anthropic demo. Run an administrator-approved reviewer override and verify the same controls. Record the provider used by each role. Spec: docs/plan-tessaro-marketplace-listings.md.
+
+Conductor triage (2026-12-02): depends on Sprint 773 W1/W2 (6449b0585e3c): the per-role provider defaults (OpenAI defaults, Claude defaults, the approved reviewer override) are agents provisioned into chain links; build the demo on that mechanism, not a separate one.

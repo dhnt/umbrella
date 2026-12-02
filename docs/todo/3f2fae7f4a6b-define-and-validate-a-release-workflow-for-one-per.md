@@ -6,9 +6,9 @@ seq: 3462
 status: todo
 priority: p1
 created: 2026-12-02T19:02:07.916221Z
-sprint: 772
-sprint_id: 236075b7-a000-5527-83f5-aea5f943fde6
-sprint_title: Tessaro marketplace readiness for OpenAI and Anthropic
+sprint: 773
+sprint_id: e6c1073f-dfbd-51db-a602-da637e7f0b14
+sprint_title: 'Chain of command and starter workflows: the unattended loop (runner, link provisioning, default triage and research experts)'
 ---
 
 Research and workflow design only. Use a recurring solo video podcast as the first use case. One owner coordinates episode assets and makes release decisions. Test whether the same workflow transfers to a vlogger or newsletter publisher.
@@ -80,3 +80,5 @@ This is a judgment ranking based on frequency, coordination burden, measurable o
 | 8 | Livestream recap and highlights | Post-stream clips and sponsor recaps can be reviewed as a batch. Live production adds real-time dependencies. |
 
 The product hypothesis is that a solo creator values changing their own release workflow and checking that change before it takes effect. Riverside and Descript already offer clip and caption generation, and Riverside also offers show notes and social copy. The paper walkthrough should test the value of the configurable release process, using media outputs from the tools operators already use. [Riverside](https://support.riverside.com/hc/en-us/articles/13315511579037-AI-Tools-Overview) · [Descript](https://www.descript.com/tools/podcast-clips-generator)
+
+Conductor triage (2026-12-02): moved from Sprint 772 to Sprint 773 as a use-case validation of the starter workflows (video-production, share-and-shape). Owner rule: sprint closure never depends on people, so 'document the current process from at least three solo operators' is satisfied from public sources (published creator workflows, tool documentation, forums) with the paper walkthrough on one sample episode; live interviews are optional after go-live. Validate by reshaping the existing starters (no new example), as done for the classroom case.

@@ -6,9 +6,9 @@ seq: 3463
 status: todo
 priority: p1
 created: 2026-12-02T19:16:39.495844Z
-sprint: 772
-sprint_id: 236075b7-a000-5527-83f5-aea5f943fde6
-sprint_title: Tessaro marketplace readiness for OpenAI and Anthropic
+sprint: 773
+sprint_id: e6c1073f-dfbd-51db-a602-da637e7f0b14
+sprint_title: 'Chain of command and starter workflows: the unattended loop (runner, link provisioning, default triage and research experts)'
 ---
 
 ## Goal
@@ -54,3 +54,5 @@ The ranking reflects repeat-use value for one person, fit with the current stack
 - The outpost design can keep original files on the person's device or existing storage and return an expiring reference where the store supports it. A vendor sees any content the user chooses to send to it. Record expected data exposure per step. [Portal and outpost design](../design-agent-ui-portal.md)
 - Sprint 767 calls for a single-person, single-assistant path. The tracked four-assistant live acceptance remained open at the time of research. Hosted assistants independently claiming tasks from the gateway are a separate follow-up. The research reviewed public docs and the public stack, without new signed-in consumer account tests. [Live acceptance](ed458cabd7f8-v12-final-owner-acceptance-dots-duet-muse-and-spar.md) · [Hosted task-claim follow-up](5c40de2dad8e-hosted-agents-claim-work-address-a-gateway-task-to.md)
 - An external assistant's access, a returned link's expiry, and a change to the local file system are separate controls. The later pilot must show what each control protects and honor vendor confirmation and refusal behavior.
+
+Conductor triage (2026-12-02): moved from Sprint 772 to Sprint 773 as a use-case validation of the starter workflows (one person, one assistant; a recurring rule-driven filing workflow). Paper walkthrough plus a reshaped owner workflow copy validated by bashy workflow; signed-in vendor checks are optional after go-live and never gate closure.

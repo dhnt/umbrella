@@ -11,7 +11,7 @@ labels:
     - group-shaping
 reporter: claude-opus5.5
 created: 2026-12-01T05:10:12.452813Z
-weave: 142
+weave: 143
 assignee: codex-gpt6.2-sol
 sprint: 767
 sprint_id: 4c0e3cf7-4b86-59d3-ae49-0c077e352ddf

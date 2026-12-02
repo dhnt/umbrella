@@ -12,3 +12,5 @@ sprint_title: Tessaro marketplace readiness for OpenAI and Anthropic
 ---
 
 Inventory shaping tools, OAuth, and the existing Bashy package. Verify the reviewer-facing tool list using a clean connection and scoped sample account. Record checked source and artifact identities and distinguish fleet-mirror from production evidence. Limit the public surface to named shaping operations. Spec: docs/plan-tessaro-marketplace-listings.md.
+
+Conductor triage (2026-12-02): depends on Sprint 767 closing, including its V5 served-skill parity fix (served discovery must return the candidate's skill bytes) and the apps_list attached-outpost fix; qualify against those released artifacts.
