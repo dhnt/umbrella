@@ -1,0 +1,86 @@
+# Plan: the chain-of-command workflow, default experts, and a shapeable workflow
+
+Status: DRAFT for owner review (2026-12-02). Backlog; nothing starts before the owner rescopes and approves it.
+Follows Sprint 767 (vendor assistants, group shaping, owner autonomy level D9).
+
+## Goal
+
+A small business runs its operation unattended with AI help. The owner gives business requirements and go/no-go
+decisions; a contractor is an occasional escalation for deep technical work. Out of the box, issues and requests
+flow through a default workflow to a live change without setup; the owner or contractor reshapes that workflow to
+fit any business.
+
+## Principles (owner, 2026-12-02)
+
+1. **Rod, not fish.** The engine knows nothing about triage, research or operations. It provides one generic
+   mechanism: a chain of command whose links are registered agents.
+2. **Experts are registrations.** Any expert is a named agent (`bashy agent add NAME --model ... --description ...
+   --permission auto|ask|review|deny`, removed with `bashy agent rm`) provisioned into a link.
+3. **Defaults make it work on day one.** bashy ships default experts as ordinary skill-scripts in `examples/`,
+   registered by `bashy-defaults` like the other default commands, and a default workflow that uses them. All of it
+   can be removed or replaced.
+4. **The workflow is a shapeable app.** Links, queues, target epic, escalation and the autonomy rule are plain data
+   (YAML) with a shapeware spec. The owner (wish) or contractor (shape) changes it through the normal shaping loop:
+   candidate, checks, owner approval or the owner's `auto` rule, undo.
+5. **The person sits at the end of the chain** and is asked only for go/no-go and non-delegable decisions (deploy,
+   security, credentials, money, delete, access). Sprint closure never waits on a person; live use after go-live feeds
+   back through shaping.
+
+## What exists (reuse, do not rebuild)
+
+| Need | Existing piece |
+|---|---|
+| Register or remove an expert | `bashy agent add` / `rm` / `list` / `show` |
+| Approvals, delegate, non-delegable tags | `bashy approve` (request, allow, deny, wait), `approve delegate` |
+| Who to ask, answers become rules | `ask-route`, decision records (Sprint 762) |
+| Owner's unattended go-live rule | `bashy shape autonomy` (D9: observe, approve, auto; widening needs the owner) |
+| Issue sources | `gh` (GitHub issues), Klatch rooms/channels, `bashy todo`, the field loop (incidents, feeds) |
+| Search and research | the `search` service door and its providers; git repo search |
+| Issue to spec to candidate | shapeware runbooks (`shapeware-issue-to-spec`), `bashy shape wish/verify/approve/undo` |
+| Stories and epics | `bashy sprint` / `bashy todo` |
+| Scheduling | `bashy schedule` |
+
+## Gap (the only new mechanism)
+
+Provisioning a registered agent into a link of a workflow, and running a request through the links: each link
+receives the item, acts within its permission mode, and either completes, hands to the next link, or escalates.
+
+## Stories (proposed)
+
+- **W1 Workflow data and runner.** A workflow is YAML: ordered links (agent name, what it handles, permission mode,
+  timeout, escalation target), inputs (queues), outputs (epic, shaping), and the autonomy rule. A runner (Bash#
+  skill-script plus existing verbs, scheduled by `bashy schedule`) moves each item through the links and records
+  every hand-off as a decision record. No per-role code.
+- **W2 Provisioning verbs.** Add or remove an agent at a link of a named workflow (thin verbs over `agent add/rm` and
+  the workflow data); list the chain; show where an item is.
+- **W3 Default triage expert.** Skill-script in `examples/`: reads an issue queue (GitHub issues of a repo, or a Klatch
+  channel such as `issues/`), classifies bug / issue / feature, de-duplicates, sets priority, files a story in the
+  default epic `auto-issue-resolution`.
+- **W4 Default research expert.** Skill-script in `examples/`: for a triaged item, web search and git repo search
+  through the existing `search` door, writes a solution sketch back onto the item for the next link.
+- **W5 Default workflow.** `auto-issue-resolution`: triage, research, shaping (wish, candidate, checks), then the
+  owner's autonomy rule decides go-live or one go/no-go to the owner. Registered by `bashy-defaults`.
+- **W6 Workflow as a shapeable app.** The workflow YAML gets a shapeware spec and contract (rules first), so a wish
+  ("send feature requests to me before research") produces a candidate workflow that is checked and approved like
+  any app change, with undo.
+- **W7 Sandbox e2e (fakes, minutes, gate host).** A fake GitHub issue and a Klatch `issues/` post enter; triage files
+  stories into the epic; research attaches a sketch; shaping produces a candidate; under `auto` it goes live with no
+  human step and the owner is notified; one non-delegable case reaches the owner for go/no-go; one owner wish reshapes
+  the workflow and the next item follows the new chain; an agent removed with `agent rm` drops out of its link.
+
+## Non-goals
+
+- No built-in specialist engine code; no fixed role list.
+- No hosted (cloudbox) change unless a gap is filed first; the workflow runs on the owner's outpost.
+- No live vendor or human acceptance as a sprint gate.
+
+## Risks
+
+- Untrusted issue text reaching an agent with wide permissions: links run in their registered permission mode; issue
+  text never widens a level or envelope (autonomy design, section 4.2); non-delegable atoms always reach the owner.
+- Cost: research and build links spend model budget; each link carries a budget and the workflow a total cap.
+- Loops between links: a hop limit and a per-item time budget, then escalation.
+
+## Verification
+
+Unit tests per story; W7 is the sprint e2e on the gate host in the official image.
