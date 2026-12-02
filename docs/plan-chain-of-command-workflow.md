@@ -164,3 +164,6 @@ declared contacts.
 - **MVP (owner, 2026-12-02):** only a time bound per workflow run (one issue), so nothing loops indefinitely:
   `start`, `finish`, `overdue --escalate`. Per-step deadlines, step tracking, instances, and the rest of W1/W2 are
   deferred.
+- **Budget, not only time (owner, 2026-12-02):** each run has `budget: {time, tokens, dollars, ...any named
+  dimension}`; time counts from start, other dimensions are charged to the run (`bashy workflow charge RUN
+  KEY=AMOUNT`); exhausting any one escalates once up the chain. Starters carry budgets (bashy `4a7e7999`).
