@@ -74,3 +74,12 @@ Bashy branch commit `541f3a69` (on `s767-v8-mvp`), `TestE2EFleetMVP` green with 
 4. `GOWORK=off`: the umbrella's yoke gitlink is behind the yoke that bashy pins; the rc.43 release bumps the
    gitlinks. Not a V8 defect.
 5. The bashy branch merges after the rc.43 candidate is frozen (not "rc.42").
+
+## No-human leg (owner, 2026-12-02; depends on D9 2f0b1e964257)
+
+Add to the gateway leg once D9 lands: the owner sets `auto` for the shared app; a member's passing,
+in-scope wish goes live with no human step (ledger shows the owner's policy as the activator, member and
+client attributed, the owner notified); a candidate needing a non-delegable atom escalates to the owner
+and waits; the outsider refusals stay. The gateway leg branch is `s767-v8-gateway` (private, `4d13e06`);
+V2, V6 and V7 ARE merged on hosted dev (1168d0f, 7c0a9ff, eec1b7a); a shaped-app fixture and
+`E2E_SHAPED_APP` are still needed.

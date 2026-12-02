@@ -4,12 +4,13 @@ kind: feature
 title: 'D9: autonomous shaping - the autonomy level applied to bashy shape, with undo as the safe stop'
 seq: 3375
 status: todo
-priority: p2
+priority: p1
 labels:
     - bashy
     - shaping
     - autopilot
 created: 2026-11-30T17:40:56.387441Z
+sprint_id: 4c0e3cf7-4b86-59d3-ae49-0c077e352ddf
 ---
 
 After D6. Owner, 2026-11-30: autonomy also applies to software shaping. Level per app and per represented user, set by the owner of the app. observe: suggestions and incident findings are reported with a proposed change and nothing is activated. approve: today. auto: a candidate that passes verification inside the envelope the app spec already declares (effect cap, checks contract judged by the independent certifier, computed release class verified, per-app budget) is activated through the same sealed activation gate without asking, and the person is told what changed and how to undo it. Sources of work at auto: incidents and issue feeds (the field loop) and accepted suggestions; a new goal or change of scope is always a person wish. Safe stop: undo to the last version that worked plus an incident record; an activation that raises an incident is undone first, investigated after. Always a person: submit, release, offer, adopt, spending, credentials. Fix the method, not one app: the app is the test case. Acceptance (sandbox e2e with fake accounts, minutes): at auto a passing candidate activates and is reported; a failing or out-of-envelope candidate is not activated and one plain-words approval is raised; a post-activation incident triggers undo; at approve and with no level set, behaviour is unchanged. Spec: docs/sprint-762-agent-self-decision-making.md, section "Autonomy and autopilot" (Sprint 762, backlog: owner review before start). Rules: bashy is all you need; reuse the shipped mechanisms, no second effect list and no policy engine; an agent never raises its own level; every guard keeps an explicit, logged override; no change to Bash or POSIX behaviour when no level is set; start every story on current heads (CLAUDE.md); root cause before any fix; inspect the current code and record "Code inspected" here before changing anything. Commit trailers Sprint: #<the sprint that takes this up>, Story: #<seq>, Story-ID: <id>, Agent: <your agent name>. Public repo: no host names, addresses, home paths, personal names, account ids or credentials.
@@ -17,3 +18,28 @@ After D6. Owner, 2026-11-30: autonomy also applies to software shaping. Level pe
 Owner decision, 2026-11-30: at auto a candidate whose change needs a high-impact atom still waits for a person.
 
 Taken off Sprint 762 on 2026-11-30 (owner: descope to an MVP). Not cancelled: it stays an open item with no sprint, and nothing in it changed. It applies the level to shaped apps, so it follows a working level and a working run (D6, D8).
+
+## Taken up by Sprint 767 (owner, 2026-12-02)
+
+Owner decisions (bashy form): (1) yes, the app owner's chain of command may put a change live without the
+owner when the candidate passes its checks, stays within the member's shaping scope and needs no
+non-delegable atom (deploy, security, credentials, money, delete, access); undo is always available;
+otherwise the owner is asked. (2) A per-person chain that follows a person across vendor assistants is a
+later, separate sprint. (3) V8 proves the no-human path.
+
+Owner's model, recorded: the two chains (the member's and the owner's) are one chain in the implementation.
+Activation always reaches the owner's agents, and the owner's chain decides whether it must reach the owner.
+When the chain defines no final agent, the person is always asked. An owner with no outpost is served by
+their vendor assistant, the last link before the person (same chat session).
+
+Conductor guidance for the build: the level is evaluated where activation happens (`Service.Approve` on the
+hosting outpost), deterministically and with no model, so an `auto` activation needs nobody online. The
+owner's vendor assistant is where the owner sets and reads the level (through the gateway, as the owner's
+own identity) and where escalations land (the queue item, V10 notification). Activations made at `auto` are
+attributed as the owner's policy, not as a person's approval. Members' wish text never reaches the decision:
+the checks and the effect table decide.
+
+Acceptance in Sprint 767 (sandbox e2e with fakes, minutes, gate host): as written above, plus: the owner sets
+`auto` for one app through the gateway as the owner's client; a member's passing in-scope candidate goes live
+with no human step and the owner's room or bell gets a "what changed, how to undo" note; a candidate needing a
+non-delegable atom raises one approval for the owner; at `approve` and with no level, behaviour is unchanged.
