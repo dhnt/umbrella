@@ -67,3 +67,25 @@ Required changes:
 4. **Notices:** map `Options.Notify` in production to the shipped routes: the approval queue for a waiting
    candidate, and the member notification route (V10) plus the room for "activated, how to undo".
 5. Unit tests per package on the gate host; then V8 adds the no-human leg.
+
+## Review of run 123 (conductor, 2026-12-02): code complete but one gap; last run
+
+Branches `s767-d9-autonomy`, rebased on current main: yoke `bb269d1f` (`shape_autonomy` typed tool on top of
+`658f4f68` intake wiring and `8573e3cb` the core) and bashy `bc64ce63` (gateway tool, `Notify` to the approval
+queue (one request per candidate, bound to `shape approve APP CANDIDATE`) and the room timeline) on `7704b19f`
+(`bashy shape autonomy`). Unit tests green apart from two venue failures under `WEAVE_ISSUE` (Adhoc refused
+inside a run; same on main) and `TestCensusCoversEveryPackage` (pre-existing on main: `pkg/sharedfiles`, filed
+separately).
+
+Last run:
+1. **Widening needs an approval (autonomy design 4.1, "Raising").** Through the gateway or site MCP, setting a
+   wider level (toward `auto`, or `unset` from a narrower one) does not take effect in one call: it raises the
+   same digest-bound approval as `shape_approve`, which the owner confirms; narrowing takes effect at once. The
+   local `bashy shape autonomy` verb run by the owner in their own shell stays direct. Test both directions.
+2. **Requester is the owner** for the queued approval on the hosting outpost, so the owner's notify routes
+   pick it up; add the test.
+3. **Gate host e2e (sandbox, fakes, minutes):** the four cases through the real gateway path: auto activates a
+   member's passing in-scope wish with a "what changed, how to undo" notice; a failing or spec-changing or
+   `spend` candidate waits with one approval; an incident undoes the unattended activation; unset and approve
+   are unchanged.
+4. Record "Code inspected" on this card (edit the file directly; `bashy todo` is read-only in a workspace).
