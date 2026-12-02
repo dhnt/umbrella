@@ -56,3 +56,21 @@ acceptance:
    (the brief's `script/e2e_fleet`), reusing these assertions.
 3. Add the visitor wish leg (signed-in visitor wish, then owner approve).
 Parked with the other bashy branches until the rc.42 tag.
+
+## Review of run 115 (conductor, 2026-12-02): share-docs leg accepted; one leg left
+
+Bashy branch commit `541f3a69` (on `s767-v8-mvp`), `TestE2EFleetMVP` green with `GOWORK=off`.
+1. Share-docs gap: closed (the leg runs the share-docs flow tests; a failure fails the scenario).
+2. Visitor wish: **dropped (conductor correction of the run 93 review).** In A/O/C only members wish (A, C)
+   and only the owner approves; a signed-in visitor has no shaping role. Keep the refusal as an ordinary
+   assertion (refused, nothing in the ledger), not a BLOCKED line.
+3. **Remaining: the gateway leg.** V2, V6 and V7 are merged, so it is unblocked. In an isolated private
+   worktree of the hosted repository at current dev, add the leg to the fleet scenario (`script/e2e_fleet`):
+   the same three fake vendor clients reach the gateway with distinct OAuth client ids and run room
+   post/read with @mentions, shape wish -> preview -> owner approve -> undo, and the outsider refusal,
+   reusing this branch's assertions. Run it on the gate host; keep hosted internals and raw evidence in the
+   private repository; record here only the wire-level verdict and the exact candidates. Must finish in
+   minutes.
+4. `GOWORK=off`: the umbrella's yoke gitlink is behind the yoke that bashy pins; the rc.43 release bumps the
+   gitlinks. Not a V8 defect.
+5. The bashy branch merges after the rc.43 candidate is frozen (not "rc.42").
