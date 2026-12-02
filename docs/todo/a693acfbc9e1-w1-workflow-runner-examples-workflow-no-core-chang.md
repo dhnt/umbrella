@@ -6,6 +6,7 @@ seq: 3467
 status: todo
 priority: p1
 created: 2026-12-02T21:03:40.184581Z
+assignee: codex-gpt6-sol
 sprint: 773
 sprint_id: e6c1073f-dfbd-51db-a602-da637e7f0b14
 sprint_title: 'Chain of command and starter workflows: the unattended loop (runner, link provisioning, default triage and research experts)'
@@ -38,3 +39,21 @@ workflows.
 Rules: examples/ only, no core change. Here-string loops only in bashy-defaults.bsh. Branch from bashy origin/main
 (public https; the shared checkout may be stale). Run only targeted tests (`cd examples/workflow && go test ./...`); no
 gate-host jobs. Commit trailers: `Sprint: #773`, `Story: #3467`, `Story-ID: a693acfbc9e1`, `Agent: <you>`.
+
+## Rework (conductor review, 2026-12-02 14:10 PST)
+
+Start from bashy branch `s773-w1-runner-wip` (commit 4117174d: the first attempt) rebased onto bashy origin/main
+(0a3667a7 or later; W2 has landed there: links carry a `holders` list, and an empty role falls back to owner). Then:
+
+1. The `default` starter must not name a vendor: `links: [{role: owner, holders: [owner]}]`. Solo = the owner holds
+   every role.
+2. Resolve a step's actor through W2's model. A missing or empty role link → owner. The first holder that is a
+   registered agent (`bashy agent show` ok) performs the step via `bashy delegate`. `owner` / `person:ID` holders → a
+   person step (`approve request`). A removed agent → escalate. Keep reading the legacy `agent` key of older
+   starters as a fallback.
+3. Take the runs write lock for `run` (refactor `start` into an unlocked helper so the lock is not re-entered), so an
+   overlapping scheduled run cannot delegate a step twice. Add a test.
+4. Skill guide, solo how-to: `bashy workflow init`, `bashy workflow link default owner <your agent>`,
+   `bashy workflow run default` (schedule it with `bashy schedule`).
+
+Trailers in one block, no blank lines between them. Targeted tests only.
