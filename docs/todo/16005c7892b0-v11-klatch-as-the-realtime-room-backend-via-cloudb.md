@@ -63,3 +63,58 @@ through the existing app proxy with two members and a non-member.
   (retry included) with verified author and source; interleaved vendor,
   Klatch and web posts in order; the non-member refused with no append and
   no delivery. Unit tests and the gate run only on the gate host.
+
+## Worker candidate
+
+- Yoke `f1e2d025` records room-wide relays directly in Meet. The bell and
+  Klatch paths accept a stable retry key. Plain vendor posts retain their
+  OAuth client attribution. Signed web posts retain the verified author.
+  The Klatch read cursor projects the Meet transcript in append order.
+- Bashy `badae2fa` calls that append path from `notify reply`. The caller
+  can reuse `--request-id` when recovering a lost receipt. The gate built
+  against the exact Yoke candidate using a temporary local module
+  replacement. Update the standalone Bashy dependency after publishing Yoke.
+- Klatch `0226c30a` is available as `s767-v11-meet-relay` in the
+  isolated sibling checkout `../issue-116-klatch`. The worker contract
+  leaves publication to the conductor. The group owner sends `/link ROOM` to
+  `POST /meet/groups/GROUP/messages`. Send linked posts there as JSON with
+  `text` and `request_id`. Connected devices resume with
+  `GET /meet/groups/GROUP/messages?after=CURSOR&wait=1`. A linked group
+  uses that endpoint for new messages. The older topic endpoint refuses
+  linked writes so it cannot create a parallel conversation.
+- `KLATCH_MEET_URL` points Klatch at the hosting Meet service. The service
+  checks the exact Klatch proxy prefix from `BASHY_MEET_KLATCH_PREFIX`
+  and the corresponding app key from `BASHY_MEET_KLATCH_SECRET`. The
+  existing Meet app identity verification uses its own key. Provision
+  those settings with the existing outpost app proxy.
+
+The Linux gate passed the Yoke relay, gateway membership, and web post
+tests at `f1e2d025`. It passed the Bashy member notification suite at
+`badae2fa` against that Yoke candidate. During Klatch validation, a
+separate link SELECT put a legacy native post into a SQLite read
+transaction before its first write. A concurrent writer could prevent
+the read transaction from upgrading, producing `SQLITE_BUSY`. The
+candidate checks the link as part of the first write in the transaction.
+
+Klatch unit tests `TestMeetGroupLinksThroughVerifiedIdentity` and
+`TestSSOTeamMessaging` passed fresh at `0226c30a`. The Linux gate also
+passed `TestV11ActualOutpostAppProxy` with Outpost `0ce49745`, Yoke
+`f1e2d025`, and Klatch `0226c30a`. The fixture used fake cloud ingress
+and the real Outpost app proxy with separate signing keys. A device
+held an open read until the bell reply arrived. The retry yielded one
+transcript entry, and the bell, vendor, Klatch and web entries arrived
+in append order with source attribution. A host member outside the
+linked group received 403 for reads and posts. The fixture is retained
+in the worker's scratch directory. Live cloudbox provisioning and
+verification remain release work.
+
+## Integrated (conductor, 2026-12-02)
+
+Producers merged to their main branches: yoke `f1e2d025` (Meet relay for room-wide posts without a model;
+Klatch verified with its own outpost signing key), bashy `d3e06475` (bell quick replies through the Meet
+relay), klatch `0226c30a` (deliver linked group messages from the Meet transcript; links stay consistent
+when groups move or close; the link check in the first SQLite write). Gate: PASS on the Linux gate host
+through the real outpost app proxy (waiting device got the reply, a retry made one transcript entry, four
+sources in order, a non-member got 403). Bashy's standalone yoke and ycode pins move together at the next
+release integration (the sibling-pin rule); live cloudbox provisioning and verification are release-train
+items. V11 accepted.
