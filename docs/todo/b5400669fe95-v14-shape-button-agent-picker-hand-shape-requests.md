@@ -69,3 +69,20 @@ Until 1 and 2 pass, the "in the V8 e2e" acceptance line is met only by the seale
 
 
 Conductor (2026-12-02): candidates pushed as branches `s767-v14-shape-handoff`: yoke `81b36a5b`, bashy `9999928c`, hosted `60ef041` (private). Merge after the gate-host runs (hosted handler tests, gateway fleet scenario with the hand-off leg, full Linux suites) once directive #20 lifts; yoke and the bashy pin land together.
+
+## Integration record, V14+V15 rebase run (2026-12-02, muse-wonder, directive #27b)
+
+Rebased onto current mains (yoke `e2ae3efe`, bashy `145e9464`, hosted dev `d9d6614`), local commits, not pushed; the conductor pushes (yoke first, the bashy/ycode pins name its head):
+
+| Repository | Branch | Head |
+|---|---|---|
+| yoke | `s767-v14-shape-handoff` | `bed33361` |
+| yoke | `s767-v15-open-in-assistant` | `6ecc5494` |
+| bashy | `s767-v14-shape-handoff` | `5571582e` |
+| bashy | `s767-v15-open-in-assistant` | `9b20efc7` (pin commit on `9182cbbf`) |
+| ycode | `s767-v15-open-in-assistant` | `1b264e4` (pin to yoke `6ecc5494`) |
+| hosted (private worktree `cloudbox-s767-v14`) | `s767-v14-shape-handoff` | `b41f707` |
+
+Notes: the old bashy V14 pin commit was dropped in the rebase (superseded by the coupled pin move to `6ecc5494` in root, `custom/`, `optional/` and `yoke/` modules, with ycode on the same yoke). The hosted rebase conflict in `gateway_rooms.py` kept dev's three-post @mention assertion and added the hand-off leg call before the return; the file compiles (`py_compile`). Local targeted verification only, per directive #26 (no gate runs): bashy `go vet ./cmd/bashy` clean; `GOWORK=off go test ./internal/agentos -run 'TestE2EFleetShapeHandoff|TestGatewayConnectLaunch|TestGatewayConnect'` ok; yoke `pkg/meet` + `pkg/webconsole` shape tests ok with `WEAVE_ISSUE` unset (the one failure with it set is the documented weave-run refusal, not this change); ycode `go build ./...` ok. The consolidated gate verification (hosted gateway-mvp fleet scenario incl. hand-off leg, Sprint 646 guard, full Linux suites) remains the conductor's, per #26/#27.
+
+Conductor (2026-12-02): merged on mains: yoke `6ecc5494`, ycode `34ea3ac` (pin redone on ycode main), bashy `1c1d8388` (`aedcf23a`, `d93a2801`, coupled pins), hosted dev `b41f707`. Standalone targeted tests and `go vet ./cmd/bashy` green. Consolidated verification next.

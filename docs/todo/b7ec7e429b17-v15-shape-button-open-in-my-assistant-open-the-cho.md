@@ -77,3 +77,9 @@ Other things not done:
 5. Local failures that are not this change: yoke `TestShapeSubmitHTTPMatchesLocalAndDoesNotActivate` fails inside a weave run (`WEAVE_ISSUE` set; passes with it unset); yoke `pkg/browser/probe` `TestLiveProbeSkippedWhenUnavailable` fails on this box (a debugging port answers with no browser open); neither package path is touched there.
 
 Conductor (2026-12-02): candidates pushed as branches `s767-v15-open-in-assistant` (yoke `677579e6`, bashy `cdd95be0`, on top of V14). Merge with V14 after the consolidated verification. The live prefill check per vendor is an owner check by hand (`bashy connect --gateway CLIENT --launch-check`); until then every vendor uses the clipboard path, which is safe.
+
+## Integration record, V14+V15 rebase run (2026-12-02, muse-wonder, directive #27b)
+
+Rebased on top of the rebased V14 onto current mains: yoke `s767-v15-open-in-assistant` at `6ecc5494`, bashy at `9b20efc7` (coupled pin to that yoke head), ycode pin `1b264e4` on the same yoke. Local commits, not pushed. Local targeted tests only (no gate runs, directive #26); the owner's live prefill check per vendor remains open as recorded above.
+
+Conductor (2026-12-02): merged on mains: yoke `6ecc5494`, ycode `34ea3ac` (pin redone on ycode main), bashy `1c1d8388` (`aedcf23a`, `d93a2801`, coupled pins), hosted dev `b41f707`. Standalone targeted tests and `go vet ./cmd/bashy` green. Consolidated verification next.
