@@ -1,0 +1,37 @@
+---
+id: f42da2e5da34
+kind: task
+title: 'Share apps, not hosts (owner 2026-12-02): remove host sharing as a concept; every share is one app (built-ins shell/ssh/desktop/files are apps you share explicitly)'
+seq: 3447
+status: todo
+priority: p1
+created: 2026-12-02T08:39:52.766282Z
+sprint: 771
+sprint_id: d8f51a0f-509c-53d3-8aa1-e6be98a8a528
+sprint_title: 'Vendor ranking and integration plan: identify, rank and integrate assistants and services (catalog-driven)'
+---
+
+## Scope (owner 2026-12-02; conductor findings)
+
+Today every grant already names one app (`host_shares.app` is NOT NULL), so no data migration is needed.
+What makes it "host sharing" is on top:
+1. UI: a "Share host" dialog (tick apps), and the recipient's "Hosts shared with you" section grouped by host.
+2. Visibility: the owner's host appears in a member's host list once any app on it is shared.
+3. Elevation: `CanReach(host, app="")` lets ANY grant on the host count for the host-wide elevation gate.
+
+Change (KISS, no new mechanism):
+1. Share from the app: each app row (custom apps and the built-ins shell, ssh, desktop, files) has Share;
+   remove the "Share host" entry points. Built-ins are never shared implicitly.
+2. Recipient: "Shared with you" lists apps (grouped by owner, with the host only as detail); a member's
+   Outposts/host list shows only their own hosts.
+3. Elevation and built-in routes require a grant on that built-in app (shell, ssh, desktop), never "any
+   grant on the host"; `CanReach` with app "" is removed or limited to the owner.
+4. Fold in todo b304074d: the app's share list shows every grant that reaches it with its source
+   (direct, via suite NAME, via circle NAME) and where to revoke it; the recipient row says how.
+5. Parity: `outpost apps share/shares/unshare`, the gateway (`apps_list` stays app-first) and the kb page
+   (how to share and unshare an app) say the same.
+6. Existing grants keep working unchanged (they are per app); list any grant that only worked through the
+   host-wide rule (3) in the delivery note before the switch, so no member loses access silently.
+
+Tests: hub (grant evaluation, visibility, elevation), UI (share from app, recipient list), CLI parity;
+gate host. Hosted repo; the conductor reviews and ships it with a cloudbox release.
