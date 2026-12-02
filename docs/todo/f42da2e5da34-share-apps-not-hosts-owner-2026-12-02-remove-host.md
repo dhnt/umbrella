@@ -35,3 +35,12 @@ Change (KISS, no new mechanism):
 
 Tests: hub (grant evaluation, visibility, elevation), UI (share from app, recipient list), CLI parity;
 gate host. Hosted repo; the conductor reviews and ships it with a cloudbox release.
+
+## Root cause of the reported case (conductor, 2026-12-02, read-only look in the owner's console)
+
+Suite `lern-si-class` (from the 2026-11-08 class) holds `*/brainstorm`, `*/klatch`, `*/whiteboard` shared
+with circles `team` and `team2027`. The `*` host expands the entry to every host of the owner that runs the
+app, so members of those circles see dragon/puppy as "shared by" the owner, and nothing shows on the host
+pages. Add to the scope: a suite entry names a specific host (no `*` host wildcard; existing `*` entries are
+listed in the delivery note with the hosts they expand to, and the owner chooses the host); and fix the
+suite page's "Shared with ... Invalid Date".
