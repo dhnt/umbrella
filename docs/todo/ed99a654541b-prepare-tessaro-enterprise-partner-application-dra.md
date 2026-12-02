@@ -1,0 +1,14 @@
+---
+id: ed99a654541b
+kind: doc
+title: Prepare Tessaro enterprise partner application drafts
+seq: 3458
+status: todo
+priority: p1
+created: 2026-12-02T17:28:33.698394Z
+sprint: 772
+sprint_id: 236075b7-a000-5527-83f5-aea5f943fde6
+sprint_title: Tessaro marketplace readiness for OpenAI and Anthropic
+---
+
+Draft both applications with the vendor-default demo, deployment and data flow, role controls, and override behavior. Ask about customer-switchable default eligibility and seller fees or revenue share. Mark unanswered terms open. External submission requires separate owner authorization. Spec: docs/plan-tessaro-marketplace-listings.md.
