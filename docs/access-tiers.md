@@ -122,7 +122,7 @@ with no person behind it is anonymous with provenance.
 | bashy agent signed with Web Bot Auth, no person | anonymous | anonymous | read tools if the owner allows |
 | hosted runner call from an agentic tool for an account | account | the caller as principal | `hosted`; approvals settle on the master |
 | Page guest via join code | anonymous | anonymous | guest by name, the owner's switches |
-| HostShare sharee (`outpost connect` on a shared host) | any | a share grant from cloudbox | the existing share path |
+| sharee of a host's `ssh` app (`outpost connect` on a host another owner shares) | any | a grant on `(host, ssh)` from cloudbox; built-ins are apps, there is no host share (`design-share-apps-not-hosts.md`) | the existing share path |
 | OS user elevating on a host (`Remote-Groups`) | orthogonal | orthogonal | host admin rights, not a tier |
 | staff | out of band | out of band | by release only |
 
