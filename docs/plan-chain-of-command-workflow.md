@@ -63,12 +63,26 @@ its own small story first (a generic verb, never workflow-specific).
   default epic `auto-issue-resolution`.
 - **W4 Default research expert.** Skill-script in `examples/`: for a triaged item, web search and git repo search
   through the existing `search` door, writes a solution sketch back onto the item for the next link.
-- **W5 Default workflow.** `auto-issue-resolution`: triage, research, shaping (wish, candidate, checks), then the
-  owner's autonomy rule decides go-live or one go/no-go to the owner. Registered by `bashy-defaults`.
+- **W5 Starter workflows = the Sprint 767 journeys (owner, 2026-12-02).** The workflows that ship in
+  `examples/workflow/` are the ones Sprint 767 already proves in its fleet e2e and the showcase demo storyboard,
+  written as workflow data so each runs out of the box and can be reshaped:
+  1. **group-shaping** (V8, D9): a member's assistant wishes, the candidate is previewed, the owner's chain approves or
+     the owner's `auto` rule puts it live, undo; outsiders refused.
+  2. **meeting** (V6, V11, V12): members on different assistants meet in one room (Klatch fast path), run a
+     brainstorm, answer a form, open a viewer.
+  3. **hand-off** (V14, V15): a Shape request picks the member's own assistant or the site owner's agent, opens it
+     beside the page, the claimer returns a candidate for approval.
+  4. **share-and-shape** (V17, demo storyboard): documents from the admin's Gmail and Drive shared with the circle by
+     approved, time-boxed reference; the group brainstorms and shapes a web app together; the owner approves; undo.
+  5. **auto-issue-resolution** (new): triage from GitHub issues or a Klatch `issues/` channel into the epic, research
+     attaches a solution, then the group-shaping workflow takes over.
+  Each starter names its links as registered agents (defaults provided), so an owner swaps agents without editing code.
 - **W6 Workflow as a shapeable app.** The workflow YAML gets a shapeware spec and contract (rules first), so a wish
   ("send feature requests to me before research") produces a candidate workflow that is checked and approved like
   any app change, with undo.
-- **W7 Sandbox e2e (fakes, minutes, gate host).** A fake GitHub issue and a Klatch `issues/` post enter; triage files
+- **W7 Sandbox e2e (fakes, minutes, gate host).** Reuse the Sprint 767 fleet scenario legs (V8 MVP + no-human,
+  V12 meeting, V14 hand-off) but driven through the starter workflows, so the same assertions prove the workflow app.
+  Then the new legs: A fake GitHub issue and a Klatch `issues/` post enter; triage files
   stories into the epic; research attaches a sketch; shaping produces a candidate; under `auto` it goes live with no
   human step and the owner is notified; one non-delegable case reaches the owner for go/no-go; one owner wish reshapes
   the workflow and the next item follows the new chain; an agent removed with `agent rm` drops out of its link.
