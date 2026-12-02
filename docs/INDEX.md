@@ -94,7 +94,7 @@
 - `docs/dhnt-journey-design.md` — the dhnt journey: dhnt.io as the free desktop a person shapes by asking, then attaches their own machines to as the backend; the eight laws, the six rungs (arrive, shape your desktop, attach your machine, make your own app, share locally, run your own satellite), how shaping itself does the teaching, and the rung-1 detail the MVP rests on.
 - `docs/vendor-chat-gateway-mvp.md` — Sprint 646 MVP: one Cloudbox remote MCP gateway (OAuth 2.1 + DCR, seven text-first tools, dynamic sync/pull routing) lets Claude, ChatGPT Work and Gemini chat steer the full stack, while claude/codex/agy/muse run on owner subscriptions as outpost workers; supersedes Sprints 642–645
 - `docs/sprint-646-master-execution-plan.md` — Sprint 646 triage: dependency waves, per-story agent assignment across claude/codex/muse/agy, worker rules, merge and gate
-- `docs/gateway-connect.md` — Gateway connector discovery, CLI and browser handoff, recipe sheets, and the V8 fake-vendor gate.
+- `docs/gateway-connect.md` — Gateway connector discovery, CLI and browser handoff, recipe sheets, the Shape button's launch templates, and the V8 fake-vendor gate.
 - `docs/client-setup-claude.md` — Sprint 646 client setup guide: claude.ai web, desktop, and mobile reuse (custom connector, OAuth 2.1, redirect allowlist, scopes, revocation)
 - `docs/client-setup-chatgpt-work.md` — Sprint 646 client setup guide: ChatGPT Work plugin (web, iOS/Android qualification, OAuth 2.1, redirect allowlist, scopes, revocation)
 - `docs/client-setup-gemini.md` — Sprint 646 client setup guide: Gemini web Custom Connected App & mobile auto-sync (personal account, US, English, Keep Activity gates, OAuth 2.1, redirect allowlist, scopes, revocation)

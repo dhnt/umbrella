@@ -28,6 +28,49 @@ approval to the person. The account’s vendor may require multiple distinct
 prompts. Use the authorization server’s advertised OAuth capabilities
 instead of supplying credentials to Bashy.
 
+## Open in my assistant (launch templates)
+
+A vendor assistant only pulls a shape request: it sees it when the person
+next talks to it. While a request waits for one of the person's own
+assistants, the Shape form and the browser extension show **Open in my
+assistant**. It opens that assistant's own UI beside the page (a new tab, or
+Chrome's split view from the extension) with a short message that names the
+shape room and the request. The person presses send; the assistant then reads
+the request with `room_brief` and takes it with `shape_handoff`. Bashy sends
+nothing, and a vendor UI is never framed.
+
+Where each UI opens is the `launch` block of the catalog entry:
+
+| Field | Meaning |
+|---|---|
+| `url` | the page that starts a new conversation (HTTPS, no query) |
+| `clients` | the OAuth client names the gateway sees for this assistant |
+| `prefill` | `verified`, `unsupported` or `unchecked` |
+| `param` | the query parameter, recorded only with `prefill: verified` |
+| `verified` | `live YYYY-MM-DD`, required unless `unchecked` |
+
+`verified` means a live check in a signed-in browser saw the message in the
+composer and saw that it was **not sent**. A parameter that sends on arrival
+is recorded `unsupported`. Without a verified parameter the form copies the
+message to the clipboard, opens the UI bare and shows one line saying to
+paste it.
+
+The live check is the owner's, by hand, in their own browser:
+
+```sh
+bashy connect --gateway CLIENT --launch-check                      # the recorded address
+bashy connect --gateway CLIENT --launch-check --prefill-param q    # try a candidate
+```
+
+The command prints an address whose message reads "dhnt prefill check: do not
+send this message" and opens nothing. Open it signed in, look at the
+composer, and record the result and the date in the catalog.
+
+Status on 2026-12-02: every entry (ChatGPT, Claude, Gemini, Grok, Perplexity)
+is `unchecked`, so each uses the clipboard path. No live check has been run;
+it is not automated because a parameter that sends on arrival would post in
+the owner's account, and some vendors' terms bar automated access.
+
 ## Public discovery for the release train
 
 The Sprint 697 page block at `https://ai.dhnt.io` includes the master
