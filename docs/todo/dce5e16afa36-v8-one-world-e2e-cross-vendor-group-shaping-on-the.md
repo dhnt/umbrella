@@ -149,3 +149,5 @@ directive #20 (release quiet window) is lifted.
 Conductor: fix merged on bashy main as `1fa2d4a8` (targeted `GOWORK=off` agentos tests green); classified: product defect. Gate rerun after directive #20 is lifted.
 
 Conductor (2026-12-02): hosted scenario leg and the replay fix merged on dev (`9b292b8`, `8577678`; reviewed: typed shape replays return the stored sync reply, one host call). Open: the no-human leg after D9; the Klatch participant, card preview, DM journey and CIMD client legs per the card.
+
+Conductor (2026-12-02): no-human leg merged on hosted dev (`6da5d1e` + `e97f409`): widening to auto needs the owner's digest-bound confirmation; a passing member wish goes live with no candidate approval, attributed to member and client; one owner notice with undo instructions; a passing spend candidate stays pending for the owner. Syntax and fake-shaper checks only; runtime in the consolidated verification.
