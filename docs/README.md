@@ -607,3 +607,7 @@ reason.
 ### cimd-wire-contract.md
 
 The public wire contract for OAuth Client ID Metadata Documents (CIMD) on the gateway authorization server (Sprint 767 V4): an HTTPS `client_id` URL whose metadata document is fetched and validated (client_id equals the URL, redirect URIs match, size and time limits, cached), the globally-routable-only destination policy on the actual connection, and `client_id_metadata_document_supported: true` in the server metadata; DCR stays for older clients. `script/cimd/` is the reference fixture and its tests.
+## sprint-770/k9c-outpost-pairing.md
+
+The public wire contract for outdated Outpost pairing requests and the upgrade
+guidance returned by the gateway's `hosts` and `next_steps` tools.
