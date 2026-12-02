@@ -6,6 +6,7 @@ seq: 3472
 status: todo
 priority: p1
 created: 2026-12-02T21:03:41.552203Z
+assignee: muse-wonder
 sprint: 773
 sprint_id: e6c1073f-dfbd-51db-a602-da637e7f0b14
 sprint_title: 'Chain of command and starter workflows: the unattended loop (runner, link provisioning, default triage and research experts)'
@@ -32,3 +33,25 @@ normal loop can change, reusing what exists. Do not build a new loop.
 
 examples/ only, no core change. Branch from bashy origin/main (b9611476 or later; W1 runner + W2 links are
 there). Targeted tests only. Trailers: `Sprint: #773`, `Story: #3472`, `Story-ID: 5966005e81ae`, `Agent: <you>`.
+
+## Rework (conductor review, 2026-12-02 14:32 PST)
+
+Start from bashy branch `s773-w6-wip` (97f51af4), rebased onto bashy origin/main (b9611476 or later: W1's runner and
+its `default` starter are there). Keep the contract, `check`, the candidates/history store, approve and undo. Then:
+
+1. **Drop W6's own `default` starter.** Use W1's (solo: `links: [{role: owner, holders: [owner]}]`). The contract must
+   pass on it (C-01).
+2. **The wish is a rod, not a regex.** Any plain-language wish goes to the agent holding the owner link (W1's
+   holder resolution; `bashy delegate AGENT "<wish + active YAML + contract rules>"`). That agent returns a candidate
+   YAML, which `check` must pass before it is stored. Keep "send X to me before STEP" only as the test fixture's
+   expected outcome from a fake delegate. With no agent holder (a person-only owner), refuse with a clear message.
+3. **Autonomy level:** read it from the ACTIVE copy, never from the candidate. `WORKFLOW_AUTONOMY` is a test hook
+   only. A candidate that changes `autonomy` at all is refused unless the owner edits the copy directly.
+4. File the generic missing verb (a `bashy shape` target for a plain file) as a todo in bashy docs/todo via
+   `bashy todo add` if it is still needed, and include it in the commit.
+5. `contract.bsh` must follow the repo convention (see examples/board/contract.bsh), not a one-line stub. Delete it if
+   the contract fence in workflow.bsh is the convention for single-file examples.
+
+Tests: a fake delegate returns a candidate for an arbitrary wish; a candidate that breaks a rule is refused and not
+stored; approve → active; undo → previous; auto-activation only when the ACTIVE copy says auto; widening refused.
+Trailers in one block: `Sprint: #773`, `Story: #3472`, `Story-ID: 5966005e81ae`, `Agent: <you>`.
