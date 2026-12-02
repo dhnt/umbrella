@@ -1,0 +1,12 @@
+---
+id: 5c8abd0e7576
+kind: task
+title: 'Review hosted security fix: host self-grant reads bound to the paired host identity (private branch s767-paired-host-grants-review d2d5908, split out of Sprint 767 V6). Conductor reviews the threat (which caller could read which host''s grants before), the test, then lands on dev with its own record.'
+seq: 3434
+status: todo
+priority: p1
+created: 2026-12-01T21:36:51.967297Z
+sprint: 771
+sprint_id: d8f51a0f-509c-53d3-8aa1-e6be98a8a528
+sprint_title: 'Vendor ranking and integration plan: identify, rank and integrate assistants and services (catalog-driven)'
+---

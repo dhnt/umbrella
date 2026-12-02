@@ -1,0 +1,12 @@
+---
+id: 0246a8162a02
+kind: task
+title: 'yoke local module proxy (pkg/gomod/proxy.go, mod proxy publish) publishes public nested modules (e.g. github.com/qiangli/yoke/pkg/core, pkg/provider @69b7ac6f) with zips that omit the repository-root LICENSE the go command adds for a module without its own, so h1 hashes differ from proxy.golang.org/sum.golang.org (VufpcqY... vs SEHKSN... for pkg/core). Consequences seen 2026-12-01: a worker''s go.sum recorded the local hashes (bashy 27809c8b), and the gate host''s module cache was polluted, giving ''checksum mismatch SECURITY ERROR'' in adapter builds. Fix: never publish a path the checksum database covers (only LocalModulePrefix), or build the zip exactly as cmd/go does (include the root LICENSE); add a test comparing a published nested module''s h1 with modzip from the VCS.'
+seq: 3440
+status: todo
+priority: p1
+created: 2026-12-01T23:24:39.132584Z
+sprint: 771
+sprint_id: d8f51a0f-509c-53d3-8aa1-e6be98a8a528
+sprint_title: 'Vendor ranking and integration plan: identify, rank and integrate assistants and services (catalog-driven)'
+---
