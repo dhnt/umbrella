@@ -6,6 +6,7 @@ seq: 3456
 status: todo
 priority: p0
 created: 2026-12-02T17:28:33.192204Z
+assignee: muse-wonder
 sprint: 772
 sprint_id: 236075b7-a000-5527-83f5-aea5f943fde6
 sprint_title: Tessaro marketplace readiness for OpenAI and Anthropic
@@ -40,3 +41,22 @@ approve/undo`. examples/ only.
 The real-model run is the conductor's job after review: once per configuration plus once with the override (draft
 first, final once). Not part of this story's tests. Trailers in one block: `Sprint: #772`, `Story: #3456`,
 `Story-ID: 56f86d8e8fe3`, `Agent: <you>`.
+
+## Rework 2 (conductor, 2026-12-02 16:00 PST): bounded review loop, from real-model evidence
+
+Real-model openai runs (attempts 1-4, evidence in the conductor's realrun archive) show the reviewer now verifies the
+actual candidate (bashy 6329006a gives it the diff and the full YAML) and returns substantive findings: attempt 4
+flagged that the candidate made a no-go wait for verification as well as a go. One shot is not enough. Add, in
+`examples/workflow/demo/provider-demo.bsh` only:
+
+1. **Bounded revise loop.** Round 1 = the wish. While the verdict is changes-requested and round < `--max-rounds`
+   (default 3): the next round is a new `workflow wish` whose text is the original wish plus "Address these review
+   findings:" and the reviewer's findings (as data). Run `check` and preview again, then re-review. Approval goes to
+   the owner only after an `approved` verdict. Exhausting the rounds fails, keeping the evidence.
+2. **Evidence per round:** candidate id, diff, verdict, findings, and implementer/reviewer agent and provider.
+   Superseded candidates are left unactivated and recorded as superseded.
+3. **Tests (fakes):** the fake reviewer rejects round 1 and approves round 2, then approve and undo; with
+   `--max-rounds 1`, a rejection fails with evidence; every existing demo test still passes.
+
+Base: bashy origin/main 936ce500+ (= umbrella pin). Targeted tests with `-count=1` (.bsh edits do not invalidate the
+Go test cache). Trailers in one block: `Sprint: #772`, `Story: #3456`, `Story-ID: 56f86d8e8fe3`, `Agent: <you>`.
