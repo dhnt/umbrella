@@ -1,0 +1,34 @@
+---
+id: 88bfcf6108ea
+kind: task
+title: 'Share apps, not hosts, part 2: suites without a ''*'' host, an app-first console, share sources, and the release prerequisite'
+seq: 3451
+status: todo
+priority: p1
+created: 2026-12-02T09:21:46.480851Z
+sprint: 771
+sprint_id: d8f51a0f-509c-53d3-8aa1-e6be98a8a528
+sprint_title: 'Vendor ranking and integration plan: identify, rank and integrate assistants and services (catalog-driven)'
+---
+
+## Scope (owner 2026-12-02: remove the support for host sharing; part 1 f42da2e5 landed the server rule)
+
+Part 1 is on hosted dev d1a4992 (built-in elevation needs that built-in's grant; no host-wide reach; ssh host
+list and built-in flags per app), bashy def78495, outpost 076d2c9, umbrella 54684ff2d
+(docs/design-share-apps-not-hosts.md). Remaining, hosted repo unless noted:
+1. RELEASE PREREQUISITE (before the next cloudbox release ships part 1): list every member who reached a
+   built-in (shell, desktop, clipboard, ssh) only through another app's grant on the same host, per owner
+   and host, from production data, read-only; the owner decides per row whether to add an explicit
+   built-in share. Record the list in the private release record, not in public docs.
+2. Suites: no `*` host. Creating or editing a suite entry requires a specific host; existing `*` entries
+   are listed with the hosts they expand to, and the owner picks the host (the owner's case was suite
+   lern-si-class with */brainstorm, */klatch, */whiteboard). The suite page's "Shared with ... Invalid
+   Date" is fixed.
+3. Console, app-first: sharing starts from an app (each app and each built-in has Share); the "share a
+   host" entry points are gone; the recipient's "Shared with you" lists apps grouped by owner; the
+   launcher counts shared apps, not hosts.
+4. Sources (folds todo b304074d): every share row shows where it comes from (direct, via suite NAME, via
+   circle NAME) and links to where it is revoked; `outpost apps shares` and the gateway say the same.
+5. Satellite host index `shared_with` (private master-satellite wire): decide per-app rows or keep the
+   derived meaning; record the decision.
+Tests per item on the gate host; UI in the node:22 container.
