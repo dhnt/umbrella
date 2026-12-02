@@ -124,6 +124,81 @@ DM relay, draft, bell, and quick-reply checks. The D9 incident and
 `unset`/`approve` cases have service evidence and still need a gateway
 sandbox run.
 
+## Frozen gate rerun (2026-12-02)
+
+Directive #42 candidate: Bashy `34a91b8d`, Yoke `96aeb1db`, Ycode
+`70ef02b`, hosted `b6bb79d`, Outpost `0ce4974`, and Klatch `0226c30a`.
+The gate used the official Linux image and fake accounts in an isolated
+fleet mirror. Raw evidence is private.
+
+- **Consolidated gateway mirror: FAIL after 372 seconds, 81 checks passed.**
+  V16 protected-page checks passed, including the single-use developer
+  session and refusals on consent and approval pages. The public-app frame
+  assertion timed out on repeated HTTP 403 responses. The fixture opened
+  the outer route to anonymous requests while its shaped app still
+  required authentication. A follow-up probe reproduced the refusal on the
+  same candidate. Classification is a test fixture defect. The vendor
+  frame header on a successful app response remains unverified.
+- **V13 OAuth install routes: PASS.** The gateway advertised
+  `offline_access` and CIMD, registered the sanctioned fake redirects,
+  issued a refresh token, and refused an unpublished CIMD document.
+  Successful CIMD enrollment of a journey participant remains open.
+- **D9 service sandbox: PASS.** Passing candidates activated with notice,
+  failed or out-of-policy candidates waited, an incident undid an auto
+  activation once, and `unset` and `approve` retained manual approval.
+- **2258 fast-fail: PASS.** The named sync and pull tests settled
+  unsupported typed tools with terminal results.
+- **V13 fake settings: PASS.** `TestGatewayConnectV8` reached pending human
+  consent and verified the drift report and connect sheet from the recipe.
+  The test binary was built in the official image and ran with the gate's
+  Chrome installation.
+- **V5 served discovery: FAIL.** The mirror found the skill and verified
+  its advertised digest against the response. The response was an older
+  skill revision that lacked the Bashy candidate's hand-off instructions.
+  Classification is a publication parity defect. The authenticated probe
+  stopped at the candidate-bytes assertion.
+- **Bashy pins and workflow: PASS.** `TestSiblingPinsAgree`,
+  `TestSrcPinsMatchLinkedModules`, and the complete workflow example suite
+  passed, including the cost catalog and budget test.
+- **MVP share-docs: PASS.** The Drive source, fake-client sharing, and
+  approval binding to the files and current circle members passed.
+- **Yoke Linux suites: PASS.** Shape, Meet, Weave, and Webconsole passed.
+
+A downstream run used the same binaries and the existing assertions. It
+continued past individual leg failures to reach Sprint 646. It completed in
+410 seconds with 834 passing checks and three failures.
+
+- **V8 room and manual shaping: PASS.** Three distinct OAuth clients
+  exchanged attributed mentions exactly once and in order. The member's
+  wish and replay, text preview, digest-bound owner approval and undo,
+  ledger attribution, and other-circle refusals passed.
+- **V8 no-human leg: FAIL.** Digest-bound consent enabled auto. A passing
+  member wish activated in the same call without candidate approval. The
+  test expected attempt details from the default ledger, which summarizes
+  closed problems. A separate full ledger read confirmed one active
+  attempt with member, client and owner-line attribution. The retained
+  timeline contained one activation notice with undo instructions.
+  Classification is a test assertion defect. The spend escalation was
+  downstream of the failure and remains unverified on the gateway.
+- **V12 single-person and four-client legs: FAIL.** Both room checks
+  passed, including four attributed posts in order in the group room.
+  Both legs stopped at `apps_list`. The gateway's owner catalog did not
+  include the proof apps registered through the attached outpost, even
+  though their registrations and sharing grants were present. Classification
+  is a product app discovery defect. The app actions and ladder checks
+  did not run.
+- **V14 hand-off: PASS.** Claim, candidate and requester approval appeared
+  in order, including the durable-route checks.
+- **Sprint 646 gateway regression: PASS.** OAuth and host visibility,
+  sync-to-pull fallback with exactly one execution, digest-bound gated
+  execution, credential reporting, cross-client resume, cancel, and grant
+  revocation passed.
+
+The full V8 journey remains open for native Klatch participation, card
+preview, DM relay, draft, bell and quick reply, and a participating CIMD
+client. The delegate exchange remains conditional on the V9 follow-up.
+D9 incident undo and manual policy levels have service evidence.
+
 ## Cast update (owner, 2026-12-01)
 
 The contractor's client is Muse Code (Meta's CLI) connected to the gateway as a remote MCP server (catalog
