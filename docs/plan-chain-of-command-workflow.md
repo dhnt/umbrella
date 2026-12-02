@@ -22,7 +22,10 @@ fit any business.
 4. **The workflow is a shapeable app.** Links, queues, target epic, escalation and the autonomy rule are plain data
    (YAML) with a shapeware spec. The owner (wish) or contractor (shape) changes it through the normal shaping loop:
    candidate, checks, owner approval or the owner's `auto` rule, undo.
-5. **The person sits at the end of the chain** and is asked only for go/no-go and non-delegable decisions (deploy,
+5. **The workflow app lives in `examples/`, not the core (owner, 2026-12-02).** The runner, the workflow data, the
+   provisioning verbs and the default experts are an example app (`examples/workflow/`, Bash# skill-scripts plus YAML),
+   registered by `bashy-defaults`. The core gains nothing; the example composes existing verbs.
+6. **The person sits at the end of the chain** and is asked only for go/no-go and non-delegable decisions (deploy,
    security, credentials, money, delete, access). Sprint closure never waits on a person; live use after go-live feeds
    back through shaping.
 
@@ -40,18 +43,20 @@ fit any business.
 | Stories and epics | `bashy sprint` / `bashy todo` |
 | Scheduling | `bashy schedule` |
 
-## Gap (the only new mechanism)
+## Gap (the only new mechanism, in `examples/`)
 
 Provisioning a registered agent into a link of a workflow, and running a request through the links: each link
 receives the item, acts within its permission mode, and either completes, hands to the next link, or escalates.
+Both are part of the example app; no core change. If the example finds a missing core verb, that verb is filed as
+its own small story first (a generic verb, never workflow-specific).
 
 ## Stories (proposed)
 
 - **W1 Workflow data and runner.** A workflow is YAML: ordered links (agent name, what it handles, permission mode,
   timeout, escalation target), inputs (queues), outputs (epic, shaping), and the autonomy rule. A runner (Bash#
-  skill-script plus existing verbs, scheduled by `bashy schedule`) moves each item through the links and records
+  skill-script in `examples/workflow/` composing existing verbs, scheduled by `bashy schedule`) moves each item through the links and records
   every hand-off as a decision record. No per-role code.
-- **W2 Provisioning verbs.** Add or remove an agent at a link of a named workflow (thin verbs over `agent add/rm` and
+- **W2 Provisioning verbs (example commands, not core).** Add or remove an agent at a link of a named workflow (thin verbs over `agent add/rm` and
   the workflow data); list the chain; show where an item is.
 - **W3 Default triage expert.** Skill-script in `examples/`: reads an issue queue (GitHub issues of a repo, or a Klatch
   channel such as `issues/`), classifies bug / issue / feature, de-duplicates, sets priority, files a story in the
@@ -70,6 +75,7 @@ receives the item, acts within its permission mode, and either completes, hands 
 
 ## Non-goals
 
+- No core change: the workflow app, runner, provisioning and default experts are all in `examples/`.
 - No built-in specialist engine code; no fixed role list.
 - No hosted (cloudbox) change unless a gap is filed first; the workflow runs on the owner's outpost.
 - No live vendor or human acceptance as a sprint gate.
