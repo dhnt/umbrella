@@ -603,3 +603,7 @@ personal accounts) and leaves P3's candidate list, Apple iCloud has no public Dr
 is local-filesystem or nothing, OpenCode's free models need an account, and P3's next three are Grok,
 Mistral Le Chat and Perplexity. Lists the seven catalog entries added and, for each vendor left out, the
 reason.
+
+### cimd-wire-contract.md
+
+The public wire contract for OAuth Client ID Metadata Documents (CIMD) on the gateway authorization server (Sprint 767 V4): an HTTPS `client_id` URL whose metadata document is fetched and validated (client_id equals the URL, redirect URIs match, size and time limits, cached), the globally-routable-only destination policy on the actual connection, and `client_id_metadata_document_supported: true` in the server metadata; DCR stays for older clients. `script/cimd/` is the reference fixture and its tests.
