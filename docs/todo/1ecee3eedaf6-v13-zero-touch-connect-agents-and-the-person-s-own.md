@@ -3,7 +3,7 @@ id: 1ecee3eedaf6
 kind: feature
 title: 'V13: zero-touch connect: agents and the person''s own browser add the cloudbox/bashy MCP connector to any vendor UI'
 seq: 3406
-status: assigned
+status: done
 priority: p0
 labels:
     - vendor-gateway
@@ -15,6 +15,8 @@ assignee: codex-gpt6.2-sol
 sprint: 767
 sprint_id: 4c0e3cf7-4b86-59d3-ae49-0c077e352ddf
 sprint_title: 'One world: a mesh of vendor agent UIs on cloudbox/bashy for chat, collaboration and group shaping'
+closed: 2026-12-02T09:04:49.282985Z
+closed_by: claude-opus5.5
 ---
 
 Owner requirement (2026-12-01): no person should have to set up the connection between their agentic tool and cloudbox/bashy by hand. Connecting must be as close to zero-touch as the vendor allows.

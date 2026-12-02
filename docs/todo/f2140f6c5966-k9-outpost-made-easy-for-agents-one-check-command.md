@@ -3,12 +3,15 @@ id: f2140f6c5966
 kind: task
 title: 'K9: outpost made easy for agents: one check command, one kb page, one upgrade path, version-aware (owner 2026-12-01)'
 seq: 3445
-status: todo
+status: done
 priority: p0
 created: 2026-12-02T07:56:42.095929Z
 sprint: 770
 sprint_id: 197a5dd2-41c4-5e21-a619-fb8dc8667075
 sprint_title: 'Easy onboarding P0: free first agent and one kb everywhere (ai.dhnt.io/kb = bashy kb = GitHub = local)'
+closed: 2026-12-02T10:47:22.911056Z
+closed_by: claude-opus5.5
+assignee: codex-gpt6.2-sol
 ---
 
 ## Problem (owner 2026-12-01)

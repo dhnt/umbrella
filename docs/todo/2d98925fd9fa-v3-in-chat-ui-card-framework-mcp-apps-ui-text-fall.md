@@ -3,7 +3,7 @@ id: 2d98925fd9fa
 kind: feature
 title: 'V3: in-chat UI card framework (MCP Apps ui://, text fallback), first card: shape preview'
 seq: 3392
-status: doing
+status: done
 priority: p1
 labels:
     - vendor-gateway
@@ -15,6 +15,8 @@ assignee: claude-sonnet5.5
 sprint: 767
 sprint_id: 4c0e3cf7-4b86-59d3-ae49-0c077e352ddf
 sprint_title: 'Vendor agent UIs to shapeware: typed shape tools, MCP Apps preview, CIMD, skill package, live vendor acceptance'
+closed: 2026-12-02T09:53:25.73682Z
+closed_by: claude-opus5.5
 ---
 
 Problem: MCP Apps (official MCP extension, rendered by Claude web/desktop/mobile/Cowork, ChatGPT, VS Code, Goose) lets a tool show interactive UI in the vendor chat. For shapeware the candidate preview is the product, but the gateway answers text only (docs/vendor-chat-gateway-mvp.md decision 6 deferred UI). Research of record: todo db637f3c8ca5 (ui:// resource, mime text/html;profile=mcp-app, sandboxed iframe, mobile renders inline only).

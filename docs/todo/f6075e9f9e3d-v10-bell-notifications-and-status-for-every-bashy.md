@@ -3,7 +3,7 @@ id: f6075e9f9e3d
 kind: feature
 title: 'V10: bell - notifications and status for every bashy/cloudbox user (working name)'
 seq: 3399
-status: assigned
+status: done
 priority: p1
 labels:
     - communications
@@ -15,6 +15,8 @@ assignee: codex-gpt6.2-sol
 sprint: 767
 sprint_id: 4c0e3cf7-4b86-59d3-ae49-0c077e352ddf
 sprint_title: 'One world: a mesh of vendor agent UIs on cloudbox/bashy for chat, collaboration and group shaping'
+closed: 2026-12-02T10:03:48.326807Z
+closed_by: claude-opus5.5
 ---
 
 Owner direction 2026-11-30: chat apps are a pre-AI legacy; bashy fills the notification gap itself. MCP cannot push to vendor UIs, so people need one bashy-owned way to be told and to see status, whatever agent UI they use.

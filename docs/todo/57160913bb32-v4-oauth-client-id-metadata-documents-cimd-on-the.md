@@ -3,7 +3,7 @@ id: 57160913bb32
 kind: feature
 title: 'V4: OAuth Client ID Metadata Documents (CIMD) on the gateway authorization server'
 seq: 3393
-status: assigned
+status: done
 priority: p0
 labels:
     - vendor-gateway
@@ -15,6 +15,8 @@ assignee: muse-wonder
 sprint: 767
 sprint_id: 4c0e3cf7-4b86-59d3-ae49-0c077e352ddf
 sprint_title: 'Vendor agent UIs to shapeware: typed shape tools, MCP Apps preview, CIMD, skill package, live vendor acceptance'
+closed: 2026-12-01T15:26:41.703571Z
+closed_by: muse-wonder-c
 ---
 
 Problem: the MCP authorization spec 2026-07-28 prefers Client ID Metadata Documents and deprecates dynamic client registration; newer vendor clients may register only that way, and Gemini DCR acceptance is still an open live check. The gateway authorization server supports DCR only (CIMD was a stated non-goal of todo 65e122506d13).

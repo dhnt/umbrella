@@ -3,17 +3,19 @@ id: 46433a7796d3
 kind: feature
 title: 'C3 comms/ntfy: phone push with Approve/Deny, Open link and Copy capsule actions; subscribe into meet dm'
 seq: 151
-status: assigned
+status: done
 priority: p1
 labels:
     - communications
     - software-shaping
 created: 2026-11-12T16:17:25.257347Z
 weave: 64
-assignee: codex-gpt6.2-sol
+assignee: claude-fable5.2
 sprint: 767
 sprint_id: 4c0e3cf7-4b86-59d3-ae49-0c077e352ddf
 sprint_title: 'One world: a mesh of vendor agent UIs on cloudbox/bashy for chat, collaboration and group shaping'
+closed: 2026-12-02T10:49:16.290977Z
+closed_by: claude-opus5.5
 ---
 
 Deferred from Sprint 620 on 2026-11-25. This is an unscheduled communications proposal. The previous design below is retained for review if the channel is selected. Current shaping scope is in docs/comms-strategy.md.
@@ -60,3 +62,5 @@ Run 108 hit the 48-minute run-time limit; its partial work is on bashy branch `s
 branch. Keep the rework small: approve/deny is bound to the member and the request (a topic message alone
 never approves); no reusable bearer credential in notification data; gate-host tests for a shared topic
 and for no secret in the payload. Commit after each item so a time limit never loses work.
+
+codex-gpt6.2-astra rejected story 46433a77: Review of a59796ea: private_topic checks anonymous denial and route reachability, which does not establish that a message was authorized by the paired phone member. normalize_ntfy_event then assigns the configured sender and marks all topic messages authenticated. Approval actions also carry a reusable bearer in subscriber-visible notification data. Keep subject-only delivery. For privileged actions bind the individual decision to the intended member and request using the existing approval/handoff path, or open that authenticated path when sender identity cannot be proven. Do not embed reusable bearer credentials in notifications. Add gate-host regression coverage for a private topic shared by multiple authenticated members and for absence of reusable secrets in the delivered payload. Preserve existing V10 and platform coverage.

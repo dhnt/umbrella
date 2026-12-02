@@ -3,12 +3,15 @@ id: 0218b549c00d
 kind: task
 title: 'K7: cloudbox/satellite console navigation and host status fixes (owner 2026-12-01)'
 seq: 3443
-status: todo
+status: done
 priority: p0
 created: 2026-12-02T07:49:35.933347Z
 sprint: 770
 sprint_id: 197a5dd2-41c4-5e21-a619-fb8dc8667075
 sprint_title: 'Easy onboarding P0: free first agent and one kb everywhere (ai.dhnt.io/kb = bashy kb = GitHub = local)'
+closed: 2026-12-02T08:08:34.616033Z
+closed_by: claude-opus5.5
+assignee: claude-fable5.2
 ---
 
 ## Scope (owner 2026-12-01; conductor decisions in brackets)
