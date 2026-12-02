@@ -1,0 +1,12 @@
+---
+id: e09402fb5514
+kind: bug
+title: 'D9 follow-up: the web-app completion path saves a member''s candidate without evaluating the owner''s autonomy level, so at auto a passing in-scope candidate stays ready (found by the Sprint 767 consolidated verification, no-human leg). Run AutoDecide wherever a candidate becomes ready or verified, including the completion path; regression test at auto through that path; root cause recorded'
+seq: 3459
+status: todo
+priority: p1
+created: 2026-12-02T18:04:45.576216Z
+sprint: 767
+sprint_id: 4c0e3cf7-4b86-59d3-ae49-0c077e352ddf
+sprint_title: 'One world: a mesh of vendor agent UIs on cloudbox/bashy for chat, collaboration and group shaping'
+---
