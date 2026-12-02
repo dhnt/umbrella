@@ -95,3 +95,9 @@ client attributed, the owner notified); a candidate needing a non-delegable atom
 and waits; the outsider refusals stay. The gateway leg branch is `s767-v8-gateway` (private, `4d13e06`);
 V2, V6 and V7 ARE merged on hosted dev (1168d0f, 7c0a9ff, eec1b7a); a shaped-app fixture and
 `E2E_SHAPED_APP` are still needed.
+
+Conductor (2026-12-02): hosted candidate pushed as private branch `s767-v8-gateway-r2` (`cc29aab`). Next run:
+root-cause `shape: host owner identity is not configured` before any fix (where the shape service reads the
+host owner, how a paired outpost and the fleet scenario provide it; classify product, test fixture or venue
+and record it here), then fix it where the cause lives and rerun the gateway scenario on the gate host once
+directive #20 (release quiet window) is lifted.
