@@ -63,3 +63,5 @@ unit probe pass. Not yet run — it executes in the next consolidated
 verification on the gate host.
 
 Conductor (2026-12-02): run 135 hit its time limit; the hosted leg is preserved on private branch `s767-v12-fleet` (`746e754`, four commits incl. room-handle and relay-post fixes from a partial gate run). Missing: the single-person leg (#31). Next run continues from that branch.
+
+Conductor (2026-12-02): V12 legs merged on hosted dev as `7ef42ee` (fast-forward; the branch carried its own merge of dev): four-client leg (rooms, brainstorm with four ideas and attributed votes, form by two, a non-member refused, the same viewer book for every client, display path observed per client) and the single-person leg (one person and one client: meeting, brainstorm, form, viewer, wish -> preview -> own approval -> undo). Runs in the post-release gate rerun; V12 closes on that green run.
