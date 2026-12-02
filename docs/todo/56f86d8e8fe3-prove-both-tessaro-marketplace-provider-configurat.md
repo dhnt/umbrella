@@ -14,3 +14,29 @@ sprint_title: Tessaro marketplace readiness for OpenAI and Anthropic
 Demonstrate request, generation, verification, diff, isolated preview, owner approval, and rollback on a sample app. Use OpenAI defaults for every model-backed role in the OpenAI demo and Claude defaults in the Anthropic demo. Run an administrator-approved reviewer override and verify the same controls. Record the provider used by each role. Spec: docs/plan-tessaro-marketplace-listings.md.
 
 Conductor triage (2026-12-02): depends on Sprint 773 W1/W2 (6449b0585e3c): the per-role provider defaults (OpenAI defaults, Claude defaults, the approved reviewer override) are agents provisioned into chain links; build the demo on that mechanism, not a separate one.
+
+## Scope (conductor, 2026-12-02; directive #2: the ONE default workflow; no new mechanism)
+
+Build on bashy main (= umbrella pin): W1 runner, W2 `workflow link/unlink/chain`, W6 `workflow check/wish/candidates/
+approve/undo`. examples/ only.
+
+1. **Sample app = the solo-creator reshape** (docs/usecase-solo-creator-release.md): an owner copy of `default` with
+   roles owner (person), implementer, reviewer. The wish: "require captions and sponsor disclosure before release".
+2. **Provider configuration = links.** `examples/workflow/demo/providers.yaml` maps each model-backed role to a
+   registered agent binding: `openai` (implementer and reviewer: codex bindings), `anthropic` (implementer and
+   reviewer: claude bindings). Applying a configuration is `bashy workflow link` / `unlink`. No vendor is hard-wired in
+   code: the YAML is owner data and lists only bindings that `bashy agent show` resolves.
+3. **Reviewer override = admin-approved link change.** `bashy approve request` (kind decision, admin as approver)
+   must be allowed before the reviewer link changes. A denied request leaves the link unchanged.
+4. **Demo script** `examples/workflow/demo/provider-demo.bsh CONFIG [--override AGENT]`: init the owner copy, apply
+   CONFIG, wish (implementer via the W6 delegate path) → candidate → `check` → preview (diff of candidate vs active)
+   → reviewer verdict (delegate to the reviewer link) → owner approval → active → `undo` → previous active. It writes
+   an evidence JSON (role → agent → tool:model provider, each step's result, timestamps) under
+   `$BASHY_HOME/workflows/demo-evidence/`.
+5. **Tests with fakes only** (fake delegate/approve/agent show; no network, no model spend): both configurations, the
+   approved override, the denied override, and `undo`. Every role in the openai run resolves to a codex binding, and
+   every role in the anthropic run to a claude binding.
+
+The real-model run is the conductor's job after review: once per configuration plus once with the override (draft
+first, final once). Not part of this story's tests. Trailers in one block: `Sprint: #772`, `Story: #3456`,
+`Story-ID: 56f86d8e8fe3`, `Agent: <you>`.
