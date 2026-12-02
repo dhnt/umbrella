@@ -43,6 +43,18 @@ entry `muse` cli: .muse/settings.json mcpServers streamable_http), not the hoste
 early access). Live set for the real demo: Claude web (owner), ChatGPT/dots (admin), Muse Code CLI
 (contractor); Gemini/Spark and agy later.
 
+## Gateway mirror verdict (2026-12-02)
+
+Gate candidate `cc29aab` with Bashy `d3e06475`, Yoke `f1e2d025`, and Outpost
+`0ce4974`: three distinct fake OAuth clients posted and read attributed room
+mentions. The other circle could neither access the room nor discover or open
+the shared app. Gateway and shape unit checks passed.
+
+**Gateway MVP failed in six minutes.** The contractor's `shape_wish` returned
+`shape: host owner identity is not configured`. The gateway run stopped before
+preview, approval, undo, and the typed shape refusal checks. The separate
+shaped-app fixture check passed the local lifecycle. V8 stays open.
+
 ## Review of run 93 (conductor, 2026-12-01): partial, not accepted yet
 
 Branch bashy `s767-v8-mvp` (da4d2e3f, b97910eb; carries V17 f74ffe54). Good: the shape leg on three fake
