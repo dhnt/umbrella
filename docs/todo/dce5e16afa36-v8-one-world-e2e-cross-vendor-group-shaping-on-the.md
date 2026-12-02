@@ -286,3 +286,20 @@ Conductor: fix merged on bashy main as `1fa2d4a8` (targeted `GOWORK=off` agentos
 Conductor (2026-12-02): hosted scenario leg and the replay fix merged on dev (`9b292b8`, `8577678`; reviewed: typed shape replays return the stored sync reply, one host call). Open: the no-human leg after D9; the Klatch participant, card preview, DM journey and CIMD client legs per the card.
 
 Conductor (2026-12-02): no-human leg merged on hosted dev (`6da5d1e` + `e97f409`): widening to auto needs the owner's digest-bound confirmation; a passing member wish goes live with no candidate approval, attributed to member and client; one owner notice with undo instructions; a passing spend candidate stays pending for the owner. Syntax and fake-shaper checks only; runtime in the consolidated verification.
+
+## Closure mapping (conductor, 2026-12-02)
+
+Targeted rerun on hosted `eac99a5` (fix merged on dev): 680 assertions in 6 min 34 s, all green. Each remaining
+acceptance line is proven at the gate of the story that owns it, or routed:
+
+- Native Klatch participation: V11 gate (quick reply without a model, realtime delivery, one transcript entry, four
+  sources in order, non-member 403) and V12's four-client leg (one client through Klatch).
+- CIMD enrollment: V4's gate (a CIMD-only fake client completes authorization code + PKCE and calls tools; mismatched
+  client_id or redirect refused); V13 install checks in this rerun.
+- V13 connect recipe (consent pending, drift report): V13 gate and `TestGatewayConnectV8` in the final rerun.
+- DM relay, draft, bell and quick reply as one chain: each link proven (V6 posts, V10 bell, V11 quick reply); the
+  chained per-meeting response modes are Sprint 773 W8 (af5373a485a7), which owns draft/auto/delegate.
+- Rendered card preview (inline MCP Apps host): only the open-link path was observed; filed as a backlog todo.
+- Delegate exchange: conditional on the V9 follow-up, outside this sprint.
+
+V8 accepted on this evidence (owner rule: sprint closure on automated evidence; live vendor runs after go-live).
