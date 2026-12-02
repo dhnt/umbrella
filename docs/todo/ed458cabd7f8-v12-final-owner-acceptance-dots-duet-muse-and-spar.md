@@ -41,3 +41,25 @@ Automated acceptance:
 5. Per client the ladder step taken (inline card or open-link) is recorded in the scenario output.
 6. A member of another circle is refused at every step.
 Unit tests plus this leg; must finish in minutes.
+
+## Automated leg (review #30 rework, 2026-12-02)
+
+The leg now runs through the gateway in the hosted fleet scenario
+(script/e2e_fleet, gateway-mvp): four fake vendor clients — duet (owner),
+dots, muse and spark (spark through the Klatch fast backend) — join one
+Meet room through the gateway room tools (V6), open brainstorm, form and
+viewer through apps_list/app_open (V7), and act on the opened apps as
+their own member identity (brainstorm ideas and votes, a form answered
+by two, a viewer book opened by reference). The ladder step is observed
+from each app_open reply — inline when it carries an MCP Apps ui://
+resource (_meta.ui.resourceUri, V3), open-link otherwise — and logged per
+client, never assumed. A non-member cannot answer the form; an outsider
+is refused at every step. The earlier site-MCP test stays as a
+unit-level guard on the bashy s767-v12-fleet branch.
+
+Wire verdict: implemented and committed in an isolated hosted worktree
+at current dev (conductor pushes); python syntax check and a ladder
+unit probe pass. Not yet run — it executes in the next consolidated
+verification on the gate host.
+
+Conductor (2026-12-02): run 135 hit its time limit; the hosted leg is preserved on private branch `s767-v12-fleet` (`746e754`, four commits incl. room-handle and relay-post fixes from a partial gate run). Missing: the single-person leg (#31). Next run continues from that branch.
