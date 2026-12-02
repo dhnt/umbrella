@@ -28,3 +28,10 @@ Spec: docs/sprint-767-master-execution-plan.md and docs/research-agentic-ui-as-m
 Branch `s767-v10-bell` (2c79730e) builds on V3's mcpcard package (f2a2eea9), which has open review
 findings (2d98925f). Re-review V10 after V3 lands: rebase onto main with the fixed mcpcard, rerun
 membernotify tests on the gate host.
+
+## Unblocked (conductor, 2026-12-02)
+
+V3 landed on bashy main 0a967229 (internal/mcpcard, the reworked card: initialized after the ui/initialize
+response, inbound only from window.parent). Rebase `s767-v10-bell` (2c79730e) onto current bashy main, drop
+any copy of the old card package in favour of the merged one, rerun the V10 tests on the gate host (Linux
+lane; Node 22 where a harness needs it), and resubmit with tests by name.
