@@ -3,7 +3,7 @@ id: 3f893a2d4bd4
 kind: task
 title: Qualify the existing Tessaro gateway and plugin
 seq: 3455
-status: done
+status: blocked
 priority: p0
 created: 2026-12-02T17:28:32.941764Z
 weave: 6
