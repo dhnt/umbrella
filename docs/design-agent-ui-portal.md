@@ -156,7 +156,9 @@ The model receives a summary and a link, never the bytes.
 - The V7 amendments (manifest-generated cards, the escalation ladder, embedding requirements) are
   posted on the Sprint 767 thread and added to story 9d446be71df3.
 - Follow-up stories, backlog with no sprint, taken up after Sprint 767 V6 and V7 land:
-  - 5c40de2dad8e: hosted agents claim work;
+  - 5c40de2dad8e: hosted agents claim work. Sprint 767 V14 (b5400669fe95) took the minimal claim
+    and lease for Shape button requests (`docs/vendor-chat-gateway-mvp.md`, "Shape hand-off wire
+    contract"); addressing a general gateway task to another member's agent stays open there;
   - 761a88b38445: hosted agents in the fleet view;
   - 0fbc6e9efdf8: TaaS through vendor agent UIs.
 - A later design note on portal discovery: how agents find, rank and launch a user's apps. It comes

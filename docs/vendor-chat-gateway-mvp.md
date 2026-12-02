@@ -158,6 +158,55 @@ G2 writes this contract and O1 reads it. Both build against it independently.
 - A second directive with the same `idempotency_key` returns the existing `task_id`. It never starts new work.
 - A sync call records the same task with `route: sync`, so a fallback to pull can find it and skip it.
 
+## Shape hand-off wire contract (Sprint 767 V14)
+
+A vendor assistant's own UI cannot be framed in a page (owner ruling 2026-12-01), and it cannot be
+launched or steered. So the Shape button does not open it. The button has a "who shapes this" picker;
+the choice posts a **shape request** to the page's shape room (`Shape: <app>`), addressed `@NAME`, and
+the picked agent pulls it. Two typed tools ride the existing room route, with the same Meet audience
+check, OAuth client binding and idempotency as `room_post`:
+
+| Tool | Scope | Input | Answer |
+|---|---|---|---|
+| `room_brief` | read | `{host, room}` | `{for_you: [request], yours: [request], choices: [choice]}` |
+| `shape_handoff` | write | `{host, room, action, id?, to?, url?, title?, note?, candidate?, summary?, idempotency_key}` | the request |
+
+On the pull route both are room directives; `shape_handoff` carries its input unchanged as
+`args.shape` beside `args.ref`, `args.client` and `args.client_id`.
+
+**Actions.** `request` (`to` is a choice id or `@address` from `room_brief`), `claim`, `candidate`
+(a reference to the result, never the result), `approve`, `deny`, `show`. The caller's identity is
+the signed-in member and the OAuth client the gateway attributed; it is never an argument.
+
+**Request.** `{id, room, from, to, url, title, note, created_at, claim_by, claimant, epoch,
+lease_until, candidate, summary, candidate_at, decision, decided_at, expired_at, state}`. A party
+(`to`, `claimant`) is `{member, client, client_id}` for an assistant or `{agent}` for a fleet agent.
+
+```
+open ──claim──▶ claimed ──candidate──▶ candidate ──approve|deny──▶ approved | denied
+  │                │
+  │                └─ lease lapses ──▶ open
+  └─ nobody claims by claim_by ──▶ expired
+```
+
+**Claim and lease.** This is the minimal claim that backlog 5c40de2dad8e asked for.
+- The claim is a lease in the hosting outpost's claim ledger. A second claimer is refused while it
+  is live, and the refusal names the holder and when the lease ends.
+- Every call the holder makes (`room_brief` included) renews it. It lapses two minutes after the
+  holder's last call; the request is then open again.
+- A request nobody claims within ten minutes expires. The room says so once, and the person's
+  `room_brief`, the Shape form and the extension popup show it.
+- Only the person who asked approves or turns down. A request addressed to one client is invisible
+  to the member's other clients.
+
+**Choices.** The picker is data; no agent is named in code. A choice is
+`{id, group, label, address, to}` with group `assistant` (the OAuth clients the gateway has
+attributed to the member on this host), `fleet` (the host's active agents, offered to the person
+whose host it is) or `owner` (what the room's owner published with `bashy meet shape publish NAME`).
+
+A fleet agent takes the same record from the CLI: `bashy meet shape list | claim | candidate`
+(`yoke/pkg/meet/reference.md`).
+
 ## Shaping walkthrough: wish → candidate → approve → activate → undo
 
 Shaping runs entirely through the `run` and `approve` tools. The atlas entry
