@@ -10,3 +10,5 @@ sprint: 767
 sprint_id: 4c0e3cf7-4b86-59d3-ae49-0c077e352ddf
 sprint_title: 'One world: a mesh of vendor agent UIs on cloudbox/bashy for chat, collaboration and group shaping'
 ---
+
+Conductor (2026-12-02): merged yoke `96aeb1db`, ycode `70ef02b`, bashy `2e135792` (full pin move incl. the source-mount pin). Root cause: D9 wired AutoDecide into the direct wish/import paths but not the web-app completion path the gateway flow uses. Runtime check in the consolidated rerun of the affected legs.
