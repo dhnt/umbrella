@@ -136,3 +136,19 @@ were listed and shown by `bashy workflow`. Gaps for W1/W2, none blocking:
 3. **The decision rule for a multi-person role** was an ad hoc `decide` key; make it a documented field.
 4. **Non-gateway steps** (branch and pull request, a repository script, an external site) are expressible because
    `via` is free text; the runner must treat such steps as agent-performed or person-performed, not as gateway calls.
+
+### Owner decisions on the gaps (2026-12-02)
+
+1. **Every workflow is time-bounded.** A `timebox` bounds the run; a step may carry `due`. Overdue is a decision
+   escalated up the chain (next link, then any owner), never silent. The runner (W1) enforces it.
+2. **Instances:** skipped for now. Independent copies, each managed on its own, are enough.
+3. **Co-owners have equal authority:** any one of them gives the final decision. No quorum field.
+4. **Points of contact, a rod:** a step reaching an outside system names a `contact`. The workflow's `contacts` hold
+   `route` (a registered bashy command, a service-door provider or a gateway connector), `credentials` by secret name
+   only (resolved at run time with `bashy secret exec`, never written into the workflow), non-secret `config`, and the
+   `holder`. Like a human team's point of contact: swap the contact, not the workflow. Registering or changing a
+   contact's credentials is an owner's decision.
+
+Delivered in `bashy workflow` (bashy `656dd817`): every starter has `timebox` and `overdue`; video-production and
+auto-issue-resolution declare contacts (channel, issue-queue); tests enforce timeboxes, secret-name credentials and
+declared contacts.
