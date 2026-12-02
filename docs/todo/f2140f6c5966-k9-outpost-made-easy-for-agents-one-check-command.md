@@ -48,3 +48,14 @@ Repos: bashy (check script, kb page; bashy main is open), outpost (version line)
 into commits per repo; bashy and outpost ship in bashy rc.43, the gateway part with the next cloudbox
 release. If the owner can share what ChatGPT/Codex actually tried (errors, commands), add it to the
 symptom table.
+
+## Two more cases (owner 2026-12-01: the ChatGPT desktop session was on a laptop where outpost was then
+## uninstalled and reinstalled under another OS user)
+
+6. Reinstall under another OS user: `bashy outpost check` says plainly when this computer has an outpost
+   installed or running under a different user (and which one), and what to do (use it, or remove it).
+7. Stale host after an uninstall: the old host record stays on the account and looks like a dead machine
+   (seen: the record's last check-in was weeks earlier while the reinstall paired as a new host). The check,
+   the `hosts` tool and the Outposts page (K7) mark a host not seen for a long time as "not seen since DATE,
+   probably uninstalled", with the one action to remove it (`outpost unpair` on the machine, or remove it
+   from the account), so an agent does not try to revive it.
