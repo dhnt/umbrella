@@ -25,7 +25,10 @@ fit any business.
 5. **The workflow app lives in `examples/`, not the core (owner, 2026-12-02).** The runner, the workflow data, the
    provisioning verbs and the default experts are an example app (`examples/workflow/`, Bash# skill-scripts plus YAML),
    registered by `bashy-defaults`. The core gains nothing; the example composes existing verbs.
-6. **The person sits at the end of the chain** and is asked only for go/no-go and non-delegable decisions (deploy,
+6. **Personas, not people (owner, 2026-12-02).** Owner, admin, member and contractor (A/O/C) are roles. One person may
+   hold all of them and one agentic tool may act every link; every workflow works equally well that way. Several
+   people and assistants from different vendors are a supported feature, never a requirement.
+7. **The person sits at the end of the chain** and is asked only for go/no-go and non-delegable decisions (deploy,
    security, credentials, money, delete, access). Sprint closure never waits on a person; live use after go-live feeds
    back through shaping.
 
@@ -84,6 +87,7 @@ its own small story first (a generic verb, never workflow-specific).
   any app change, with undo.
 - **W7 Sandbox e2e (fakes, minutes, gate host).** Reuse the Sprint 767 fleet scenario legs (V8 MVP + no-human,
   V12 meeting, V14 hand-off) but driven through the starter workflows, so the same assertions prove the workflow app.
+  Every leg also runs single-person: one person holding every role on one agentic tool, same assertions.
   Then the new legs: A fake GitHub issue and a Klatch `issues/` post enter; triage files
   stories into the epic; research attaches a sketch; shaping produces a candidate; under `auto` it goes live with no
   human step and the owner is notified; one non-delegable case reaches the owner for go/no-go; one owner wish reshapes
