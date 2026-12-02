@@ -3,14 +3,15 @@ id: 28b8e9a04934
 kind: task
 title: 'bashy google: youtube-upload crashes with a traceback on an expired youtube-slot refresh token (invalid_grant); auth-status ignores slot= and reports ready. Expected: YOUTUBE_REFUSED reason=reauth_required with the auth-login command; auth-status checks the slot with a refresh probe. Seen 2026-12-01 (slot from 11-18; OAuth client likely in Testing mode, 7-day refresh tokens).'
 seq: 3432
-status: assigned
+status: done
 priority: p1
 created: 2026-12-01T20:21:12.449048Z
-weave: 94
 assignee: codex-gpt5.6-terra
 sprint: 771
 sprint_id: d8f51a0f-509c-53d3-8aa1-e6be98a8a528
 sprint_title: 'Vendor ranking and integration plan: identify, rank and integrate assistants and services (catalog-driven)'
+closed: 2026-12-02T01:47:50.614175Z
+closed_by: claude-opus5.5
 ---
 
 ## Scope (conductor, 2026-12-01: make the YouTube route work for every bashy user)

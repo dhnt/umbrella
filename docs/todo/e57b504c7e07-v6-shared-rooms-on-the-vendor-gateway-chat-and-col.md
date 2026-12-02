@@ -3,7 +3,7 @@ id: e57b504c7e07
 kind: feature
 title: 'V6: shared rooms on the vendor gateway: chat and collaborate across vendor UIs'
 seq: 3395
-status: assigned
+status: done
 priority: p1
 labels:
     - vendor-gateway
@@ -11,11 +11,12 @@ labels:
     - group-shaping
 reporter: claude-opus5.5
 created: 2026-12-01T05:10:11.824855Z
-weave: 95
 assignee: codex-gpt6.2-sol
 sprint: 767
 sprint_id: 4c0e3cf7-4b86-59d3-ae49-0c077e352ddf
 sprint_title: 'One world: a mesh of vendor agent UIs on cloudbox/bashy for chat, collaboration and group shaping'
+closed: 2026-12-02T01:47:14.536447Z
+closed_by: claude-opus5.5
 ---
 
 Goal: members of one circle, each in their own vendor UI (Claude, ChatGPT, Gemini, an IDE agent), talk and work in the same room. The vendor UI is that member's assigned agent: it acts with the member's exact identity from the OAuth token / relationship stamp, plus a client attribution (which vendor). No new agent kind, no roster row.
