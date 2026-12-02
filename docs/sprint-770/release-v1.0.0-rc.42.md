@@ -163,6 +163,15 @@ promoted**. The `v1.0.0-rc.42-dev` pre-release stays published unchanged (releas
 limitation; assets and the Signing line untouched). rc.43 supersedes it; release QA gains the upgrade step
 (install N-1 with the one-liner, upgrade to N, run a moved adapter).
 
+## Correction (2026-12-02, rc.43/rc.44 QA)
+
+The Linux QA rerun above (after red 1 was fixed) reported defaults applied in full. That pass was **masked**: the
+WSL QA host had an older bashy in `/usr/local/bin` (from rc.41's hand install), and `bashy self install` ran the
+defaults step through the first `bashy` on PATH, so the older binary did the registering. On a clean machine the
+same step fails (`bashy-defaults.bsh: bashy: command not found`, `defaults: not applied`), found in rc.43 QA in a
+clean Ubuntu container. Root cause and fix: rc.43 evidence (C3, bashy `c9343248` + `23989d63`, released as rc.44;
+umbrella todo 49055f66). Red 2 (Windows `/c/...` path) was real and separate.
+
 ## Follow-ups
 
 - bashy todo 6c43aae5 (p1): draft preparation generates the Signing line and refuses extra assets.
