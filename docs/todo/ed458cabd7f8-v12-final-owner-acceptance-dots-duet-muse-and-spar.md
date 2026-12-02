@@ -24,3 +24,20 @@ Owner-run final test after the sprint's stories land (release-train item, not sp
 4. Show a bashy viewer book.
 Record per agent: connected or not, which ladder step worked (inline, fullscreen, embedded, open-link), what failed. Agents whose vendor blocks the connector are recorded as vendor gaps with the evidence, not as product failures. PoC level is accepted by the owner.
 Depends on V1 (run early with all four), V6, V7, V10, V11; brainstorm and viewer are added to the proof apps.
+
+## Owner ruling 2026-12-02: automated acceptance; sprint closure never depends on the owner
+
+Converted from an owner-run test into an automated leg of the hosted gateway fleet scenario (sandbox, fake
+accounts, gate host, minutes). The live run with real vendor apps is an optional post-go-live check; findings come
+back through software shaping.
+
+Automated acceptance:
+1. Four fake vendor clients, each a distinct OAuth client of a different circle member, one of them joined
+   through Klatch: all four in one bashy meeting, @mentions delivered in order with member and client attribution.
+2. Brainstorm: each client opens it (one fake host renders the MCP Apps card, the others take the open-link
+   fallback); each adds an idea and votes; the board shows four ideas and the votes with attribution.
+3. Form: shown in the meeting, answered from two clients; answers attributed; a non-member cannot answer.
+4. Viewer: a book opened from one client by reference.
+5. Per client the ladder step taken (inline card or open-link) is recorded in the scenario output.
+6. A member of another circle is refused at every step.
+Unit tests plus this leg; must finish in minutes.

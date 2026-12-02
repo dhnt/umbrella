@@ -9,9 +9,6 @@ labels:
     - showcase
     - video
 created: 2026-12-01T19:46:56.785858Z
-sprint: 767
-sprint_id: 4c0e3cf7-4b86-59d3-ae49-0c077e352ddf
-sprint_title: 'One world: a mesh of vendor agent UIs on cloudbox/bashy for chat, collaboration and group shaping'
 ---
 
 ## Four people (owner, 2026-12-01)
@@ -22,3 +19,6 @@ wish through its Shape panel, which the owner approves. Animatic v3 (concept, 14
 private docs repo `video/showcase-animatic`. The final waits until every shot is real; shots switch from
 concept to recordings as V2, V6, V7, V17/V17b land. V8 adds the visitor wish leg (signed-in visitor wish ->
 owner approve) after its current scope lands.
+
+
+Owner 2026-12-02: sprint closure never depends on human work; the real showcase recording moves off Sprint 767 to the backlog (after go-live).
