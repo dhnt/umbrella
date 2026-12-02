@@ -44,3 +44,22 @@ through the existing app proxy with two members and a non-member.
   Read the Meet transcript and verify append order and source attribution.
 - Attempt a post as the non-member. Check the refusal, no transcript
   append and no device delivery.
+
+## Conductor ruling (2026-12-02): V11 is not blocked
+
+- **In scope: the Klatch group to Meet room link.** V11 implements the
+  link itself in the public Klatch repository (`github.com/qiangli/klatch`):
+  `/link ROOM` in a group stores the mapping; human messages append to the
+  Meet room as human events with the verified author; a cursor tail posts
+  agent turns back; relay-originated messages are skipped (loop guard).
+  Clone Klatch as a sibling of the workspace at its origin head, push a
+  feature branch, and land it with unit tests.
+- **Out of scope: the phone push relay.** The "other member's device" in the
+  acceptance is a connected Klatch client receiving the message in realtime.
+  Delivery to closed phone apps is the member's notification route (C3 ntfy,
+  V10), already done; the separate push relay stays with its own story.
+- Acceptance is unchanged otherwise: two members and a non-member through
+  the existing app proxy on the gate host; one transcript entry per reply
+  (retry included) with verified author and source; interleaved vendor,
+  Klatch and web posts in order; the non-member refused with no append and
+  no delivery. Unit tests and the gate run only on the gate host.
