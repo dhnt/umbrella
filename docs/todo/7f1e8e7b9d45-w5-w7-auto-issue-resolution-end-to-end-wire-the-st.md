@@ -6,6 +6,7 @@ seq: 3471
 status: todo
 priority: p1
 created: 2026-12-02T21:03:41.282827Z
+assignee: codex-gpt6-sol
 sprint: 773
 sprint_id: e6c1073f-dfbd-51db-a602-da637e7f0b14
 sprint_title: 'Chain of command and starter workflows: the unattended loop (runner, link provisioning, default triage and research experts)'
@@ -36,3 +37,22 @@ W6 check/wish/approve/undo, W8 meeting. examples/ only; compose the shipped verb
    lifts). Workers run it locally only.
 
 Trailers in one block: `Sprint: #773`, `Story: #3471`, `Story-ID: 7f1e8e7b9d45`, `Agent: <you>`.
+
+## Rework (conductor review, 2026-12-02 15:30 PST)
+
+Start from bashy branch `s773-w5w7-wip` (1786d968), rebased onto bashy origin/main. Intake, triage, research, budget,
+escalation, agent-rm and single-person coverage are good. One conceptual fix:
+
+- **The shape and decide steps must change the owner's APP, not the workflow definition.** `bashy workflow wish`
+  (W6) reshapes the workflow itself; issue resolution shapes the app the issue is about. Add one owner-data field to
+  the default starter, `app: APP` (a placeholder the owner sets; `workflow check` still passes). Then:
+  `shape` = `bashy shape wish APP TEXT` (generation by the owner-link agent, as the shape loop already does);
+  `decide` = the app's D9 level, `bashy shape autonomy APP` (bashy main; observe/approve/auto); at auto a passing
+  in-scope candidate goes live with one owner notice; otherwise `bashy shape approve` after one owner decision;
+  `deliver` records the outcome.
+- **The e2e must fake `bashy shape wish/verify/approve/autonomy/undo APP`** and assert that the APP's active version
+  changed, that the workflow copy did NOT change, that auto produced exactly one owner notice, and that the
+  credentials item reached the owner instead of going live. Drop the `autonomy: auto` injection into the workflow
+  copy.
+
+Targeted tests only. Trailers in one block: `Sprint: #773`, `Story: #3471`, `Story-ID: 7f1e8e7b9d45`, `Agent: <you>`.
