@@ -3,11 +3,13 @@ id: a4a234c065af
 kind: task
 title: 'K3: landing Get started in the newcomer''s order: get an agent (vendor assistant, or free OpenCode desktop/TUI with no account), then sign up (Google/GitHub/LinkedIn), then the kb. Plan docs/sprint-770-plan.md.'
 seq: 3415
-status: todo
+status: assigned
 priority: p0
 labels:
     - onboarding
 created: 2026-12-01T17:22:57.019699Z
+weave: 88
+assignee: codex-gpt5.6-sol
 sprint: 770
 sprint_id: 197a5dd2-41c4-5e21-a619-fb8dc8667075
 sprint_title: 'Easy onboarding P0: free first agent and one kb everywhere (ai.dhnt.io/kb = bashy kb = GitHub = local)'
@@ -63,3 +65,12 @@ hub/internal/publicsite (the O1/O2/O4 sections exist; reorganize into the headli
 option cards above them, keep O1 sign-up, O2 extension and O4 desktop as details under the right cards),
 SPA parity in ui/src/features/launcher, markdown twin, page tests; route goldens and hub tests on the gate
 host (Linux only); rebuild nothing in ui.zip (the train does that). Copy exactly as above.
+
+## Accepted and landed (conductor, 2026-12-01)
+
+Run 88 (codex-gpt5.6-sol) commit 4c01c13: pitch on top, the three setup paths by who does the work, details
+nested, page and Markdown/HTML twins. Rebased onto current dev, plus the owner's four-pillars section
+("Built for agents, to serve people", Shapeware theme line, the four pillars) between the pitch and Get
+started (7d993b4), same words in all three outputs with tests. Gate host fresh run on 7d993b4: go vet clean,
+internal/publicsite and internal/server ok; UI launcher + desktop-settings 57 tests, tsc and build ok. Owner
+reviewed a local preview and approved. Landed on hosted dev 7d993b4; ships in v0.18.86.
