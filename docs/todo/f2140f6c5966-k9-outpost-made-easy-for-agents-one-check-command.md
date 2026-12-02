@@ -1,0 +1,50 @@
+---
+id: f2140f6c5966
+kind: task
+title: 'K9: outpost made easy for agents: one check command, one kb page, one upgrade path, version-aware (owner 2026-12-01)'
+seq: 3445
+status: todo
+priority: p0
+created: 2026-12-02T07:56:42.095929Z
+sprint: 770
+sprint_id: 197a5dd2-41c4-5e21-a619-fb8dc8667075
+sprint_title: 'Easy onboarding P0: free first agent and one kb everywhere (ai.dhnt.io/kb = bashy kb = GitHub = local)'
+---
+
+## Problem (owner 2026-12-01)
+
+ChatGPT/Codex struggled to install, diagnose and upgrade an outpost that was an old version; it got there,
+but outpost is critical and must be easy for agents. Found (conductor, 2026-12-01):
+- `outpost version` prints only `a32ccba (go1.27.4) built 2026-11-22...`: no release number, no "current or
+  behind", no upgrade command.
+- About ten overlapping commands for check/fix/upgrade (doctor, verify, status, reach, repair, upgrade,
+  rollback, restart, service, plus the installer one-liner); nothing says which to run first.
+- An old outpost cannot diagnose itself against newer expectations: its `doctor` knows only its own era.
+- kb `set-up-outpost-...` has no upgrade or troubleshooting section; `bashy inventory` checks only
+  installed + paired; gateway `next_steps` ignores the outpost version.
+
+## Scope (KISS; the diagnosis lives where it is always current: bashy and the gateway)
+
+1. `bashy outpost check [--json]` (a Bash# skill-script in bashy examples/, registered by defaults; schema
+   `bashy-outpost-check-v1`, the same row/next-step shape as `bashy inventory`): installed? which release
+   (map the build commit to the release tag) and is it behind the latest release? daemon up and boot
+   service registered (reuse `outpost doctor --json` / `status --json` when the installed outpost has them;
+   tolerate old builds that lack flags)? paired, to which account? reachable through its satellite or the
+   master? Exactly ONE `next_step` with the exact command, in this order: install, upgrade, start/boot
+   service, pair, reach. Works against old outposts because the logic is in bashy, not outpost.
+2. One upgrade path, the documented one-liner (it upgrades bashy and outpost as a pair), stated in one place
+   per OS; `outpost --version`/`version` prints the release tag first (`outpost vX.Y.Z (commit, date)`) and
+   one line "latest: vX, upgrade: <command>" when it knows it is behind. Do not add more commands.
+3. One kb page for agents and people: "outpost: install, check, fix, upgrade" (bashy kb/defaults; the
+   existing set-up page links to it): run `bashy outpost check`, follow its `next_step`; a short table of
+   symptoms to the one command (offline on the master is normal for a satellite-paired host, see K7); when
+   to use repair and rollback; never loop on restart.
+4. Gateway (hosted): hosts report their outpost version; `next_steps` and the `hosts` tool flag a host
+   behind the current release with the upgrade step and the kb slug.
+5. Test like a user: a clean container, install an older release (N-2) with the one-liner, run
+   `bashy outpost check` (says behind, next step upgrade), upgrade, check is all green; plus unit tests.
+
+Repos: bashy (check script, kb page; bashy main is open), outpost (version line), hosted (gateway). Split
+into commits per repo; bashy and outpost ship in bashy rc.43, the gateway part with the next cloudbox
+release. If the owner can share what ChatGPT/Codex actually tried (errors, commands), add it to the
+symptom table.
