@@ -72,3 +72,20 @@ Implications for this story: `bashy outpost check` must (a) list every outpost p
 user, version and pairing, (b) never rely on flags an old outpost lacks (fall back to `status`/`version`
 text), (c) say which one is paired and serving, and (d) give one next step that resolves the duplicate
 (upgrade the paired one; stop and remove the other) instead of acting on whichever is first on PATH.
+
+## The agent's actual session (Codex desktop on that Windows host, from the landing prompt; owner 2026-12-02)
+
+| # | What the agent hit | Cause | Fix (where) |
+|---|---|---|---|
+| 1 | "The web reader couldn't open" kb/start-here.md; fell back to reading the browser tab | Not the server: /kb/start-here.md returns 200 text/markdown to every agent UA tried (ChatGPT-User, OAI-SearchBot, curl), robots allows all. Likely the client's sandboxed fetch. | kb: keep the page also reachable as the landing's HTML twin; nothing to fix server-side |
+| 2 | `outpost status`: port 17777 already in use, no visible process to stop; moved to 17778 | Another OS user's old outpost holds the port, invisible from this session | check: list outposts across users and name the port holder (cases 6) |
+| 3 | Outpost exited mid-setup, restarted twice by hand | Started in the session, no boot service | check: next step is the service step after pairing |
+| 4 | Pairing code exchange returned a bare `404 Not Found`; the agent could not tell if the version was the cause | Installed outpost v0.8.2; the server no longer serves that old exchange endpoint | hosted: requests from outposts too old for the current flow get an explicit error ("outpost vX is too old for pairing; upgrade: <one-liner>") instead of 404 |
+| 5 | The official Windows installer "failed while checking for a running Outpost process" | Installer cannot handle an existing/running old install | outpost installer: detect, stop (with consent) and replace an old install of the same user; name another user's install instead of failing |
+| 6 | After the update, `bashy` still ran an old copy in `C:\Windows\System32`; removal needed admin, done by hand | Ancient install location shadowing PATH | check: detect any other bashy/outpost earlier on PATH and give the exact admin command |
+| 7 | Paired under a new host name; the old record left on the account; "identity-only, no outbound tunnel"; reboot startup unverified | Reinstall pairs as a new host; no service | cases 7 and the service step |
+| 8 | MCP added to Codex, OAuth fine; test call "requires interactive approval" | The client's own approval prompt | kb: say this is expected |
+
+Acceptance adds: a Windows QA case starting from an old install (v0.8.x-era layout incl. a System32 bashy) and
+another user's running outpost; the check names each problem and the one next step; the installer either
+upgrades in place or stops with a clear, named reason.
