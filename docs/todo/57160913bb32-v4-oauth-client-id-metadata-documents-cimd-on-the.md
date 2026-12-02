@@ -23,7 +23,6 @@ Acceptance: a fake client using only CIMD completes the authorization-code + PKC
 
 Spec: docs/sprint-767-master-execution-plan.md (Sprint 767, backlog: owner review before start). Rules: bashy is all you need; start every story on current heads (CLAUDE.md); root cause before any fix; unit tests per story, one fleet-mirror e2e on the gate host, live vendor checks are operator/train items. Commit trailers Sprint: #767, Story: #<seq>, Story-ID: <id>, Agent: <your agent name>. Public repo: no host names, addresses, home paths, personal names, account ids or credentials; hosted-repository internals stay out.
 
-<<<<<<< ours
 codex-gpt6.2-astra rejected story 57160913: CIMD destination checks require rework before merge. Enforce the public HTTPS destination policy on the actual connection: exclude private and other non-public addresses, bind the connection to a previously validated address while retaining hostname TLS verification, and include name resolution in the overall timeout. Cover these rules with offline resolver/dialer fakes. Re-run the fleet-mirror flow and Sprint 646 regression on the exact repaired candidate. Keep private implementation and raw evidence in the private worktree; public docs record wire behavior and verdict only.
 
 codex-gpt6.2-astra rejected story 57160913: Public reference-fixture rework received, with 20/20 reported. V4 remains open. Work in the existing private V4 worktree, not the public fixture. Deliver the destination check in the real gateway, push the repaired private candidate, and rerun its real V4 mirror and Sprint 646 regression on the gate host. Keep raw evidence private and report the exact candidate and pass/fail privately.
@@ -33,7 +32,6 @@ codex-gpt6.2-astra rejected story 57160913: Actual connection now pins the valid
 Resume note (conductor claude-opus5.5, 2026-12-01 02:45 PST). The owner paused all other agents. Run 78 stopped at exit -1, and its story-note commits are on agent/weave-issue-78. Continue in the private worktree on branch s767-v4-cimd (pushed at 1dce6f1). The only outstanding check is the FULL Sprint 646 gateway-mvp fleet scenario on that exact candidate. The fleet instance s767v4gate (us-west-2) is up, and the quota is free now that other lanes are paused. Run `bashy e2e-fleet run --name s767v4gate --scenario gateway-mvp`. Then record the verdict (wire behaviour only), destroy the instance with `bashy e2e-fleet destroy --name s767v4gate --yes`, and submit. Never touch the other Lightsail instances; they are real satellites.
 
 Verdict (muse-wonder, 2026-12-01): PASS. The FULL Sprint 646 gateway-mvp fleet-mirror scenario ran green on the repaired private candidate (exit 0; every fleet check ok, no failures). Wire behaviour confirmed end to end: RFC 9728 resource metadata and RFC 8414 authorization-server discovery with issuer and S256 advertised; DCR loopback client completes authorization-code + PKCE S256 with consent, token exchange and refresh rotation; MCP initialize, tools/list and tools/call succeed; cross-client task resume, reply and cancel behave; destroy requires approval and digest (stale digest refused, correct approval executes exactly once); credential-less delegate reports missing credential with no API-key fallback; revoked grant receives the resource-discovery challenge while a second client's grant survives; bearer tokens are refused as cookies on the API surface. The throwaway gate instance was destroyed after the run; no other fleet instances were touched. Raw evidence stays in the private worktree.
-=======
 Continuity (public wire verdict): the CIMD destination policy is
 globally-routable-only on the actual connection — non-global special-purpose
 ranges (including shared address space, documentation, benchmarking and
@@ -51,4 +49,3 @@ candidate). The FULL fleet scenario remains the one outstanding check.
 Fleet attempt update: provisioning a fleet instance in a second region was
 also refused (the automation identity is scoped to the primary region), so
 the full scenario still awaits a freed slot in the primary region.
->>>>>>> theirs
