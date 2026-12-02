@@ -118,3 +118,21 @@ Unit tests per story; W7 is the sprint e2e on the gate host in the official imag
 
 `bashy workflow` (bashy `examples/workflow/`, commit `0358b89a`): the five starters as recipes (`list`, `show`,
 `init` for the owner's shapeable copy), registered by bashy-defaults. The runner and provisioning (W1, W2) remain.
+
+## Validation: a classroom case (2026-12-02)
+
+A competition class was mapped onto the starters as two owner workflows, reshaped from the existing starters with no
+new example: a weekly rhythm (teacher posts the week's requirement, the class meets and rates pitches, students
+submit by pull request, team leads review, a teacher merges, the session is recorded) and a team deliverable flow
+(research and originality check, prototype app, report PDF, video through video-production, team-lead integration,
+the teacher's go for the external registration and upload). Personas: teachers = co-owners (any one decides), team
+leads = admin and contractor, students = contractors; several teams. Both validated against the starter schema and
+were listed and shown by `bashy workflow`. Gaps for W1/W2, none blocking:
+
+1. **Schedule and deadlines** are not first-class: steps carried an ad hoc `due`; the runner needs a cadence (weekly)
+   and per-step deadlines it can enforce and escalate on.
+2. **One workflow, several instances** (one per team): `init` copies a starter under its own name only; add
+   `init STARTER --as NAME` (or an instance parameter such as the team).
+3. **The decision rule for a multi-person role** was an ad hoc `decide` key; make it a documented field.
+4. **Non-gateway steps** (branch and pull request, a repository script, an external site) are expressible because
+   `via` is free text; the runner must treat such steps as agent-performed or person-performed, not as gateway calls.
