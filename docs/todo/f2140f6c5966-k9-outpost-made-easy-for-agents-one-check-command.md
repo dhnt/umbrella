@@ -89,3 +89,24 @@ text), (c) say which one is paired and serving, and (d) give one next step that 
 Acceptance adds: a Windows QA case starting from an old install (v0.8.x-era layout incl. a System32 bashy) and
 another user's running outpost; the check names each problem and the one next step; the installer either
 upgrades in place or stops with a clear, named reason.
+
+## Review of run 100 (conductor, 2026-12-02): partial; rework
+
+Delivered: bashy 4f853dea (examples/outpost-check, kb outpost-install-check-fix-upgrade, set-up page links,
+tests) and outpost b62f4a6 (version shows the release and the paired upgrade). No delivery record. Missing,
+which are the reasons for this story (see the symptom table and field evidence above):
+1. Outposts under other OS users: list every outpost process on the machine with user, version, pairing
+   and the port it holds; one next step that resolves a duplicate (seen live: a port held by another
+   user's old outpost, invisible from the agent's session).
+2. Shadowing copies: any other bashy/outpost earlier on PATH (seen: C:\Windows\System32\bashy.exe), with
+   the exact admin command.
+3. Stale host records: "not seen since DATE, probably uninstalled" with the removal step.
+4. Old builds: never rely on flags an old outpost lacks (doctor --json is unknown to rc.15); fall back to
+   status/version text, and say "too old, upgrade" first.
+5. Gateway (hosted): outposts too old for pairing get an explicit "too old, upgrade: <one-liner>" error
+   instead of a bare 404; `hosts`/`next_steps` flag a host behind the current release.
+6. The installer: upgrade an existing same-user install in place; name another user's install instead of
+   failing.
+Also: `outpost service install` from a session of a different OS user fails with access denied
+(0x80070005) when it registers the task for that user; running it as the target user works. Say so in the
+error and in the kb page.
