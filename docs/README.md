@@ -212,6 +212,10 @@ Handoff from the Sprint 767 conductor: what Sprints 773 and 772 are, what is alr
 work with dependencies (772's provider demos build on 773's link provisioning; 772's qualification waits for 767),
 the owner rulings that bind the work, the reminders from Sprint 767, and what stays with the 767 conductor.
 
+### usecase-solo-creator-release.md
+
+Sprint 773 paper validation of a recurring solo video podcast release as a reshaped owner copy of the one default workflow. Four cited public creator accounts expose costly handoffs and rework. A sample episode covers intake, asset readiness, review, a captions-and-sponsor-rule candidate, blocked release, owner approval, draft export and undo. It tests transfer to vlog and newsletter releases, states what Sprint 772's two-provider and reviewer-override demos must prove, and defines measures for a later pilot. No implementation or live publishing is claimed.
+
 ### plan-group-participation.md
 
 Planning record for the group shaping epic, revised 2026-11-20. States the pitch (bash unifies platforms, Bash# languages, yoke and shaping apps, genie agents, group shaping everything under one roof: one world for humans and agents), the model (shaping on an artifact degrades to wiki-style viewing and editing with revisions, never a live merge), the shared-item contract (an item is `APP/ITEM`, the Sprint 619 rule grammar for audience, roles, console admits and app enforces, named agents registered as members owned by a human, open invites inside a circle with an owner-only escape hatch), the cross-outpost steering inventory (chat, shared session, herald/A2A, ACP, MCP, outpost ssh), and the two sprints: 684 the rod proven on Klatch and Notepad, 685 coverage of every app as a test case plus cross-outpost steering. Sprints 686 and 687 were folded into 685.
