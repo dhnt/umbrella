@@ -72,8 +72,10 @@ its own small story first (a generic verb, never workflow-specific).
      brainstorm, answer a form, open a viewer.
   3. **hand-off** (V14, V15): a Shape request picks the member's own assistant or the site owner's agent, opens it
      beside the page, the claimer returns a candidate for approval.
-  4. **share-and-shape** (V17, demo storyboard): documents from the admin's Gmail and Drive shared with the circle by
-     approved, time-boxed reference; the group brainstorms and shapes a web app together; the owner approves; undo.
+  4. **share-and-shape** (V17, demo storyboard): from the owner's requirement, a research agent (registered, default
+     web and repo search) finds the relevant material; each item's owner approves sharing it with the circle by
+     time-boxed reference; the group brainstorms and shapes the app together; the owner approves; undo. No source is
+     hard-coded.
   5. **auto-issue-resolution** (new): triage from GitHub issues or a Klatch `issues/` channel into the epic, research
      attaches a solution, then the group-shaping workflow takes over.
   Each starter names its links as registered agents (defaults provided), so an owner swaps agents without editing code.
@@ -104,3 +106,8 @@ its own small story first (a generic verb, never workflow-specific).
 ## Verification
 
 Unit tests per story; W7 is the sprint e2e on the gate host in the official image.
+
+## Delivered so far
+
+`bashy workflow` (bashy `examples/workflow/`, commit `0358b89a`): the five starters as recipes (`list`, `show`,
+`init` for the owner's shapeable copy), registered by bashy-defaults. The runner and provisioning (W1, W2) remain.
