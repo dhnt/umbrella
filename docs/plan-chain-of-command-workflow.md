@@ -161,3 +161,6 @@ declared contacts.
 - **The only missing piece is enforcing the time bound** (story dd7676af, Sprint 767): `bashy workflow start / done /
   finish / overdue --escalate`, one escalation per overdue item to the next link then any owner, scheduled with
   `bashy schedule`.
+- **MVP (owner, 2026-12-02):** only a time bound per workflow run (one issue), so nothing loops indefinitely:
+  `start`, `finish`, `overdue --escalate`. Per-step deadlines, step tracking, instances, and the rest of W1/W2 are
+  deferred.
