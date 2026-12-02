@@ -82,3 +82,21 @@ This is a judgment ranking based on frequency, coordination burden, measurable o
 The product hypothesis is that a solo creator values changing their own release workflow and checking that change before it takes effect. Riverside and Descript already offer clip and caption generation, and Riverside also offers show notes and social copy. The paper walkthrough should test the value of the configurable release process, using media outputs from the tools operators already use. [Riverside](https://support.riverside.com/hc/en-us/articles/13315511579037-AI-Tools-Overview) · [Descript](https://www.descript.com/tools/podcast-clips-generator)
 
 Conductor triage (2026-12-02): moved from Sprint 772 to Sprint 773 as a use-case validation of the starter workflows (video-production, share-and-shape). Owner rule: sprint closure never depends on people, so 'document the current process from at least three solo operators' is satisfied from public sources (published creator workflows, tool documentation, forums) with the paper walkthrough on one sample episode; live interviews are optional after go-live. Validate by reshaping the existing starters (no new example), as done for the classroom case.
+
+## Rescope (conductor, 2026-12-02; directive #2: use cases are reshaped copies of the ONE default workflow)
+
+Deliver `docs/usecase-solo-creator-release.md` (umbrella; abstract in docs/README.md, a line in docs/INDEX.md):
+
+1. Current process of solo podcasters/vloggers/newsletter writers from PUBLIC sources only (no interviews), cited.
+   Name the costly hand-offs and rework causes.
+2. The reshaped owner copy: a YAML diff against bashy's `default` starter (`bashy workflow show default` on bashy
+   main b9611476+): steps for intake, asset readiness, review, owner approval, export of drafts and a checklist to the
+   creator's existing tools. It must stay solo-first (owner holds every role) and grow by `bashy workflow link`.
+3. Paper walkthrough of one sample episode, including the plain-language wish "require captions and sponsor
+   disclosure" → proposed diff, check, preview, a blocked release, owner approval, undo.
+4. Whether this scenario serves as the Sprint 772 demo for both OpenAI and Claude, with the reviewer override
+   (docs/plan-tessaro-marketplace-listings.md).
+5. Pilot baseline and measures (hands-on minutes per release, manual hand-offs, missed requirements).
+
+Paper and research only. Public repo: no hostnames, ids or home paths. Trailers: `Sprint: #773`, `Story: #3462`,
+`Story-ID: 3f2fae7f4a6b`, `Agent: <you>`.
