@@ -12,3 +12,5 @@ sprint_title: 'One world: a mesh of vendor agent UIs on cloudbox/bashy for chat,
 ---
 
 Conductor (2026-12-02): taken into Sprint 767 as implementation (every typed tool the sprint adds: room_*, shape_*, shape_autonomy, shape_handoff). Refuse an unknown verb at once with a clear 'host bashy too old for <tool>; upgrade' error on both the pull route (host conductor) and the sync route (unknown MCP tool), with a test using an old-verb conductor. Unit tests only; verification in the consolidated pass.
+
+Conductor (2026-12-02): merged yoke main `e2ae3efe` (pull route: unknown typed tool or authentic unknown verb settles at once, exit 126, 'host bashy too old for <tool>; upgrade bashy') and hosted dev `d9d6614` (sync route maps an older host's unknown-tool answer to the same message instead of falling back to pull). Limit: a host whose bashy predates the yoke fix still ignores unknown pull verbs; the hosted sync mapping covers those hosts today, the yoke fix covers future tools. Bashy picks up the yoke change with the V14/V15 pin move.
