@@ -127,3 +127,5 @@ Bashy `d3e06475` was reverted on main (`ecb8a8cc`): it calls `meet.PostRoomRelay
 without the producer pin; the run's workspace `go.work` hid it. The yoke (`f1e2d025`) and klatch (`0226c30a`)
 halves stay merged. The bashy half re-lands with the coupled yoke/ycode pin move (with D9), verified with a
 standalone build. V11 stays accepted on its gate evidence; delivery completes with that re-land.
+
+Conductor (2026-12-02): bashy half re-landed on main as `145e9464` together with the yoke/ycode pin move (`825ca13b`); standalone `internal/membernotify` green.
