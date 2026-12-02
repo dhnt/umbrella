@@ -35,3 +35,17 @@ Task Scheduler call; TestWindowsServiceInstallRequiresTargetUser). Still to do, 
 2. Another OS user's install or running outpost is named (user, version, port) and left alone, with the one
    command to remove it if wanted; exit 0 for this user's install. Test with a second user's process.
 Merge all three together on outpost main.
+
+## Review of run 106 (conductor, 2026-12-02): red on Linux; item 3 missing
+
+Items 1-2 are on outpost branch `s770-k9b-installer` (9e8b5cc, 650c1ba) with installer tests. Two problems:
+1. RED on the authoritative Linux lane (gate host, Ubuntu-24.04, fresh clone at 650c1ba, `bash
+   scripts/install_test.sh`): "expected one outpost process after the upgrade, found 2". Not the venue: no
+   real outpost runs in that lane (pgrep count 0), and the fake `ps` filters by the real uid, so root is
+   handled. After the in-place upgrade the old pids are gone but two new fake outpost processes remain
+   (a double start, or the supervisord fake leaving a child). Root-cause it on Linux, fix where the cause
+   lives (installer or fixture), and run both installer tests on their platforms: the shell test in the
+   Linux lane, the PowerShell test on Windows. The dev box (macOS) is not the venue for this.
+2. Item 3 is not in the branch (the run started from main). It is commit 8f7863b on branch
+   `s770-k9b-item3` (requireWindowsServiceUser + TestWindowsServiceInstallRequiresTargetUser). Include it.
+Deliver one branch with all three items; record each test by name and platform.
