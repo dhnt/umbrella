@@ -44,3 +44,11 @@ app, so members of those circles see dragon/puppy as "shared by" the owner, and 
 pages. Add to the scope: a suite entry names a specific host (no `*` host wildcard; existing `*` entries are
 listed in the delivery note with the hosts they expand to, and the owner chooses the host); and fix the
 suite page's "Shared with ... Invalid Date".
+
+## Owner decision (2026-12-02): remove the support for host sharing
+
+Not hidden, removed: no host-level share API, UI or CLI; no `*` host in suites; no host-wide grant
+evaluation. Sharing is per app only (built-ins shell/ssh/desktop/files shared explicitly as apps).
+Interim action taken by the conductor in the owner's console: suite `lern-si-class` (`*/brainstorm`,
+`*/klatch`, `*/whiteboard`) had its two shares (circles team, team2027) removed; the suite itself is kept
+unshared.
