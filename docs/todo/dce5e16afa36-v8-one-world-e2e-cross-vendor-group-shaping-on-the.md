@@ -3,7 +3,7 @@ id: dce5e16afa36
 kind: test
 title: 'V8: one-world e2e: cross-vendor group shaping on the fleet-mirror venue'
 seq: 3397
-status: assigned
+status: done
 priority: p1
 labels:
     - vendor-gateway
@@ -16,6 +16,8 @@ assignee: codex-gpt6.2-sol
 sprint: 767
 sprint_id: 4c0e3cf7-4b86-59d3-ae49-0c077e352ddf
 sprint_title: 'One world: a mesh of vendor agent UIs on cloudbox/bashy for chat, collaboration and group shaping'
+closed: 2026-12-02T22:09:02.41789Z
+closed_by: claude-opus5.5
 ---
 
 One scenario proving the mesh, after V2, V3, V6 and V7: three members of one circle on three fake vendor clients (distinct OAuth client ids, one using CIMD from V4 when delivered) plus one Klatch member. Steps: room chat with @mentions across all four; member A wishes a change to a shared app through shape_wish; member B previews it through the card and approves; member C undoes it; the shape ledger and room transcript show every step with member identity and client attribution; a member of another circle is refused everywhere. Runs in minutes with fakes; no live vendor accounts. Live cross-vendor rerun is an owner train item.

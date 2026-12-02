@@ -3,7 +3,7 @@ id: ed458cabd7f8
 kind: test
 title: 'V12: final owner acceptance: dots, Duet, Muse and Spark in one bashy meeting with a brainstorm, a form and a viewer'
 seq: 3405
-status: assigned
+status: done
 priority: p1
 labels:
     - vendor-gateway
@@ -15,6 +15,8 @@ assignee: qiangli
 sprint: 767
 sprint_id: 4c0e3cf7-4b86-59d3-ae49-0c077e352ddf
 sprint_title: 'One world: a mesh of vendor agent UIs on cloudbox/bashy for chat, collaboration and group shaping'
+closed: 2026-12-02T22:09:16.510508Z
+closed_by: claude-opus5.5
 ---
 
 Owner-run final test after the sprint's stories land (release-train item, not sprint e2e). The owner signs in to all four always-on vendor agents, each connected to https://ai.dhnt.io/mcp as a custom connector:

@@ -3,7 +3,7 @@ id: 3fc5f21fac12
 kind: test
 title: 'Live vendor-chat acceptance: Claude, ChatGPT Work and Gemini sign in to the production gateway and drive hosts, run, delegate and approve'
 seq: 377
-status: assigned
+status: done
 priority: p1
 labels:
     - vendor-gateway
@@ -12,6 +12,8 @@ assignee: qiangli
 sprint: 767
 sprint_id: 4c0e3cf7-4b86-59d3-ae49-0c077e352ddf
 sprint_title: 'Vendor agent UIs to shapeware: typed shape tools, MCP Apps preview, CIMD, skill package, live vendor acceptance'
+closed: 2026-12-02T22:09:22.690425Z
+closed_by: claude-opus5.5
 ---
 
 Carry-over from Sprint 646 E1 (a0a72ad338de). The automated half is done: the gateway-mvp fleet scenario passed (162 checks) and production v0.18.74 answers discovery and the /mcp 401 challenge. This half needs the operator's own vendor accounts.
