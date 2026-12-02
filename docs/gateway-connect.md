@@ -56,6 +56,70 @@ MCP Bearer challenge and authorization server metadata for the available
 OAuth registration method. Sign-in and release-train checks use the owner’s
 V12 workflow.
 
+## One-click install links and landing badges
+
+Catalog entries may carry an `install_link` template (Bashy
+`internal/agentos/connect_recipes.yaml`). Render it for the real endpoint
+with `bashy connect --gateway <client> --install-link`; the landing page
+renders one badge per non-empty link and no badge otherwise. Sanctioned
+forms: VS Code `vscode:mcp/install?{json}` (web fallback
+`https://vscode.dev/redirect?url=vscode:mcp/install?{json}`), Cursor
+`cursor://anysphere.cursor-deeplink/mcp/install?name=&config=<base64>`,
+Goose `goose://extension?url=&type=streamable_http`, and LM Studio
+`lmstudio://add_mcp`. Hosted chat vendors offer no prefilled add-connector
+link (checked 2026-12-01), so they keep the guided sheet. No UI automation
+is needed for any of these routes; the person confirms in the vendor app
+and clicks the OAuth consent.
+
+## Gateway OAuth checks (hosted; check on the gate host before relying on them)
+
+These are requirements for the hosted authorization server, not facts
+verified by the public connect tests:
+
+- Redirect allowlist must cover VS Code (`http://127.0.0.1:33418`,
+  `https://vscode.dev/redirect`) and Codex/Gemini CLI loopback redirects.
+- ChatGPT clients must be able to request `offline_access` so refresh
+  tokens survive restarts.
+- Claude clients must be able to register with CIMD (V4) using Claude's
+  published client identity; a mismatched document must be refused and
+  DCR must still work.
+
+Verify each against the exact hosted candidate on a gate host and record
+the candidate and verdict with the story evidence; do not deploy to
+production from this page. Status at the V13 follow-up gate (see the
+story record): not yet verified — no hosted candidate was exercised.
+
+## Admin route (once per workspace)
+
+- Claude Team/Enterprise: the organization owner adds the connector once
+  under Organization settings, Connectors; members then enable it.
+- ChatGPT Business/Enterprise: a workspace admin publishes the plugin for
+  the workspace; members then connect and consent individually.
+
+Directory submissions stay owner-approved per directory (todo
+3df13882b716); nothing here submits anything.
+
+## Gate evidence (V13 follow-up, story 96a726bcab59)
+
+Exact candidates: Bashy `cf0b69fd`, umbrella `5704816d6`. Venue: Linux
+gate host (x86_64, Go 1.27.4 toolchain), candidate staged from the
+committed archive with `COPYFILE_DISABLE=1` (no AppleDouble files) and
+built there as `/tmp/v13-gate/bashy-bin`. Verdict: PASS.
+
+- `go vet ./internal/agentos/`: clean.
+- `go test ./internal/agentos/ -run TestGatewayConnect`: all PASS,
+  including `TestGatewayConnectInstallLinks` (VS Code JSON and Cursor
+  base64 decode back to the endpoint; no link for Claude; unknown
+  placeholders refused). `TestGatewayConnectV8` SKIP: it needs Chrome
+  for Testing (`BASHY_BROWSER_EXT_CHROME`), not installed on this host.
+- `go test ./...` in `examples/vendor-gateway` with `BASHY_BIN` set to
+  the candidate binary: all 12 PASS, no skips, including
+  `TestPublicRepoServesEveryInstallFormat`.
+- Live `--install-link` output matched the catalog forms for VS Code,
+  Cursor and Goose.
+- Hosted OAuth checks above: NOT verified (no hosted candidate was
+  exercised); they remain gate requirements, not results.
+
 ## V8 gate leg
 
 On the Linux gate host, from the exact Bashy candidate, run the live

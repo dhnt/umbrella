@@ -76,6 +76,21 @@ The client handles the OAuth consent.
    then `shape_approve` settled by the owner with the approval id and digest,
    and `shape_undo` to step back.
 
+## One-click installs and the admin route
+
+Clients with a sanctioned install link need no settings automation:
+`bashy connect --gateway <vscode|cursor|goose|lmstudio> --install-link`
+prints the prefilled link (`vscode:mcp/install?…`,
+`cursor://anysphere.cursor-deeplink/mcp/install?…`,
+`goose://extension?…type=streamable_http`, `lmstudio://add_mcp?…`); the
+person confirms in that app and clicks OAuth consent. The public plugin
+package serves every format from one place: Claude Code `.mcp.json`,
+Gemini CLI `gemini-extension.json`, and Agent Plugins 1.0 `plugin.json`
+plus `mcp.json` with `skills/bashy-shapeware/SKILL.md`. For a workspace,
+the admin adds it once: Claude Team/Enterprise under Organization
+settings, Connectors; ChatGPT Business/Enterprise by publishing the
+plugin for the workspace. Members then connect and consent individually.
+
 ## Guardrails
 
 - Pass the token in `BASHY_GATEWAY_TOKEN`. A `--token` argument shows in the

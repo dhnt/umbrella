@@ -12,3 +12,18 @@ sprint: 767
 sprint_id: 4c0e3cf7-4b86-59d3-ae49-0c077e352ddf
 sprint_title: 'One world: a mesh of vendor agent UIs on cloudbox/bashy for chat, collaboration and group shaping'
 ---
+
+## Review (conductor, 2026-12-02): public half merged; hosted half open
+
+Merged: bashy `1cad03a7` (`install_link` per recipe with generic placeholders, refused when unknown or
+carrying credentials; `bashy connect --gateway <client> --install-link`; the Claude Code `.mcp.json` and
+Gemini CLI `gemini-extension.json` beside the Agent Plugins 1.0 package) and the umbrella docs
+(`docs/gateway-connect.md`, the connect kb page). Gate: PASS on a Linux gate host at the run's candidate
+(`TestGatewayConnect*`, `examples/vendor-gateway` 12/12); `TestGatewayConnectV8` skipped there (no Chrome
+for Testing).
+
+Still open (hosted, private worktree at current dev): (1) render one badge per non-empty `install_link` on
+the landing page; (2) verify the OAuth redirect allowlist covers VS Code (`http://127.0.0.1:33418`,
+`https://vscode.dev/redirect`) and the Codex and Gemini CLI loopback forms, `offline_access` refresh tokens
+for ChatGPT, and CIMD for Claude's published client identity, with fake clients in the gateway scenario.
+Directory submissions stay owner-approved (todo 3df13882b716).
