@@ -3,12 +3,17 @@ id: 3f2fae7f4a6b
 kind: spike
 title: Define and validate a release workflow for one-person creator teams
 seq: 3462
-status: todo
+status: done
 priority: p1
 created: 2026-12-02T19:02:07.916221Z
+weave: 8
+assignee: codex-gpt6-sol
 sprint: 773
 sprint_id: e6c1073f-dfbd-51db-a602-da637e7f0b14
 sprint_title: 'Chain of command and starter workflows: the unattended loop (runner, link provisioning, default triage and research experts)'
+closed: 2026-12-02T22:25:51.328143Z
+resolution: fixed
+closed_by: codex-gpt6-sol-h
 ---
 
 Research and workflow design only. Use a recurring solo video podcast as the first use case. One owner coordinates episode assets and makes release decisions. Test whether the same workflow transfers to a vlogger or newsletter publisher.
