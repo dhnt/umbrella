@@ -1,6 +1,6 @@
 # Plan: the chain-of-command workflow, default experts, and a shapeable workflow
 
-Status: DRAFT for owner review (2026-12-02). Backlog; nothing starts before the owner rescopes and approves it.
+Status: REVIEWED with the owner (2026-12-02; rulings below). Delivered so far: `bashy workflow` starters, the owner's model rules, and per-run budgets with a cost catalog. Remaining work is backlog Sprint 773 (W1 runner, W2 link provisioning, W3 triage expert, W4 research expert, W5+W7 auto-issue-resolution end to end, W6 workflow as a shapeable app); it starts after the owner's go.
 Follows Sprint 767 (vendor assistants, group shaping, owner autonomy level D9).
 
 ## Goal
