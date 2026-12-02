@@ -3,7 +3,7 @@ id: b5400669fe95
 kind: feature
 title: 'V14: Shape button agent picker: hand shape requests to my own assistant (dots, Duet, Spark, Muse), my outpost or satellite, or the site owner''s agent via the room or queue'
 seq: 3407
-status: todo
+status: done
 priority: p1
 labels:
     - vendor-gateway
@@ -13,6 +13,9 @@ created: 2026-12-01T10:07:49.630444Z
 sprint: 767
 sprint_id: 4c0e3cf7-4b86-59d3-ae49-0c077e352ddf
 sprint_title: 'One world: a mesh of vendor agent UIs on cloudbox/bashy for chat, collaboration and group shaping'
+assignee: muse-wonder
+closed: 2026-12-02T17:27:26.233265Z
+closed_by: claude-opus5.5
 ---
 
 Owner ruling 2026-12-01. The vendor agent UIs cannot be embedded (checked live: chatgpt.com and dots allow only 'self' plus OpenAI's own extensions; claude.ai and Duet send SAMEORIGIN; gemini.google.com sends DENY; meta.ai is blank in a frame; third-party cookies would also break sign-in). So the Shape button gets an agent picker that hands the request off instead of framing.

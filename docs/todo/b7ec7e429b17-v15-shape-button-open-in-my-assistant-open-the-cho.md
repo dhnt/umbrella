@@ -3,7 +3,7 @@ id: b7ec7e429b17
 kind: feature
 title: 'V15: Shape button ''open in my assistant'': open the chosen vendor UI beside the page with the request ready (tab or split view, prefill only where verified)'
 seq: 3408
-status: todo
+status: done
 priority: p2
 labels:
     - vendor-gateway
@@ -13,6 +13,9 @@ created: 2026-12-01T10:07:49.908366Z
 sprint: 767
 sprint_id: 4c0e3cf7-4b86-59d3-ae49-0c077e352ddf
 sprint_title: 'One world: a mesh of vendor agent UIs on cloudbox/bashy for chat, collaboration and group shaping'
+assignee: claude-fable5.2
+closed: 2026-12-02T17:27:31.279465Z
+closed_by: claude-opus5.5
 ---
 
 Owner ruling 2026-12-01. Companion to V14. The Shape button's "open in my assistant" shortcut opens the chosen vendor UI beside the page: a new tab, or Chrome split view where available (validated earlier for the copy sheet), with the shape request ready to send. The person still presses send in their assistant, and the assistant uses the dhnt connector to act.

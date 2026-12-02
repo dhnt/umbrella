@@ -3,7 +3,7 @@ id: 16005c7892b0
 kind: feature
 title: 'V11: Klatch as the realtime room backend via cloudbox (fast path, no model)'
 seq: 3400
-status: todo
+status: done
 priority: p1
 labels:
     - klatch
@@ -14,6 +14,9 @@ created: 2026-12-01T05:20:50.279164Z
 sprint: 767
 sprint_id: 4c0e3cf7-4b86-59d3-ae49-0c077e352ddf
 sprint_title: 'One world: a mesh of vendor agent UIs on cloudbox/bashy for chat, collaboration and group shaping'
+assignee: codex-gpt6.2-sol
+closed: 2026-12-02T15:11:30.107941Z
+closed_by: claude-opus5.5
 ---
 
 Owner direction 2026-11-30: quick back-and-forth ("ok 👍") must not go through a model; Klatch does it behind the scene as a backend service reached via cloudbox. Klatch is no longer positioned as a chat app people pick; it is the delivery engine.
