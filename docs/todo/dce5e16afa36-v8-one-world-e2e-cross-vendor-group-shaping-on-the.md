@@ -36,6 +36,34 @@ branches as they land (stub a tool with a clear BLOCKED check until its branch m
 Must finish in minutes. Hosted repo script/e2e_fleet; run on the gate host or a throwaway fleet per the
 kb runbook.
 
+## Gateway MVP rerun (2026-12-02)
+
+On hosted candidate `4ff4be3` with Bashy `1fa2d4a8`, the contractor's first
+wish over the gateway built a candidate. Repeating the wish with the same key
+returned the same completed task, but the reply reported the wrong route and
+appended command status text to the typed JSON. The gate stopped there after
+362 seconds. The saved result had the correct route and JSON, so the failure
+was in the gateway's replay response. A regression test reproduced both wire
+differences with one host call.
+
+**Gateway MVP passed** on hosted candidate `8577678` (dev base `8943883`)
+with Bashy `1fa2d4a8`, Yoke `f1e2d025`, and Outpost `0ce4974`. The
+`gateway-mvp` fleet mirror exited 0 in 370 seconds with 482 passing checks.
+Three distinct fake OAuth clients posted and read attributed mentions once,
+in order. The contractor's same-key wish returned the original task and
+candidate, the text preview left the active version alone, the owner's
+digest-bound approval activated the verified revision, and the owner's undo
+restored the baseline. The ledger recorded a single undone attempt with
+member, owner, and vendor attribution. Admin and contractor approval and
+undo calls were refused. The other circle was refused room access, app
+discovery and open, and all eight typed shape calls. The gateway regression
+and V13 OAuth install-route checks passed in the same run. Focused Bashy and
+gateway tests passed, including the regression for replaying the stored reply.
+
+This is the three-client MVP verdict. The fourth Klatch participant,
+card-rendered preview, DM journey, and a participating CIMD client were outside
+this run. The no-human leg remains dependent on D9.
+
 ## Cast update (owner, 2026-12-01)
 
 The contractor's client is Muse Code (Meta's CLI) connected to the gateway as a remote MCP server (catalog
@@ -119,3 +147,5 @@ and record it here), then fix it where the cause lives and rerun the gateway sce
 directive #20 (release quiet window) is lifted.
 
 Conductor: fix merged on bashy main as `1fa2d4a8` (targeted `GOWORK=off` agentos tests green); classified: product defect. Gate rerun after directive #20 is lifted.
+
+Conductor (2026-12-02): hosted scenario leg and the replay fix merged on dev (`9b292b8`, `8577678`; reviewed: typed shape replays return the stored sync reply, one host call). Open: the no-human leg after D9; the Klatch participant, card preview, DM journey and CIMD client legs per the card.
