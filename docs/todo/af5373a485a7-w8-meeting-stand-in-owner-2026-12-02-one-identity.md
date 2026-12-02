@@ -10,3 +10,12 @@ sprint: 773
 sprint_id: e6c1073f-dfbd-51db-a602-da637e7f0b14
 sprint_title: 'Chain of command and starter workflows: the unattended loop (runner, link provisioning, default triage and research experts)'
 ---
+
+## Scope notes (conductor, 2026-12-02)
+
+Base: bashy origin/main bd0023ec+ (the umbrella pin now matches; W1 runner, W2 links, W6 check/wish are there).
+examples/ only; if `bashy meet` lacks a verb you need, file it as its own generic todo with `bashy todo add --sprint 0`
+and use the narrowest adapter. Per-person per-meeting mode (off/draft/auto/delegate) is owner data in the person's
+workflow copy or a sibling YAML, never in core. The "sandbox e2e with fakes" here means unit-level tests with fake
+meet/gateway on PATH that run locally in minutes. No gate-host jobs (rc.45 window, Sprint 773 directive #3).
+Trailers in one block: `Sprint: #773`, `Story: #3473`, `Story-ID: af5373a485a7`, `Agent: <you>`.
