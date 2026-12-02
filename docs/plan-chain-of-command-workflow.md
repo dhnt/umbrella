@@ -28,6 +28,9 @@ fit any business.
 6. **Personas, not people (owner, 2026-12-02).** Owner, admin, member and contractor (A/O/C) are roles. One person may
    hold all of them and one agentic tool may act every link; every workflow works equally well that way. Several
    people and assistants from different vendors are a supported feature, never a requirement.
+   No role has a fixed count: many visitors, several co-owners, a team of admins, as many contractors as an issue
+   takes; a decision by a role with several people follows the owners' own rule (any one owner by default), which
+   is part of the shapeable workflow.
 7. **The person sits at the end of the chain** and is asked only for go/no-go and non-delegable decisions (deploy,
    security, credentials, money, delete, access). Sprint closure never waits on a person; live use after go-live feeds
    back through shaping.
