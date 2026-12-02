@@ -56,3 +56,20 @@ The ranking reflects repeat-use value for one person, fit with the current stack
 - An external assistant's access, a returned link's expiry, and a change to the local file system are separate controls. The later pilot must show what each control protects and honor vendor confirmation and refusal behavior.
 
 Conductor triage (2026-12-02): moved from Sprint 772 to Sprint 773 as a use-case validation of the starter workflows (one person, one assistant; a recurring rule-driven filing workflow). Paper walkthrough plus a reshaped owner workflow copy validated by bashy workflow; signed-in vendor checks are optional after go-live and never gate closure.
+
+## Rescope (conductor, 2026-12-02; directive #2: use cases are reshaped copies of the ONE default workflow)
+
+Deliver `docs/usecase-consumer-receipts-warranty.md` (umbrella; abstract in docs/README.md, a line in docs/INDEX.md).
+Paper and public sources only. No signed-in account checks, no paid plans, no automated account actions.
+
+1. A reshaped owner copy: a YAML diff against bashy's `default` starter (bashy main b9611476+), solo (one person, one
+   assistant), for filing receipts/warranties from a sample folder: intake, propose destinations, owner approval of
+   file actions, apply, record. Mark keys the current workflow format does not support as proposed.
+2. Paper walkthrough of goal items 1-3 (baseline vs workflow on the same synthetic batches; the wish "route appliance
+   receipts to Warranties, ambiguous items to Review" → diff, check, preview, owner approval, rule undo; file-move
+   reversal as a separate requirement; handoff to a browser or second assistant with duplicate-move detection).
+3. Goal item 4 from vendor documentation only (cite; label what needs a signed-in check later). Goal item 5: the
+   recommendation with the separate factors.
+
+Public repo: no hostnames, ids or home paths. Trailers: `Sprint: #773`, `Story: #3463`, `Story-ID: 6e99651e2dba`,
+`Agent: <you>`.
