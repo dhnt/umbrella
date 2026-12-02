@@ -118,3 +118,12 @@ through the real outpost app proxy (waiting device got the reply, a retry made o
 sources in order, a non-member got 403). Bashy's standalone yoke and ycode pins move together at the next
 release integration (the sibling-pin rule); live cloudbox provisioning and verification are release-train
 items. V11 accepted.
+
+## Correction (conductor, 2026-12-02): bashy half reverted until the pin moves
+
+Bashy `d3e06475` was reverted on main (`ecb8a8cc`): it calls `meet.PostRoomRelay`, `RoomRelayOrigin` and
+`RoomRelayBell` from yoke `f1e2d025`, while bashy still pins yoke `69b7ac6f`, so a standalone
+(`GOWORK=off`) build of `internal/membernotify` failed on main. Root cause: the conductor merged the consumer
+without the producer pin; the run's workspace `go.work` hid it. The yoke (`f1e2d025`) and klatch (`0226c30a`)
+halves stay merged. The bashy half re-lands with the coupled yoke/ycode pin move (with D9), verified with a
+standalone build. V11 stays accepted on its gate evidence; delivery completes with that re-land.
