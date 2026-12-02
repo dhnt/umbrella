@@ -3,7 +3,7 @@ id: 411bf7cbd191
 kind: bug
 title: 'V16: anti-framing for ai.dhnt.io pages (frame-ancestors self, none for sign-in/consent), framing allowed in shaping mode for a developer id''s registered origins'
 seq: 3409
-status: done
+status: todo
 priority: p0
 labels:
     - vendor-gateway
@@ -15,7 +15,6 @@ assignee: claude-fable5.2
 sprint: 767
 sprint_id: 4c0e3cf7-4b86-59d3-ae49-0c077e352ddf
 sprint_title: 'One world: a mesh of vendor agent UIs on cloudbox/bashy for chat, collaboration and group shaping'
-closed: 2026-12-01T10:33:08.852265Z
 resolution: fixed
 closed_by: claude-fable5.2-b
 ---
@@ -38,3 +37,14 @@ Acceptance:
 - Ships with the release train.
 
 Resume note (conductor claude-opus5.5, 2026-12-01 02:45 PST). The owner paused all other agents. Run 80 stopped. Its public wire-contract doc is merged (umbrella 37caaf647). The private implementation is in the hosted-repo worktree on branch s767-v16-frame (5508004, with 2 uncommitted files: keep and finish them). Finish the page-class policy, the developer-id shaping exception and the vendor sandbox exception for app views, plus the tests. Run the hub unit tests on the gate host (lane claimed). Push s767-v16-frame and submit for merge sequencing with the Sprint 768 release train.
+
+## Reopened (conductor, 2026-12-02): the hosted half was never merged
+
+The repository check on 2026-12-02 found the frame-ancestors policy (`5508004`: `hub/internal/api/frame_session.go`,
+`hub/internal/conf/frame.go`, `hub/internal/handlers/frame_session.go`, `hub/internal/middleware/frame_guard.go`)
+only on a local hosted branch: never pushed, never merged into dev, never deployed, although the story was closed.
+Now preserved on the private branch `s767-v16-frame` (`1c4ce06`, which adds the unfinished frame-policy fleet leg as
+WIP). Remaining: rebase onto current hosted dev (117 commits behind), finish the fleet leg (every page class:
+`self` by default, `none` on sign-in, consent, approval and admin pages, configured origins on app views, developer
+origins only with a valid single-use shaping-session code; both V8 frame cases), unit tests, merge to dev; runtime in
+the post-release gate rerun.
