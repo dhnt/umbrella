@@ -637,3 +637,12 @@ The public wire contract for OAuth Client ID Metadata Documents (CIMD) on the ga
 
 The public wire contract for outdated Outpost pairing requests and the upgrade
 guidance returned by the gateway's `hosts` and `next_steps` tools.
+
+## tessaro-qualify-772.md
+
+Sprint 772 source qualification of the existing Bashy gateway package for one
+solo shaping workflow on OpenAI and Claude. Inventories seven package artifacts
+with hashes, classifies all 32 observed tools, audits public source annotations,
+and records the hosted shaping-only profile gap. Describes OAuth and scoped
+reviewer setup, separates source and fleet-mirror evidence from production,
+and gives the deferred clean-connection probe and acceptance checks.
