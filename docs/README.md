@@ -198,6 +198,14 @@ registered with `bashy agent add/rm`; default triage and research experts ship a
 registered by bashy-defaults; the default `auto-issue-resolution` workflow runs out of the box; the workflow itself
 is plain data with a shapeware spec, reshaped through the normal shaping loop. Stories W1-W7, sandbox e2e with fakes.
 
+### session-record-2026-12-02-sprint-767.md
+
+What one conducting session delivered on 2026-12-02: every Sprint 767 implementation story merged and closed with
+its landing commits, the cloudbox v0.18.87 release, bashy rc.43 (gates green, a fresh-install defaults defect found
+by clean-machine QA), the owner's rulings (implementation first, sprint closure never waits on the owner, the chain
+of command as a rod with default experts, the workflow as a shapeable example app), process lessons, and what is
+still open.
+
 ### plan-group-participation.md
 
 Planning record for the group shaping epic, revised 2026-11-20. States the pitch (bash unifies platforms, Bash# languages, yoke and shaping apps, genie agents, group shaping everything under one roof: one world for humans and agents), the model (shaping on an artifact degrades to wiki-style viewing and editing with revisions, never a live merge), the shared-item contract (an item is `APP/ITEM`, the Sprint 619 rule grammar for audience, roles, console admits and app enforces, named agents registered as members owned by a human, open invites inside a circle with an owner-only escape hatch), the cross-outpost steering inventory (chat, shared session, herald/A2A, ACP, MCP, outpost ssh), and the two sprints: 684 the rod proven on Klatch and Notepad, 685 coverage of every app as a test case plus cross-outpost steering. Sprints 686 and 687 were folded into 685.
