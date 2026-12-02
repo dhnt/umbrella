@@ -64,6 +64,66 @@ This is the three-client MVP verdict. The fourth Klatch participant,
 card-rendered preview, DM journey, and a participating CIMD client were outside
 this run. The no-human leg remains dependent on D9.
 
+## Consolidated gate verification (2026-12-02)
+
+Frozen candidate from directive #28, with Bashy `1c1d8388`, Yoke `6ecc5494`,
+Ycode `34ea3ac`, and Outpost `0ce4974`. The gate used the official Linux
+image and fake clients. Detailed logs are private.
+
+- **V8 gateway room and manual shaping: PASS.** The three vendor clients
+  exchanged attributed mentions exactly once and in order. The member's
+  wish, text preview, owner approval, owner undo, and ledger attribution
+  passed. The other circle was refused.
+- **V8 gateway no-human leg: FAIL.** The owner's digest-bound confirmation
+  enabled auto. At “passing member wish activates within the same call,” the
+  wish returned a new revision in `ready` state with no verdict and the
+  baseline continued serving. Product defect. Web-app wishes on this path
+  finish through the console's completion path, which records the candidate
+  without evaluating the owner's policy. The spend escalation and activation
+  notice assertions were downstream of the failure.
+- **V14 hand-off: PASS.** The addressed member claimed and posted a
+  candidate, the requester approved it, the durable route completed the same
+  steps, and the room showed them in order.
+- **Sprint 646 gateway regression: incomplete.** OAuth discovery,
+  registration, refresh, and host visibility passed before the no-human
+  failure stopped the scenario. The later sync-to-pull fallback, gated
+  execution, credential reporting, resume, cancel, and revocation checks
+  did not run.
+- **2258 fast-fail: PASS in the named sync and pull tests.** Unsupported
+  typed tools received a terminal result on both routes.
+- **MVP share-docs: PASS.** The fake-client sharing flow, Drive source, and
+  approval binding to the files and current circle members each passed.
+- **V13 install and fake settings: PASS.** The gateway advertised
+  `offline_access` and CIMD, accepted the sanctioned fake-client redirects,
+  returned a refresh token, and refused an unpublished CIMD document.
+  `TestGatewayConnectV8` reached pending human consent and verified drift
+  and the copy sheet with the same recipe. The served V5 discovery and
+  successful CIMD enrollment of a story participant remain open in V8.
+- **D9 service sandbox: PASS.** The four cases covered passing activation and
+  notice, escalation on failure or effects outside policy, incident undo, and
+  unchanged behavior at `unset` and `approve`. The Bashy gateway-facing
+  widening confirmation and owner notice tests also passed.
+- **Yoke Linux suites:** Shape, Meet, Weave, and Webconsole passed. Atlas
+  failed `TestCensusCoversEveryPackage`. The census omits `pkg/decision`,
+  `pkg/offer`, and `pkg/sharedfiles`, all present and unclassified before
+  the frozen candidate. Classification is a pre-existing census metadata
+  defect.
+- **Hosted Linux suites: PASS.** API, handlers, and public-site suites
+  passed for primary and satellite builds.
+- **Bashy Linux DAG: FAIL.** `TestSrcPinsMatchLinkedModules` found a
+  repository consistency defect. The source-mount Yoke pin stayed at
+  `69b7ac6f` when the linked module moved to `f11a0458`, and was still
+  stale at `6ecc5494`. `TestFixtureTerminalControl/read` missed its
+  five-second PTY readiness deadline during the full run and passed all
+  five isolated reruns in the same image. Classification is a test
+  timing failure. The optional scratch-container smoke skipped because
+  the build container had no usable nested runtime.
+
+The full V8 journey still needs the Klatch participant, card preview, and
+DM relay, draft, bell, and quick-reply checks. The D9 incident and
+`unset`/`approve` cases have service evidence and still need a gateway
+sandbox run.
+
 ## Cast update (owner, 2026-12-01)
 
 The contractor's client is Muse Code (Meta's CLI) connected to the gateway as a remote MCP server (catalog
