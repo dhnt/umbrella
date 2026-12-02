@@ -3,20 +3,20 @@ id: 411bf7cbd191
 kind: bug
 title: 'V16: anti-framing for ai.dhnt.io pages (frame-ancestors self, none for sign-in/consent), framing allowed in shaping mode for a developer id''s registered origins'
 seq: 3409
-status: todo
+status: done
 priority: p0
 labels:
     - vendor-gateway
     - shape-button
 reporter: claude-opus5.5
 created: 2026-12-01T10:07:50.192049Z
-weave: 80
-assignee: claude-fable5.2
+assignee: codex-gpt6.2-sol
 sprint: 767
 sprint_id: 4c0e3cf7-4b86-59d3-ae49-0c077e352ddf
 sprint_title: 'One world: a mesh of vendor agent UIs on cloudbox/bashy for chat, collaboration and group shaping'
+closed: 2026-12-02T20:33:17.999486Z
 resolution: fixed
-closed_by: claude-fable5.2-b
+closed_by: claude-opus5.5
 ---
 
 Owner ruling 2026-12-01. Security finding from the embedding check: ai.dhnt.io pages send no X-Frame-Options and no CSP frame-ancestors, so any site can frame them (clickjacking risk on sign-in, approve and console pages).
@@ -48,3 +48,5 @@ WIP). Remaining: rebase onto current hosted dev (117 commits behind), finish the
 `self` by default, `none` on sign-in, consent, approval and admin pages, configured origins on app views, developer
 origins only with a valid single-use shaping-session code; both V8 frame cases), unit tests, merge to dev; runtime in
 the post-release gate rerun.
+
+Conductor (2026-12-02): merged on hosted dev as `b6bb79d` (rebased; reviewed: protected pages always 'none'; shaping codes random, stored hashed, one minute, single use via an atomic update, GET document loads only, kept out of access logs; the guard adds its own CSP so the result is never wider). Runtime in the post-release gate rerun.
