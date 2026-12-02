@@ -3,12 +3,17 @@ id: 6e99651e2dba
 kind: spike
 title: Evaluate a consumer-owned receipts and warranty workflow across personal assistants
 seq: 3463
-status: todo
+status: done
 priority: p1
 created: 2026-12-02T19:16:39.495844Z
+weave: 11
+assignee: codex-gpt6-sol
 sprint: 773
 sprint_id: e6c1073f-dfbd-51db-a602-da637e7f0b14
 sprint_title: 'Chain of command and starter workflows: the unattended loop (runner, link provisioning, default triage and research experts)'
+closed: 2026-12-02T22:38:56.610877Z
+resolution: fixed
+closed_by: codex-gpt6-sol-k
 ---
 
 ## Goal
