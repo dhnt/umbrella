@@ -43,3 +43,27 @@ Acceptance in Sprint 767 (sandbox e2e with fakes, minutes, gate host): as writte
 `auto` for one app through the gateway as the owner's client; a member's passing in-scope candidate goes live
 with no human step and the owner's room or bell gets a "what changed, how to undo" note; a candidate needing a
 non-delegable atom raises one approval for the owner; at `approve` and with no level, behaviour is unchanged.
+
+## Review of run 119 (conductor, 2026-12-02): core accepted in principle; second run
+
+Core on yoke branch `s767-d9-autonomy` (`ab49026b`, pushed; the umbrella yoke checkout also has the branch):
+`SetLevel` (owner tier only, decision-logged), `Level`, `AutoDecide` (deterministic; verifier, spec check,
+effect atoms; one approval per waiting candidate), `AutoIncident` (undo once, incident record), ~12 unit
+tests green. Continue from that commit (rebase onto current yoke main; do not start over).
+
+Required changes:
+1. **A member's wish qualifies (owner decision 2026-12-02 supersedes the 11-30 line "a new goal or change
+   of scope is always a person wish").** At `auto`, a candidate whose source is a member's wish activates
+   when the wish came from a member inside their shaping scope (scope is already enforced at wish time),
+   it passes the trusted verifier, it does not change the app's own checks or spec (`SpecFrom`/`SpecChange`
+   still wait: that is the change of scope), and it needs no high-impact or unknown atom. Field-loop
+   sources keep today's rule. Add the tests: member wish at auto activates; member wish changing the spec
+   waits; member wish needing `spend` waits.
+2. **Wire the callers:** run `AutoDecide` when a candidate becomes ready or verified on the wish path and
+   the field loop; run `AutoIncident` when an incident is recorded against an unattended activation.
+3. **Owner sets and reads the level:** a `bashy shape autonomy <app> [observe|approve|auto|unset]
+   [--user U]` verb and a typed tool on the shaping tool surface (site MCP and the gateway's typed shape
+   tools from V2), owner tier only, as the owner's own identity.
+4. **Notices:** map `Options.Notify` in production to the shipped routes: the approval queue for a waiting
+   candidate, and the member notification route (V10) plus the room for "activated, how to undo".
+5. Unit tests per package on the gate host; then V8 adds the no-human leg.
