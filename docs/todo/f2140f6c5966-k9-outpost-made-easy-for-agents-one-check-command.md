@@ -59,3 +59,16 @@ symptom table.
    the `hosts` tool and the Outposts page (K7) mark a host not seen for a long time as "not seen since DATE,
    probably uninstalled", with the one action to remove it (`outpost unpair` on the machine, or remove it
    from the account), so an agent does not try to revive it.
+
+## Field evidence (conductor, 2026-12-02; a Windows 11 member host, read-only look)
+
+- Two outposts RUNNING at once under two OS users: one at v1.0.0-rc.15-dev (binary from late October; the
+  paired one, serving the member's apps through its satellite) and one at v1.0.0-rc.41-dev (the intended
+  reinstall). The "uninstall" left the old one running; the reinstall did not replace it.
+- The old build rejects `outpost doctor --json` ("unknown flag: --json"): modern instructions fail on it,
+  which is how an agent ends up looping. bashy on that user's PATH was 0.24.9.
+- A third, stale host record for the same machine remained on the account (last check-in weeks earlier).
+Implications for this story: `bashy outpost check` must (a) list every outpost process on the machine with
+user, version and pairing, (b) never rely on flags an old outpost lacks (fall back to `status`/`version`
+text), (c) say which one is paired and serving, and (d) give one next step that resolves the duplicate
+(upgrade the paired one; stop and remove the other) instead of acting on whichever is first on PATH.
