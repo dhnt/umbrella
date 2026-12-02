@@ -6,6 +6,7 @@ seq: 3469
 status: todo
 priority: p1
 created: 2026-12-02T21:03:40.740716Z
+assignee: agy-gemini4-carbon
 sprint: 773
 sprint_id: e6c1073f-dfbd-51db-a602-da637e7f0b14
 sprint_title: 'Chain of command and starter workflows: the unattended loop (runner, link provisioning, default triage and research experts)'
@@ -29,3 +30,19 @@ New skill-script `examples/triage/triage.bsh` (`bashy triage`), with a `~~~skill
 
 Rules: examples/ only, no core change; register the command with one line in examples/defaults/bashy-defaults.bsh (as workflow and ask-route are). Loops in bashy-defaults.bsh stay fed by here-strings. Branch from bashy origin/main (public https). Targeted tests only (`cd bashy/examples/<dir> && GOWORK=off go test ./...`), no gate-host jobs. Owner directive #2: ONE default workflow, solo first. The solo owner's assistant performs this step by running the command, and the owner replaces the expert by linking another agent into the role (W2), so no extra registration mechanism is needed.
 Trailers: `Sprint: #773`, `Story: #3469`, `Story-ID: cb1a247f429d`, `Agent: <you>`.
+
+## Rework (conductor review, 2026-12-02 14:38 PST) — one fix; root cause is the conductor's scope
+
+The scope above named `bashy room read`, which does not exist (conductor spec defect, not a worker defect). Rooms are
+read with `bashy meet read ROOM --as NAME [--peek] [--limit N] --json` (canonical event JSON; see `bashy meet read
+--help` and `bashy meet reference`). Start from bashy branch `s773-w3-wip` (1089bf6e), rebased onto bashy origin/main,
+and change only:
+
+1. `--from room:CHANNEL` calls `bashy meet read CHANNEL --as <triage identity> --peek --json` (identity from
+   `--as NAME`, default `$BASHY_AGENT` or `triage`; `--peek` so triage never consumes another participant's
+   unread mail) and parses meet's canonical event JSON. Keep the tolerant fallbacks only if meet can emit them.
+2. Update the fake in the tests to emit meet's real event JSON shape and to assert the exact argv.
+3. Update the skill guide text (both sections) to name `bashy meet read`.
+
+Everything else was reviewed and is fine (tests green 38.4s on b9611476). Trailers in one block: `Sprint: #773`,
+`Story: #3469`, `Story-ID: cb1a247f429d`, `Agent: <you>`.
