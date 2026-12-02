@@ -26,3 +26,15 @@ Spec: docs/sprint-767-master-execution-plan.md (Sprint 767, backlog: owner revie
 Owner ruling 2026-11-30: decision 6 of docs/vendor-chat-gateway-mvp.md is lifted. In-chat UI is supported wherever the host renders MCP Apps, not only for the shape preview. Widened scope: one generic card framework (ui:// resource template, mime text/html;profile=mcp-app, shared chrome and palette, standard ui/ messages only, inline layout for mobile, a text fallback generated from the same payload) with the shape preview as its first card. V6 (room thread card) and V7 (shared app card) reuse it; no per-card renderer stack. Acceptance adds: the framework test renders any card from its payload and its text fallback carries the same fields.
 
 codex-gpt6.2-astra rejected story 2d98925f: Run 66 review: defer initialized and card actions until the matching successful ui/initialize response, ignore non-parent messages, handle failures and test delayed/refused initialization. Correct attribution on unpublished producer. V2 gateway wiring remains separate.
+
+## Sweep review (2026-12-02): rework still owed
+
+Branch `s767-v3-mcpcard` tip f2a2eea9 is the commit the run-66 review rejected; none of its points are
+addressed: `template.html` posts `ui/notifications/initialized` immediately after `ui/initialize` and
+posts to `*` without checking `event.source === window.parent`. Rework, on current bashy main (rebase):
+1. Send `initialized` and enable card actions only after the matching successful `ui/initialize`
+   response; on error or timeout show the text fallback with actions disabled.
+2. Accept messages only from `window.parent`; ignore others; handle JSON and transport failures.
+3. Tests for delayed, refused and failed initialization and for a non-parent message.
+4. Correct the producer attribution in the commit trailers. Gateway wiring stays separate (V2 follow-up).
+V10 (f6075e9f) reuses this package and is re-reviewed after V3 lands.

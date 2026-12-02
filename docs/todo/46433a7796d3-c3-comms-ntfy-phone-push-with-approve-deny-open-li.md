@@ -40,3 +40,15 @@ Implement two-way phone push in `bashy/examples/comms/ntfy/` using ntfy (Apache-
 - CLI and web parity (C1 Channels & Composer call `ntfy.bsh status|setup|send --json`); Windows+macOS client, Linux service, iPhone+Android via official ntfy app or PWA; paired member allowed, unpaired sender gets a pair code, non-member denied; destructive verbs gated by `/approve`; new deps pass `bashy/docs/licensing-supply-chain-policy.md`; lands in `bashy/examples/comms/` only. Spec: `docs/comms-strategy.md`.
 
 Relinked to Sprint 767 on 2026-11-30 as the phone route of V10 bell (f6075e9f9e3d). Owner direction: chat apps are a pre-AI legacy; ntfy is a delivery route for bell alerts and quick actions, not a chat channel. The comms web UI parts above are superseded by the V3 card framework and V10 status; keep the send/poll verbs and the Approve/Deny/Open actions.
+
+## Sweep review (2026-12-02): rework still owed
+
+Branch `s767-c3-ntfy` tip a59796ea is the reviewed commit; the security review is not addressed yet.
+Rework, on current bashy main (rebase):
+1. A topic message is never treated as authenticated by topic membership alone: privileged actions
+   (approve/deny) bind the individual decision to the intended member and the specific request through
+   the existing approval/handoff path, or open that authenticated path when the sender cannot be proven.
+2. No reusable bearer credential in notification data (subject-only delivery stays).
+3. Gate-host regression tests: a private topic shared by several authenticated members (one member's
+   reply cannot act for another), and the delivered payload contains no reusable secret.
+4. Keep the existing V10 and platform coverage green.

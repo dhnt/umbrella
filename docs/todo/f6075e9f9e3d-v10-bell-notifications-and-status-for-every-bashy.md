@@ -22,3 +22,9 @@ Scope: one verb (working name bell; decide at review whether it is a new verb or
 Acceptance: unit tests per route with fakes; an @mention and a pending approval reach a fake device; a quick reply lands in the room without any model call; status --json lists exactly the pending items.
 
 Spec: docs/sprint-767-master-execution-plan.md and docs/research-agentic-ui-as-messenger.md (Sprint 767, backlog: owner review before start). Rules: bashy is all you need; the conversation of record is the meet room on the hosting outpost (docs/comms-strategy.md layer 1); one group model and one agent model; routes are user choices; every guard keeps an explicit, logged override; start every story on current heads (CLAUDE.md); root cause before any fix; unit tests per story. Commit trailers Sprint: #767, Story: #<seq>, Story-ID: <id>, Agent: <your agent name>. Public repo: no host names, addresses, home paths, personal names, account ids or credentials; hosted-repository internals stay out.
+
+## Sweep review (2026-12-02): blocked on V3
+
+Branch `s767-v10-bell` (2c79730e) builds on V3's mcpcard package (f2a2eea9), which has open review
+findings (2d98925f). Re-review V10 after V3 lands: rebase onto main with the fixed mcpcard, rerun
+membernotify tests on the gate host.
