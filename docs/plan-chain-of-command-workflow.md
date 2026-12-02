@@ -152,3 +152,12 @@ were listed and shown by `bashy workflow`. Gaps for W1/W2, none blocking:
 Delivered in `bashy workflow` (bashy `656dd817`): every starter has `timebox` and `overdue`; video-production and
 auto-issue-resolution declare contacts (channel, issue-queue); tests enforce timeboxes, secret-name credentials and
 declared contacts.
+
+### Simplified (owner, 2026-12-02, later)
+
+- **No contacts section.** A step that reaches an outside system names a registered command, provider or connector in
+  `via`; credentials are bound at that registration by secret name; the step's `actor` is the point of contact, the
+  admin by default, the owner when there is no admin. The owner keeps go/no-go and credential changes.
+- **The only missing piece is enforcing the time bound** (story dd7676af, Sprint 767): `bashy workflow start / done /
+  finish / overdue --escalate`, one escalation per overdue item to the next link then any owner, scheduled with
+  `bashy schedule`.
