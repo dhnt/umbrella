@@ -43,6 +43,7 @@ entry `muse` cli: .muse/settings.json mcpServers streamable_http), not the hoste
 early access). Live set for the real demo: Claude web (owner), ChatGPT/dots (admin), Muse Code CLI
 (contractor); Gemini/Spark and agy later.
 
+<<<<<<< ours
 ## Gateway mirror verdict (2026-12-02)
 
 Gate candidate `cc29aab` with Bashy `d3e06475`, Yoke `f1e2d025`, and Outpost
@@ -54,6 +55,23 @@ the shared app. Gateway and shape unit checks passed.
 `shape: host owner identity is not configured`. The gateway run stopped before
 preview, approval, undo, and the typed shape refusal checks. The separate
 shaped-app fixture check passed the local lifecycle. V8 stays open.
+=======
+## Gateway owner identity failure (2026-12-02)
+
+The failed contractor wish on gate candidate `cc29aab` reached the shape
+service as an authenticated member. Code inspection at the tested revisions
+found a product defect in Bashy: it read the legacy outpost owner field,
+while registration through the current pairing flow writes the owner in
+the pairing record. The fleet fixture used the real pairing flow and did
+not need an injected owner. The older gateway unit fixture exercised only
+the legacy field, so it missed the pairing mismatch.
+
+Bashy candidate `98626443` reads the owner from the current pairing record
+and retains legacy owner lookup for legacy-only outposts. All four focused
+owner lookup cases passed locally. The signed MCP regression and the
+`gateway-mvp` fleet rerun with the shaped app are pending the gate release
+window. The gateway MVP remains open.
+>>>>>>> theirs
 
 ## Review of run 93 (conductor, 2026-12-01): partial, not accepted yet
 
@@ -101,3 +119,5 @@ root-cause `shape: host owner identity is not configured` before any fix (where 
 host owner, how a paired outpost and the fleet scenario provide it; classify product, test fixture or venue
 and record it here), then fix it where the cause lives and rerun the gateway scenario on the gate host once
 directive #20 (release quiet window) is lifted.
+
+Conductor: fix merged on bashy main as `1fa2d4a8` (targeted `GOWORK=off` agentos tests green); classified: product defect. Gate rerun after directive #20 is lifted.
