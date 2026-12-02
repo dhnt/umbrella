@@ -203,9 +203,8 @@ landed on main as `62b9bc72` on top of the two later commits.)
   - Windows (gate host substituting for the offline QA host; scratch profiles, its own outpost untouched): clean
     PATH and the host's bashy first on PATH: defaults applied, recorded exec.0 = the newly installed `bashy.exe`
     (not the PATH copy), replicate-media, version, free agent PASS; the user Path restored.
-- Tier verdict `release/tier-verdicts/d638da3e.json` (bashy `257713e9`): PASS with the darwin native fold; the
-  Linux and Windows native tier folds are recorded as not run (gate-host substitution covers installer QA only,
-  by conductor ruling), with the installer QA above as `qa_substitution`.
+- Tier verdict `release/tier-verdicts/d638da3e.json` at promotion (bashy `257713e9`): PASS with the darwin native
+  fold; the Linux and Windows native folds were recorded as not run. Amended after promotion (below).
 - Promotion: `refs/qa/v1.0.0-rc.45/{linux,darwin,windows}` at T45; bare tag `v1.0.0-rc.45`; `promote.yml` run
   46989710826 green; the stable release has 28 assets (the six `-dev`-versioned Linux packages are not promoted,
   by design) and `checksums.txt` identical to the `-dev` (`d98d38dd…`); registration `{"ok":true,
@@ -215,3 +214,26 @@ landed on main as `62b9bc72` on top of the two later commits.)
   through Sprint 771 (submit + accept; umbrella `fdb0bde64`).
 - Hosted coordination sync returned `401 Unauthorized` on board posts during this release (local board unaffected);
   noted, not chased (conductor).
+
+## Native tiers on Linux and Windows (after promotion; conductor ruling before accepting R)
+
+- Venue (the release QA host still offline; gate host, lane1 claimed): the promoted `v1.0.0-rc.45` installed with the
+  documented installers into scratch homes (Linux: the WSL lane, the lane's rootful podman; Windows: native scratch
+  profile, user Path restored, engine = the dedicated gate podman machine via `CONTAINER_HOST`, so bashy runs no
+  podman machine start/init/stop and the host's default machine, which serves a live service, is never touched).
+  Scratch outposts served `/app/sandbox` on loopback scratch ports for the denial probe; one-time adapter builds were
+  warmed outside the tier budgets.
+- Linux: tier1, tier2, tier3 (engine, run, units, denial, residue) and the native fold PASS.
+- Windows: tier1 and tier2 PASS. **Red before tier3's probes**: the image from `bashy self image --version
+  v1.0.0-rc.45` run on the Windows client failed `crun: the path /bashy exists but it is not executable`. Root cause
+  (product defect, pre-existing since `3921544a`, 2026-09-20; not an rc.45 regression): the scratch Containerfile's
+  `COPY bashy /bashy` takes the mode from the build-context tar, which the Windows podman client writes without
+  Unix exec bits (exported image: `-rw-rw-rw- bashy` from Windows, `-rwxr-xr-x bashy` from WSL Linux, same
+  binary); rc.41's Windows tier3 image had been built another way. Todo `be898a18` (umbrella `2b7a69bd3`): fix in
+  the next release with `COPY --chmod=0755` and a Windows-built image test.
+- Conductor go (a): the WSL-built image of the same promoted release (`/bashy -rwxr-xr-x`, runs `--version` =
+  `d638da3e`) loaded into the gate machine after removing the non-runnable one; Windows tier3 (engine, run, units,
+  denial, residue) and the native fold PASS.
+- Tier record amended on bashy main (`140b9865`): `folds_required` = linux, darwin, windows, all three folds PASS,
+  with the venue and image substitutions and `be898a18` recorded. Scratch homes, the scratch profile, the images
+  I created and the scratch outposts were removed afterwards; lane1 released.
