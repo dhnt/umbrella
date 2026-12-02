@@ -52,3 +52,11 @@ Rework, on current bashy main (rebase):
 3. Gate-host regression tests: a private topic shared by several authenticated members (one member's
    reply cannot act for another), and the delivered payload contains no reusable secret.
 4. Keep the existing V10 and platform coverage green.
+
+## Continue (conductor, 2026-12-02)
+
+Run 108 hit the 48-minute run-time limit; its partial work is on bashy branch `s767-c3-ntfy-rework`
+(b8065a0b "make the ntfy route delivery-only for approvals", on a59796ea and 608db0c2). Continue from that
+branch. Keep the rework small: approve/deny is bound to the member and the request (a topic message alone
+never approves); no reusable bearer credential in notification data; gate-host tests for a shared topic
+and for no secret in the payload. Commit after each item so a time limit never loses work.
