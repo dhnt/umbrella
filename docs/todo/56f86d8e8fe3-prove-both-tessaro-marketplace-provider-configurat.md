@@ -3,7 +3,7 @@ id: 56f86d8e8fe3
 kind: test
 title: Prove both Tessaro marketplace provider configurations
 seq: 3456
-status: todo
+status: assigned
 priority: p0
 created: 2026-12-02T17:28:33.192204Z
 assignee: muse-wonder
