@@ -198,6 +198,7 @@
 - `google-connected-apps-submission-pack.md` — Google Connected Apps (Gemini app, Spark) PoC submission pack: custom-app vs listed route, registration fields, tool classes, test plan, open live checks
 - [sprint-770-plan.md](sprint-770-plan.md) — Sprint 770: easy onboarding P0, free first agent and one kb everywhere
 - [sprint-770/k9c-outpost-pairing.md](sprint-770/k9c-outpost-pairing.md) — Outpost pairing compatibility and gateway upgrade guidance
+- [sprint-770/release-v1.0.0-rc.43.md](sprint-770/release-v1.0.0-rc.43.md) — Release evidence for bashy rc.43, rc.44 and rc.45 (promoted): gates, reds with root causes, dist, QA, promotion
 - [plan-vendor-integration-ranking.md](plan-vendor-integration-ranking.md) — rank vendor assistants and services; integration levels L0-L5; Sprint 771
 - [vendor-ranking-2026-12.md](vendor-ranking-2026-12.md) — Sprint 771 P1: 21 assistants and 8 services scored with sourced, dated facts and a starting level; next three picks
 - `cimd-wire-contract.md` — public wire contract for OAuth Client ID Metadata Documents on the gateway (Sprint 767 V4), with the reference fixture in `script/cimd/`

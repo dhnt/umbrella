@@ -646,6 +646,14 @@ The public wire contract for OAuth Client ID Metadata Documents (CIMD) on the ga
 The public wire contract for outdated Outpost pairing requests and the upgrade
 guidance returned by the gateway's `hosts` and `next_steps` tools.
 
+## sprint-770/release-v1.0.0-rc.43.md
+
+Release evidence for bashy v1.0.0-rc.43 through v1.0.0-rc.45 (Sprint 770 R):
+candidate on current heads, gate reuse, each red with its recorded root cause
+(defaults masked by an older bashy on PATH, the Windows 4 KiB pipe hang, the
+Windows recorded exec.0), the measured dists, QA on the published bytes with
+the gate-host substitution, the tier verdict and the rc.45 promotion.
+
 ## tessaro-qualify-772.md
 
 Sprint 772 source qualification of the existing Bashy gateway package for one
