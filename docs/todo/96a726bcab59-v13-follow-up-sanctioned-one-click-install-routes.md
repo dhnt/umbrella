@@ -27,3 +27,16 @@ the landing page; (2) verify the OAuth redirect allowlist covers VS Code (`http:
 `https://vscode.dev/redirect`) and the Codex and Gemini CLI loopback forms, `offline_access` refresh tokens
 for ChatGPT, and CIMD for Claude's published client identity, with fake clients in the gateway scenario.
 Directory submissions stay owner-approved (todo 3df13882b716).
+
+## Delivery record (2026-12-02, hosted half)
+
+Public half already merged (bashy `1cad03a7`, umbrella `13ced4fcf`). Hosted half on branch `s767-v13-install`, commit `11c4a98` on hosted `dev` (`307fd69`); committed in an isolated hosted worktree, not pushed — the conductor pushes.
+
+- Landing: the sanctioned install badges (VS Code, Cursor, Goose, LM Studio) now render on the landing page in both the HTML and Markdown twins, from the same badge data as the connect page.
+- OAuth: `https://vscode.dev/redirect` added to the redirect allowlist (exact match only); VS Code/Codex/Gemini CLI loopback was already accepted under RFC 8252. `offline_access` is accepted and advertised (`scopes_supported`) but never granted, so ChatGPT-style clients still receive the rotating refresh token.
+- Checks with fake clients: API and HTTP-level tests cover the VS Code redirects, a ChatGPT-style `offline_access` authorize/token/refresh flow, and the existing CIMD fake-client flow; the gateway fleet scenario gains the same three checks (fake VS Code registration, fake ChatGPT `offline_access`, fake CIMD client refused at authorize).
+- Gate evidence: the public-site suite passes on the dev box at `11c4a98`; the API and handler test binaries cross-compile for Linux. Still owed on a gate host: the Linux run of the API/handler suites and the fleet scenario (no gate host was reachable this run).
+- Gate run (2026-12-02, Linux gate lane 1, candidate `11c4a98` staged exactly): `go test ./internal/api/ ./internal/publicsite/` both `ok` — by name `TestOAuthV13InstallRoutes_RedirectsAndOfflineAccess`, `TestOAuthRegister_RedirectAllowlist` and `TestLandingInstallBadgesBothTwins` pass. In `./internal/handlers/`, `TestOAuthAS_V13FakeClients_VSCodeAndOfflineAccess`, `TestCIMD_FleetMirrorScenario` and `TestCIMD_MismatchedDocumentRefusedOverHTTP` pass; the only failures are `TestFeedComposeSignJS_CrossCheck`, `TestFeedGroupCrypt_CrossCheck` and `TestFeedViewerJS_CrossCheck`, which fail identically on the unmodified base `307fd69` (pre-existing, in files this story does not touch).
+- Still owed: the full gateway fleet scenario run. It needs built fleet binaries from the pinned umbrella siblings, which were not present on the gate; the V13 flows it adds are the same flows executed green above at HTTP level.
+
+Conductor (2026-12-02): hosted half merged on hosted dev as `1b9743c` (reviewed: `offline_access` advertised but stripped from granted scopes; `https://vscode.dev/redirect` exact match). The gateway fleet scenario (which now includes these checks) runs with V8's gateway rerun after the release window; the story closes on that green run.
