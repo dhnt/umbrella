@@ -10,6 +10,17 @@ adds, builds or shapes them with the bashy toolchain and Bash#. People add
 the latest on the fly. The most popular apps still ship as a few fish:
 starter records that work on day one.
 
+## Why not a catalog
+
+Owner direction (2026-12-03): this is the agentic way to deal with a large
+volume of apps. A catalog or listing is built for a person who browses: it
+must be curated, it is always behind, and it grows until no one reads it. An
+agent does not browse. It asks for what this person needs now, searches what
+exists today, weighs the evidence, tries the best fit, and builds what is
+missing. The number of apps stops mattering, because nothing is listed in
+advance and nothing has to be kept current by hand. The starters exist only
+so the first minute works without a search.
+
 ## Journey
 
 1. A person opens their vendor assistant and adds bashy once
