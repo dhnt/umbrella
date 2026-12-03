@@ -3,12 +3,15 @@ id: f42da2e5da34
 kind: task
 title: 'Share apps, not hosts (owner 2026-12-02): remove host sharing as a concept; every share is one app (built-ins shell/ssh/desktop/files are apps you share explicitly)'
 seq: 3447
-status: todo
+status: done
 priority: p1
 created: 2026-12-02T08:39:52.766282Z
+assignee: claude-opus5.5-s778
 sprint: 778
 sprint_id: 3c04791c-d277-548f-b96d-58978ee07db5
 sprint_title: 'Critical carry-over from 770/771: share apps (A/O/C), outpost install/upgrade for the always-on steward, module-proxy integrity'
+closed: 2026-12-03T08:18:13.414193Z
+closed_by: claude-opus5.5-s778
 ---
 
 ## Scope (owner 2026-12-02; conductor findings)

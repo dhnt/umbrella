@@ -3,12 +3,15 @@ id: 2c5d8c2444c5
 kind: task
 title: 'K9a (bashy): outpost check must detect the real-session cases (other-user outposts, shadowing copies, stale records, old builds, target-user service install)'
 seq: 3448
-status: todo
+status: done
 priority: p0
 created: 2026-12-02T08:45:02.876568Z
+assignee: claude-opus5.5-s778
 sprint: 778
 sprint_id: 3c04791c-d277-548f-b96d-58978ee07db5
 sprint_title: 'Critical carry-over from 770/771: share apps (A/O/C), outpost install/upgrade for the always-on steward, module-proxy integrity'
+closed: 2026-12-03T08:17:48.979312Z
+closed_by: claude-opus5.5-s778
 ---
 
 ## Acceptance (each is a test that must pass; parent K9 f2140f6c has the field evidence)

@@ -3,12 +3,15 @@ id: 01a8e0cc4063
 kind: task
 title: 'K9b (outpost): installer upgrades an existing same-user install in place and names another user''s install; service install from another user explains itself'
 seq: 3449
-status: todo
+status: done
 priority: p0
 created: 2026-12-02T08:45:03.194097Z
+assignee: claude-opus5.5-s778
 sprint: 778
 sprint_id: 3c04791c-d277-548f-b96d-58978ee07db5
 sprint_title: 'Critical carry-over from 770/771: share apps (A/O/C), outpost install/upgrade for the always-on steward, module-proxy integrity'
+closed: 2026-12-03T08:34:30.66419Z
+closed_by: claude-opus5.5-s778
 ---
 
 ## Acceptance (tests must pass; parent K9 f2140f6c)

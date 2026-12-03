@@ -3,12 +3,15 @@ id: 88bfcf6108ea
 kind: task
 title: 'Share apps, not hosts, part 2b: suites without a ''*'' host, an app-first console, share sources'
 seq: 3451
-status: todo
+status: done
 priority: p1
 created: 2026-12-02T09:21:46.480851Z
+assignee: codex-gpt6.2-astra
 sprint: 778
 sprint_id: 3c04791c-d277-548f-b96d-58978ee07db5
 sprint_title: 'Critical carry-over from 770/771: share apps (A/O/C), outpost install/upgrade for the always-on steward, module-proxy integrity'
+closed: 2026-12-03T09:35:20.28525Z
+closed_by: claude-opus5.5-s778
 ---
 
 ## Scope (owner 2026-12-02: remove the support for host sharing; part 1 f42da2e5 landed the server rule)
