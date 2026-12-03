@@ -3,7 +3,7 @@ id: b7f0b84d5555
 kind: feature
 title: 'L1 usage reporting: hosts report hourly per-tool totals to the cloudbox ledger; cloudboxfake ledger'
 seq: 846
-status: assigned
+status: done
 priority: p1
 labels:
     - sgi
@@ -12,6 +12,8 @@ assignee: codex-gpt6.2-sol
 sprint: 740
 sprint_id: b85ffe97-1e8c-56cf-90f2-fefca3e0885d
 sprint_title: TaaS usage ledger for payment calculation
+closed: 2026-12-03T16:18:06.620595Z
+closed_by: claude-opus5.5
 ---
 
 Plan: docs/sprint-740-master-execution-plan.md §2, §3, §4 L1 (rescoped 2026-12-03: the ledger records per-tool usage metrics for payment calculation; credits, Merkle log and signatures are out).
