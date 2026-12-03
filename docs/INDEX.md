@@ -205,3 +205,4 @@
 - [tessaro-qualify-772.md](tessaro-qualify-772.md) — Sprint 772 package/tool/OAuth qualification, artifact identities, shaping-only profile gap and deferred scoped reviewer mirror check
 - [plan-always-on-steward.md](plan-always-on-steward.md) — always-on steward: one seat, switchable backing agent, private chat keyed by role, tray chat item, shared agent memory
 - [design-agent-shared-memory.md](design-agent-shared-memory.md) — shared context/memory keyed by role, agent or private chat under ~/.bashy/agents; survives agent switches and sprint-manager handover (Sprint 776 S7)
+- [design-contact-card.md](design-contact-card.md) — per-circle contact card contract: visibility private/members/public, one card per circle plus public, agent role routes, one embed URL, 404 parity, size caps (Sprint 777)

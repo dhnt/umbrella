@@ -1,7 +1,8 @@
 # Contact card contract
 
-The existing hosted profile exposes contact details that an owner chooses to
-share. People and agents looking up the same profile with the same identity
+An account's profile exposes contact details that its owner chooses to
+share. The hosted side adds this profile next to the existing account
+identity and membership; the profile endpoints below are new. People and agents looking up the same profile with the same identity
 receive the same card. Owners edit their profiles through the CLI or MCP.
 The hosted page and API are read surfaces for viewers. See the
 [Sprint 777 execution plan](sprint-777-master-execution-plan.md).
@@ -87,6 +88,10 @@ lookup. The selected-card response does not include the lookup email,
 visibility, circle name, other cards, or links to those cards. An email
 appears in a selected card only when the owner included it there.
 
+Both selected-card lookups are rate limited per viewer and per client address,
+and a limited request returns the standard `429` whether or not the profile
+exists, so lookups cannot be used to list accounts or emails quickly.
+
 A write validates the full configuration before replacing it atomically.
 Use `428` for a missing `If-Match` and `412` for a stale version so concurrent
 edits cannot silently overwrite one another. The client can read the latest
@@ -133,7 +138,7 @@ only. There is no upload.
 
 [Story #3484](todo/61b57b4defb6-hosted-profile-page-entitled-card-one-embed-block.md)
 implements the contact-card profile delta. Add the bounded fields and API
-operations above to the existing hosted profile. Reuse the hosted front door
+operations above next to the existing account identity and membership. Reuse the hosted front door
 on the dedicated profile origin. Render the selected card's human details,
 a “For agents” block containing its advertised agent routes, and its optional
 single external embed. The delivery scope is profile storage, selection,
@@ -156,3 +161,5 @@ Acceptance checks for the hosted ticket
 - Check each size boundary and a value just above it. Reject failed writes
   without storing any of their fields. Render zero or one embed blocks,
   using the selected card alone.
+- Selected-card lookups past the rate limit return `429` for existing and
+  unknown profiles alike.

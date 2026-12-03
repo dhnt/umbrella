@@ -672,6 +672,16 @@ handoff note, and genie triages in front. It lists what already exists, the
 six gaps, the stories (auto-start, switch, room switch, gateway delegate list,
 genie front, tray item, shared agent memory), non-goals and verification.
 
+## design-contact-card.md
+
+The Sprint 777 contract for the profile as a contact card. An owner sets a
+visibility (`private` by default, `members`, `public`) and one complete card
+per circle plus an optional `public` card, each with human reach, agent role
+routes (`@steward`, `agent:<name>`) and at most one embed URL to content the
+owner hosts elsewhere. A viewer gets exactly one whole card or the same 404 as
+an unknown profile; lookups are rate limited; fields are size-capped and
+there are no uploads.
+
 ## design-agent-shared-memory.md
 
 The Sprint 776 S7 design for memory that belongs to a name rather than to a
