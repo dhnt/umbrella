@@ -38,3 +38,7 @@ Step now (before the train; harmless before the deploy, and lets the certificate
 1. At the registrar's DNS for niwota.info: replace the parking A records at @ with the same two front-door A records dhnt.io uses (copy them from dhnt.io's apex A records in the same DNS console); optionally www CNAME to the same app default domain dhnt.io's www uses. Keep the existing site-verification TXT.
 2. Verify: `dig +short A niwota.info` shows only the two front-door addresses.
 At the train (release playbook): add the reviewed niwota.info domain and host ingress rule from the hosted app spec to the saved live spec in the same deploy; verify TLS and an unknown-id 404 on niwota.info in the smoke check.
+
+## DNS done (2026-12-03)
+
+Registrar DNS for niwota.info updated by the operator with an agent driving the logged-in browser: the four parking A records at @ replaced by the two front-door A records dhnt.io's apex uses. Kept unchanged: the `*` wildcard A (still parking), www/test CNAMEs (Google Sites), MX, the site-verification TXT, presets. Verified the same day: the authoritative server and two public resolvers answer `dig +short A niwota.info` with exactly the two front-door addresses. Acceptance 1 remaining at the train: app domain + ingress in the live spec, session cookie domain, TLS and unknown-id 404 smoke.
