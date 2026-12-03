@@ -9,6 +9,9 @@ labels:
     - communications
     - software-shaping
 created: 2026-11-12T16:17:25.647373Z
+sprint: 781
+sprint_id: 0d44959a-b00b-521b-bcd3-fec3ea8ffe1e
+sprint_title: 'App bridge: bashy as the one connector a vendor assistant needs (find, add and use everyday apps from the chat)'
 ---
 
 Deferred from Sprint 620 on 2026-11-25. This is an unscheduled communications proposal. The previous design below is retained for review if the channel is selected. Current shaping scope is in docs/comms-strategy.md.

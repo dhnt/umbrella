@@ -8,6 +8,9 @@ priority: p0
 labels:
     - onboarding
 created: 2026-12-01T17:22:56.760415Z
+sprint: 781
+sprint_id: 0d44959a-b00b-521b-bcd3-fec3ea8ffe1e
+sprint_title: 'App bridge: bashy as the one connector a vendor assistant needs (find, add and use everyday apps from the chat)'
 ---
 
 ## Owner goal (2026-12-01): one address

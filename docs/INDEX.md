@@ -207,3 +207,6 @@
 - [design-agent-shared-memory.md](design-agent-shared-memory.md) — shared context/memory keyed by role, agent or private chat under ~/.bashy/agents; survives agent switches and sprint-manager handover (Sprint 776 S7)
 - [design-contact-card.md](design-contact-card.md) — per-circle contact card contract: visibility private/members/public, one card per circle plus public, agent role routes, one embed URL, 404 parity, size caps (Sprint 777)
 - [design-sphere-chat.md](design-sphere-chat.md) — direct messages between members' outposts: cloud-signed chat ticket bound to the libp2p peer, /dhnt/chat/1 frames, per-side cache + outbox, inbound to the role-keyed steward chat under the daily cap (Sprint 777)
+- [research-agent-portal-app-bridge.md](research-agent-portal-app-bridge.md) — Sprint 781 reference: 2026 app and AI-assistant use by age, vendor-assistant state, what bashy has for everyday apps, and the six gaps to "add bashy, need nothing else"
+- [design-portal-discovery.md](design-portal-discovery.md) — how an assistant finds, adds and uses a person's apps: app catalog, routes (cli, api, mcp, channel, browser, guide), levels A0–A4, `bashy apps`, gateway additions
+- [sprint-781-master-execution-plan.md](sprint-781-master-execution-plan.md) — the app bridge: stories B1–B8, non-goals, order, rules, risks (backlog; review before start)

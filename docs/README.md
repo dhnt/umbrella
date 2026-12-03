@@ -703,3 +703,15 @@ backing binding: a role, a fleet agent, or a private chat with a role.
   steward or sprint-manager seat, and on each turn of a private chat.
 - A steward switch and a sprint-manager handover then keep their context.
 - Covers privacy rules, non-goals and four proposed stories.
+
+## research-agent-portal-app-bridge.md
+
+Reference for Sprint 781 (2026-12-03). Records the owner thesis that the vendor assistant becomes the portal, the 2026 survey tables of app and AI-assistant use by age (United States and worldwide, with sources), the state of each vendor assistant integration, an inventory of what bashy already has for everyday apps, and six gaps: reach from the gateway, no app catalog or guide, app coverage, sign-in, vendor leftovers and in-chat cards.
+
+## design-portal-discovery.md
+
+The portal discovery note promised in `design-agent-ui-portal.md`. A person adds bashy to their assistant once; the assistant finds, adds and uses their apps through one data file (the app catalog, with routes tried in order and levels A0 to A4 with dated evidence), one skill-script (`bashy apps`), three typed gateway tools and a route to the member's own machine. Terms decide automation; a guide with a link is the floor for every app.
+
+## sprint-781-master-execution-plan.md
+
+Master execution plan for Sprint 781, the app bridge (backlog, owner-approved for filing 2026-12-03). Eight stories B1 to B8: catalog, `bashy apps`, browser sign-in for attached servers, gateway reach, the guide, proof apps one per route, vendor leftovers and acceptance. States non-goals, order, rules for every story, risks and rollback.

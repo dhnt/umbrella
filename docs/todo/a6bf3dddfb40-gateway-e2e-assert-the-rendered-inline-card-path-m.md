@@ -6,4 +6,7 @@ seq: 3474
 status: todo
 priority: p2
 created: 2026-12-02T22:08:57.222492Z
+sprint: 781
+sprint_id: 0d44959a-b00b-521b-bcd3-fec3ea8ffe1e
+sprint_title: 'App bridge: bashy as the one connector a vendor assistant needs (find, add and use everyday apps from the chat)'
 ---

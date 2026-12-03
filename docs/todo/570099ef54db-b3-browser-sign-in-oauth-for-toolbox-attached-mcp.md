@@ -1,0 +1,19 @@
+---
+id: 570099ef54db
+kind: feature
+title: 'B3: browser sign-in (OAuth) for toolbox-attached MCP servers; tokens in bashy secret'
+seq: 3498
+status: todo
+priority: p1
+labels:
+    - app-bridge
+reporter: claude-fable5.2
+created: 2026-12-03T17:34:35.291627Z
+sprint: 781
+sprint_id: 0d44959a-b00b-521b-bcd3-fec3ea8ffe1e
+sprint_title: 'App bridge: bashy as the one connector a vendor assistant needs (find, add and use everyday apps from the chat)'
+---
+
+Problem: the toolbox accepts bearer tokens only (Sprint 756 left OAuth out), so most app MCP servers cannot be attached. Behavior: one generic flow in examples/toolbox: authorization server discovery, loopback redirect in the person's own browser, tokens stored in bashy secret and refreshed on use; nothing stored at the gateway. If this needs core Go, stop and ask, and split it out. Verification: round trip against a fake authorization server in toolbox tests; refresh on expiry; no token in logs or output.
+
+Plan: docs/sprint-781-master-execution-plan.md. Design: docs/design-portal-discovery.md. Rules: start on current heads; standards only, no vendor-specific or app-specific Go; glue in Bash# skill-scripts, data in YAML; stop and ask before any core Go change; consumer apps are guide-only unless terms allow more; Windows native first, same behavior on all three systems; unit tests on the branch, no full suites or builds on the dev box.

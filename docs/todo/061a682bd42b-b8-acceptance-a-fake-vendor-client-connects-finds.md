@@ -1,0 +1,19 @@
+---
+id: 061a682bd42b
+kind: feature
+title: 'B8: acceptance: a fake vendor client connects, finds, adds and calls an app; bashy apps check on three systems; monthly re-check'
+seq: 3503
+status: todo
+priority: p1
+labels:
+    - app-bridge
+reporter: claude-fable5.2
+created: 2026-12-03T17:34:37.388664Z
+sprint: 781
+sprint_id: 0d44959a-b00b-521b-bcd3-fec3ea8ffe1e
+sprint_title: 'App bridge: bashy as the one connector a vendor assistant needs (find, add and use everyday apps from the chat)'
+---
+
+Depends on B4 and B6. Behavior: extend the existing gateway fleet scenario with a fake vendor client that connects, calls apps_find, apps_add (approval stubbed) and run_tool on the added app; run bashy apps check --json on the Windows, macOS and Linux hosts; add the app catalog to the vendor-recheck monthly run. Stretch: the inline card assertion, todo a6bf3dddfb40 (adopted). Runs once on the gate host with fakes, in minutes. Verification: the scenario passes with fixture names recorded; three check reports attached.
+
+Plan: docs/sprint-781-master-execution-plan.md. Design: docs/design-portal-discovery.md. Rules: start on current heads; standards only, no vendor-specific or app-specific Go; glue in Bash# skill-scripts, data in YAML; stop and ask before any core Go change; consumer apps are guide-only unless terms allow more; Windows native first, same behavior on all three systems; unit tests on the branch, no full suites or builds on the dev box.
