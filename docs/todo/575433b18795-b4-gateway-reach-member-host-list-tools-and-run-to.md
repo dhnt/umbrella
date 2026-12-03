@@ -9,6 +9,7 @@ labels:
     - app-bridge
 reporter: claude-fable5.2
 created: 2026-12-03T17:34:35.714436Z
+assignee: codex-gpt6-sol
 sprint: 781
 sprint_id: 0d44959a-b00b-521b-bcd3-fec3ea8ffe1e
 sprint_title: 'App bridge: bashy as the one connector a vendor assistant needs (find, add and use everyday apps from the chat)'
@@ -19,5 +20,17 @@ Release freeze venue rule (Sprint 779 conductor, 2026-12-03, binding): do not cl
 Depends on B2. Problem: what a person registers on their machine is visible only on the local MCP server; a vendor assistant on the gateway sees a fixed tool list. Behavior: the local end (bashy internal/agentos mcp_gateway*.go) serves typed apps_discover, apps_list, apps_add and apps_build, and the member's own list_tools and run_tool under that machine's effect policy and audit; apps_add and apps_build answer gated until the person approves. Add the public wire contract to docs/vendor-chat-gateway-mvp.md. The hosted side is filed in the hosted store against that contract only. Related, not duplicated: 0fbc6e9efdf8, fba8f4796ded. Verification: GOWORK=off go test ./internal/agentos -run TestGateway; a registered command added after connect is callable through run_tool without reconnecting.
 
 Base and rules for this story (conductor, 2026-12-03): Work inside your run workspace only: no side clones under /tmp or anywhere else. In bashy, fetch origin and branch from origin/s781/b2-apps-act (B1 and B2 are there, reviewed, not on main); push your branch yourself; submit through the harness when done; do not bump umbrella pins. Languages (owner rule, umbrella CLAUDE.md): new code is Go, skills are Bash#, third-party packages only inside a Bash# fenced block. The verb is bashy apps (discover, with find and search as the same step; suggest, add, build, shape, list, check, remove). Push as s781/b4-gateway-reach. Scope here is the local end only, in bashy internal/agentos mcp_gateway*.go: typed apps_discover, apps_list, apps_add and apps_build that call the apps skill-script and return its JSON (apps_add and apps_build answer gated until approved), and the member's own list_tools and run_tool served on the outpost profile under the machine's effect policy and audit. Write the public wire contract for these as a new section of umbrella docs/vendor-chat-gateway-mvp.md in your branch of the umbrella workspace (docs only). Do not touch the hosted service. Close B2's residual 1 while you are in examples/apps: add a test asserting the audit record for add, build and remove.
+
+## Review 1 (conductor, 2026-12-03): incomplete, continue
+
+Run #153 delivered only the wire contract, now in umbrella docs/vendor-chat-gateway-mvp.md as a draft. No code was written. The standing rule below says to stop before any core Go change; for this story that rule does not apply: the change to bashy internal/agentos mcp_gateway*.go, and its tests, is authorized and is the story.
+
+Do now, in bashy on a branch from origin/s781/b2-apps-act, inside your run workspace, pushed as s781/b4-gateway-reach and submitted through the harness:
+
+1. Typed tools on the outpost profile that run the apps skill-script and return its JSON unchanged: discover, the member-host list, add and build. add and build answer gated until the person approves; a dry run registers nothing.
+2. The member's own list_tools and run_tool on the outpost profile, under the machine's effect policy and audit, so a command registered after connect is callable without reconnecting.
+3. Naming: no tool name may have two reply schemas. apps_list already means the shared-app list on the gateway, so give the member-host list its own name, update the contract section to match, and say which name you chose and why an agent would guess it.
+4. Tests with fakes only: each typed tool returns the script's JSON; add and build are gated before approval; run_tool reaches a command registered after the server started; a refused call claims no execution key. Also add to examples/apps a test asserting the audit record for add, build and remove (B2 residual).
+5. No hosted service change.
 
 Plan: docs/sprint-781-master-execution-plan.md. Design: docs/design-portal-discovery.md. Rules: start on current heads; standards only, no vendor-specific or app-specific Go; glue in Bash# skill-scripts, data in YAML; stop and ask before any core Go change; consumer apps are guide-only unless terms allow more; Windows native first, same behavior on all three systems; unit tests on the branch, no full suites or builds on the dev box.
