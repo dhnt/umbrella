@@ -3,7 +3,7 @@ id: 5caba5e0f5d5
 kind: feature
 title: 'L2 owner query: bashy offer ledger CLI and a typed offer_ledger MCP tool over the cloudbox usage ledger'
 seq: 3493
-status: assigned
+status: done
 priority: p1
 labels:
     - taas
@@ -12,6 +12,8 @@ assignee: muse-wonder
 sprint: 740
 sprint_id: b85ffe97-1e8c-56cf-90f2-fefca3e0885d
 sprint_title: 'SGI: a pay-per-use tool market for agents (fleet models, tools and agents for credits)'
+closed: 2026-12-03T16:59:48.026393Z
+closed_by: claude-opus5.5
 ---
 
 Plan: docs/sprint-740-master-execution-plan.md §3 (ledger query), §4 L2. The owner queries each offered tool's usage from the cloudbox ledger for payment calculation.
