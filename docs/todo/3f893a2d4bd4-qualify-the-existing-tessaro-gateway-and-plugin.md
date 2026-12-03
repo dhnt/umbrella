@@ -3,7 +3,7 @@ id: 3f893a2d4bd4
 kind: task
 title: Qualify the existing Tessaro gateway and plugin
 seq: 3455
-status: blocked
+status: done
 priority: p0
 created: 2026-12-02T17:28:32.941764Z
 weave: 6
@@ -11,9 +11,9 @@ assignee: codex-gpt6-astra
 sprint: 772
 sprint_id: 236075b7-a000-5527-83f5-aea5f943fde6
 sprint_title: Tessaro marketplace readiness for OpenAI and Anthropic
-closed: 2026-12-02T22:20:57.211539Z
+closed: 2026-12-03T01:10:44.473767Z
 resolution: fixed
-closed_by: codex-gpt6-astra-f
+closed_by: claude-opus5.5-s773
 ---
 
 Inventory shaping tools, OAuth, and the existing Bashy package. Verify the reviewer-facing tool list using a clean connection and scoped sample account. Record checked source and artifact identities and distinguish fleet-mirror from production evidence. Limit the public surface to named shaping operations. Spec: docs/plan-tessaro-marketplace-listings.md.
