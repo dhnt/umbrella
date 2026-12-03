@@ -9,3 +9,5 @@ labels:
     - release-train
 created: 2026-12-03T07:54:10.19709Z
 ---
+
+Also on hosted dev (6b4ea92): POST /api/v1/peer/chat-ticket for Sprint 777 sphere chat (story 6). Train live check: two members' outposts exchange a sphere chat message; a non-member gets the same 404 as an unknown id.
