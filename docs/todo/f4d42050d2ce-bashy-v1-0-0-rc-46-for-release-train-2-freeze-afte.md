@@ -51,3 +51,22 @@ C2 = 888d106f + 87899eac (custom/ and optional/ yoke pins), f2e5dfa5 (steward-ap
 - Notes commit T 38523acd (docs only) is on bashy main. Not tagged.
 
 HOLD (conductor, 19:09Z): the hosted gateway-mvp is red, and the bisect points to a public module, so the candidate will change; Sprint 781 B1+B2 and B3 join the re-cut. The dist was stopped during its non-evidence warm-up. The droplet is kept for the re-cut (lease to ~00:12Z).
+
+## rc.46-dev published; QA red on the rc.45 upgrade (2026-12-03, bashy leg; stopped for the conductor)
+
+Release line: notes commit T 38523acd (docs only, single parent C2 22acc351) on `release/v1.0.0-rc.46` (bashy main had moved to e6723801). Licensed-gate droplet 626064190 retired after archive verification. Dist on the gate host, quiet: warm-up 365 s, then the measured run 208 s under the 300 s budget, 34 assets, stage sum 209 s; receipt PASS (licenses, 0 unwaived reachable); git note N 89a62b19; verify-local-release-gate PASS. Draft (34 assets, one Signing line); tag `v1.0.0-rc.46-dev` at T; `bashy-release draft` 11/11 PASS; one dispatch, run 47190490704, all jobs green; published 20:14Z; the 34 published digests equal the receipt-bound bytes (checksums.txt 7f66e5d5).
+
+QA on the published bytes (approved substitution: Linux in clean containers, Windows natively on the gate host, macOS on its QA host):
+- macOS, clean PATH and the host's rc.40 first on PATH: install, defaults applied, replicate-media, version, free agent PASS.
+- Linux, clean PATH and rc.42 first on PATH: the same checks PASS. Upgrades rc.41, rc.42-dev and rc.44-dev -> rc.46-dev PASS.
+- **RED: upgrade rc.45 -> rc.46-dev**: `qa-lane: FAIL upgrade: source checkout at d638da3e…, installed release at 38523acd…`.
+  - Root cause (release-line defect, pre-existing since rc.45): rc.45 was tagged on its notes commit d638da3e on `release/v1.0.0-rc.45`, and that commit never reached bashy main (only the C4 code merged, through bc262286). rc.46 descends from main, so it is not a descendant of the rc.45 tag. `bashy src` refuses the upgrade ("not a descendant … would clobber history"), and every rc.45 install keeps its rc.45 source checkout after upgrading. The macOS QA host shows the same refusal message.
+  - Fresh installs and upgrades from rc.44-dev and older are unaffected.
+- Windows QA had not finished when this was recorded.
+- macOS tier3: the image build failed with `exec: "krunkit": executable file not found`. Cause (venue, not rc.46): the published rc.45 binary picks the same libkrun provider on this host. rc.45's tier3 found the host's applehv "bashy" machine already running; that machine was stopped at rc.45's cleanup. The libkrun machine this run created was removed. Tiers are not run yet.
+
+Options for the conductor:
+(a) Promote rc.46 with a documented limitation: rc.45 users run `bashy src upgrade bashy <commit>` after moving the checkout aside, as the warning says.
+(b) Merge `release/v1.0.0-rc.45` into bashy main (docs only), then cut rc.47 from main with the same gated code, so that rc.45 is an ancestor.
+(c) A product fix in `bashy src`: a pristine release checkout with no local commits may move to a non-descendant release; this ships in the next rc.
+Nothing is promoted; no QA refs or bare tag exist.
