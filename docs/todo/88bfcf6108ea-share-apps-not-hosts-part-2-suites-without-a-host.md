@@ -29,3 +29,20 @@ list and built-in flags per app), bashy def78495, outpost 076d2c9, umbrella 5468
 5. Satellite host index `shared_with` (private master-satellite wire): decide per-app rows or keep the
    derived meaning; record the decision.
 Tests per item on the gate host; UI in the node:22 container.
+
+## Manager brief (Sprint 778, 2026-12-03)
+
+Order: item 2 (suites name a host; fix the Invalid Date), item 4 (share sources with a revoke link, CLI and
+gateway parity), item 3 (app-first console), item 5 (record the decision in the delivery note). Item 1 is
+story 03719a8a, not this one.
+
+- Repository: the private hosted repo. Clone it fresh, branch `s778-share-apps-2b` off its `origin/dev`,
+  push only that branch; never push `dev`. The manager reviews, runs the gate and merges.
+- Keep existing grants working; no data migration. Existing `*` suite entries are listed (with the hosts
+  they expand to) for the owner to choose; they are not rewritten silently.
+- Tests: hub handler/api tests per item, UI tests for the console changes. On this machine run only the
+  targeted Go tests you touch (`go test ./internal/<pkg>/ -run <Name>`); the manager runs the full hub
+  packages and the UI suite on the gate host.
+- Commits carry Sprint/Story/Story-ID trailers. Public text (this file, umbrella docs) names no hosted
+  internals; put design notes in the hosted repo.
+- Delivery note: the branch head, each item with its test names, and the item 5 decision.
