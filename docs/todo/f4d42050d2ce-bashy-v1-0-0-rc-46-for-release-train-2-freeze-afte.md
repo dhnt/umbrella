@@ -93,3 +93,13 @@ Nothing is promoted; no QA refs or bare tag exist.
   - The code is identical to rc.46-dev, whose Windows free path passed in both modes an hour earlier: not an rc.47 regression.
   - Classification so far: an intermittent, pre-existing first-use build defect on Windows (locked files during module extraction and an incomplete module resolution). The exact cause is NOT yet established (candidates: Defender scanning freshly extracted files, concurrent go processes sharing one module cache, nondeterministic module resolution in the adapter build).
 - Not done: verdict, QA refs, bare tag, promote, umbrella gitlinks, skill update. The QA scratch installs are still in place for diagnosis.
+
+## v1.0.0-rc.47 PROMOTED (2026-12-03 21:50Z, bashy leg)
+
+- Isolated Windows clean-PATH free-agent check (conductor step): 3 runs in a row with nothing else on the host (load 0.00), each with a fresh scratch profile and module cache. All 3 FAIL: `no required module provides package github.com/grpc-ecosystem/grpc-gateway/v2/runtime` (and `/utilities`), imported by go.opentelemetry.io/proto/otlp@v1.11.0, in the first-use opencode adapter build. With a Defender exclusion on the scratch profile the failure is identical, so it is not AV locking. **Control: the promoted v1.0.0-rc.45 fails identically in the same venue**, so it is pre-existing and not caused by this train's code. Recorded as a known issue: bashy todo 396b108d (p1, no sprint).
+- Tier verdict `release/tier-verdicts/ce53ee9e.json` = PASS (darwin native fold; QA substitution recorded), bashy 6922addd.
+- QA refs refs/qa/v1.0.0-rc.47/{linux,darwin,windows} at ce53ee9e; bare tag v1.0.0-rc.47; promote.yml run 47210621987 green; the stable release has 28 assets; checksums.txt is identical to the -dev release (630c68c0).
+- Umbrella bashy pin: d1aac31fd -> 6922addd (contains the rc.47 line via 4227067b).
+- Skill bashy-release kept current (cloudbox 215bf59: lineage lesson, pin cascade, venue, control runs); published, private, verified identical.
+- Follow-ups: bashy todo 2923fab0 (`bashy src` should move a pristine checkout to a non-descendant release) and 396b108d (Windows first-use free agent).
+- Cleanup: the QA scratch on the macOS host, the Windows gate host and the WSL lanes was removed; the applehv machine was stopped after tier3; the libkrun machine created by the failed rc.46 tier3 attempt was removed; the licensed-gate droplet was retired; the gate-host claim heartbeat was stopped and the claim released. rc.46-dev stays a published pre-release, not promoted.
