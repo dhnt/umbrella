@@ -1,0 +1,32 @@
+---
+id: c37e3e8b040f
+kind: feature
+title: 'Social features one-way parity: the user''s agent can do every niwota.info operation (agent scope request + one owner approval; parity guard)'
+seq: 3511
+status: todo
+priority: p1
+labels:
+    - hosted
+created: 2026-12-03T20:40:19.296549Z
+sprint: 781
+sprint_id: 0d44959a-b00b-521b-bcd3-fec3ea8ffe1e
+sprint_title: 'App bridge: bashy as the one connector a vendor assistant needs (find, add and use everyday apps from the chat)'
+---
+
+Owner 2026-12-03: every feature on niwota.info (the social network: profile, visibility, cards, embed, agent reach, contacts, sphere chat) has one-way parity: bashy, meaning the user's agent, must support every operation. Users are not expected to turn things on by hand in a web page. Rule of record: one-way UI->CLI parity (every web action has a CLI path), applied to the social features.
+
+Finding that motivated it (test by the Sprint 779 conductor, 2026-12-03): an agent on the owner's paired host could not publish the owner's card.
+- `bashy profile show` with the host pairing token works (profile c06f0018..., visibility private, no card).
+- `bashy profile visibility public` with the same token: 403 insufficient_scope. PUT /api/v1/profile requires profile:write (S777 decision).
+- `bashy token create --scope profile:write` is impossible: minted scopes must be a subset of the caller's, and neither the pairing token nor the owner's vault token holds profile:write.
+- The vendor-assistant gateway's profile tools are read-only.
+Root cause: S777 made writes need profile:write, but gave agents no way to obtain that scope. The only path today is a human minting a token in the web console.
+
+Inventory (2026-12-03): hosted routes GET/PUT /api/v1/profile, GET /api/v1/profiles[/:id], POST /api/v1/peer/chat-ticket. bashy verbs: profile show|set|visibility|card (set, agent)|embed; contacts add|export|list|log|reach|scope|show|sync; sphere chat. The verbs exist; the gap is authority, not commands.
+
+Change:
+1. Agent scope request with one owner approval. When a bashy social write gets a 403 for scope, bashy raises a request for exactly that scope through the existing approval chain (`bashy approve`: agent -> sprint manager/steward -> human; the owner approves in the console or notifications). On approval, a token limited to that scope is minted into the host's vault (never printed) and the write retries. Non-delegable tags stay with the human. The default stays private: nothing is published without the owner's yes. Do NOT give pairing tokens profile:write by default.
+2. Agent-complete social journey: on a paired host, with only owner approvals, an agent can set visibility, set card fields, set the embed URL, add agent-reach entries, follow, sync, reach, and send a sphere chat message. The vendor-assistant gateway exposes the same operations (approval-gated writes), so a user can do it from their assistant.
+3. Parity guard: a test enumerates the hosted profile/contacts/chat routes (the route goldens) and fails when one has no bashy verb, so a new social feature cannot ship web-only. New niwota pages (e.g. 40fd6233) add no web-only operation.
+
+Accept: an A/O/C sandbox e2e (cloudboxfake, no LLM) where the owner's agent asks, the owner approves once, and the card is public at the profile origin; a hidden profile stays an identical 404; the parity guard test; and a live check on the next hosted train: the owner's agent publishes the owner's card on niwota.info (story 66dc8fe6's live row). Hosted changes ship with the train.
