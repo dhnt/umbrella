@@ -27,3 +27,15 @@ Steps (procedure: kb bashy-release / memory of the rc path; one GitHub build per
 7. Live: `bashy update` on a QA host reports rc.46; `bashy offer ledger --help`, `bashy profile show` present.
 
 Owner: release conductor; workers only for failures found by the gates (each with a recorded root cause). Closes when promoted and the live check passes.
+
+## Gate reds on candidate C = bashy 888d106f (2026-12-03, bashy leg; stopped for the conductor's go)
+
+Gate host Linux lane, official image `bashy-build:v1.0.0-rc.40-go1.27.4-1171628e07d3`. Green: build (83 s); sealed GNU Bash 5.3 gate 86/86 in both modes, every fixture name `passed` (334 s, rerun, not carried); Linux dispatch e2e from a fresh install, cold adapter cache (100 s); shaping smoke + regression; examples/defaults module; cross-builds (darwin/windows bashy + e2e test binaries); Linux free path `FREE-OK`. **Red: leg 2 `dag test` (762 s), three causes:**
+
+| Red | Root cause | Class | Proposed fix |
+|---|---|---|---|
+| `TestSiblingPinsAgree` | ycode b6054411 requires bashsharp 0f03da9f, older than bashy's 3728f383: the freeze pin cascade moved bashsharp in bashy but not in ycode. | release hygiene (conductor's cascade) | ycode: bashsharp 3728f383 (+tidy); bashy: ycode + genie replace to it |
+| `TestStage0StatsAdapterEndToEndParity` (`jq -r .x`: stderr `go: downloading github.com/qiangli/yoke …61f550f3`) | bashy's nested `custom/go.mod` and `optional/go.mod` still pin yoke 61f550f3 (skipped by the S780 bump b715fd23, the S740 bumps and the freeze cascade); the on-demand adapter build downloads that yoke on a cold module cache and the download line lands on stderr. Rerun alone on the warmed cache: PASS. | release hygiene (pin skew; venue-sensitive) | custom/ and optional/: yoke modules to the root pin fba0eb8c |
+| `TestStewardAppStartTakesTheSeatInProcess`, `…RefusesAWrongEpochAndChangesNothing`, `…AutoStartUnlessStoppedOnPurpose`, `…StartClearsStoppedByUser` | The S780 steward-app tests (4fc804dd, b715fd23) assume a host machine identity and `$USER`. The official build image has an empty `/etc/machine-id` and no `USER`; the product refuses by design ("cannot establish a stable machine identity", then "authorization must name the operator (--actor)"). Same image: RED without, all 6 GREEN with `BASHY_HOST_ID` + `USER` set. First run of these tests in the release venue. | test defect | tests set `BASHY_HOST_ID` and `USER` with `t.Setenv` |
+
+All three fixes change C; the sealed Bash gate SUT is unaffected (module set and sources), the licensed POSIX SUT (cert `./cmd/bashy`) changes with the ycode pin, so the licensed gate reruns on the new candidate.
