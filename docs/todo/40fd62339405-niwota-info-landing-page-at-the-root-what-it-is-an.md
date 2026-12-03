@@ -8,9 +8,9 @@ priority: p2
 labels:
     - hosted
 created: 2026-12-03T20:31:28.270713Z
-sprint: 781
-sprint_id: 0d44959a-b00b-521b-bcd3-fec3ea8ffe1e
-sprint_title: 'App bridge: bashy as the one connector a vendor assistant needs (find, add and use everyday apps from the chat)'
+sprint: 782
+sprint_id: 757454c9-e7d2-5d7c-8e41-6b6ad38a03a9
+sprint_title: 'Social parity: the user''s agent does every niwota.info operation through the bashy CLI or MCP; niwota.info landing page'
 ---
 
 Owner 2026-12-03: niwota.info needs a landing page at its root. Since hosted v0.18.88 (release train 2, Sprint 779) the profile origin is live: TLS is valid, and niwota.info/<id> shows only the card a profile owner set public. But the root `/` falls through to the same 404 "Profile not found" page as an unknown id. The Sprint 777 plan scoped niwota.info as the profile origin only (no landing page; posts/feed/follow/directory were dropped in the 12-02 rescope).

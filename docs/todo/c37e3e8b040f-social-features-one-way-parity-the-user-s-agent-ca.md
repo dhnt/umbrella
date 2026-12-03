@@ -8,9 +8,9 @@ priority: p1
 labels:
     - hosted
 created: 2026-12-03T20:40:19.296549Z
-sprint: 781
-sprint_id: 0d44959a-b00b-521b-bcd3-fec3ea8ffe1e
-sprint_title: 'App bridge: bashy as the one connector a vendor assistant needs (find, add and use everyday apps from the chat)'
+sprint: 782
+sprint_id: 757454c9-e7d2-5d7c-8e41-6b6ad38a03a9
+sprint_title: 'Social parity: the user''s agent does every niwota.info operation through the bashy CLI or MCP; niwota.info landing page'
 ---
 
 Owner 2026-12-03: every feature on niwota.info (the social network: profile, visibility, cards, embed, agent reach, contacts, sphere chat) has one-way parity: bashy must support every operation, via the bashy CLI or bashy MCP (owner, 2026-12-03: "via mcp or cli of bashy"), so the user's agent can do it. Users are not expected to turn things on by hand in a web page. Rule of record: one-way UI->CLI parity (every web action has a CLI path), applied to the social features.
