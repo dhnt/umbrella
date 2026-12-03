@@ -78,3 +78,18 @@ Nothing is promoted; no QA refs or bare tag exist.
 - **Gates carried to T47** (the code is identical to 22acc351, as the diff above shows): sealed Bash 86/86 in both modes; `dag test`; dispatch e2e on Linux, macOS and Windows; shaping smoke; defaults (Linux + native Windows); licensed POSIX arm r2 PASS, identical to the baseline.
 - Dist on T47 (warm cache from the rc.46 dist, so no warm-up): rc 0, 34 assets, stage sum 269 s. Receipt PASS (0 unwaived reachable); note N a9a4c392; verify PASS. Draft: 34 assets, one Signing line. Tag `v1.0.0-rc.47-dev` at T47; `bashy-release draft` 11/11 PASS; one dispatch, run 47200075603.
 - Product follow-up todo bashy 2923fab0 (p1, no sprint): `bashy src` should move a pristine release checkout to a non-descendant release.
+
+## rc.47-dev published; QA nearly green; one intermittent red on the Windows free agent (2026-12-03, bashy leg; stopped for the conductor)
+
+- release.yml run 47200075603: all jobs green; published 20:59Z; the 34 published digests equal the receipt-bound bytes (checksums.txt 630c68c0).
+- QA on the published bytes:
+  - macOS: clean PATH and rc.40 first on PATH: install, defaults, replicate-media, version, free agent PASS.
+  - macOS tiers: tier1, tier2, tier3 (engine, run, units, denial, residue) and the native fold PASS. Venue: the host's applehv "bashy" machine was started with CONTAINERS_MACHINE_PROVIDER=applehv for tier3 and stopped again afterwards, as rc.45's cleanup did; the scratch outpost was stopped.
+  - Linux (clean containers): clean PATH and rc.42 first on PATH: all PASS. Upgrades rc.41, rc.42-dev, rc.44-dev, **rc.45 and rc.46-dev -> rc.47-dev PASS** (the rc.45 lineage fix works).
+  - Windows (gate host, scratch profiles): asis (the host's bashy first on PATH): all PASS incl. free agent. Clean PATH: install, defaults, exec.0 = the installed bashy.exe, replicate-media and version PASS; **free agent FAIL**.
+- **Windows free-agent red (intermittent):** 4 runs on the rc.47 bytes gave 2 PASS and 2 FAIL, with a different signature each time. Both fail in the first-use opencode adapter build (Go download and compile into a fresh scratch profile):
+  1. `Error: rename C:\…: Access is denied` while extracting modules (the first run, concurrent with the Linux QA on the same host).
+  2. `no required module provides package github.com/grpc-ecosystem/grpc-gateway/v2/runtime` (imported by go.opentelemetry.io/proto/otlp@v1.11.0), on rerun 2.
+  - The code is identical to rc.46-dev, whose Windows free path passed in both modes an hour earlier: not an rc.47 regression.
+  - Classification so far: an intermittent, pre-existing first-use build defect on Windows (locked files during module extraction and an incomplete module resolution). The exact cause is NOT yet established (candidates: Defender scanning freshly extracted files, concurrent go processes sharing one module cache, nondeterministic module resolution in the adapter build).
+- Not done: verdict, QA refs, bare tag, promote, umbrella gitlinks, skill update. The QA scratch installs are still in place for diagnosis.
