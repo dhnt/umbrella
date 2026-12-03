@@ -110,6 +110,52 @@ served. On the API use the standard `not_found` error. Use
 a cached response cannot cross viewer identities or outlive a visibility or
 membership change.
 
+## Paired-machine write approval (Sprint 782 proposal)
+
+Profile, contacts and sphere chat use the same account connection resolver.
+By default it selects the pairing credential for the issuing hub.
+The hub must accept an active pairing for the owner's `GET /api/v1/profile`,
+the contact-sync reads (`GET /api/v1/members`, `GET /api/v1/members/of` and
+selected-card lookups), and `POST /api/v1/peer/chat-ticket`.
+Existing card-selection and chat eligibility rules still apply. Only the
+profile `PUT` uses the separate `profile:write` grant and still requires `If-Match`.
+See the [sphere chat ticket contract](design-sphere-chat.md#1-chat-ticket-the-hosted-delta).
+
+The existing wire has no way to carry an owner approval the hub can verify.
+The smallest addition is a request, owner decision and redemption on the
+existing `POST /api/v1/tokens` route, with no new endpoint. On
+`insufficient_scope`, the paired client opens or reuses one grant request
+and returns pending with its `bashy approve` key. This approval has risk `access` and
+must bypass delegation even when a delegate is allowed that risk. The owner
+answers through `bashy approve` from an independently authenticated owner
+session, or with an owner-only credential already authorized to mint
+`profile:write`. That authentication stays outside the asking agent's reach.
+The hub checks it on the decision submission and binds the decision to its
+expiring request, owner, active pairing and exact `profile:write` scope.
+A request key is safe to display and grants no authority. Pending stays
+pending, and denial is final for that request, including on retry.
+
+On retry, only the same active pairing can redeem the allowed request once
+for an expiring token limited to `profile:write` on that owner's profile.
+The hub returns the value only on redemption, with `Cache-Control: no-store`.
+Write it directly to the `bashy secret` vault under an issuer-, owner- and
+pairing-specific reference. Keep the value out of arguments, output, logs,
+approval records and model context. Reuse it until expiry or revocation.
+Renew by requesting a fresh owner decision. The owner can revoke with
+`DELETE /api/v1/tokens/{id}`, and unpairing invalidates the
+grant. If the hub rejects the grant as expired or revoked, clear the cached
+value. Sandbox tests must cover the owner check, denial, redemption and
+token leakage, plus profile read, contact sync and chat with only the pairing
+credential.
+
+Ordinary token minting only narrows the caller's scopes. A local approval
+record, resume flag or agent signature provides no hub-authenticated owner
+decision. Adding `profile:write` to pairing tokens would grant writes by
+default. A chat ticket proves peer identity for chat only. Giving the asking
+agent an owner credential would let it grant itself
+access. Unfollow and whole-card removal are missing CLI verbs and remain
+outside this mechanism.
+
 ## Size caps
 
 Limits are inclusive. Count UTF-8 bytes after JSON decoding for individual
