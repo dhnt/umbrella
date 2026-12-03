@@ -3,13 +3,15 @@ id: 07c6f1aecddb
 kind: bug
 title: 'B9: bashy site explore and attach refuse private, loopback and link-local addresses, cap redirects and size, and time out'
 seq: 3504
-status: todo
+status: assigned
 priority: p1
 labels:
     - app-bridge
     - security
 reporter: claude-fable5.2
 created: 2026-12-03T17:55:32.157049Z
+weave: 152
+assignee: muse-wonder
 sprint: 781
 sprint_id: 0d44959a-b00b-521b-bcd3-fec3ea8ffe1e
 sprint_title: 'App bridge: bashy as the one connector a vendor assistant needs (find, add and use everyday apps from the chat)'

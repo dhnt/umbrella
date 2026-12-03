@@ -3,13 +3,12 @@ id: a1cdf838cd37
 kind: feature
 title: 'B2: bashy apps suggest/add/build/shape/list/check: act on a discovered app with the bashy toolchain'
 seq: 3497
-status: assigned
+status: todo
 priority: p1
 labels:
     - app-bridge
 reporter: claude-fable5.2
 created: 2026-12-03T17:34:34.875525Z
-weave: 151
 assignee: codex-gpt6-sol
 sprint: 781
 sprint_id: 0d44959a-b00b-521b-bcd3-fec3ea8ffe1e
