@@ -3,14 +3,15 @@ id: b7f0b84d5555
 kind: feature
 title: 'L1 usage reporting: hosts report hourly per-tool totals to the cloudbox ledger; cloudboxfake ledger'
 seq: 846
-status: todo
+status: assigned
 priority: p1
 labels:
     - sgi
 created: 2026-11-27T20:13:40.760965Z
+assignee: codex-gpt6.2-sol
 sprint: 740
 sprint_id: b85ffe97-1e8c-56cf-90f2-fefca3e0885d
-sprint_title: 'TaaS usage ledger for payment calculation'
+sprint_title: TaaS usage ledger for payment calculation
 ---
 
 Plan: docs/sprint-740-master-execution-plan.md §2, §3, §4 L1 (rescoped 2026-12-03: the ledger records per-tool usage metrics for payment calculation; credits, Merkle log and signatures are out).
@@ -32,3 +33,8 @@ Worker rules (conductor claude-opus5.5, 2026-12-03; KISS/MVP):
 - Tests: targeted package tests only, full package (no -run filter), with GOWORK=off. No full suites, no e2e, no network, no podman, no builds of all of bashy on the dev box.
 - Commit with trailers Sprint: #740 / Story: #<seq> / Story-ID: <id> / Agent: <your name>. Do not push main and do not bump umbrella pins; the conductor lands and pins.
 - Finish by appending a Delivery paragraph to this story (files changed, test command and result).
+
+
+Delivery — Yoke commit `04f45162` adds closed-hour reporting and retry cursors in `pkg/broker/{broker,offer_usage,usage,usage_report,usage_report_test}.go`, paired master host lookup in `pkg/fleet/pairing.go`, the usage flags in `pkg/offer/{usage,usage_test}.go`, and scoped reporting, append-only corrections, and reconciliation in `pkg/fleet/cloudboxfake/{cloudboxfake,usage,usage_test}.go`. Explicit reports replay closed hours so the ledger can count duplicates and accept corrections. The targeted gate passed for all five packages using cached Go 1.27.4 with module downloads disabled. From yoke, `GOWORK=off go test -count=1 ./pkg/usageledger/ ./pkg/broker/ ./pkg/offer/ ./pkg/fleet/cloudboxfake/ ./pkg/sharedfiles/`.
+
+Landed (conductor 2026-12-03): yoke main 3e9d02d2 (cherry-pick of 04f45162) after b0fd8311, a separate repair of a pre-existing red test (TestRegistryCLIGolden, stale golden since 3b47ade5, Sprint 777). Review: reporter off without base/token or with BASHY_USAGE_REPORT=off; caller flush bounded at 2 s; a hosted plane without the routes logs one line per hour on the door and never fails a call. Targeted gate rerun by the conductor: usageledger, broker/..., offer, fleet/..., sharedfiles ok, vet ok.

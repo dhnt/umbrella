@@ -3,14 +3,15 @@ id: 82b3d9e2523a
 kind: test
 title: 'G4 acceptance: A/O/C sandbox e2e for the TaaS usage ledger (report, reconcile, owner query by CLI and MCP)'
 seq: 841
-status: todo
+status: assigned
 priority: p1
 labels:
     - sgi
 created: 2026-11-27T19:27:45.682322Z
+assignee: codex-gpt6-sol
 sprint: 740
 sprint_id: b85ffe97-1e8c-56cf-90f2-fefca3e0885d
-sprint_title: 'TaaS usage ledger for payment calculation'
+sprint_title: TaaS usage ledger for payment calculation
 ---
 
 Plan: docs/sprint-740-master-execution-plan.md §5 (rescoped 2026-12-03). Depends on L1 and L2 merged.

@@ -3,11 +3,12 @@ id: 5caba5e0f5d5
 kind: feature
 title: 'L2 owner query: bashy offer ledger CLI and a typed offer_ledger MCP tool over the cloudbox usage ledger'
 seq: 3493
-status: todo
+status: assigned
 priority: p1
 labels:
     - taas
 created: 2026-12-03T15:57:27.616085Z
+assignee: muse-wonder
 sprint: 740
 sprint_id: b85ffe97-1e8c-56cf-90f2-fefca3e0885d
 sprint_title: 'SGI: a pay-per-use tool market for agents (fleet models, tools and agents for credits)'
