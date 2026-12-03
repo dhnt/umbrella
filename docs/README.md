@@ -715,3 +715,7 @@ The portal discovery note promised in `design-agent-ui-portal.md`. A person adds
 ## sprint-781-master-execution-plan.md
 
 Master execution plan for Sprint 781, the app bridge (backlog, owner-approved for filing 2026-12-03). Eight stories B1 to B8: discovery (profile, search, rank), add/build/shape, browser sign-in for attached servers, gateway reach, the guide, proof by three profiles, vendor leftovers and acceptance. States non-goals, order, rules for every story, risks and rollback.
+
+## sprint-782-master-execution-plan.md
+
+Master execution plan for Sprint 782, social parity (backlog, filed 2026-12-03). The owner rule that bashy is for agents, the failed live test that showed write access was web-only, a parity table of every social operation against its CLI verb and typed MCP tool, and nine stories: a scope request with one owner approval, one connection for the social verbs, typed tools from one table, missing verbs, paired-machine reads, a parity guard, the sandbox journey by CLI and by MCP, the niwota.info landing page, and an owner-shapeable profile page as a shaping demo.

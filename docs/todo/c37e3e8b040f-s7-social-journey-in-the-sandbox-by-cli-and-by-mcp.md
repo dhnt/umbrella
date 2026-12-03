@@ -1,7 +1,7 @@
 ---
 id: c37e3e8b040f
 kind: feature
-title: 'Social features one-way parity: the user''s agent can do every niwota.info operation (agent scope request + one owner approval; parity guard)'
+title: 'S7: social journey in the sandbox, by CLI and by MCP: request write access, approve, visibility, card, embed, agent route, follow, sync, reach, chat'
 seq: 3511
 status: todo
 priority: p1
