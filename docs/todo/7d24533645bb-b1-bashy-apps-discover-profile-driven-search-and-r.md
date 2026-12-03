@@ -3,14 +3,13 @@ id: 7d24533645bb
 kind: feature
 title: 'B1: bashy apps discover: profile-driven search and rank of apps and tools; popular apps as starters'
 seq: 3496
-status: assigned
+status: todo
 priority: p1
 labels:
     - app-bridge
 reporter: claude-fable5.2
 created: 2026-12-03T17:34:34.439888Z
-weave: 146
-assignee: codex-gpt6.2-sol
+assignee: codex-gpt6-sol
 sprint: 781
 sprint_id: 0d44959a-b00b-521b-bcd3-fec3ea8ffe1e
 sprint_title: 'App bridge: bashy as the one connector a vendor assistant needs (find, add and use everyday apps from the chat)'

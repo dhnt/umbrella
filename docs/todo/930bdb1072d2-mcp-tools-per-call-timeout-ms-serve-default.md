@@ -3,11 +3,13 @@ id: 930bdb1072d2
 kind: feature
 title: 'MCP tools: per-call timeout_ms + serve default'
 seq: 142
-status: todo
+status: assigned
 priority: p1
 labels:
     - mcp
 created: 2026-11-11T22:01:36.093864Z
+weave: 150
+assignee: muse-wonder
 sprint: 781
 sprint_id: 0d44959a-b00b-521b-bcd3-fec3ea8ffe1e
 sprint_title: 'App bridge: bashy as the one connector a vendor assistant needs (find, add and use everyday apps from the chat)'
