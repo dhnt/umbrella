@@ -60,3 +60,5 @@
 {"op":"add","slug":"disable-appledouble-metadata-when-staging-go-source-from-macos","id":"01a232e1-7360-71c9-bf96-9b5ecd58a879","tool":"codex-gpt5.6-sol-d","episode":"ep-e0eb7e3a679e5ffb","parent_episode":"ep-90865e79986cbf8f","at":"2026-12-01T18:32:45.665476Z"}
 {"op":"add","slug":"pre-validation-checklist-prevent-non-defect-reds-before-release","id":"01a2384f-067f-7737-a9d2-15befed14b6f","tool":"claude","at":"2026-12-02T19:50:32.832781Z"}
 {"op":"update","slug":"managing-a-multi-vendor-sprint-dispatch-review-and-merge-traps","id":"01a1e062-f27b-74ba-9c9d-3b243264168e","tool":"claude-5d4bab32","at":"2026-12-03T15:05:46.345335Z"}
+{"op":"add","slug":"squarespace-dns-point-a-domain-at-the-front-door-live-browser","id":"01a23cd2-5cec-77e7-b7ca-1c4fcf9dda75","tool":"claude-c81c0715","at":"2026-12-03T16:52:29.038123Z"}
+{"op":"validate","slug":"squarespace-dns-point-a-domain-at-the-front-door-live-browser","id":"01a23cd2-5cec-77e7-b7ca-1c4fcf9dda75","tool":"claude-c81c0715","at":"2026-12-03T16:52:35.129322Z"}
