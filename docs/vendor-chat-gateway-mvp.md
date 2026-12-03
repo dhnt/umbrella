@@ -266,15 +266,16 @@ idempotency key as other host calls.
 | Gateway tool | Arguments | Host operation | Reply |
 |---|---|---|---|
 | `apps_discover` | `host`, optional `need`, `max` (1–100), `dry_run` | `apps discover [need] --max N [--dry-run] --json` | The host's `bashy-app-records-v1` JSON: ranked candidates, evidence, proposed route, next action and source failures. |
-| `apps_list` | `host` | `apps list --json` | The host's `bashy-app-action-v1` JSON: connected apps and machine inventory, with secret *names* only. |
+| `apps_host_list` | `host` | `apps list --json` | The host's `bashy-app-action-v1` JSON: connected apps and machine inventory, with secret *names* only. |
 | `apps_add` | `host`, `name`, optional `dry_run` | `apps add name [--dry-run] --json` | The host's `bashy-app-action-v1` JSON: status, route, reason, digest, approval and next action. |
 | `apps_build` | `host`, `name`, optional `dry_run` | `apps build name [--dry-run] --json` | The same action schema, including the generated command only after the host's checks and approval. |
-| `list_tools` | `host` | List that host's currently registered MCP tools | Tool names, descriptions and input schemas from the host at call time. |
-| `run_tool` | `host`, `name`, `args` (the selected tool's input object) | Call that tool on that host | The host's MCP tool result, including structured output where supplied. |
+| `list_tools` | `host` | List that host's currently registered commands | Tool names, synopsis, usage, group and capabilities from the host at call time. |
+| `run_tool` | `host`, `name`, `args` (argument array), optional `stdin`, `dir`, `env` | Call that command on that host | The host's MCP tool result, including structured output where supplied. |
 
-`apps_list` without `host` remains the existing hosted, read-only shared-app
-launcher list described under “Shared apps”; it has a different reply schema.
-The master must not substitute one meaning for the other. `list_tools` and
+`apps_list` remains the existing hosted, read-only shared-app launcher list
+described under “Shared apps”. `apps_host_list` names the member-host inventory
+explicitly, so an agent looking for apps on a host can guess it and each tool
+name has one reply schema. `list_tools` and
 `run_tool` likewise target the member's host, not the master's static tool
 catalog. A registered command added after the vendor connects appears in the
 next `list_tools` result and can be named in `run_tool` without reconnecting.
