@@ -1,7 +1,7 @@
 ---
 id: b7f0b84d5555
 kind: feature
-title: 'L1 ledger wire and client: per-account append-only credit records in a transparency log'
+title: 'L1 usage reporting: hosts report hourly per-tool totals to the cloudbox ledger; cloudboxfake ledger'
 seq: 846
 status: todo
 priority: p1
@@ -10,7 +10,25 @@ labels:
 created: 2026-11-27T20:13:40.760965Z
 sprint: 740
 sprint_id: b85ffe97-1e8c-56cf-90f2-fefca3e0885d
-sprint_title: 'SGI: bashy commands as a service, per call, for credits (on Sprint 739 offers)'
+sprint_title: 'TaaS usage ledger for payment calculation'
 ---
 
-Plan: docs/sprint-740-master-execution-plan.md §3.3, §5 L1. Public wire only (the hosted implementation is tracked privately): both-signed netting checkpoint submit (per counterparty per period, default daily) written as mirrored double entries in each account's append-only, hash-chained record {account, seq, delta, counterparty, type, period, counts, receipt-chain head, prev}; all records as leaves of one Merkle log; signed tree head; inclusion and consistency proofs; position query; track record. bashy credits checkpoint|record|audit (proof checks, tree-head gossip with counterparties); door checks the buyer position (limit 0 for new accounts) and the seller line; one-sided checkpoint = disputed. Purchased credit is a separate balance type. cloudboxfake gets a Merkle log. Accept: unit tests for proofs, double entry, disputed, rewrite/fork detection. Code inspected 2026-11-27: yoke pkg/broker audit.go peerlimit.go broker.go, pkg/feed sign.go key.go, pkg/fleet commands.go command_schema.go cloudboxfake/, pkg/binmgr sigstore.go, conform/ README + contract runner, appstore/ (categories.yaml, apps/<id>/); depends on Sprint 739 K1-K4 (not yet built).
+Plan: docs/sprint-740-master-execution-plan.md §2, §3, §4 L1 (rescoped 2026-12-03: the ledger records per-tool usage metrics for payment calculation; credits, Merkle log and signatures are out).
+
+Gap (code inspected 2026-12-03, yoke b57e9f3f): the door's audit records (pkg/broker audit.go:22-69, offer_usage.go:103-122) and the caller's remote-usage.jsonl (offer_usage.go:301-334) stay local; nothing reports them to cloudbox; cloudboxfake has no usage route; `bashy offer usage` has no period or caller filter (pkg/offer/usage.go:109-178) though broker.RollupUsage has Since and Principal.
+
+Change (build on the L0 seam yoke pkg/usageledger: wire types, Client.Report/Ledger, Aggregate):
+1. Offerer side: the broker runs a reporter goroutine (once at start, then hourly) that aggregates closed hours of audit.jsonl offer records (records with a tool) into rows with side=offerer and POSTs them; cursor <bashy-home>/usage-ledger/offerer.cursor advances only on success. Off when no cloudbox base/token or BASHY_USAGE_REPORT=off. Errors are logged, never fatal.
+2. Caller side: after `bashy remote call`, `llm call --host` and shared-files reads append their row, flush closed hours of remote-usage.jsonl with side=caller in the background (best effort, bounded timeout, never fails or delays the call's exit by more than the timeout; cursor caller.cursor).
+3. `bashy offer usage --report` and `bashy remote usage --report` flush now and print the result counts (--json supported).
+4. `bashy offer usage` gains --since, --until, --peer (pass through RollupUsage; add Until).
+5. cloudboxfake implements §3 exactly: scopes usage:write/usage:read, append-only entries with seq/supersedes, unchanged/corrected counts, 403 for an offerer report on a host the account does not own, 400 for an open or misaligned hour, ledger query with by/since/until/host/tool/counterparty/side and reconciliation status (matched, mismatch, offerer_only, caller_only).
+
+Accept: unit tests: Aggregate per hour/key; only closed hours; cursor resend after failure; idempotent resend unchanged; changed total corrected; fake 403/400; reconciliation statuses; owner-only read; an unreachable cloudbox does not fail a remote call; older audit lines without tool are skipped. `cd yoke && GOWORK=off go test ./pkg/usageledger/ ./pkg/broker/ ./pkg/offer/ ./pkg/fleet/cloudboxfake/ ./pkg/sharedfiles/`.
+
+Worker rules (conductor claude-opus5.5, 2026-12-03; KISS/MVP):
+- Read yoke/CLAUDE.md (and bashy/CLAUDE.md if you touch bashy) first. Base on current origin main of every repo you touch: refresh from the public https URL (`git fetch https://github.com/qiangli/<repo>.git main`), branch from it. The L0 seam (yoke `pkg/usageledger`) is on yoke main.
+- Change only what this story needs; no refactors, no renames, no new dependencies.
+- Tests: targeted package tests only, full package (no -run filter), with GOWORK=off. No full suites, no e2e, no network, no podman, no builds of all of bashy on the dev box.
+- Commit with trailers Sprint: #740 / Story: #<seq> / Story-ID: <id> / Agent: <your name>. Do not push main and do not bump umbrella pins; the conductor lands and pins.
+- Finish by appending a Delivery paragraph to this story (files changed, test command and result).

@@ -1,7 +1,7 @@
 ---
 id: 82b3d9e2523a
 kind: test
-title: 'G4 acceptance: A/O/C sandbox e2e for SGI (per call, verified delivery, ledger, store)'
+title: 'G4 acceptance: A/O/C sandbox e2e for the TaaS usage ledger (report, reconcile, owner query by CLI and MCP)'
 seq: 841
 status: todo
 priority: p1
@@ -10,7 +10,22 @@ labels:
 created: 2026-11-27T19:27:45.682322Z
 sprint: 740
 sprint_id: b85ffe97-1e8c-56cf-90f2-fefca3e0885d
-sprint_title: 'SGI: opt-in shared agentic tools for credits (group mutual credit on Sprint 739 offers)'
+sprint_title: 'TaaS usage ledger for payment calculation'
 ---
 
-Plan: docs/sprint-740-master-execution-plan.md §7 (the full list). cloudboxfake with the ledger log and listing, fake providers and accounts, no LLM for A/O, gate host, e2e minutes budget. C offers one of each class (model llm per token, registered transcribe per call, one fleet agent under a token cap) and the example video (verified delivery). O's agent finds them with bashy store search --json (typed definition, digests, ask, track record); bashy store add mounts transcribe and it shows in bashy mcp tools with a typed schema; a call through the mounted tool is metered and settles; the agent call stops at its token cap and is charged for what was used. Verified delivery: pass settles and cannot be rejected, fail released, redelivery settles, waiver logged, same verdict both sides. Per-unit 402 counter and --any. Ledger: both-signed checkpoint as mirrored record entries, proofs verify, a rewritten leaf or a forked tree head is caught by bashy credits audit, a new invitee at limit 0 refused past its line, a one-sided checkpoint disputed. Refusals: ad-hoc name, internal verb, offer without a typed definition, opaque exec, subscription to a member, tampered receipt, changed script, changed definition digest on a mounted tool, a call past the agent budget (would-refuse observing, refused enforcing, allowed with the logged owner override). A with purchased fake credits orders a cloudbox offer. The owner page (S3) is not part of this run. Code inspected 2026-11-27: yoke pkg/broker audit.go peerlimit.go broker.go, pkg/feed sign.go key.go, pkg/fleet commands.go command_schema.go cli_commands.go baseline/tools/ cloudboxfake/, pkg/llmprice, pkg/binmgr sigstore.go, yoke mcp direct.go policy.go, bashy internal/agentos mcp.go mcp_registered.go, bashy examples (service-door, oss-rods, fleet/tools), conform/ README + contract runner, appstore/; depends on Sprint 739 K1-K4 (not yet built). Revised at the sprint review 2026-11-27 (operator: agents are the buyers and sellers; the fleet partition; pay per use; an agent is a smart tool).
+Plan: docs/sprint-740-master-execution-plan.md §5 (rescoped 2026-12-03). Depends on L1 and L2 merged.
+
+Sandbox, cloudboxfake, fake providers, no LLM for A/O, the gate host, within the e2e minutes budget. Extend the existing 739 K5 A/O/C e2e in bashy (test-group-shaping-e2e family) rather than a new harness:
+1. C offers llm (token), transcribe (call) and a folder files-NAME (bytes); O calls each a few times; A calls transcribe once.
+2. After `bashy offer usage --report` on C and `bashy remote usage --report` on O and A, `bashy offer ledger --json --by member` on C equals C's local `bashy offer usage` per tool and caller, all matched.
+3. The offer_ledger MCP tool on C returns the same rows.
+4. A second --report is unchanged; a hand-edited caller total shows mismatch; a peer-direct call shows offerer_only.
+5. O querying C's ledger gets no C rows; --side caller on O shows O's own calls.
+6. An offerer report for a host O does not own is refused (403).
+
+Worker rules (conductor claude-opus5.5, 2026-12-03; KISS/MVP):
+- Read yoke/CLAUDE.md (and bashy/CLAUDE.md if you touch bashy) first. Base on current origin main of every repo you touch: refresh from the public https URL (`git fetch https://github.com/qiangli/<repo>.git main`), branch from it. The L0 seam (yoke `pkg/usageledger`) is on yoke main.
+- Change only what this story needs; no refactors, no renames, no new dependencies.
+- Tests: targeted package tests only, full package (no -run filter), with GOWORK=off. No full suites, no e2e, no network, no podman, no builds of all of bashy on the dev box.
+- Commit with trailers Sprint: #740 / Story: #<seq> / Story-ID: <id> / Agent: <your name>. Do not push main and do not bump umbrella pins; the conductor lands and pins.
+- Finish by appending a Delivery paragraph to this story (files changed, test command and result).
