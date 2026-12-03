@@ -12,11 +12,11 @@ tags:
     - merge
     - review
 status: validated
-evidence: 'Sprint 749 stall 2026-11-28/29 (handoff-sprint-749.md section 8): an interactive conductor ended its turn and sat idle 2.5 h after starting a lane job; stay in a wait loop (bashy mb --wait, weave wait). mb send already answers ''delivery UNVERIFIED'' for a gone recipient; reassign instead of waiting. Push producer candidate branches; forbidding pushes forced -modfile/go.work lane workarounds (1 h, 41 false failures). Workers commit inside their weave workspace. Recover a dead run from its notes on a clean base, not its diff. Before filing a tooling story from a stall, compare with a sprint that succeeded on the same tools (Sprint 743): 5 of 7 filed stories were conductor causes.'
+evidence: 'Sprint 778 (2026-12-03): weave cannot take a git worktree as --repo (resolve source HEAD: object not found), so run a conducted sprint from a separate clean clone; weave recorded runs as no-op when the worker committed in its own scratch clone, so review and push those commits yourself; an unsettled stale run blocks accept until abandoned with --force; the story store writes to the main checkout, so after pushing from the clone drop the identical copies there; macOS tar needs COPYFILE_DISABLE=1 when shipping trees to a Linux test host.'
 source:
     tool: claude-opus5.5-s646
 created: "2026-11-15T18:05:43Z"
-updated: "2026-11-29T09:31:34Z"
+updated: "2026-12-03T15:05:46Z"
 ---
 
 ## Dispatch and resume

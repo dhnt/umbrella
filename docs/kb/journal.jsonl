@@ -59,3 +59,4 @@
 {"op":"update","slug":"connect-vendor-agent-ui-to-bashy-shapeware","id":"01a230d5-abbc-71f4-af3e-7e5d90299ac0","tool":"codex-gpt6.2-sol-v","episode":"ep-f72f245ad804b578","parent_episode":"ep-90865e79986cbf8f","at":"2026-12-01T09:43:13.603351Z"}
 {"op":"add","slug":"disable-appledouble-metadata-when-staging-go-source-from-macos","id":"01a232e1-7360-71c9-bf96-9b5ecd58a879","tool":"codex-gpt5.6-sol-d","episode":"ep-e0eb7e3a679e5ffb","parent_episode":"ep-90865e79986cbf8f","at":"2026-12-01T18:32:45.665476Z"}
 {"op":"add","slug":"pre-validation-checklist-prevent-non-defect-reds-before-release","id":"01a2384f-067f-7737-a9d2-15befed14b6f","tool":"claude","at":"2026-12-02T19:50:32.832781Z"}
+{"op":"update","slug":"managing-a-multi-vendor-sprint-dispatch-review-and-merge-traps","id":"01a1e062-f27b-74ba-9c9d-3b243264168e","tool":"claude-5d4bab32","at":"2026-12-03T15:05:46.345335Z"}
