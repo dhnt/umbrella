@@ -3,7 +3,7 @@ id: 4be541985dc4
 kind: task
 title: Prepare Tessaro plugin submissions for OpenAI and Claude
 seq: 3457
-status: todo
+status: blocked
 priority: p1
 created: 2026-12-02T17:28:33.445173Z
 sprint: 772
@@ -39,3 +39,12 @@ docs/usecase-solo-creator-release.md, bashy examples/workflow/demo (the real-mod
 
 Public repo: no secrets, hostnames other than the public product origin, user ids or home paths. Trailers in one
 block: `Sprint: #772`, `Story: #3457`, `Story-ID: 4be541985dc4`, `Agent: <you>`.
+
+## Conductor review (2026-12-02 16:15 PST)
+
+Package prepared and landed (bashy be7fd116): one plugin for both vendors with origin https://ai.dhnt.io/mcp,
+privacy/support URLs (both return 200; the owner must verify their content), a generic icon, a skill rewritten
+around the one default workflow that names only the 11 kept tools, REVIEWERS.md (5 positive and 3 negative cases,
+the OpenAI walkthrough, 3 Claude examples), and package_test.go (examples/vendor-gateway ok). BLOCKED for reviewer
+evidence: the cases need the hosted shaping-only tool profile (umbrella todo 64ab26cd) and a scoped reviewer account.
+Submitting is the owner's go.
