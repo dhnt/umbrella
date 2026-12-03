@@ -203,3 +203,4 @@
 - [vendor-ranking-2026-12.md](vendor-ranking-2026-12.md) — Sprint 771 P1: 21 assistants and 8 services scored with sourced, dated facts and a starting level; next three picks
 - `cimd-wire-contract.md` — public wire contract for OAuth Client ID Metadata Documents on the gateway (Sprint 767 V4), with the reference fixture in `script/cimd/`
 - [tessaro-qualify-772.md](tessaro-qualify-772.md) — Sprint 772 package/tool/OAuth qualification, artifact identities, shaping-only profile gap and deferred scoped reviewer mirror check
+- [plan-always-on-steward.md](plan-always-on-steward.md) — always-on steward: one seat, switchable backing agent, private chat keyed by role, tray chat item, shared agent memory

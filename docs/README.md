@@ -662,3 +662,12 @@ with hashes, classifies all 32 observed tools, audits public source annotations,
 and records the hosted shaping-only profile gap. Describes OAuth and scoped
 reviewer setup, separates source and fleet-mirror evidence from production,
 and gives the deferred clean-connection probe and acceptance checks.
+
+## plan-always-on-steward.md
+
+The plan for an always-on steward on every outpost host. People reach it as
+`@steward` in the existing meet room and in a private chat keyed by role. Its
+backing agent (claude, codex, muse, agy, zcode, ycode) can be switched with a
+handoff note, and genie triages in front. It lists what already exists, the
+six gaps, the stories (auto-start, switch, room switch, gateway delegate list,
+genie front, tray item, shared agent memory), non-goals and verification.
