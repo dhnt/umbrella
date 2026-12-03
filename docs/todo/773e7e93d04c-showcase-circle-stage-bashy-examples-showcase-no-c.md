@@ -6,7 +6,4 @@ seq: 3475
 status: todo
 priority: p1
 created: 2026-12-02T23:09:00.580915Z
-sprint: 775
-sprint_id: 06ca3916-7d96-5628-a81b-71d34456fa3d
-sprint_title: 'Showcase video v2: cold open, circle stage with a moving spotlight'
 ---
