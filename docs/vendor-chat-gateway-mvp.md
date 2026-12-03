@@ -283,15 +283,20 @@ Listing every dynamic command as a native gateway tool is separate work
 (`0fbc6e9efdf8`).
 
 The host runs the apps skill-script and returns its JSON as data, without
-reinterpreting candidates or running fetched text. `apps_add` and
-`apps_build` return `{state:"gated", effects:[…]}` before execution until the
-person approves the digest-bound action on the pull route. Approval of one
-digest cannot authorize changed content or another host. A dry run does no
+reinterpreting candidates or running fetched text. For `apps_add` and
+`apps_build`, that script requests digest-bound approval and answers JSON with
+`status:"gated"` and an approval ID while the decision is pending. The gateway
+also marks that reply `state:"gated"` with `effects:["write"]`; it preserves
+the script JSON as the text payload and claims no execution key. After the
+person approves on the host, the caller repeats the action. The script checks
+the approved digest before registration; the gateway records the resulting
+reply against the execution key so a retry does not execute again. Approval of
+one digest cannot authorize changed content or another host. A dry run does no
 registration or approval. The host applies its normal effect policy to
 `run_tool`, records the call in its MCP audit, and makes gated effects follow
 the existing pull-route approval path. A refusal or gated sync call claims no
-execution key. A successful call claims and records the key so a sync retry or
-pull fallback cannot execute it twice. Both the JSON payload and any error
+execution key. A successful call records the key so a sync retry or pull
+fallback cannot execute it twice. Both the JSON payload and any error
 remain attributable to the chosen host and task.
 
 ## Typed shape tools (Sprint 767 V2)
