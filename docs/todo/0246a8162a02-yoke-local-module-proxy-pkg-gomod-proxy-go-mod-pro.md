@@ -6,7 +6,7 @@ seq: 3440
 status: todo
 priority: p1
 created: 2026-12-01T23:24:39.132584Z
-sprint: 771
-sprint_id: d8f51a0f-509c-53d3-8aa1-e6be98a8a528
-sprint_title: 'Vendor ranking and integration plan: identify, rank and integrate assistants and services (catalog-driven)'
+sprint: 778
+sprint_id: 3c04791c-d277-548f-b96d-58978ee07db5
+sprint_title: 'Critical carry-over from 770/771: share apps (A/O/C), outpost install/upgrade for the always-on steward, module-proxy integrity'
 ---

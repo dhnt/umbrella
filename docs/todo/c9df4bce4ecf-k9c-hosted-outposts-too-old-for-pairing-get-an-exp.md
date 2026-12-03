@@ -6,9 +6,9 @@ seq: 3450
 status: todo
 priority: p0
 created: 2026-12-02T08:45:03.482774Z
-sprint: 770
-sprint_id: 197a5dd2-41c4-5e21-a619-fb8dc8667075
-sprint_title: 'Easy onboarding P0: free first agent and one kb everywhere (ai.dhnt.io/kb = bashy kb = GitHub = local)'
+sprint: 778
+sprint_id: 3c04791c-d277-548f-b96d-58978ee07db5
+sprint_title: 'Critical carry-over from 770/771: share apps (A/O/C), outpost install/upgrade for the always-on steward, module-proxy integrity'
 ---
 
 ## Acceptance (tests must pass; parent K9 f2140f6c)

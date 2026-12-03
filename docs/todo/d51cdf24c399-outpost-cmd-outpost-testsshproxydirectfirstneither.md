@@ -6,7 +6,4 @@ seq: 3452
 status: todo
 priority: p2
 created: 2026-12-02T10:47:06.0512Z
-sprint: 771
-sprint_id: d8f51a0f-509c-53d3-8aa1-e6be98a8a528
-sprint_title: 'Vendor ranking and integration plan: identify, rank and integrate assistants and services (catalog-driven)'
 ---

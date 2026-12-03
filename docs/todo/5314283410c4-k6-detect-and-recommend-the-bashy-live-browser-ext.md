@@ -9,9 +9,6 @@ labels:
     - onboarding
     - extension
 created: 2026-12-01T17:42:25.467613Z
-sprint: 770
-sprint_id: 197a5dd2-41c4-5e21-a619-fb8dc8667075
-sprint_title: 'Easy onboarding P0: free first agent and one kb everywhere (ai.dhnt.io/kb = bashy kb = GitHub = local)'
 ---
 
 ## Priority order (owner 2026-12-01: once outpost is installed, detection is easier)

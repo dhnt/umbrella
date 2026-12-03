@@ -8,7 +8,4 @@ priority: p1
 labels:
     - vendors
 created: 2026-12-01T19:00:24.573264Z
-sprint: 771
-sprint_id: d8f51a0f-509c-53d3-8aa1-e6be98a8a528
-sprint_title: 'Vendor ranking and integration plan: identify, rank and integrate assistants and services (catalog-driven)'
 ---

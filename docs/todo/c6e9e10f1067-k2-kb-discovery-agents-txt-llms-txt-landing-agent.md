@@ -8,9 +8,6 @@ priority: p0
 labels:
     - onboarding
 created: 2026-12-01T17:22:56.760415Z
-sprint: 770
-sprint_id: 197a5dd2-41c4-5e21-a619-fb8dc8667075
-sprint_title: 'Easy onboarding P0: free first agent and one kb everywhere (ai.dhnt.io/kb = bashy kb = GitHub = local)'
 ---
 
 ## Owner goal (2026-12-01): one address
