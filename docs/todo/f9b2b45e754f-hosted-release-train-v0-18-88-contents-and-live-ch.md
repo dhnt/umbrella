@@ -22,7 +22,7 @@ Contents by story (hosted dev commits):
 4. Sprint 767 gateway: dce5e16afa36 V8 typed shape reply preserved on replay (8577678 + fleet-leg tests); 2258b42a1283 typed call to an older host settles instead of queuing forever (d9d6614); b5400669fe95 V14 room_brief and shape_handoff forwarded to the hosting outpost (0b2df4d); ed458cabd7f8 V12 fleet legs (tests only).
 5. Sprint 767 / 96a726bcab59 V13 follow-up: landing install badges and OAuth install routes (1b9743c).
 6. Sprint 772 / 64ab26cd9e7e shaping-only MCP profile at /mcp/shape (73d2497).
-7. Sprint 740 / 9f1df0f63224 (hosted H1) usage ledger: POST /api/v1/usage/reports, GET /api/v1/usage/ledger (dhnt-usage-v1, scopes usage:write/usage:read), append-only table. SCHEMA CHANGE: run the -migrate image first; rollback needs migrate --allow-downgrade. Optional: if Sprint 740 misses the freeze cutoff it still ships (additive; clients tolerate its absence).
+7. Sprint 740 / 9f1df0f63224 (hosted H1) usage ledger: POST /api/v1/usage/reports, GET /api/v1/usage/ledger (dhnt-usage-v1, scopes usage:write/usage:read), append-only table. SCHEMA CHANGE: run the -migrate image first; rollback needs migrate --allow-downgrade. Owner 2026-12-03: ALL of Sprint 740 ships in this train; the freeze waits for 740 G4 (no cutoff). H1's Linux-only server package tests run on the gate host before the freeze (S740 verification).
 8. Sprint 777 (contact card, chat ticket): see 66dc8fe6; niwota.info DNS/domain is a prerequisite there.
 Not features (no live check): release-gate approvals of bashy rc.43-rc.45 candidates, release skill notes, test fix 09335e2 (resetDB clears satellite_host_indices), todo records (8e6df1e, 34ccbd4, 8943883). Already live in v0.18.87: share apps part 1, K9c, Sprint 768 Gemini callback.
 
@@ -40,3 +40,6 @@ Live checklist (after deploy):
 
 Prerequisites before GO: the owner's decision on 03719a8a (see its 2026-12-03 reconcile note); 66dc8fe6 DNS/domain readiness.
 Owner: release conductor with the owner, at the train; no worker. Closes when every checklist row passes or is recorded with its cause.
+
+
+Owner 2026-12-03: bashy rc.46 ships in this train (story in this sprint); 03719a8a closed by the owner. Order at the train: freeze (after Sprint 740) → hosted gate and bashy gates in parallel on the gate host → bashy rc.46 -dev build + QA → hosted release gate approves rc.46 → owner GO (one form) → hosted deploy (migrate first) → promote rc.46 → live checklists (this story, 66dc8fe6).

@@ -29,3 +29,12 @@ Acceptance:
    unknown id.
 4. The owner's live check passes: Muse <-> dots through the contact card. Then Sprint 777 closes.
 Owner: sprint manager with the owner, at the release train; no worker.
+
+## DNS for niwota.info (2026-12-03, owner: not done, configure it)
+
+State checked 2026-12-03: niwota.info is on the registrar's default DNS (Google Domains / Squarespace name servers) and resolves to the registrar's parking addresses, not to the front door. dhnt.io uses the same registrar with apex A records to the App Platform front door and www CNAME to the app's default domain.
+
+Step now (before the train; harmless before the deploy, and lets the certificate issue at once at the deploy):
+1. At the registrar's DNS for niwota.info: replace the parking A records at @ with the same two front-door A records dhnt.io uses (copy them from dhnt.io's apex A records in the same DNS console); optionally www CNAME to the same app default domain dhnt.io's www uses. Keep the existing site-verification TXT.
+2. Verify: `dig +short A niwota.info` shows only the two front-door addresses.
+At the train (release playbook): add the reviewed niwota.info domain and host ingress rule from the hosted app spec to the saved live spec in the same deploy; verify TLS and an unknown-id 404 on niwota.info in the smoke check.
