@@ -671,3 +671,15 @@ backing agent (claude, codex, muse, agy, zcode, ycode) can be switched with a
 handoff note, and genie triages in front. It lists what already exists, the
 six gaps, the stories (auto-start, switch, room switch, gateway delegate list,
 genie front, tray item, shared agent memory), non-goals and verification.
+
+## design-agent-shared-memory.md
+
+The Sprint 776 S7 design for memory that belongs to a name rather than to a
+backing binding: a role, a fleet agent, or a private chat with a role.
+- Each key gets a small directory under `~/.bashy/agents/` holding capped notes
+  and an index of pointers into the stores that already exist (handoff records,
+  the sprint card's continuity record, meet rooms).
+- One assembler builds a bounded brief and injects it when an agent takes a
+  steward or sprint-manager seat, and on each turn of a private chat.
+- A steward switch and a sprint-manager handover then keep their context.
+- Covers privacy rules, non-goals and four proposed stories.
