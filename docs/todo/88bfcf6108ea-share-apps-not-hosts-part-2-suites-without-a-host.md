@@ -1,7 +1,7 @@
 ---
 id: 88bfcf6108ea
 kind: task
-title: 'Share apps, not hosts, part 2: suites without a ''*'' host, an app-first console, share sources, and the release prerequisite'
+title: 'Share apps, not hosts, part 2b: suites without a ''*'' host, an app-first console, share sources'
 seq: 3451
 status: todo
 priority: p1
@@ -16,10 +16,7 @@ sprint_title: 'Critical carry-over from 770/771: share apps (A/O/C), outpost ins
 Part 1 is on hosted dev d1a4992 (built-in elevation needs that built-in's grant; no host-wide reach; ssh host
 list and built-in flags per app), bashy def78495, outpost 076d2c9, umbrella 54684ff2d
 (docs/design-share-apps-not-hosts.md). Remaining, hosted repo unless noted:
-1. RELEASE PREREQUISITE (before the next cloudbox release ships part 1): list every member who reached a
-   built-in (shell, desktop, clipboard, ssh) only through another app's grant on the same host, per owner
-   and host, from production data, read-only; the owner decides per row whether to add an explicit
-   built-in share. Record the list in the private release record, not in public docs.
+(Item 1, the release prerequisite, was split out on 2026-12-02 as story 03719a8a, part 2a; owner approved the split.)
 2. Suites: no `*` host. Creating or editing a suite entry requires a specific host; existing `*` entries
    are listed with the hosts they expand to, and the owner picks the host (the owner's case was suite
    lern-si-class with */brainstorm, */klatch, */whiteboard). The suite page's "Shared with ... Invalid
