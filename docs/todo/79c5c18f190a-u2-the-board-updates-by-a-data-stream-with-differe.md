@@ -3,9 +3,11 @@ id: 79c5c18f190a
 kind: feature
 title: 'U2: the board updates by a data stream with differential changes; the page shell paints at once and data follows'
 seq: 3527
-status: todo
+status: assigned
 priority: p1
 created: 2026-12-03T23:34:01.289174Z
+weave: 174
+assignee: muse-wonder
 sprint: 784
 sprint_id: da66c35a-e050-5bf9-ae67-cb2fe3a31686
 sprint_title: 'Sprint board UI: the Needs-you card keeps what you type; live updates by stream instead of a page refresh'

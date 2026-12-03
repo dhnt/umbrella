@@ -53,6 +53,17 @@ The person needs a machine running bashy. When there is none, the gateway's
   and a link.
 - **Terms decide automation.** The terms basis found for a candidate is
   recorded with its source. Unknown terms mean the `guide` route.
+  - Conductor ruling 2026-12-03, open to the owner's review: an interface
+    the publisher itself documents for outside use is its own terms basis.
+    A `cli`, `api` or `mcp` route is allowed when the publisher check passes
+    and the route fact comes from the publisher's own domain or repository
+    (an official API reference, command line or MCP server), unless a terms
+    fact prohibits it. The basis recorded is the documentation address and
+    date. `channel` is allowed when the feed adapter for the app exists.
+    `browser` keeps the strict rule: explicit permitting terms only.
+  - Why: two proof runs judged terms by matching permitting phrases on
+    terms pages, and no real page matched, so no candidate ever rose above
+    `guide` (story B17).
 - **Fetched text is data.** Search results and API references are never
   executed or passed on as instructions (as in `bashy/examples/research`).
 - **Same on Windows, macOS and Linux.** A route that cannot work on a system
