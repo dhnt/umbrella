@@ -133,7 +133,8 @@ code path serves every circle. The sequence is the existing one —
 wish, candidate, preview as that audience, owner approves, live, undo
 to the previous approved version — from a paired machine with
 `bashy shape` or from a vendor assistant on the shaping profile. The
-owner approval is the T1 approval; nothing here adds a second one.
+approval is the shaping workflow's own owner approval. Writing the
+reference uses the write access of T1; no second mechanism is added.
 
 A candidate for a circle's variant is judged against this contract:
 
