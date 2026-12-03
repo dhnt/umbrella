@@ -3,14 +3,13 @@ id: ac0481d3279a
 kind: feature
 title: 'B7: vendor leftovers: MCP config writers for agy and Muse CLI, agy connect recipe, plugin and connect addresses documented, mcp-server doc refresh, Gemini and Spark live re-check'
 seq: 3502
-status: assigned
+status: todo
 priority: p2
 labels:
     - app-bridge
 reporter: claude-fable5.2
 created: 2026-12-03T17:34:36.970529Z
-weave: 159
-assignee: codex-gpt6-sol
+assignee: muse-wonder
 sprint: 781
 sprint_id: 0d44959a-b00b-521b-bcd3-fec3ea8ffe1e
 sprint_title: 'App bridge: bashy as the one connector a vendor assistant needs (find, add and use everyday apps from the chat)'
