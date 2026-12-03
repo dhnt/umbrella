@@ -710,8 +710,8 @@ Reference for Sprint 781 (2026-12-03). Records the owner thesis that the vendor 
 
 ## design-portal-discovery.md
 
-The portal discovery note promised in `design-agent-ui-portal.md`. A person adds bashy to their assistant once; the assistant finds, adds and uses their apps through one data file (the app catalog, with routes tried in order and levels A0 to A4 with dated evidence), one skill-script (`bashy apps`), three typed gateway tools and a route to the member's own machine. Terms decide automation; a guide with a link is the floor for every app.
+The portal discovery note promised in `design-agent-ui-portal.md`. A person adds bashy to their assistant once; the assistant finds, adds and uses their apps through a profile-driven search and rank tool that keeps no app list (rod, not fish), routes proposed in order with levels A0 to A4 and dated evidence, one skill-script (`bashy apps discover/add/build/shape`), four typed gateway tools and a route to the member's own machine. Terms decide automation; a guide with a link is the floor for every app.
 
 ## sprint-781-master-execution-plan.md
 
-Master execution plan for Sprint 781, the app bridge (backlog, owner-approved for filing 2026-12-03). Eight stories B1 to B8: catalog, `bashy apps`, browser sign-in for attached servers, gateway reach, the guide, proof apps one per route, vendor leftovers and acceptance. States non-goals, order, rules for every story, risks and rollback.
+Master execution plan for Sprint 781, the app bridge (backlog, owner-approved for filing 2026-12-03). Eight stories B1 to B8: discovery (profile, search, rank), add/build/shape, browser sign-in for attached servers, gateway reach, the guide, proof by three profiles, vendor leftovers and acceptance. States non-goals, order, rules for every story, risks and rollback.

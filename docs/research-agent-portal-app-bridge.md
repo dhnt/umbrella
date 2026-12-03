@@ -139,15 +139,15 @@ the gateway, the card framework, zero-touch connect and the catalog.
 | # | Gap | Evidence | Existing todo |
 |---|---|---|---|
 | 1 | Reach: what a person registers on their machine is not visible to a vendor assistant on the gateway | The gateway shaping profile is a fixed tool list; registered commands appear only on the local server | `0fbc6e9efdf8`, `fba8f4796ded`, `48bf7ee5df76` |
-| 2 | No app catalog and no guide: nothing lists the top apps, the routes to each or what their terms allow | The portal discovery note promised in `design-agent-ui-portal.md` was not written; kb is not a gateway tool | `c6e9e10f1067`, `c0bc18a82028` |
+| 2 | No discovery and no guide: nothing finds the apps that fit a person, the routes to each or what their terms allow, and no starters exist for the most popular apps | The portal discovery note promised in `design-agent-ui-portal.md` was not written; kb is not a gateway tool | `c6e9e10f1067`, `c0bc18a82028` |
 | 3 | App coverage: no path for WhatsApp, Messenger, Instagram, Facebook, TikTok, Snapchat, LinkedIn, Reddit, X, Nextdoor, YouTube read, Outlook and iCloud mail and calendar, Notion as a verb, music, maps, payments, RSS | Section 4 | `5cd6e365ecb6`, `c5ca9e3369d5`, `8d4a91d1c1b5`, `cd9d0870e0a2` |
 | 4 | Sign-in: no generic OAuth client; the toolbox cannot attach servers that need a browser sign-in | Sprint 756 left OAuth out of its MVP | none |
 | 5 | Vendor leftovers: agy and Muse CLI writers, Gemini and Spark re-check, endpoint spelling differs between the plugin files and the connect code | Section 3 | `2116756105bd`, `45b992a37f76` |
 | 6 | Cards: every client in the four-vendor test showed the link fallback, never the inline card | Sprint 767 V12 | `a6bf3dddfb40` |
 
 Limits that no sprint removes: several consumer apps offer no personal API
-and their terms restrict automation. For those the honest floor is a catalog
-entry with steps and a link, not an integration.
+and their terms restrict automation. For those the honest floor is a record
+with steps and a link, not an integration.
 
 ## 6. Prior work to reuse
 
