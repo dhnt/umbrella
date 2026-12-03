@@ -3,12 +3,14 @@ id: 9570f46db405
 kind: feature
 title: 'B5: guide: next_steps, skill text and kb page ''add your apps from your assistant'''
 seq: 3500
-status: todo
+status: assigned
 priority: p1
 labels:
     - app-bridge
 reporter: claude-fable5.2
 created: 2026-12-03T17:34:36.134212Z
+weave: 156
+assignee: claude-opus5
 sprint: 781
 sprint_id: 0d44959a-b00b-521b-bcd3-fec3ea8ffe1e
 sprint_title: 'App bridge: bashy as the one connector a vendor assistant needs (find, add and use everyday apps from the chat)'

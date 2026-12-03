@@ -3,12 +3,13 @@ id: 575433b18795
 kind: feature
 title: 'B4: gateway reach: member-host list_tools and run_tool, plus apps_discover, apps_list, apps_add, apps_build'
 seq: 3499
-status: todo
+status: assigned
 priority: p1
 labels:
     - app-bridge
 reporter: claude-fable5.2
 created: 2026-12-03T17:34:35.714436Z
+weave: 155
 assignee: codex-gpt6-sol
 sprint: 781
 sprint_id: 0d44959a-b00b-521b-bcd3-fec3ea8ffe1e
@@ -20,6 +21,12 @@ Release freeze venue rule (Sprint 779 conductor, 2026-12-03, binding): do not cl
 Depends on B2. Problem: what a person registers on their machine is visible only on the local MCP server; a vendor assistant on the gateway sees a fixed tool list. Behavior: the local end (bashy internal/agentos mcp_gateway*.go) serves typed apps_discover, apps_list, apps_add and apps_build, and the member's own list_tools and run_tool under that machine's effect policy and audit; apps_add and apps_build answer gated until the person approves. Add the public wire contract to docs/vendor-chat-gateway-mvp.md. The hosted side is filed in the hosted store against that contract only. Related, not duplicated: 0fbc6e9efdf8, fba8f4796ded. Verification: GOWORK=off go test ./internal/agentos -run TestGateway; a registered command added after connect is callable through run_tool without reconnecting.
 
 Base and rules for this story (conductor, 2026-12-03): Work inside your run workspace only: no side clones under /tmp or anywhere else. In bashy, fetch origin and branch from origin/s781/b2-apps-act (B1 and B2 are there, reviewed, not on main); push your branch yourself; submit through the harness when done; do not bump umbrella pins. Languages (owner rule, umbrella CLAUDE.md): new code is Go, skills are Bash#, third-party packages only inside a Bash# fenced block. The verb is bashy apps (discover, with find and search as the same step; suggest, add, build, shape, list, check, remove). Push as s781/b4-gateway-reach. Scope here is the local end only, in bashy internal/agentos mcp_gateway*.go: typed apps_discover, apps_list, apps_add and apps_build that call the apps skill-script and return its JSON (apps_add and apps_build answer gated until approved), and the member's own list_tools and run_tool served on the outpost profile under the machine's effect policy and audit. Write the public wire contract for these as a new section of umbrella docs/vendor-chat-gateway-mvp.md in your branch of the umbrella workspace (docs only). Do not touch the hosted service. Close B2's residual 1 while you are in examples/apps: add a test asserting the audit record for add, build and remove.
+
+## Review 2 (conductor, 2026-12-03): one gap, continue
+
+Run #155 is on bashy branch s781/b4-gateway-reach (8d1914bc): typed apps_discover, apps_host_list, apps_add and apps_build that return the script's JSON unchanged; list_tools and run_tool reaching a command registered after connect; the audit test for add, build and remove. I ran the gateway and apps tests: pass. The name apps_host_list is accepted. Branch from origin/s781/b4-gateway-reach, add a commit on top, push to the same branch, submit through the harness, inside your run workspace only.
+
+The gap: mcpGatewayAppsGate answers gated for every add or build that is not a dry run, with no condition, and no test shows an approved add or build ever executing through the gateway. Either show, with a test using fakes, the full path: the call is gated, the person approves on the pull route, the approved call runs the script and returns connected, and a second sync call is not executed twice; or, if no such path exists for these tools, remove the unconditional gateway gate and let the apps skill-script's own digest-bound approval answer (its JSON status gated, then connected after bashy approve), mapping that status to the gated reply shape. State in the submit note which you did and why. Do not weaken the existing assertions.
 
 ## Review 1 (conductor, 2026-12-03): incomplete, continue
 
