@@ -3,7 +3,7 @@ id: 82b3d9e2523a
 kind: test
 title: 'G4 acceptance: A/O/C sandbox e2e for the TaaS usage ledger (report, reconcile, owner query by CLI and MCP)'
 seq: 841
-status: assigned
+status: done
 priority: p1
 labels:
     - sgi
@@ -12,6 +12,8 @@ assignee: codex-gpt6-sol
 sprint: 740
 sprint_id: b85ffe97-1e8c-56cf-90f2-fefca3e0885d
 sprint_title: TaaS usage ledger for payment calculation
+closed: 2026-12-03T17:25:43.095914Z
+closed_by: claude-opus5.5
 ---
 
 Plan: docs/sprint-740-master-execution-plan.md §5 (rescoped 2026-12-03). Depends on L1 and L2 merged.
@@ -32,3 +34,9 @@ Worker rules (conductor claude-opus5.5, 2026-12-03; KISS/MVP):
 - Tests: targeted package tests only, full package (no -run filter), with GOWORK=off. No full suites, no e2e, no network, no podman, no builds of all of bashy on the dev box.
 - Commit with trailers Sprint: #740 / Story: #<seq> / Story-ID: <id> / Agent: <your name>. Do not push main and do not bump umbrella pins; the conductor lands and pins.
 - Finish by appending a Delivery paragraph to this story (files changed, test command and result).
+
+Delivered and accepted (conductor 2026-12-03). Worker commit bashy ea6ac44b (codex-gpt6-sol), landed as 302f2450. Gate host Linux lane, bashy 9521e993 + outpost 7ce984a + ycode 1c25cb02 (yoke c182abd3), locked base image bashy-base:v1.0.0-rc.40, TAAS_T1=1 TAAS_T2=1 TAAS_LEDGER=1: PASS taas a-o-c, 74 checks, 36.2 s (fourth run). Root causes found and fixed on the way, each in its own commit:
+1. Run 1, 403 on the offerer report: product defect. fleet.PairedHostIdentity ignored the legacy pairing (agent_name), so the reporter used the OS hostname. Fixed in yoke c182abd3 with a regression test.
+2. Run 2, ledger row count: spec defect in plan section 3 (grouping ambiguous), so three implementations diverged; the hosted ledger dropped the tool from by=member. Contract clarified (per tool; by adds one dimension; digest empty; one status per group) and aligned in yoke 9896b7ee (cloudboxfake), hosted dev edcc4ed, bashy 45fc7b46 (G4 fake).
+3. Run 3, MCP rows: test defect. The helper read structuredContent as the document; typed tools answer with the run envelope. Fixed in bashy 9521e993.
+Pin checklist (yoke, ycode, genie, src mount) completed in bashy fccad791 / ycode 1c25cb02; the pre-existing red TestSiblingPinsAgree/TestSrcPinsMatchLinkedModules (S780 bump b715fd23) is green.

@@ -77,8 +77,14 @@ matching).
           "calls":3,"units":3,"caller_calls":3,"caller_units":3,"status":"matched"}]}
 ```
 
-Group keys not named by `by` are empty strings; `tool` grouping keeps `unit` (units
-never mix across units). Default window: the last 30 days. Rows only for hosts the
+Grouping (clarified 2026-12-03 after G4 found three divergent readings): every
+row keeps `tool`, `offer_class` and `unit` (the ledger is per tool, and units never
+mix); `by` adds one dimension: `member` → `counterparty`, `host` → `host`, `hour` →
+`hour`, `tool` → nothing more. Every other key (`digest`, and the dimensions `by`
+does not name) is an empty string, so a definition change does not split a tool's
+totals. Reconciliation runs per hourly key before grouping; a group is `matched`
+only when all its hourly keys match, else `mismatch`, `offerer_only` or
+`caller_only` as the plan's status rules say (a group mixing kinds is `mismatch`). Default window: the last 30 days. Rows only for hosts the
 token's account owns (offerer view); `?side=caller` returns the token account's own
 caller-side rows instead.
 
