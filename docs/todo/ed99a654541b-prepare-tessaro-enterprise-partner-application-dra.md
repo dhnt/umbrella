@@ -14,3 +14,8 @@ sprint_title: Tessaro marketplace readiness for OpenAI and Anthropic
 Draft both applications with the vendor-default demo, deployment and data flow, role controls, and override behavior. Ask about customer-switchable default eligibility and seller fees or revenue share. Mark unanswered terms open. External submission requires separate owner authorization. Spec: docs/plan-tessaro-marketplace-listings.md.
 
 Conductor triage (2026-12-02): drafts only; sending them is an owner go/no-go outside sprint closure.
+
+## Owner ruling (2026-12-02; Sprint 772 directive #3)
+
+The partner application drafts are private and live in the private docs repo, not here. This sprint only prepares
+them; nothing is submitted until bashy shapeware has been beta tested with real business owners.
