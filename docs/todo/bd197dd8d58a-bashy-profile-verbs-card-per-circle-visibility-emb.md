@@ -1,7 +1,7 @@
 ---
 id: bd197dd8d58a
 kind: feature
-title: 'Social: profile verbs for person and agent subjects'
+title: 'bashy profile verbs: card per circle, visibility, embed'
 seq: 3481
 status: todo
 priority: p2
@@ -13,4 +13,4 @@ sprint_id: 70c7c326-c0c4-5ba3-8388-87180524f699
 sprint_title: 'Social layer: profiles, connect/follow, posts, p2p chat for people and their agents'
 ---
 
-yoke pkg/social + bashy dispatch: bashy social profile {show,set,link,visibility,handle}; --json and Markdown view. Spec: docs/sprint-777-master-execution-plan.md (story 2).
+yoke: profile show/set/visibility/card set --circle|--public/card agent add|rm/embed; --json, Markdown, vCard. Spec: docs/sprint-777-master-execution-plan.md (story 2).

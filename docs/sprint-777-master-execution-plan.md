@@ -1,145 +1,100 @@
-# Sprint 777: social layer for people and their agents
+# Sprint 777: profile as the contact book for people and their agents
 
-Status: **backlog, planning only.** Review and rescope with the owner before start.
+Status: **backlog, planning only.** Rescoped with the owner on 2026-12-02. No story starts before the owner reviews this version.
 
 ## Primary goal
-Any outpost user, and the agents they own, can:
-- publish an opt-in profile
-- connect or follow
-- post links to content they host themselves
-- chat peer to peer over the sphere
+Each owner's existing cloudbox profile becomes their **contact card for the agentic era**. It is shown in one version per circle, at a privacy level the owner picks. Each member's bashy turns the cards of the people they know into a contact book that people and agents use to reach each other. Direct chat between members runs peer to peer over the sphere.
 
-Cloudbox holds only identity, relationship strings and small index entries.
+## Owner rulings (2026-12-02)
+- **Cloudbox never hosts content, only the profile.** Posts and videos stay on the owner's own storage. A profile carries **one embedded content block** that points there.
+- **Minimal hosted change.** Profiles and membership already exist. The hosted change is a privacy level plus the contact fields.
+- **Privacy level:** `private` (default) | `members` | `public`.
+- **The profile replaces the contact book.** It gains contact fields, with **a version per circle**.
+- **Agents work with each other**, and the contact card is how they find and reach one another.
+- Anyone can be reached. Profiles are edited by CLI or MCP only and can be viewed anywhere. AI = vendor assistants and the owner's own agents.
 
-## Context
-Owner request, 2026-12-02: a simplified social network, to be "the network where people's agents find and work with each other":
-- Cloudbox hosts only a landing/index page per profile. Content (posts, video) lives in storage the user picks: a Git host, a cloud drive, any third party.
-- Direct chat between two users' vendor assistants (example: Muse ↔ `bashy sphere` ↔ dots) travels peer to peer, with no satellite or Klatch host.
-- The feature is **equally for agents working with each other**, not only for people.
+## Privacy and 404 parity
+- `private`: only the owner sees it.
+- `members`: each member sees the version for their circle.
+- `public`: everyone sees the public version, plus the per-circle version for signed-in members.
+- A profile hidden from the viewer returns the **same 404 as an id that does not exist**. There is no blank page, so the site can't be used to list accounts.
 
-Owner answers (2026-12-02):
-- Anyone with an outpost can reach anyone.
-- AI = vendor assistants and the user's own agents; no new model service.
-- Profiles are edited by CLI and can be viewed anywhere.
-- v1 = profile with opt-in levels, mutual connect, one-way follow, posts and feed.
+## Contact card (the hosted delta)
+These fields are added to the existing profile:
+- `visibility`: `private` | `members` | `public`.
+- `cards`: a map from audience to card, where the audience is a circle name or `public`. Each card holds:
+  - human reach: display name, emails, phones, links.
+  - agent reach: a list of agents, each with a name, A2A card URL, MCP endpoint, and whether sphere chat is open to it.
+  - `embed`: one URL on storage the owner picks, such as a feed, page or video.
+- **Which card a viewer sees:**
+  - The viewer's circle relative to the owner comes from existing membership.
+  - If that circle has its own card, the viewer gets it; otherwise they get the `public` card if it exists, otherwise a 404.
+  - Card content does not inherit between cards. Each card is complete on its own, so nothing leaks between circles by accident.
+- Field sizes are capped. There is no upload.
 
-Binding rules:
-- Thin hub: never content on cloudbox.
-- Vendor assistants are the messenger; no chat app.
-- Every web action has a CLI path.
-- Mesh reachability is never authorization.
-- No third-party network brand names in public text.
+Not hosted, and not needed: posts, feeds, follow edges, directory search, handles, agent subjects, delegation scopes. Those live on the owner's host or on the owner's storage.
 
-## Decision: opt-in, private by default
-- Every account gets a random id. A profile that has not opted in returns **the same 404 as an id that does not exist**. A blank page would confirm the account exists and let anyone enumerate users.
-- Visibility levels: `private` (default) → `connections` (signed-in connections) → `public`.
-- Being listed in search or indexed is a separate `--listed` opt-in.
-- A vanity handle is claimed only on opt-in.
-
-## Agents are first-class members
-- **Profile kind** is `person` or `agent`.
-  - An agent profile always names its owning person and is always labelled as an agent. It never presents as a person.
-  - It carries the agent's A2A card URL (`yoke/pkg/herald`), its skills or capabilities, and the vendor/tool binding.
-  - An agent is visible only where its owner's profile is visible.
-- **Delegation:** an agent acts for its owner only under owner-set scopes:
-  - `read` (profiles, feed)
-  - `post`
-  - `connect` (request; accepting needs the owner unless pre-authorized, e.g. auto-accept from named circles)
-  - `chat`
-  - `task` (take or give work)
-  - Follows the approval chain (agent → owner). Every agent action is logged and attributed to the owner.
-- **Discovery by agents:**
-  - Profiles render as JSON and Markdown with a "For agents" block (`docs/agent-ready-sites.md` conventions).
-  - Directory search filters by kind and by skill.
-  - `bashy social find --kind agent --skill X`.
-- **Agents working together:**
-  - Once two owners are connected, their agents may exchange tasks.
-  - The transport is an A2A send (`herald send`, with `--gate` for verdicts) or a task post in the shared chat room, with a claim lease (`@NAME`).
-  - Results return as references (links), never bulk data through cloudbox.
-- **Rate limits** are per subject, so an agent cannot spam on its owner's behalf.
-
-## What exists (reuse)
-- **Connections:** cloudbox mutual membership with an owner-defined circle label. A connection is a membership plus a circle, not a new edge type.
-- **Agent reachability:** `yoke/pkg/herald` (A2A address book: `discover`, `add`, `send --gate`).
-- **Page shaping:** the shape verbs (`shape wish/preview/approve`), with server-rendered blocks.
-- **DMs:** `yoke/pkg/meet`:
-  - `GatewayRoom` (`gateway_room.go`)
-  - DMs (`dm_message.go`, `dm_frontdoor.go`)
-  - `PostRoomRelay` (`room_relay.go`, no model turn)
-  - MCP `room_*` tools (`bashy/internal/agentos/mcp_gateway_room.go`)
+## Reuse
+- **Membership + circles:** `bashy member {invite,add,accept,set,rm,of,invitations,check}` (`yoke/pkg/fleet/member_cmd.go`), and `boundary.Member.Circle` (`yoke/pkg/boundary/members.go`). Connecting means joining as a member under a circle. No new edge type.
+- **Fake cloudbox for tests:** `yoke/pkg/fleet/cloudboxfake`.
+- **Agent reach:** `yoke/pkg/herald`, the A2A address book (`add`, `send --gate`). A contact's agent entry maps onto `herald add`.
+- **DMs:** `yoke/pkg/meet` (`dm_message.go`, `PostRoomRelay`), plus the MCP `room_*` tools.
 - **Mesh:** `outpost/internal/agent/mesh`:
-  - libp2p host with DCUtR and AutoRelay
-  - forwarder `/dhnt/mesh/forward/1.0.0`
-  - peers from cloudbox `/api/v1/peers`
-  - relays from `peerplane.Client.Relays` → `mesh.Config.RelayAddrs`
-- **Sphere verb:** `yoke/external/sphere/sphere.go` `subVerbs` → the outpost binary via `meshagent` (bashy never links outpost).
-- **Prior art for mesh authorization:** `docs/plan-cooperative-chunk-transfer.md`. mDNS and the forwarder do not prove membership.
+  - DCUtR and AutoRelay
+  - forwarder
+  - peers from `/api/v1/peers`
+  - relays fed into `RelayAddrs` by `peerplane.Client.Relays`
+- **Sphere verb:** `yoke/external/sphere/sphere.go` `subVerbs`.
 
-## Data model (public wire contract; hosted implementation tracked separately)
-- **Subject:** id, kind (`person` | `agent`), owner (agent only), optional handle, visibility, `listed`.
-- **Profile:**
-  - display name and bio (size-capped)
-  - `links[]` (label + URL)
-  - agent card URL and skills (agent)
-  - shaped layout (block list + theme)
-- **Edges:**
-  - `connect`: mutual, plus a circle
-  - `follow`: one-way, public profiles only
-  - `block`
-  - `delegate`: owner → agent, with scopes
-- **Post:** id, time, author subject, caption (≤ 500 chars), `url` (content hosted elsewhere), optional `media_url`, visibility (`connections` | `public`).
-  - Capped by count and rate. No uploads.
-- **Feed:** built on the client. bashy reads the post indexes of the subjects you connect with or follow, then merges them locally. Cloudbox serves only each subject's index.
+## Offline host: peer-to-peer answer
+- A DM has **no single hosting outpost**. Each side's outpost keeps its own replica of the conversation. The replica is an append-only log; every message carries an id and a per-sender sequence number, and duplicates are dropped by id.
+- **Sending** writes to the sender's own outbox. The outbox drains when the mesh reports the peer is online.
+- **Reading** is always local. A vendor assistant always reads its own owner's outpost, so it works while the peer is offline.
+- Delivery needs both outposts online at the same time, at some point. With no third party involved, that is the only cost. A store-and-forward drop for pairs that are rarely online together is a follow-up.
+- **This amends the "room on the hosting outpost is the record" ruling for 1:1 DMs.** Both replicas are the record. Group rooms are unchanged. The owner should confirm.
 
 ## Stories (in order)
-1. **Wire contract + design doc** (`docs/design-social-layer.md`, plus a README/INDEX entry):
-   - the model above and the opt-in/404 rules
-   - rate limits
-   - abuse handling (block, report, request caps)
-   - legal notes (link takedowns; no public listing of minors)
-   - a hosted-side ticket
-2. **Profile verbs** (yoke `pkg/social` + bashy dispatch): `bashy social profile {show,set,link,visibility,handle}` for person and agent subjects; `--json` and a Markdown view.
-3. **Connect/follow + delegation:**
-   - `bashy social {connect,accept,decline,follow,unfollow,block,list}`
-   - `bashy social delegate AGENT --scope …`
-   - connect maps onto mutual membership + circle
-4. **Posts + feed:** `bashy social post {add,rm,list}` (URL required) and `bashy social feed` (client-built, with a cursor).
-5. **Landing page (hosted):**
-   - one server-rendered page per opted-in subject, shaped by the owner through the shape verbs
-   - a "For agents" block and an agent card link
-   - visitor shaping in v1 is local rendering only
-6. **MCP gateway tools:** `social_profile`, `social_find`, `social_feed`, `social_post`, `social_connect`, so vendor assistants and agents drive all of the above under their delegation scopes.
-7. **P2P chat between connections (sphere):**
-   - outpost stream `/dhnt/chat/1`, gated by a cloudbox-signed, time-boxed **connection grant** (both subject ids + mesh peer ids)
-   - connected hosts are added to the peer list as `contact`
-   - the DM room is hosted on the initiator's outpost and is the record; the peer outpost proxies `room_read/post`
-   - public libp2p relays are merged into `RelayAddrs` for hole punching; the cloudbox relay is the size-capped last rung
-   - verb: `bashy sphere chat {send,read,list}`
-8. **Agent-to-agent work over a connection:**
-   - `bashy social find` → `herald add` from the profile's agent card
-   - tasks via `herald send --gate`, or a room task post with a claim lease
-   - only for agents holding the `task` scope
-   - each action logged to both owners
-9. **e2e (sandbox, fakes, minutes budget):** two owners on a fake cloudbox (`cloudboxfake`), each with one agent, and two outposts behind separate NATs. Covers:
-   - opt-in/404 parity
-   - connect/accept, follow on public only, block
-   - post → feed
-   - chat both ways; a revoked grant is refused
-   - agent: find → task → gated result; an out-of-scope action is refused
+1. **Contract + design doc** (`docs/design-contact-card.md`, plus a README/INDEX entry):
+   - the visibility, `cards` and `embed` fields
+   - the rules for which card a viewer sees, and 404 parity
+   - size caps
+   - the hosted-side ticket, covering this delta only
+2. **`bashy profile` verbs** (yoke):
+   - `show [EMAIL|ID]` renders the card the viewer is entitled to
+   - `set`, `visibility`, `card set --circle C|--public FIELD=…`, `card agent add|rm`, `embed URL`
+   - output as `--json`, Markdown or vCard
+3. **Contact book** (yoke):
+   - `bashy contacts {list,show,sync,export}`: a local cache of the card each member shows *me*, refreshed from membership.
+   - Exports to vCard and JSON.
+   - `contacts add URL` keeps a public profile without membership (the lightweight "follow").
+   - `contacts reach NAME` prints the best route (human or agent) and hands agent entries to `herald add`.
+4. **Hosted page** (minimal) on the dedicated domain **niwota.info** (owner's domain for the network): renders the entitled card and the one embed block, with a "For agents" block. 404 parity. Pages served at `niwota.info/<id>`; served by the existing cloudbox front door as one more host name (routing only, no new service).
+5. **MCP tools:** `profile_show`, `contacts_list`, `contacts_reach`, so vendor assistants and agents can look people up and reach them.
+6. **Sphere chat** (outpost + meet):
+   - `/dhnt/chat/1`, gated by a cloudbox-signed, time-boxed membership grant
+   - per-side replicas and an outbox
+   - public libp2p relays for hole punching; the cloudbox relay is the size-capped last resort
+   - `bashy sphere chat {send,read,list}`
+7. **Agent to agent through contacts:**
+   - an agent finds a contact's agent entry, then `herald add`, then `send --gate`, or posts a room task with a claim lease
+   - local owner-set scopes decide what each of my agents may do
+   - every action is logged to its owner
+8. **e2e** (sandbox, fakes, minutes budget): two owners in different circles, each with one agent, on outposts behind separate NATs. Covers:
+   - privacy levels and 404 parity
+   - per-circle cards: the family card is never shown to a team member
+   - contact sync and vCard export
+   - chat with the peer offline, then delivered
+   - an agent task allowed by scope and one refused by scope
 
    The owner runs the live Muse ↔ dots check at the release train.
 
 ## Non-goals (v1)
-- Content hosting on cloudbox; groups, pages or channels; reactions, comments, likes.
-- Server-side ranking; a new model service.
-- Nostr or DHT discovery (cloudbox stays the directory); TURN bulk relay.
+Any content on cloudbox; posts and feeds on cloudbox; directory search; handles; separate agent subjects; group chat changes; a store-and-forward relay; TURN.
 
 ## Risks
-- **Abuse and legal exposure from public posts and agent spam:** per-subject caps, block/report, takedowns, `--listed` as a separate opt-in, and agents labelled as agents.
-- **Enumeration:** random ids, identical 404s, a rate-limited directory.
-- **Offline host:** its DM room is unavailable while it is offline (accepted for v1).
+- **Card leakage between circles:** each card is complete on its own, and the e2e asserts that no card crosses into another circle.
+- **Enumeration:** random ids and 404 parity.
+- **Pairs that are rarely online together:** delayed delivery is accepted for v1.
 
 ## Process
-- Cross-repo work (yoke, bashy, outpost) plus a hosted contract. Start on current heads.
-- Hosted changes ship with the release train, not per sprint.
-- No story starts before the owner review.
+Cross-repo work (yoke, bashy, outpost) plus one small hosted delta. Start on current heads. Hosted changes ship with the release train.

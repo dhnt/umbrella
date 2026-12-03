@@ -1,7 +1,7 @@
 ---
 id: 9ba60890e624
 kind: feature
-title: 'Social: MCP gateway tools for vendor assistants and agents'
+title: 'Contact card: agent-to-agent through contacts'
 seq: 3485
 status: todo
 priority: p2
@@ -13,4 +13,4 @@ sprint_id: 70c7c326-c0c4-5ba3-8388-87180524f699
 sprint_title: 'Social layer: profiles, connect/follow, posts, p2p chat for people and their agents'
 ---
 
-social_profile/find/feed/post/connect under delegation scopes. Spec: docs/sprint-777-master-execution-plan.md (story 6).
+Contact agent entry -> herald add -> send --gate or room task with claim lease; local owner scopes; actions logged to the owner. Spec: docs/sprint-777-master-execution-plan.md (story 7).
