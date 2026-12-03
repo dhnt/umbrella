@@ -177,10 +177,26 @@ never a new verb.
 ## The verb
 
 `bashy apps`, a skill-script in `bashy/examples/apps`, registered by
-`bashy/examples/defaults`:
+`bashy/examples/defaults`.
+
+The name was chosen by the agents that will type it (owner 2026-12-03:
+bashy is for agents, so the verb an agent guesses at first sight matters
+more than a person's taste). Three vendors' agents were asked cold, with no
+help text, what they would type first and how they rank ten candidate names:
+
+| Agent | First command tried | `apps` | `discover` | `find` | `scout` |
+|---|---|---|---|---|---|
+| OpenAI coding agent | `bashy apps "..."` | 1 | 2 | 3 | 8 |
+| Anthropic coding agent | `bashy apps search "..."` | 1 | 3 | 2 | 6 |
+| Meta coding agent | `bashy find "..."` | 3 | 2 | 1 | 7 |
+
+So the verb is `apps`, the first step is `discover`, and `find` and `search`
+are accepted as the same step. `apps` was a hidden alias of the built-in
+`bashy app`; story B10 retires that alias so the skill can register.
 
 ```
 bashy apps discover [NEED]   # search and rank for this person's profile
+bashy apps find [NEED]       # same as discover; so is search
 bashy apps suggest           # top candidates, the reason, the next action
 bashy apps add NAME          # take the proposed route; stop at consent
 bashy apps build NAME        # no connector exists: write one, test it, register it

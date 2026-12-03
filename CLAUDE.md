@@ -90,6 +90,19 @@ fit: shape it with `bashy shape`. Shared resources (a host, a checkout,
 the operator's browser) are taken with `bashy claim` and released after;
 coordinate with other agents through `bashy mb` / `bashy inbox`.
 
+## Languages for new work
+
+Owner rule (2026-12-03), for every repository mounted here:
+
+- **New code is Go.**
+- **A new skill is a Bash# skill-script.**
+- **A third-party package is used only wrapped in a Bash# fenced block.**
+  That covers any other language or runtime (Python, Node and so on): it
+  never arrives as a bare script or program that a skill depends on.
+
+A delivery that breaks this is sent back at review. The rule is for new
+work; it does not authorize rewriting existing code (see mass changes below).
+
 ## Source of truth for work
 
 **`bashy sprint` is the source of requests, plans and details for every

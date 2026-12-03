@@ -1,0 +1,19 @@
+---
+id: d2ba65688877
+kind: task
+title: 'B10: retire the hidden alias bashy apps (of bashy app) so the apps skill-script can register; bashy apps with no arguments points to both'
+seq: 3505
+status: todo
+priority: p1
+labels:
+    - app-bridge
+reporter: claude-fable5.2
+created: 2026-12-03T18:05:36.084854Z
+sprint: 781
+sprint_id: 0d44959a-b00b-521b-bcd3-fec3ea8ffe1e
+sprint_title: 'App bridge: bashy as the one connector a vendor assistant needs (find, add and use everyday apps from the chat)'
+---
+
+Owner 2026-12-03: bashy is for agents; the verb an agent guesses at first sight decides the name. A cold poll of three vendors' agents ranked apps first (1, 1, 3 of ten names; scout 6 to 8), and two of three typed bashy apps as their first command (docs/design-portal-discovery.md, section The verb). Problem: apps is a hidden alias of the built-in bashy app (bashy internal/agentos/commands.go), so the skill cannot register under it. Behavior: remove the hidden alias; register examples/apps as apps through examples/defaults; bashy app keeps its meaning (bashy's own web apps); bashy apps --help says in one line that bashy's own web apps are bashy app. This is a one-line core change plus the defaults row: merge after the release freeze. Verification: TestDefaultCommandNamesDoNotCollideWithBuiltins passes with apps registered; bashy apps discover --dry-run runs from a fresh BASHY_HOME.
+
+Plan: docs/sprint-781-master-execution-plan.md. Design: docs/design-portal-discovery.md.
