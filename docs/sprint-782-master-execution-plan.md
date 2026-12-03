@@ -76,9 +76,11 @@ MCP tool written beside each verb by hand (two implementations).
 | S7 | Sandbox journey, twice: by CLI and by MCP: request write access, approve, set visibility, set a card, set the embed address, add an agent route, follow, sync, reach, chat (story `c37e3e8b040f`) | bashy tests, gate host | S1 to S6 | Both routes pass with fixture names recorded |
 | S8 | niwota.info landing page at the root (story `40fd62339405`): existing dhnt mark, the dhnt.io page family, no web-only operation | hosted | none | As written in the story |
 | S9 | Owner-shapeable profile pages (story `60e1fbfb9acf`, p1; owner 2026-12-03: "relatively simple and yet could demo shapeware"). MVP: the owner's own agent shapes their niwota.info page with one wish, one candidate, a preview, approve, live; undo returns to the previous approved version. The page is one self-contained static page (HTML and CSS, no scripts) built from the public card fields. The hub stores only a reference (address and digest) to the approved page on the owner's machine or storage; the page is sandboxed inside the niwota header and footer; private and unknown ids stay the identical not-found page; when the owner's machine is offline the default page is served. From a paired machine with `bashy shape`, or from a vendor assistant on the shaping profile | hosted, bashy | S1, S8 | As written in the story, with CLI and MCP parity under the S6 guard, and a short scripted demo in the delivery note: the wish text, before and after screenshots, the commands or assistant prompts. Claim only what ships |
+| S10 | Shape per audience (story `08e85cbf6614`, p1, owner 2026-12-03: member and private pages too; a business needs the same to address different sectors, regions and consumer groups). Extends S9: one shaped variant per circle, plus a private draft page only the owner sees. The agent previews "as that audience" before the owner approves. The demo uses a business framing: a sector, a region and a consumer-group variant | hosted, bashy | S9 | As written in the story. Safety, each asserted by a test: a viewer gets only their own circle's variant, otherwise the public page or the identical not-found page; never another circle's variant and never the private draft; no shared caching between audiences; the hub holds one digest-pinned reference per variant and no content |
 
 S9 needs only the owner-approval path from S1 and the page chrome from S8. It
-does not wait for the journey legs in S2 to S7.
+does not wait for the journey legs in S2 to S7. S10 follows S9's MVP in the
+same sprint; if the box runs out, S10 is the story that moves to a follow-on.
 
 After the sprint, on the next hosted release train and not sprint acceptance:
 the owner's agent publishes the owner's card on niwota.info.
@@ -86,14 +88,14 @@ the owner's agent publishes the owner's card on niwota.info.
 ## Non-goals
 
 Follow edges stored on the hosted side (dropped by design in Sprint 777).
-New social features beyond S9. A consent page on the web. Listing the social tools on
+New social features beyond S9 and S10. A consent page on the web. Listing the social tools on
 the vendor gateway's shaping profile. Changing what a pairing token holds by
 default. Any release or deploy.
 
 ## Order
 
 S4 and S8 can start at once. S1, then S2, then S3. S5 after S1. S6 after S3
-and S4. S9 as soon as S1 and S8 are in. S7 last.
+and S4. S9 as soon as S1 and S8 are in, then S10. S7 last.
 
 ## Rules for every story
 
