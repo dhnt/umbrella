@@ -253,6 +253,46 @@ digest-bound approval there.
    wait (`DenyUnanswered`) and the task ends as `cancelled` with reason
    `approval-unanswered`. Either way the candidate never executes.
 
+## Member-host app discovery and tool calls (Sprint 781 B4)
+
+The gateway keeps a fixed, vendor-neutral tool list. A signed-in member selects
+one of their own paired hosts with `host`; the master routes the request to
+that host's `bashy mcp serve --outpost` endpoint. The host owns the app profile,
+registered commands, effect policy, approvals and audit. The gateway stores no
+profile or app credentials. An absent, unreachable or non-owned host is refused;
+it never falls back to the hosted runner. Sync and pull use the same task id and
+idempotency key as other host calls.
+
+| Gateway tool | Arguments | Host operation | Reply |
+|---|---|---|---|
+| `apps_discover` | `host`, optional `need`, `max` (1–100), `dry_run` | `apps discover [need] --max N [--dry-run] --json` | The host's `bashy-app-records-v1` JSON: ranked candidates, evidence, proposed route, next action and source failures. |
+| `apps_list` | `host` | `apps list --json` | The host's `bashy-app-action-v1` JSON: connected apps and machine inventory, with secret *names* only. |
+| `apps_add` | `host`, `name`, optional `dry_run` | `apps add name [--dry-run] --json` | The host's `bashy-app-action-v1` JSON: status, route, reason, digest, approval and next action. |
+| `apps_build` | `host`, `name`, optional `dry_run` | `apps build name [--dry-run] --json` | The same action schema, including the generated command only after the host's checks and approval. |
+| `list_tools` | `host` | List that host's currently registered MCP tools | Tool names, descriptions and input schemas from the host at call time. |
+| `run_tool` | `host`, `name`, `args` (the selected tool's input object) | Call that tool on that host | The host's MCP tool result, including structured output where supplied. |
+
+`apps_list` without `host` remains the existing hosted, read-only shared-app
+launcher list described under “Shared apps”; it has a different reply schema.
+The master must not substitute one meaning for the other. `list_tools` and
+`run_tool` likewise target the member's host, not the master's static tool
+catalog. A registered command added after the vendor connects appears in the
+next `list_tools` result and can be named in `run_tool` without reconnecting.
+Listing every dynamic command as a native gateway tool is separate work
+(`0fbc6e9efdf8`).
+
+The host runs the apps skill-script and returns its JSON as data, without
+reinterpreting candidates or running fetched text. `apps_add` and
+`apps_build` return `{state:"gated", effects:[…]}` before execution until the
+person approves the digest-bound action on the pull route. Approval of one
+digest cannot authorize changed content or another host. A dry run does no
+registration or approval. The host applies its normal effect policy to
+`run_tool`, records the call in its MCP audit, and makes gated effects follow
+the existing pull-route approval path. A refusal or gated sync call claims no
+execution key. A successful call claims and records the key so a sync retry or
+pull fallback cannot execute it twice. Both the JSON payload and any error
+remain attributable to the chosen host and task.
+
 ## Typed shape tools (Sprint 767 V2)
 
 The walkthrough above stays as it is: `run shape …` keeps the verb's gate.
