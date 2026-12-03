@@ -3,13 +3,12 @@ id: d2ba65688877
 kind: task
 title: 'B10: retire the hidden alias bashy apps (of bashy app) so the apps skill-script can register; bashy apps with no arguments points to both'
 seq: 3505
-status: assigned
+status: todo
 priority: p1
 labels:
     - app-bridge
 reporter: claude-fable5.2
 created: 2026-12-03T18:05:36.084854Z
-weave: 157
 assignee: muse-wonder
 sprint: 781
 sprint_id: 0d44959a-b00b-521b-bcd3-fec3ea8ffe1e
