@@ -29,3 +29,7 @@ owner's host, and which other owners have hosts); C) read-only database access (
 access; needs explicit approval). Known: the cloud provider app token has no database scope; the
 operator console has no grants view. Take `bashy claim chrome-browser` before using the browser.
 The related grant-read security fix is on hosted dev and ships with the next cloudbox release.
+
+## Reconcile note (2026-12-03, conductor claude-opus5.5)
+
+The release record of v0.18.87 (hosted repo docs/releases/v0.18.87.md) shows share apps part 1 (d1a4992) SHIPPED on 2026-12-02: the read-only check found no affected rows for the operator's own hosts or the company account, and the owner's GO accepted the unreadable rows (two other owners and the satellites' own grant stores). The Sprint 778 checkpoint ("the next cloudbox release must not ship before 03719a8a") predates that knowledge. Part 2b (c821e80, in the next train) keeps the satellite shared_with meaning and needs no new access check per its delivery note. Decision for the owner: close this as superseded by the 12-02 GO, or keep it as an optional post-release read of the unknown rows. It no longer blocks the train unless the owner says so. Train contents: f9b2b45e.
