@@ -9,7 +9,7 @@ labels:
     - app-bridge
 reporter: claude-fable5.2
 created: 2026-12-03T17:34:35.714436Z
-weave: 155
+weave: 158
 assignee: codex-gpt6-sol
 sprint: 781
 sprint_id: 0d44959a-b00b-521b-bcd3-fec3ea8ffe1e
