@@ -39,3 +39,15 @@ Gate host Linux lane, official image `bashy-build:v1.0.0-rc.40-go1.27.4-1171628e
 | `TestStewardAppStartTakesTheSeatInProcess`, `…RefusesAWrongEpochAndChangesNothing`, `…AutoStartUnlessStoppedOnPurpose`, `…StartClearsStoppedByUser` | The S780 steward-app tests (4fc804dd, b715fd23) assume a host machine identity and `$USER`. The official build image has an empty `/etc/machine-id` and no `USER`; the product refuses by design ("cannot establish a stable machine identity", then "authorization must name the operator (--actor)"). Same image: RED without, all 6 GREEN with `BASHY_HOST_ID` + `USER` set. First run of these tests in the release venue. | test defect | tests set `BASHY_HOST_ID` and `USER` with `t.Setenv` |
 
 All three fixes change C; the sealed Bash gate SUT is unaffected (module set and sources), the licensed POSIX SUT (cert `./cmd/bashy`) changes with the ycode pin, so the licensed gate reruns on the new candidate.
+
+## Gates on C2 = bashy 22acc351 (umbrella 09e9de74a), all GREEN (2026-12-03, bashy leg)
+
+C2 = 888d106f + 87899eac (custom/ and optional/ yoke pins), f2e5dfa5 (steward-app tests set BASHY_HOST_ID and USER), 22acc351 (ycode b882ae29, bashsharp pin agrees). Gate host Linux lane, official image:
+- build; `dag test` PASS (769 s); Linux dispatch e2e PASS (87 s); shaping smoke + regression; examples/defaults; cross-builds; Linux free path FREE-OK.
+- macOS QA host: dispatch e2e PASS (94 s), FREE-OK.
+- Windows native on the gate host: dispatch e2e PASS (398 s), FREE-OK; examples/defaults module PASS natively.
+- Sealed GNU Bash 5.3 gate: carried from 888d106f (86/86 in both modes, every fixture name passed). The bash SUT module set is identical (go list -deps of github.com/qiangli/bash/cmd/bash), and the gate sources are unchanged.
+- Licensed POSIX shell gate on C2: PASS. Arm shell-release-20261203-rc46-r2, approval cloudbox 3904ad51; droplet 626064190 reused via --refresh. tps=493, pass_group=493, blockers=0, caps=0, runner_failures=0; retrieval missing=0, failures=0, manual=0, non_execution_220=10. tp-summary.tsv byte-identical to the baseline (b447e40d); ledger 9555be0a.
+- Notes commit T 38523acd (docs only) is on bashy main. Not tagged.
+
+HOLD (conductor, 19:09Z): the hosted gateway-mvp is red, and the bisect points to a public module, so the candidate will change; Sprint 781 B1+B2 and B3 join the re-cut. The dist was stopped during its non-evidence warm-up. The droplet is kept for the re-cut (lease to ~00:12Z).
