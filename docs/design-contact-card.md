@@ -130,6 +130,11 @@ must bypass delegation even when a delegate is allowed that risk. The owner
 answers through `bashy approve` from an independently authenticated owner
 session, or with an owner-only credential already authorized to mint
 `profile:write`. That authentication stays outside the asking agent's reach.
+Conductor review (2026-12-03): reuse the gateway's existing approval record
+and decision (approval id plus digest, owner-scoped) instead of a second
+approval store where it fits; the owner's signed-in assistant session on the
+gateway is one such owner session and is the sandbox acceptance path. If it
+does not fit, the delivery says why.
 The hub checks it on the decision submission and binds the decision to its
 expiring request, owner, active pairing and exact `profile:write` scope.
 A request key is safe to display and grants no authority. Pending stays
