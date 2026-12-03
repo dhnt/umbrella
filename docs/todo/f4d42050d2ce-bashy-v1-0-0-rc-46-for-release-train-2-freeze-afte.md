@@ -70,3 +70,11 @@ Options for the conductor:
 (b) Merge `release/v1.0.0-rc.45` into bashy main (docs only), then cut rc.47 from main with the same gated code, so that rc.45 is an ancestor.
 (c) A product fix in `bashy src`: a pristine release checkout with no local commits may move to a non-descendant release; this ships in the next rc.
 Nothing is promoted; no QA refs or bare tag exist.
+
+## Conductor decision (b): rc.46 not promoted; rc.47 ships the same gated code (2026-12-03, bashy leg)
+
+- bashy main: `release/v1.0.0-rc.45` (d638da3e) merged with --no-ff as b6dc48fa. Tree diff from main: none (the identical rc.45 CHANGELOG section and notes were already there). The commit message records the root cause.
+- `release/v1.0.0-rc.47`: from T 38523acd, merged with d638da3e (76ae956b, no tree change), plus the rc.47 notes commit **T47 ce53ee9e**. `git diff --stat 22acc351 ce53ee9e`: CHANGELOG.md +71, docs/releases/v1.0.0-rc.45.md +42, docs/releases/v1.0.0-rc.46.md +58, docs/releases/v1.0.0-rc.47.md +63; 4 files, 234 insertions, docs only. Merged into main with --no-ff as 4227067b.
+- **Gates carried to T47** (the code is identical to 22acc351, as the diff above shows): sealed Bash 86/86 in both modes; `dag test`; dispatch e2e on Linux, macOS and Windows; shaping smoke; defaults (Linux + native Windows); licensed POSIX arm r2 PASS, identical to the baseline.
+- Dist on T47 (warm cache from the rc.46 dist, so no warm-up): rc 0, 34 assets, stage sum 269 s. Receipt PASS (0 unwaived reachable); note N a9a4c392; verify PASS. Draft: 34 assets, one Signing line. Tag `v1.0.0-rc.47-dev` at T47; `bashy-release draft` 11/11 PASS; one dispatch, run 47200075603.
+- Product follow-up todo bashy 2923fab0 (p1, no sprint): `bashy src` should move a pristine release checkout to a non-descendant release.
