@@ -60,3 +60,16 @@ flagged that the candidate made a no-go wait for verification as well as a go. O
 
 Base: bashy origin/main 936ce500+ (= umbrella pin). Targeted tests with `-count=1` (.bsh edits do not invalidate the
 Go test cache). Trailers in one block: `Sprint: #772`, `Story: #3456`, `Story-ID: 56f86d8e8fe3`, `Agent: <you>`.
+
+## Real-model run status (conductor, 2026-12-02 16:05 PST)
+
+- **openai: PASS** with real models (bashy ad8fc2ca, read-only text delegates). implementer codex-gpt5.6-terra
+  (codex:gpt5.6-terra), reviewer codex-gpt5.6-sol (codex:gpt5.6-sol), round 1 approved, owner approval, undo
+  verified. Evidence kept by the conductor (realrun/run-openai).
+- Root causes fixed on the way, all demo or workflow defects, none model faults: the reviewer criteria were stricter
+  than the wish (a398a66e); the reviewer was given only the candidate id (6329006a); there was no revise loop
+  (3a50de35); text-only delegates ran with full write authority, so the launch guard refused claude (ad8fc2ca).
+- **anthropic: BLOCKED (environment).** `bashy agent workers` reports `claude missing: no subscription credential
+  for vault ref claude-code-oauth-token`. Owner action: sign in with the official CLI (`claude setup-token`) and
+  store the token under that vault ref. Then rerun anthropic, and then the override run, which needs an
+  admin/owner allow.
