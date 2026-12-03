@@ -3,16 +3,20 @@ id: a1cdf838cd37
 kind: feature
 title: 'B2: bashy apps suggest/add/build/shape/list/check: act on a discovered app with the bashy toolchain'
 seq: 3497
-status: todo
+status: assigned
 priority: p1
 labels:
     - app-bridge
 reporter: claude-fable5.2
 created: 2026-12-03T17:34:34.875525Z
+weave: 151
+assignee: codex-gpt6-sol
 sprint: 781
 sprint_id: 0d44959a-b00b-521b-bcd3-fec3ea8ffe1e
 sprint_title: 'App bridge: bashy as the one connector a vendor assistant needs (find, add and use everyday apps from the chat)'
 ---
+
+Release freeze venue rule (Sprint 779 conductor, 2026-12-03, binding): do not claim or use the gate host, the Windows host or any other test host or shared machine; run only the targeted unit tests for the directory you changed, on this machine; Windows and Linux runs are owed after the freeze-end announcement and are not yours to run. No merges to any default branch, no pin bumps, no tags, no deploys.
 
 Depends on B1. Problem: after discovery nothing turns a candidate into a working, shapeable tool. Behavior, in examples/apps/apps.bsh, registered by examples/defaults: suggest prints the top candidates with the reason and the next action; add NAME takes the proposed route and delegates to toolbox add, commands add, secret set or browser login, stops at every consent step, supports --dry-run and grants no effects by default; build NAME, when no connector exists, hands the candidate's public API reference to the person's agent through the existing workflow runner to write a tool YAML (http mode) or a Bash# skill-script with typed arguments, a guide block and a fake-door test, then registers it behind bashy approve; shape NAME opens the built skill-script in the normal shaping flow so the person changes it by wish; list shows what the machine has (installed commands, registered commands, saved secrets); check verifies each connected app. A built tool is an ordinary registered command: every agent on the machine sees it at once. Verification: go test ./examples/apps/ with a fake bashy and a fake agent; build produces a skill-script that passes its own generated test and the conform lint; nothing is registered without an approval; --json output identical on Windows, macOS and Linux.
 

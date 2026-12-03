@@ -16,6 +16,8 @@ sprint_id: 0d44959a-b00b-521b-bcd3-fec3ea8ffe1e
 sprint_title: 'App bridge: bashy as the one connector a vendor assistant needs (find, add and use everyday apps from the chat)'
 ---
 
+Release freeze venue rule (Sprint 779 conductor, 2026-12-03, binding): do not claim or use the gate host, the Windows host or any other test host or shared machine; run only the targeted unit tests for the directory you changed, on this machine; Windows and Linux runs are owed after the freeze-end announcement and are not yours to run. No merges to any default branch, no pin bumps, no tags, no deploys.
+
 Problem: the toolbox accepts bearer tokens only (Sprint 756 left OAuth out), so most app MCP servers cannot be attached. Behavior: one generic flow in examples/toolbox: authorization server discovery, loopback redirect in the person's own browser, tokens stored in bashy secret and refreshed on use; nothing stored at the gateway. If this needs core Go, stop and ask, and split it out. Verification: round trip against a fake authorization server in toolbox tests; refresh on expiry; no token in logs or output.
 
 Safety bar (owner 2026-12-03, acceptance, not guidance): the section 'Safety and robustness' in docs/design-portal-discovery.md. For this story: narrowest scopes; state and PKCE on every flow; redirect only to loopback; tokens only in bashy secret; a token never appears in logs, output, records or model context; revoke on apps remove.

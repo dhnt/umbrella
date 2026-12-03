@@ -14,6 +14,8 @@ sprint_id: 0d44959a-b00b-521b-bcd3-fec3ea8ffe1e
 sprint_title: 'App bridge: bashy as the one connector a vendor assistant needs (find, add and use everyday apps from the chat)'
 ---
 
+Release freeze venue rule (Sprint 779 conductor, 2026-12-03, binding): do not claim or use the gate host, the Windows host or any other test host or shared machine; run only the targeted unit tests for the directory you changed, on this machine; Windows and Linux runs are owed after the freeze-end announcement and are not yours to run. No merges to any default branch, no pin bumps, no tags, no deploys.
+
 Deferred from Sprint 620 on 2026-11-25. This is an unscheduled communications proposal. The previous design below is retained for review if the channel is selected. Current shaping scope is in docs/comms-strategy.md.
 
 Build the shared channel-agnostic listener pipeline `bashy/examples/comms/lib/listen.bsh` and thin per-channel skill-scripts for Discord, Slack, and Telegram (`bashy/examples/comms/{discord,slack,telegram}/`), giving the existing `yoke/pkg/feed/adapters` (`Listen`/`Poll` and `Send`) a production caller into `bashy meet dm`, following `[[kb:extend-bashy-small-verbs-bash-skill-scripts-shaping-hooks-and-th]]`. Graduation candidate for `bashy feed listen`. Planned worker: agy-gemini3.8-flash.

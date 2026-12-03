@@ -14,6 +14,8 @@ sprint_id: 0d44959a-b00b-521b-bcd3-fec3ea8ffe1e
 sprint_title: 'App bridge: bashy as the one connector a vendor assistant needs (find, add and use everyday apps from the chat)'
 ---
 
+Release freeze venue rule (Sprint 779 conductor, 2026-12-03, binding): do not claim or use the gate host, the Windows host or any other test host or shared machine; run only the targeted unit tests for the directory you changed, on this machine; Windows and Linux runs are owed after the freeze-end announcement and are not yours to run. No merges to any default branch, no pin bumps, no tags, no deploys.
+
 Owner 2026-12-03: bashy is for agents; the verb an agent guesses at first sight decides the name. A cold poll of three vendors' agents ranked apps first (1, 1, 3 of ten names; scout 6 to 8), and two of three typed bashy apps as their first command (docs/design-portal-discovery.md, section The verb). Problem: apps is a hidden alias of the built-in bashy app (bashy internal/agentos/commands.go), so the skill cannot register under it. Behavior: remove the hidden alias; register examples/apps as apps through examples/defaults; bashy app keeps its meaning (bashy's own web apps); bashy apps --help says in one line that bashy's own web apps are bashy app. This is a one-line core change plus the defaults row: merge after the release freeze. Verification: TestDefaultCommandNamesDoNotCollideWithBuiltins passes with apps registered; bashy apps discover --dry-run runs from a fresh BASHY_HOME.
 
 Plan: docs/sprint-781-master-execution-plan.md. Design: docs/design-portal-discovery.md.

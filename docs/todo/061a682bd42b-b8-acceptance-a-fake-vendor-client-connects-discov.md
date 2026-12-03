@@ -14,6 +14,8 @@ sprint_id: 0d44959a-b00b-521b-bcd3-fec3ea8ffe1e
 sprint_title: 'App bridge: bashy as the one connector a vendor assistant needs (find, add and use everyday apps from the chat)'
 ---
 
+Release freeze venue rule (Sprint 779 conductor, 2026-12-03, binding): do not claim or use the gate host, the Windows host or any other test host or shared machine; run only the targeted unit tests for the directory you changed, on this machine; Windows and Linux runs are owed after the freeze-end announcement and are not yours to run. No merges to any default branch, no pin bumps, no tags, no deploys.
+
 Depends on B4 and B6. Behavior: extend the existing gateway fleet scenario with a fake vendor client that connects, calls apps_discover with a fixture profile (fake search doors), apps_add (approval stubbed), apps_build (fake agent) and run_tool on the result; run bashy apps check --json on the Windows, macOS and Linux hosts; add the discovery sources file to the vendor-recheck monthly run so dead sources are reported. Stretch: the inline card assertion, todo a6bf3dddfb40 (adopted). Runs once on the gate host with fakes, in minutes. Verification: the scenario passes with fixture names recorded; three check reports attached.
 
 Safety bar (owner 2026-12-03, acceptance, not guidance): the section 'Safety and robustness' in docs/design-portal-discovery.md. Adversarial pack, each refused or contained with the reason in the output: instruction text inside a search result and inside an API reference; a lookalike package; a redirect to a private address; an oversize response; a server that never answers (per-call time limit, todo 930bdb1072d2, adopted); a built script that reaches an undeclared host; a tool changed after approval.
