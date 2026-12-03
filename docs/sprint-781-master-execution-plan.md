@@ -39,7 +39,7 @@ registered command natively on the gateway first (larger; kept as todo
 | B8 | Acceptance: a fake vendor client connects, discovers, adds, builds and calls an app; `bashy apps check` on three systems; monthly re-check | bashy, gate host | B4, B6 | The fleet scenario passes; stretch: the inline card assertion `a6bf3dddfb40` |
 
 Adopted todos (linked, not duplicated): `c6e9e10f1067`, `c0bc18a82028`,
-`c5ca9e3369d5`, `a6bf3dddfb40`. Related, left in backlog: `0fbc6e9efdf8`,
+`c5ca9e3369d5`, `a6bf3dddfb40`, `930bdb1072d2`. Related, left in backlog: `0fbc6e9efdf8`,
 `fba8f4796ded`, `48bf7ee5df76`, `5cd6e365ecb6`, `8d4a91d1c1b5`.
 
 ## Non-goals
@@ -69,6 +69,17 @@ last.
 - Unit tests on the branch. No full suites or builds on the dev box. The
   end-to-end run happens once, on the gate host, with fakes, in minutes.
 - Public repository rules: hosts by role; no hosted internals.
+
+## Safety bar (owner 2026-12-03: a good, safe, robust rod)
+
+The section "Safety and robustness" in `design-portal-discovery.md` is
+acceptance for B1, B2, B3 and B8, not guidance. B8 runs an adversarial pack
+with fixtures: instruction text inside a search result and inside an API
+reference; a lookalike package; a redirect to a private address; an oversize
+response; a server that never answers; a built script that reaches an
+undeclared host; a tool changed after approval. Each must be refused or
+contained, with the reason in the output. Todo `930bdb1072d2` (per-call time
+limit) is adopted.
 
 ## Owners, hosts, budget
 

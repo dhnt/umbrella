@@ -154,6 +154,7 @@ bashy apps build NAME        # no connector exists: write one, test it, register
 bashy apps shape NAME        # change a built tool by wish
 bashy apps list              # what this machine already has
 bashy apps check [NAME]      # verify each connected app still works
+bashy apps remove NAME       # undo: unregister, delete its tokens and records
 ```
 
 `build` hands the candidate's public API reference to the person's agent
@@ -165,6 +166,68 @@ machine sees it, and it is shapeable afterwards.
 
 `add` and `build` support `--dry-run`, grant no effects by default and take
 tokens only from the secret store.
+
+## Safety and robustness
+
+Owner direction 2026-12-03: the rod must be good, safe and robust. It reads
+the open web and can write and register code, so these hold for every path.
+
+**Untrusted input**
+
+- Search results, registry entries, readme text and API references are data.
+  They are size-capped, JSON-quoted, never executed and never passed to an
+  agent as instructions. The build agent receives them inside a marked
+  untrusted block.
+- Fetches refuse private, loopback and link-local addresses, cap redirects
+  and response size, and time out per source (related todo `2871d6c52994`).
+
+**Supply chain**
+
+- A candidate proposed for `add` is pinned to a commit and artifact hash, as
+  the toolbox already does. Licence, archived state and last release are
+  shown.
+- Publisher check: the address must match the app's official domain or a
+  publisher named by two independent sources. Otherwise the route is `guide`.
+- Lookalike check: a name close to a higher-reach candidate from a different
+  publisher is flagged and never proposed for `add`.
+- Reach claims need two independent sources, so one promoted page cannot
+  lift a candidate.
+
+**Least privilege**
+
+- Nothing is registered, granted or signed in without `bashy approve`. The
+  approval is bound to the digest of what was shown; a changed tool needs a
+  new approval.
+- No effects by default. Spend, destroy and credential effects are never
+  granted by `add` or `build`.
+- Sign-in asks for the narrowest scopes the route needs. Tokens live only in
+  `bashy secret`, never in records, logs, output or the model's context.
+- A built tool declares the hosts it may reach, and its calls are refused
+  elsewhere. Its declared effects are checked against what the script does.
+
+**Build containment**
+
+- The build agent works in a contained workspace with no secrets and no
+  network beyond the declared API host.
+- A built tool must pass its own fake-door test and the conform lint before
+  the approval request is raised. The request shows the script and a summary.
+
+**Privacy**
+
+- The profile stays on the machine. Queries carry only search terms derived
+  from it, never a name, address, contact or account. `--dry-run` shows them.
+
+**Robustness**
+
+- Ranking is deterministic and explains itself: each candidate lists its
+  inputs, sources and dates.
+- A failed or slow source is reported and skipped; the rest still rank.
+- With no network or no search provider, discovery answers from the starters
+  and says how to choose a provider.
+- `add`, `build` and `remove` are idempotent and leave no half state. Every
+  step is in the audit log. `remove` is a full undo.
+- Calls to attached servers carry a time limit (todo `930bdb1072d2`).
+- The same behavior on Windows, macOS and Linux.
 
 ## Wire additions
 

@@ -16,4 +16,6 @@ sprint_title: 'App bridge: bashy as the one connector a vendor assistant needs (
 
 Problem: the toolbox accepts bearer tokens only (Sprint 756 left OAuth out), so most app MCP servers cannot be attached. Behavior: one generic flow in examples/toolbox: authorization server discovery, loopback redirect in the person's own browser, tokens stored in bashy secret and refreshed on use; nothing stored at the gateway. If this needs core Go, stop and ask, and split it out. Verification: round trip against a fake authorization server in toolbox tests; refresh on expiry; no token in logs or output.
 
+Safety bar (owner 2026-12-03, acceptance, not guidance): the section 'Safety and robustness' in docs/design-portal-discovery.md. For this story: narrowest scopes; state and PKCE on every flow; redirect only to loopback; tokens only in bashy secret; a token never appears in logs, output, records or model context; revoke on apps remove.
+
 Plan: docs/sprint-781-master-execution-plan.md. Design: docs/design-portal-discovery.md. Rules: start on current heads; standards only, no vendor-specific or app-specific Go; glue in Bash# skill-scripts, data in YAML; stop and ask before any core Go change; consumer apps are guide-only unless terms allow more; Windows native first, same behavior on all three systems; unit tests on the branch, no full suites or builds on the dev box.
