@@ -1,6 +1,6 @@
 # Sprint 777: profile as the contact book for people and their agents
 
-Status: **backlog, planning only.** Rescoped with the owner on 2026-12-02. No story starts before the owner reviews this version.
+Status: **backlog, planning only.** Rescoped with the owner on 2026-12-02; per-side DM cache approved; aligned with Sprint 776. 776 M1–M4 are still proposed in its S7 design (not yet filed), so stories 6–7 wait for them.
 
 ## Primary goal
 Each owner's existing cloudbox profile becomes their **contact card for the agentic era**. It is shown in one version per circle, at a privacy level the owner picks. Each member's bashy turns the cards of the people they know into a contact book that people and agents use to reach each other. Direct chat between members runs peer to peer over the sphere.
@@ -46,12 +46,53 @@ Not hosted, and not needed: posts, feeds, follow edges, directory search, handle
   - relays fed into `RelayAddrs` by `peerplane.Client.Relays`
 - **Sphere verb:** `yoke/external/sphere/sphere.go` `subVerbs`.
 
-## Offline host: peer-to-peer answer
-- A DM has **no single hosting outpost**. Each side's outpost keeps its own replica of the conversation. The replica is an append-only log; every message carries an id and a per-sender sequence number, and duplicates are dropped by id.
-- **Sending** writes to the sender's own outbox. The outbox drains when the mesh reports the peer is online.
-- **Reading** is always local. A vendor assistant always reads its own owner's outpost, so it works while the peer is offline.
-- Delivery needs both outposts online at the same time, at some point. With no third party involved, that is the only cost. A store-and-forward drop for pairs that are rarely online together is a follow-up.
-- **This amends the "room on the hosting outpost is the record" ruling for 1:1 DMs.** Both replicas are the record. Group rooms are unchanged. The owner should confirm.
+## Offline host: per-side DM cache (owner approved 2026-12-02)
+- A cross-owner DM has no single hosting outpost. Each side's outpost keeps a
+  replica of the conversation, which the owner rules is an **offline cache**,
+  not a second record.
+  - The cache is an append-only log. Each message carries an id and a
+    per-sender sequence number; duplicates are dropped by id.
+- **Sending** writes to the sender's outbox, which drains when the mesh reports
+  the peer is online.
+- **Reading** is always local, so a vendor assistant reads its own owner's
+  outpost while the peer is offline.
+- Delivery needs both outposts to be online at some point. A store-and-forward
+  drop for pairs that are rarely online together is a follow-up.
+- Group rooms are unchanged: the room on the hosting outpost is the record.
+
+## Alignment with Sprint 776 (always-on steward, shared agent memory)
+Sprint 776 (`docs/plan-always-on-steward.md`, `docs/design-agent-shared-memory.md`)
+gives every outpost an always-on `@steward` whose backing agent can switch
+without losing context, and keys memory by name, never by binding. This sprint
+builds on it and does not fork it:
+
+- **A contact card publishes role addresses, not bindings.**
+  - The agent-reach entries in a card are names such as `@steward` or
+    `agent:<name>`.
+  - The card never names a vendor or tool. A steward switch (776 S2) changes no
+    one's contact book.
+- **The steward answers contacts.**
+  - A DM from a contact over the sphere lands in the role-keyed private chat
+    `dm:<contact>:steward` (776 M4) on the receiving outpost. Its memory key is
+    `dm:<contact>:steward`.
+  - That memory is read only when serving that contact and never merged into
+    `role:steward` (776 S7 privacy rule).
+  - The steward triages through the genie front (776 S5). It answers within
+    what the contact's circle card allows and notifies the owner for the rest
+    (bell, tray "Chat with steward", 776 S6).
+- **The circle limits disclosure.** The contact's circle comes from membership.
+  - The steward discloses nothing beyond that circle's card.
+  - The memory key carries the circle once S583.5 lands (776 S7).
+- **Budget and abuse.** Answering contacts uses 776 S5's daily budget cap,
+  plus a per-contact rate limit in this sprint, so contacts cannot drain the
+  owner's model budget.
+- **No memory sync across hosts** (776 S7 non-goal). Only DM messages cross the
+  mesh. Each host's steward keeps its own memory, and the per-side DM cache is
+  what both sides see.
+- **Dependencies.**
+  - 777 stories 6 and 7 start only after 776 S1 (auto-start), M4 (role-keyed DM)
+    and S5 (genie front + cap) are accepted.
+  - 777 stories 1–5 do not depend on 776 and can run alongside it.
 
 ## Stories (in order)
 1. **Contract + design doc** (`docs/design-contact-card.md`, plus a README/INDEX entry):
@@ -72,10 +113,13 @@ Not hosted, and not needed: posts, feeds, follow edges, directory search, handle
 5. **MCP tools:** `profile_show`, `contacts_list`, `contacts_reach`, so vendor assistants and agents can look people up and reach them.
 6. **Sphere chat** (outpost + meet):
    - `/dhnt/chat/1`, gated by a cloudbox-signed, time-boxed membership grant
-   - per-side replicas and an outbox
+   - per-side DM cache and an outbox
+   - an incoming DM lands in 776's role-keyed `dm:<contact>:steward` room (M4), answered through the genie front under the S5 cap
+   - per-contact rate limit
    - public libp2p relays for hole punching; the cloudbox relay is the size-capped last resort
    - `bashy sphere chat {send,read,list}`
 7. **Agent to agent through contacts:**
+   - agent entries are role addresses (`@steward`, `agent:<name>`), resolved by the contact's host to the current holder (776)
    - an agent finds a contact's agent entry, then `herald add`, then `send --gate`, or posts a room task with a claim lease
    - local owner-set scopes decide what each of my agents may do
    - every action is logged to its owner
@@ -84,6 +128,8 @@ Not hosted, and not needed: posts, feeds, follow edges, directory search, handle
    - per-circle cards: the family card is never shown to a team member
    - contact sync and vCard export
    - chat with the peer offline, then delivered
+   - a steward switch on one side keeps the contact's DM history and card unchanged
+   - the steward refuses to disclose beyond the contact's circle card
    - an agent task allowed by scope and one refused by scope
 
    The owner runs the live Muse ↔ dots check at the release train.
