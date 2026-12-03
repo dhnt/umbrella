@@ -3,14 +3,17 @@ id: f4d42050d2ce
 kind: task
 title: 'bashy v1.0.0-rc.46 for release train 2: freeze after Sprint 740, gates once on the frozen commit, one GitHub build, QA tier verdict, hosted gate approval, promote'
 seq: 3495
-status: todo
+status: done
 priority: p0
 labels:
     - release-train
 created: 2026-12-03T16:29:00.034262Z
+assignee: claude-opus5.5
 sprint: 779
 sprint_id: 0d57f46c-8e6a-5398-85a0-2ca1fdb75012
 sprint_title: 'Release train 2: hosted v0.18.88 (Sprints 767, 772, 777, 778, 740) + live checks'
+closed: 2026-12-03T21:56:19.795732Z
+closed_by: claude-opus5.5
 ---
 
 Owner 2026-12-03: bashy v1.0.0-rc.46 ships in release train 2 with hosted v0.18.88 (f9b2b45e), carrying every change on bashy/yoke/outpost main since rc.45 (d638da3e, 2026-12-02), including ALL of Sprint 740 (L1 reporting, L2 bashy offer ledger + offer_ledger MCP tool, G4 gate). No v1.0.0 bare release (needs POSIX certification and explicit approval).

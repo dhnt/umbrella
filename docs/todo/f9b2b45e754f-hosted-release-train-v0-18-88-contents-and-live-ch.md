@@ -3,14 +3,17 @@ id: f9b2b45e754f
 kind: task
 title: 'Hosted release train v0.18.88 contents and live checklist: Sprints 767, 772, 778 and 740 hosted changes on dev since v0.18.87 (security fix first); Sprint 777 in 66dc8fe6'
 seq: 3494
-status: todo
+status: done
 priority: p0
 labels:
     - release-train
 created: 2026-12-03T16:22:11.110749Z
+assignee: claude-opus5.5
 sprint: 779
 sprint_id: 0d57f46c-8e6a-5398-85a0-2ca1fdb75012
 sprint_title: 'Share apps part 2a: production check of members who reach built-ins only through another app''s grant (release prerequisite)'
+closed: 2026-12-03T21:56:17.052549Z
+closed_by: claude-opus5.5
 ---
 
 Consolidated release-train contents (conductor claude-opus5.5, 2026-12-03, operator: "reconcile/consolidate and file all of them in 779"). Reconciled from hosted dev v0.18.87..dev (origin/dev 2486952 at filing) by story; every hosted change merged to dev since the last release is listed here or in 66dc8fe6 (Sprint 777). Each item is merged to dev and verified on the gate host by its sprint, NOT live. Gaps found: Sprints 767, 772 and 778 ended without filing a train item (778 ended after this sprint existed; 767 and 772 before).

@@ -8,9 +8,9 @@ priority: p1
 labels:
     - release-train
 created: 2026-12-03T07:54:10.19709Z
-sprint: 779
-sprint_id: 0d57f46c-8e6a-5398-85a0-2ca1fdb75012
-sprint_title: 'Share apps part 2a: production check of members who reach built-ins only through another app''s grant (release prerequisite)'
+sprint: 782
+sprint_id: 757454c9-e7d2-5d7c-8e41-6b6ad38a03a9
+sprint_title: 'Social parity: the user''s agent does every niwota.info operation through the bashy CLI or MCP; niwota.info landing page'
 ---
 
 Also on hosted dev (6b4ea92): POST /api/v1/peer/chat-ticket for Sprint 777 sphere chat (story 6). Train live check: two members' outposts exchange a sphere chat message; a non-member gets the same 404 as an unknown id.
@@ -42,3 +42,12 @@ At the train (release playbook): add the reviewed niwota.info domain and host in
 ## DNS done (2026-12-03)
 
 Registrar DNS for niwota.info updated by the operator with an agent driving the logged-in browser: the four parking A records at @ replaced by the two front-door A records dhnt.io's apex uses. Owner then asked to remove the `*` wildcard A (parking): deleted; unknown subdomains now answer NXDOMAIN. Kept unchanged: www/test CNAMEs (Google Sites), MX, the site-verification TXT, presets. Verified the same day: the authoritative server and two public resolvers answer `dig +short A niwota.info` with exactly the two front-door addresses. Acceptance 1 remaining at the train: app domain + ingress in the live spec, session cookie domain, TLS and unknown-id 404 smoke.
+
+## Train 2 result (2026-12-03, conductor claude-opus5.5)
+
+Done on hosted v0.18.88 (deployment 6fce861e, record cloudbox docs/releases/v0.18.88.md):
+- niwota.info DNS points at the front door (apex A records), the domain and ingress are in the live spec, and TLS is valid (CN=niwota.info, to 2027-03-03). No session cookie domain: the reviewed docs name none.
+- Unknown and hidden ids return identical 404s.
+- The chat ticket route and the profile API are deployed.
+
+Not done, moved to Sprint 782 (owner rule "bashy is for agents"): the rows that need the owner's agent to act. Publishing a public card by agent fails today. `bashy profile` doesn't use the paired machine's token, a write needs profile:write that no agent can obtain, and a contact-sync read and the chat ticket are refused for a pairing-only token. 782 T1/T2 fix these, and 782 T4's live check covers this story's remaining rows: a public card visible, `bashy profile/contacts` working with the paired host, the chat between two members' outposts, and the owner's Muse<->dots check.
