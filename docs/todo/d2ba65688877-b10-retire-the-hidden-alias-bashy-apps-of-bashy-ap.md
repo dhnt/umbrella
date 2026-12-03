@@ -3,7 +3,7 @@ id: d2ba65688877
 kind: task
 title: 'B10: retire the hidden alias bashy apps (of bashy app) so the apps skill-script can register; bashy apps with no arguments points to both'
 seq: 3505
-status: todo
+status: done
 priority: p1
 labels:
     - app-bridge
@@ -13,6 +13,8 @@ assignee: muse-wonder
 sprint: 781
 sprint_id: 0d44959a-b00b-521b-bcd3-fec3ea8ffe1e
 sprint_title: 'App bridge: bashy as the one connector a vendor assistant needs (find, add and use everyday apps from the chat)'
+closed: 2026-12-03T22:24:09.233837Z
+closed_by: claude-fable5.2
 ---
 
 Release freeze venue rule (Sprint 779 conductor, 2026-12-03, binding): do not claim or use the gate host, the Windows host or any other test host or shared machine; run only the targeted unit tests for the directory you changed, on this machine; Windows and Linux runs are owed after the freeze-end announcement and are not yours to run. No merges to any default branch, no pin bumps, no tags, no deploys.
