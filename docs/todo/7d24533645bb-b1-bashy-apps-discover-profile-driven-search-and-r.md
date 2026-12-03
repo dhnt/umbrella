@@ -22,4 +22,16 @@ Safety bar (owner 2026-12-03, acceptance, not guidance): the section 'Safety and
 
 Owner note 2026-12-03 (agent-ready sites come first, design section of that name): probe each candidate's site read-only with bashy site explore; when it publishes the agent-ready, shapeware-enabled description, propose the site route first, score it highest on openness and effort with the site's description as evidence, and treat that description as fetched data under the same publisher and lookalike checks. A fixture site with an agent block must rank above an equal candidate without one.
 
+## Review 1 (conductor, 2026-12-03): rework, not accepted
+
+Run #146 delivered the right behavior and a strong safety test set (private and loopback targets, DNS answers, redirects, size and time limits, publisher and lookalike checks, quoted instruction text, queries with no private values, cache expiry, offline fallback). The work is preserved on the bashy branch s781/b1-apps-discover (commit dcffc460). Use it as the reference, not the base.
+
+Required changes:
+
+1. No Python. The engine is 837 lines of Python and the script needs Python 3 on the machine. A consumer laptop on Windows has none, so the default person cannot run it. Port the engine to a Go fence inside the skill-script with its own go.mod, the way examples/toolbox/toolbox.bsh does. Keep sources.yaml and starters.yaml as they are. Port every assertion in test_discovery.py to Go tests; none may be dropped or weakened.
+2. Do not bump umbrella pins on your branch. Commit in bashy only, on a branch from the current origin default branch, and push that branch yourself (run #146 did not push).
+3. The name. bashy apps is already a hidden alias of the built-in bashy app, so it cannot be registered. Do not change core. Keep the directory examples/apps and leave registration out of this story; the conductor is asking the owner for the verb name.
+4. Agent-ready sites. bashy site explore has no private-address guard (story filed for it). Until that lands, keep your own bounded public HTTPS probe, but read the full agent-ready description (the in-page agent block, agents.txt, the MCP server card), not only /agents.txt, and add the fixture test: a site with an agent block ranks above an equal candidate without one.
+5. State plainly in the guide block what was verified on which system. Native Windows and Linux runs are owed in B8, not here.
+
 Plan: docs/sprint-781-master-execution-plan.md. Design: docs/design-portal-discovery.md. Rules: start on current heads; standards only, no vendor-specific or app-specific Go; glue in Bash# skill-scripts, data in YAML; stop and ask before any core Go change; consumer apps are guide-only unless terms allow more; Windows native first, same behavior on all three systems; unit tests on the branch, no full suites or builds on the dev box.

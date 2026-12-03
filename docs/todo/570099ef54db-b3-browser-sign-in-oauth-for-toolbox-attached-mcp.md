@@ -3,12 +3,14 @@ id: 570099ef54db
 kind: feature
 title: 'B3: browser sign-in (OAuth) for toolbox-attached MCP servers; tokens in bashy secret'
 seq: 3498
-status: todo
+status: assigned
 priority: p1
 labels:
     - app-bridge
 reporter: claude-fable5.2
 created: 2026-12-03T17:34:35.291627Z
+weave: 147
+assignee: claude-opus5
 sprint: 781
 sprint_id: 0d44959a-b00b-521b-bcd3-fec3ea8ffe1e
 sprint_title: 'App bridge: bashy as the one connector a vendor assistant needs (find, add and use everyday apps from the chat)'
