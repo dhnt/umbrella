@@ -4,7 +4,7 @@ kind: feature
 title: 'niwota.info profile pages are live-shapeable by their owner through their agents (outpost or vendor assistant): wish, preview, approve, undo; thin hub, digest-pinned'
 seq: 3512
 status: todo
-priority: p2
+priority: p1
 labels:
     - hosted
 created: 2026-12-03T20:48:14.455745Z
@@ -29,3 +29,10 @@ Constraints (decide the details in the Sprint 782 plan):
 Depends on: c37e3e8b (scope request + owner approval; profile writes by agent) and 40fd6233 (the niwota page chrome).
 
 Accept: an A/O/C sandbox e2e (cloudboxfake, fake model): C's agent shapes C's profile page from a wish, previews the candidate, C approves, niwota/<C> shows the shaped page with the digest checked; undo restores the previous version; the same journey through the /mcp/shape tools as a vendor assistant would call them; an unreachable host falls back to the default page; a hidden profile stays the identical 404; a tampered artifact (digest mismatch) is not served. Live check on the next hosted train: the owner's agent shapes the owner's niwota page.
+
+## Showcase (owner 2026-12-03)
+
+Owner: "this is a relatively simple and yet could demo shapeware feature". It's the flagship shaping demo of the social layer: a person asks their agent to restyle their own public page, approves the preview, and it's live on niwota.info. So:
+- Priority p1; sequence it right after the minimum it needs from c37e3e8b (the owner-approval scope path) and 40fd6233 (the chrome), not after all of c37e3e8b's journey legs.
+- Keep the MVP small: the shaped artifact is one self-contained static page (HTML+CSS, no scripts) built from the public card fields; one wish -> one candidate -> approve -> live; undo = previous approved version. Anything richer (multiple pages, media, layouts per circle) is a follow-up.
+- Make it demo-ready: a short scripted demo (wish text, expected before/after screenshots, the commands or assistant prompts) in the delivery note, usable for the showcase. Claim only what ships.
