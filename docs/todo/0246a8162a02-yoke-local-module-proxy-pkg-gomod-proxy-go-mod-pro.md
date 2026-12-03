@@ -10,3 +10,22 @@ sprint: 778
 sprint_id: 3c04791c-d277-548f-b96d-58978ee07db5
 sprint_title: 'Critical carry-over from 770/771: share apps (A/O/C), outpost install/upgrade for the always-on steward, module-proxy integrity'
 ---
+
+## Manager brief (Sprint 778, 2026-12-02)
+
+Approach (owner-approved): build the published zip exactly as cmd/go does, so local h1 hashes equal
+proxy.golang.org/sum.golang.org. In cmd/go, a module in a subdirectory with no LICENSE of its own gets
+the repository-root LICENSE added to its zip (modfetch coderepo). Do the same in yoke
+`pkg/gomod/proxy.go` `Publish` (both the pseudo-version path from the commit tree and the explicit
+version path from the working copy). Keep every other behavior.
+
+Tests (yoke `pkg/gomod`):
+1. A nested module without its own LICENSE in a temp git repo with a root LICENSE: the published zip
+   contains `LICENSE` with the root content, and its h1 equals the h1 of a zip built with
+   `modzip.CreateFromVCS` plus that LICENSE (the cmd/go rule).
+2. A nested module with its own LICENSE keeps its own (root LICENSE not added).
+3. Regression: the existing proxy tests stay green.
+
+Work in the yoke submodule on a branch off yoke origin/main; commits carry Sprint/Story/Story-ID trailers.
+Venue: targeted unit tests only on this machine (`go test ./pkg/gomod/`); no full suites. Do not bump
+pins; the manager bumps bashy and umbrella after merge.
