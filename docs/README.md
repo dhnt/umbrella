@@ -682,6 +682,16 @@ owner hosts elsewhere. A viewer gets exactly one whole card or the same 404 as
 an unknown profile; lookups are rate limited; fields are size-capped and
 there are no uploads.
 
+
+## design-sphere-chat.md
+
+The Sprint 777 design for direct messages between two members' outposts over
+the sphere mesh. The sender's outpost gets a short-lived ticket from the cloud
+plane that binds its libp2p peer to its owner; the receiver verifies it offline
+and rechecks membership locally. Messages travel on `/dhnt/chat/1`, each side
+keeps an append-only cache with an outbox, and inbound messages reach the
+role-keyed steward chat on the budget-metered path, limited to the contact's
+circle card. No message content touches the cloud plane.
 ## design-agent-shared-memory.md
 
 The Sprint 776 S7 design for memory that belongs to a name rather than to a
