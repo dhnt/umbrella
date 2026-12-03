@@ -1,13 +1,14 @@
 # Sprint 782 master execution plan — social parity
 
-Filed 2026-12-03 in backlog. Not started: it starts after the Sprint 779
-release freeze ends. Epic: social-layer (follows Sprint 777).
+Filed 2026-12-03 in backlog, then triaged down by the owner the same day from
+ten stories to four. Not started: it starts after the Sprint 779 release
+freeze ends. Epic: social-layer (follows Sprint 777).
 
 ## Goal
 
 A person's agent can do every niwota.info operation through the bashy CLI or
 a typed bashy MCP tool, with one owner approval for write access and no manual
-web step. The niwota.info root answers with a landing page.
+web step. Profile pages are shapeable by their owner for any circle.
 
 ## The gap
 
@@ -22,8 +23,8 @@ machine, the agent could read the owner's profile, but
 token can only mint a subset of what it holds, and the only way to get
 `profile:write` was to create a token by hand on the web console.
 
-Inventory of 2026-12-03 (code read at bashy and yoke main and the hosted dev
-branch; public contract in `design-contact-card.md` and `design-sphere-chat.md`):
+Inventory of 2026-12-03 (public contract in `design-contact-card.md` and
+`design-sphere-chat.md`):
 
 | Operation | CLI verb | Typed MCP tool | Gap |
 |---|---|---|---|
@@ -36,74 +37,62 @@ branch; public contract in `design-contact-card.md` and `design-sphere-chat.md`)
 | List contacts | `contacts list`, `export` | `contacts_list` | none |
 | Follow | `contacts add` | none | MCP tool |
 | Unfollow | none | none | Both |
-| Sync contacts | `contacts sync` | none | MCP tool; one read route does not accept a paired machine's token |
-| Reach a contact | `contacts reach` | `contacts_reach` (gated) | none: one implementation already |
+| Sync contacts | `contacts sync` | none | MCP tool; one read is refused for a paired machine's token |
+| Reach a contact | `contacts reach` | `contacts_reach` (gated) | none |
 | Chat send, read, list | `sphere chat ...` | none on bashy | MCP tool |
 | Obtain write access | `token create` (subset only) | none | The core gap: web-only today |
 
-Two more findings:
+Also: `bashy profile` does not use the paired machine's token at all, so on a
+normal paired machine it fails before any permission check, while
+`bashy contacts` works.
 
-- `bashy profile` and `bashy contacts` resolve their connection differently.
-  The profile verb does not use the paired machine's token at all, so on a
-  normal paired machine it fails before any permission check.
-- The sandbox fake of the hosted service differs from the real one on profile
-  reads and has no chat ticket route, so a sandbox run cannot yet stand in for
-  the journey.
+## Owner triage: reuse what exists
 
-## Smallest change
+- **Shaping exists.** The workflow is reused as it is.
+- **Circles exist.** One workflow keyed by circle; "public" and "private" are
+  circle names like any other, so any number of circles is one code path.
+- **The CLI is the default surface, and MCP comes from it.** `profile` is
+  already a cobra verb with a generated schema; contacts and sphere chat are
+  made the same. The typed MCP tools are generated from those schemas, with
+  no second implementation.
+- **No new REST surface.** Agents use the CLI and MCP; a new operation is a
+  CLI verb over the existing wire.
 
-Reuse what exists. The typed tool table in `yoke/pkg/atlas` already binds one
-MCP tool to exactly one CLI argv and is guarded by tests; the social tools
-join that table, so there is one implementation behind both doors. Approval
-reuses `bashy approve` with a digest-bound request, as the apps and toolbox
-skill-scripts do. The scoped token is kept with `bashy secret`. No new
-registry, no second client.
-
-Rejected: putting `profile:write` on every pairing token (owner ruling: not
-by default); a web consent page as the only path (breaks the rule); a typed
-MCP tool written beside each verb by hand (two implementations).
+The real work is specifying the profile page.
 
 ## Stories
 
-| # | Story | Where | Depends on | Acceptance |
+| # | Story | Was | Depends on | Acceptance |
 |---|---|---|---|---|
-| S1 | Scope request and one owner approval: wire contract, then both ends. The agent asks for a named scope; the owner approves once through `bashy approve` (risk: access); the machine receives a token limited to that scope and keeps it in the vault; nothing is granted by default | docs, yoke, hosted | none | Contract section in `design-contact-card.md`; unit tests with the sandbox fake: pending until approved, denied stays denied, a changed request asks again, the token never appears in output or logs |
-| S2 | One connection for the social verbs: `profile` uses the same ladder as `contacts` (paired machine first), picks the scoped token for a write, and on `insufficient_scope` raises the S1 request and retries once after approval | yoke | S1 | Tests: a paired machine reads without flags; a write without the scope ends in a pending approval, not an error; after approval the retry succeeds |
-| S3 | Typed social tools from the one table: full own-profile read, visibility, card set, embed, agent add and remove, follow, unfollow, sync, chat send, read and list; writes gated like `contacts_reach` | yoke, bashy | S2 | The table test lists every tool against its argv; each tool returns what its verb returns; a write is gated before approval |
-| S4 | Missing verbs: unfollow, and removing a card | yoke | none | Tests for both; `--dry-run` on each |
-| S5 | Reads that a paired machine needs: contact sync and the chat ticket work with the machine's own token or through an S1 request; the sandbox fake matches the real service on profile reads and gains the chat ticket route | hosted, yoke | S1 | Contract tests for the fake; `contacts sync` and `sphere chat send` pass in the sandbox on a paired-machine token |
-| S6 | Parity guard: one data file lists every social operation with its verb and its tool; a test fails when an operation lacks either; the hosted side adds its own guard over its route list in its own store | yoke, bashy, hosted | S3, S4 | The guard passes; removing a row's tool makes it fail |
-| S7 | Sandbox journey, twice: by CLI and by MCP: request write access, approve, set visibility, set a card, set the embed address, add an agent route, follow, sync, reach, chat (story `c37e3e8b040f`) | bashy tests, gate host | S1 to S6 | Both routes pass with fixture names recorded |
-| S8 | niwota.info landing page at the root (story `40fd62339405`): existing dhnt mark, the dhnt.io page family, no web-only operation | hosted | none | As written in the story |
-| S9 | Owner-shapeable profile pages (story `60e1fbfb9acf`, p1; owner 2026-12-03: "relatively simple and yet could demo shapeware"). MVP: the owner's own agent shapes their niwota.info page with one wish, one candidate, a preview, approve, live; undo returns to the previous approved version. The page is one self-contained static page (HTML and CSS, no scripts) built from the public card fields. The hub stores only a reference (address and digest) to the approved page on the owner's machine or storage; the page is sandboxed inside the niwota header and footer; private and unknown ids stay the identical not-found page; when the owner's machine is offline the default page is served. From a paired machine with `bashy shape`, or from a vendor assistant on the shaping profile | hosted, bashy | S1, S8 | As written in the story, with CLI and MCP parity under the S6 guard, and a short scripted demo in the delivery note: the wish text, before and after screenshots, the commands or assistant prompts. Claim only what ships |
-| S10 | Shape per audience (story `08e85cbf6614`, p1, owner 2026-12-03: member and private pages too; a business needs the same to address different sectors, regions and consumer groups). Extends S9: one shaped variant per circle, plus a private draft page only the owner sees. The agent previews "as that audience" before the owner approves. The demo uses a business framing: a sector, a region and a consumer-group variant | hosted, bashy | S9 | As written in the story. Safety, each asserted by a test: a viewer gets only their own circle's variant, otherwise the public page or the identical not-found page; never another circle's variant and never the private draft; no shared caching between audiences; the hub holds one digest-pinned reference per variant and no content |
+| T1 `70cf8d92` | The agent writes its own profile: the social verbs use the paired machine's identity; a write that needs `profile:write` asks once and the owner approves through `bashy approve`, by the smallest viable mechanism, written down first in `design-contact-card.md`; the missing verbs only if each is a one-liner | S1, S2, S4, S5 | none | A paired machine reads with no flags; a refused write ends as a pending approval and succeeds on retry after approval; the scoped token reaches no output, log or record; contact sync and chat pass in the sandbox |
+| T2 `a725e2f4` | MCP parity: the social verbs as typed MCP tools from their existing cobra schemas, plus a guard test that every social verb has a schema-backed tool | S3, S6 | T1 for the write tools | The guard passes and fails naming a verb that has no tool; a tool returns what its verb returns; a write is gated |
+| T3 `60e1fbfb9acf` | Shapeable profile pages for any circle. First the page spec: the niwota.info root and the default profile page in the dhnt.io family chrome with the dhnt mark. Then shaping through the existing workflow with the circle as a parameter. The showcase, with a business demo: a sector, a region and a consumer-group variant | S8, S9, S10 | T1 for the approval | As written in the story. Safety, each a test: own circle's variant only, otherwise the public page or the identical not-found page; no shared caching; the hub holds one digest-pinned reference per variant and no content; the default page when the owner's machine is offline |
+| T4 `c37e3e8b040f` | Acceptance: one sandbox run covering T1 to T3, by CLI and by MCP | S7 | T1, T2, T3 | Both routes pass on the gate host with fixture names recorded |
 
-S9 needs only the owner-approval path from S1 and the page chrome from S8. It
-does not wait for the journey legs in S2 to S7. S10 follows S9's MVP in the
-same sprint; if the box runs out, S10 is the story that moves to a follow-on.
+Closed as merged: `6f45f7f7`, `91bb526e`, `418a0600` into T1; `4d956aa1` into
+T2; `40fd62339405`, `08e85cbf6614` into T3.
 
 After the sprint, on the next hosted release train and not sprint acceptance:
 the owner's agent publishes the owner's card on niwota.info.
 
 ## Non-goals
 
-Follow edges stored on the hosted side (dropped by design in Sprint 777).
-New social features beyond S9 and S10. A consent page on the web. Listing the social tools on
-the vendor gateway's shaping profile. Changing what a pairing token holds by
-default. Any release or deploy.
+A new REST surface. Follow edges stored on the hosted side. A consent page on
+the web. Changing what a pairing token holds by default. A new shaping
+workflow. A new mark for niwota. Any release or deploy.
 
 ## Order
 
-S4 and S8 can start at once. S1, then S2, then S3. S5 after S1. S6 after S3
-and S4. S9 as soon as S1 and S8 are in, then S10. S7 last.
+T1 first; its mechanism note is reviewed before its code. T3's page spec
+starts at the same time, since it needs nothing from T1. T2 follows T1. T3's
+shaping part follows T1. T4 last.
 
 ## Rules for every story
 
 - Start on current heads; rebase before submitting.
 - New code is Go; skills are Bash#; third-party packages only inside a Bash#
   fenced block.
-- One implementation behind the verb and the tool. A tool that re-implements
-  its verb is sent back.
+- One implementation behind the verb and the tool.
 - A token never appears in output, logs, records or a model's context; a test
   asserts it wherever a token is handled.
 - Work inside the run workspace; targeted unit tests only on the dev box; no
@@ -115,15 +104,14 @@ and S4. S9 as soon as S1 and S8 are in, then S10. S7 last.
 ## Owners, hosts, budget
 
 The Sprint 781 conductor conducts. Workers from the fleet within the limits
-the release conductor sets until the freeze ends, then at the conductor's
-judgment. The gate host for S7 and for the hosted tests. No paid runs.
+the release conductor sets until the freeze ends. The gate host for T4 and
+the hosted tests. No paid runs.
 
 ## Risks and rollback
 
-- S1 is the one design decision: where the owner's approval is checked so
-  that it cannot be forged by the agent that asked. The contract is written
-  and reviewed before either end is built.
-- A scoped write token on a machine is a new credential: it is limited to the
-  one scope, revocable, and removed by `bashy secret rm`.
-- Rollback: the typed tools and the retry path are additive; removing the
-  table rows and the S2 retry restores today's behavior.
+- T1's mechanism is the one design decision: where the owner's approval is
+  checked so the asking agent cannot forge it.
+- T3's audience rule is the one safety risk: a variant shown to the wrong
+  audience. It is covered by tests before anything is served.
+- Rollback: the tools, the retry path and the shaped pages are additive; with
+  no approved variant the default page is served.

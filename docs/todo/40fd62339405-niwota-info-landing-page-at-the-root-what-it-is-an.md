@@ -3,7 +3,7 @@ id: 40fd62339405
 kind: feature
 title: 'niwota.info landing page at the root: what it is and how to make your card (root answers 200; unknown and hidden ids stay identical 404s)'
 seq: 3510
-status: todo
+status: wontfix
 priority: p2
 labels:
     - hosted
@@ -11,7 +11,10 @@ created: 2026-12-03T20:31:28.270713Z
 sprint: 782
 sprint_id: 757454c9-e7d2-5d7c-8e41-6b6ad38a03a9
 sprint_title: 'Social parity: the user''s agent does every niwota.info operation through the bashy CLI or MCP; niwota.info landing page'
+closed: 2026-12-03T20:59:29.690394Z
 ---
+
+Merged into T3 (60e1fbfb9acf) by the owner's triage of Sprint 782 on 2026-12-03; closed here, tracked there.
 
 Owner 2026-12-03: niwota.info needs a landing page at its root. Since hosted v0.18.88 (release train 2, Sprint 779) the profile origin is live: TLS is valid, and niwota.info/<id> shows only the card a profile owner set public. But the root `/` falls through to the same 404 "Profile not found" page as an unknown id. The Sprint 777 plan scoped niwota.info as the profile origin only (no landing page; posts/feed/follow/directory were dropped in the 12-02 rescope).
 

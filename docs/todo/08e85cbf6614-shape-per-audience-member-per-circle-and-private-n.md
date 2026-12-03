@@ -3,7 +3,7 @@ id: 08e85cbf6614
 kind: feature
 title: 'Shape per audience: member (per circle) and private niwota pages, not just public; business demo of sector/region/consumer-group variants; viewers only ever see their own circle''s variant'
 seq: 3519
-status: todo
+status: wontfix
 priority: p1
 labels:
     - hosted
@@ -11,7 +11,10 @@ created: 2026-12-03T20:51:22.291445Z
 sprint: 782
 sprint_id: 757454c9-e7d2-5d7c-8e41-6b6ad38a03a9
 sprint_title: 'Social parity: the user''s agent does every niwota.info operation through the bashy CLI or MCP; niwota.info landing page'
+closed: 2026-12-03T20:59:31.975894Z
 ---
+
+Merged into T3 (60e1fbfb9acf) by the owner's triage of Sprint 782 on 2026-12-03; closed here, tracked there.
 
 Owner 2026-12-03: extend the shapeable profile page (60e1fbfb, 782 S9) beyond the public page to member and private pages, to show the capability: "business needs a similar feature to target different sectors, geography or consumer groups". One person or one business shapes a different page per audience, with each audience seeing only its own.
 
