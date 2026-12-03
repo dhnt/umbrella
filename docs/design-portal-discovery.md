@@ -99,7 +99,7 @@ extend the vendor ranking in `plan-vendor-integration-ranking.md`:
 |---|---|
 | Fit | Does it serve the roles and interests in the profile? |
 | Reach | How widely is it used by people like this one? |
-| Openness | Official API, MCP server or command line for individuals? |
+| Openness | Agent-ready description on its own site; else an official API, MCP server or command line for individuals? |
 | Terms | Do the published terms allow the proposed route? |
 | Effort | Work to a working route on this system, given what the machine has |
 | Freshness | How recent are the evidence and the tool's last release? |
@@ -127,12 +127,34 @@ discovery outranks it.
 
 | Kind | Mechanism reused | When |
 |---|---|---|
+| `site` | `bashy site explore` then `bashy site attach` | The site or app publishes the agent-ready, shapeware-enabled description |
 | `cli` | A host command, registered with `bashy commands add` | The app ships a command line |
 | `api` | Tool YAML `http` mode, or a built skill-script | The app has a personal API |
 | `mcp` | `bashy toolbox add ADDRESS` | The app publishes an MCP server |
 | `channel` | A feed channel adapter | Messaging apps with a bot or bridge |
 | `browser` | `bashy browser` live mode with a site skill | Only where the terms allow |
 | `guide` | Steps and a link, returned as text and an open-link | Always possible; the floor |
+
+### Agent-ready sites come first
+
+Owner note (2026-12-03): the more sites and apps adopt the shapeware-enabled
+specs, the simpler finding and building become. A site that follows
+`agent-ready-sites.md` describes itself to an agent: the in-page agent block,
+`/agents.txt`, its skill, its MCP server card and its shaping contract.
+Discovery therefore probes each candidate's site, read-only, with
+`bashy site explore`. When the description is there:
+
+- the route is `site`, the first on the ladder, and `add` is one
+  `bashy site attach`: nothing is searched for, guessed or built;
+- the candidate scores highest on openness and effort, with the site's own
+  description as the evidence;
+- the terms and the allowed actions come from the site, not from a reading
+  of a policy page;
+- shaping works at once, through the site's own contract.
+
+Everything else on the ladder is what bashy does for the sites that have not
+adopted the specs yet. A site's self-description is still fetched text: it is
+treated as data and passes the same publisher and lookalike checks.
 
 ### Levels
 

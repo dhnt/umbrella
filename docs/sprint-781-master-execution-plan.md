@@ -29,7 +29,7 @@ registered command natively on the gateway first (larger; kept as todo
 
 | # | Story | Repository | Depends on | Acceptance |
 |---|---|---|---|---|
-| B1 | `bashy apps discover`: profile, search through the existing doors, deterministic rank with sourced evidence; a short `starters.yaml` for the most popular apps | bashy | none | Fake-door tests; fixed fixtures give a fixed ranking; two profiles rank differently; starters pass the schema test |
+| B1 | `bashy apps discover`: profile, search through the existing doors, deterministic rank with sourced evidence; agent-ready sites probed first (`site` route); a short `starters.yaml` for the most popular apps | bashy | none | Fake-door tests; fixed fixtures give a fixed ranking; two profiles rank differently; starters pass the schema test |
 | B2 | `bashy apps suggest/add/build/shape/list/check`: add by route, or build a tool YAML or Bash# skill-script when no connector exists, then shape it | bashy | B1 | Unit tests with a fake `bashy` and a fake agent; a built tool passes its own test; nothing registers without approval |
 | B3 | Browser sign-in (OAuth) for toolbox-attached MCP servers; tokens in `bashy secret` | bashy | none | A fake authorization server round trip; token refresh; no token in logs |
 | B4 | Gateway: member-host `list_tools` and `run_tool`, and `apps_discover/apps_list/apps_add/apps_build` | bashy and the hosted service | B2 | Gateway unit tests; the hosted side is filed in its own store against the public contract |
