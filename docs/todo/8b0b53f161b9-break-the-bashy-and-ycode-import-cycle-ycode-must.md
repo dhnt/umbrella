@@ -3,9 +3,10 @@ id: 8b0b53f161b9
 kind: refactor
 title: 'Break the bashy and ycode import cycle: ycode must not import bashy'
 seq: 3595
-status: todo
+status: done
 priority: p1
 created: 2026-12-04T19:32:42.522798Z
+closed: 2026-12-04T19:48:26.930815Z
 ---
 
 Owner, 2026-12-04: ycode should not refer to bashy. Recommendation from a
@@ -57,3 +58,7 @@ show `bashy mod drift` clean), not a drive-by change.
 **Done when.** ycode's module file has no bashy requirement; `bashy mod
 drift` reports no cycle; ycode's harness tests pass in process (under bashy)
 and standalone; bashy's release build passes.
+
+## Done, 2026-12-04
+
+ycode facff5b and bashy (see its commit "ycode: one-way dependency"). The packages moved to ycode `pkg/harnessrunner` and `internal/harness/ladder`; the hooks are `harnessrunner.SessionWireExec` and `SessionPreamble`, set in bashy `cmd/bashy/ycode_host.go`. Not done here: a run of the ycode and bashy suites on the Linux gate host and on Windows; the standalone mode was exercised on macOS only.
