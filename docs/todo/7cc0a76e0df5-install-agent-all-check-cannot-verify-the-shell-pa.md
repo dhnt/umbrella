@@ -3,9 +3,10 @@ id: 7cc0a76e0df5
 kind: bug
 title: 'install-agent --all --check cannot verify the shell part on native Windows: the shim is a POSIX script'
 seq: 3568
-status: todo
+status: wontfix
 priority: p1
 created: 2026-12-04T14:48:32.724823Z
+closed: 2026-12-04T19:04:59.092766Z
 ---
 
 Found by Sprint 785 R4 (bashy efb22efc): on Windows the bashy-only case skips the final --check when ~/.bashy/shims/bash exists, because the checker launches the POSIX shim directly. Worker's claim, not yet reproduced on the Windows host. Windows native first: either the shim or the checker must work natively. Until fixed the skip hides it.
@@ -43,3 +44,7 @@ as not applicable instead of missing.
 
 Kept out of Sprint 785: its two pilot vendors do not use the path shim. It
 blocks the Windows leg of the Google pilot (Sprint 787).
+
+## Triage, 2026-12-04
+
+Closed as a duplicate, not as fixed: folded into Sprint 787 story G0 (cfe46ce6), part 2. The reproduction and the practice note above are G0's starting point.

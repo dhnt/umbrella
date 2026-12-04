@@ -747,7 +747,7 @@ Backlog plan (2026-12-04) for the first build of the design in design-agent-iden
 ## sprints-786-787-788-coordination.md
 
 Review and triage of 2026-12-04 for the managers of Sprints 786 (Meta), 787
-(Google) and 788 (tool as a service): what changed after Sprints 783 and 785
+(Google), 788 (tool as a service) and 789 (chat and meet): what changed after Sprints 783 and 785
 closed, the four lanes that can run at once, each shared file or rule and
 who holds it, how the managers talk through the chain of command, and traps
 found in Sprint 785.

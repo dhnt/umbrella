@@ -73,3 +73,40 @@ Conductor: not assigned. Workers: the Meta and OpenAI coding agents by default. 
 - **The launcher becoming reachable from outside.** C2 refuses launcher operations for any non-owner relation and tests it; Sprint 788's gate is the second line.
 - **Scope creep into the hosted side.** Hosted items are listed as non-goals and filed in the hosted store.
 - Rollback: each story is additive and reverts on its own; C5 is a refactor with no behavior change.
+
+## Review, triage and handoff, 2026-12-04
+
+Where this section differs from the text above, this section holds. Shared
+rules for Sprints 786 to 789 are in `sprints-786-787-788-coordination.md`.
+
+**Review.** The sprint is consistent with the other three and with the
+gating model, after these changes:
+
+| Story | Change | Why |
+|---|---|---|
+| C0 | Starts now; no longer waits on Sprint 788 T3 | only C2 needs T3; the survey does not |
+| C1 | Absorbs todo `39e36a8a770b` (one `@NAME` addressing form), now closed as a duplicate; returns the existing references; decides who, never what they may do | one resolver story, not two; the relation is the gate's |
+| C2 | Launcher refusal is declared as data on the room tool and enforced by Sprint 788 T2 and T4, not checked here | one gate, no tool has its own check |
+| C3 | Nothing changes; 786 M5 and 787 G5 read the same inbox | no second hint path |
+| C6 | Owns delivery only; access assertions on the room are Sprint 788 T8's | nothing asserted twice |
+
+**Order after triage.** C0, then C1 and C3, with C5 at any time: all four can
+run now, alongside the other three sprints. C2 waits on Sprint 788 T2 and
+T3; C4 and C6 follow C2. So the sprint is half parallel: its first half is
+free, its second half is behind Sprint 788.
+
+**State at handoff.** Nothing started. The adapter fix for board and room
+cross-host hooks is on bashy main (todo `48526f24b3f2`); its two cross-host
+checks are owed by C6.
+
+**First moves for the manager.** Start C0 and C5. Ask the Sprint 788 manager
+for T7's rule text and T3's message-channel result as soon as they exist.
+Do not start C2 against a gate that is not merged.
+
+**What you owe other sprints.** The room tool's operations and effects as
+declared data, early, so Sprint 788 T8 can use the room as its example.
+
+**What you need from them.** Sprint 788 T2 and T3 for C2. Nothing from 786
+or 787.
+
+**For the owner, go or no-go only.** Nothing expected.

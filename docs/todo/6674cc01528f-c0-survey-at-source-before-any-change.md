@@ -15,3 +15,7 @@ sprint_title: 'bashy chat and meet: one conversation path (room first, one resol
 ---
 
 Confirm against current code, and write the findings into the plan before C1 starts: where chat, meet, mb and peer-direct chat each resolve a recipient today; which stores each writes; how a steward-addressed peer-direct message reaches (or misses) bashy inbox; what Sprint 788 T3 delivered for message channels; which agent- or user-facing texts say klatch. Stories C1 to C6 are confirmed, cut or merged, with reasons. Acceptance: findings in docs/sprint-789-master-execution-plan.md. Depends on Sprint 788 T3.
+
+## Triage, 2026-12-04
+
+Start now; do not wait for Sprint 788. The one survey item that needs Sprint 788 T3 (what it delivered for message channels) moves to C2, which is the story that depends on it. Add to the survey: the open todo 39e36a8a770b (one @NAME addressing form through the roster), which C1 now absorbs.

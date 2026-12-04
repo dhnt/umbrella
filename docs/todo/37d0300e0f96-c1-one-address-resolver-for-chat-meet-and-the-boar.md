@@ -15,3 +15,7 @@ sprint_title: 'bashy chat and meet: one conversation path (room first, one resol
 ---
 
 One function answers who a name is: a local fleet agent, a contact from the contact book (name, profile id or email, seat from the card), or unknown with one next step. chat, meet and mb call it; no surface keeps its own rules. No new naming: the existing entity references. Acceptance: table test (local agent, contact, both, unknown, ambiguous); existing addressing tests for mb and meet unchanged and green. Depends on C0. Repositories: yoke, bashy.
+
+## Triage, 2026-12-04
+
+Absorbs todo 39e36a8a770b (2026-11-20: @NAME is the one addressing form for meet, mb send, chat steer and item comments, resolved through one roster). That todo is closed as a duplicate of this story; its three layers (address, resolver, carrier chosen by locality) are this story plus C2. The resolver returns the existing entity references (uuid, slug, relative-path name) and invents no naming. It decides who a name is, never what they may do: the relation comes from the hub's stamp at the Sprint 788 gate.

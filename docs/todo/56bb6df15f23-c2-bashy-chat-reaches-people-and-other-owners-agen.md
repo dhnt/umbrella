@@ -34,3 +34,7 @@ Acceptance
 - The three-system case is C6.
 
 Depends on C1 and on Sprint 788 T2 and T3. Repositories: bashy, yoke. See docs/sprint-789-master-execution-plan.md and docs/design-agent-identity-chain-taas.md.
+
+## Triage, 2026-12-04
+
+The refusal of launcher operations for a non-owner is not a check of its own here. Sprint 788 has one gate and no tool has its own check: this story declares the room tool's operations and their effects as data (send, read, list open to the mode; anything that starts or steers a session owner-only and not widenable), and Sprint 788 T2 and T4 enforce it. The test stays here. This is the only story with a hard dependency on Sprint 788 (T2, T3); also record here what T3 delivered for message channels.

@@ -18,3 +18,7 @@ Added 2026-12-04: one case uses the room tool (join, read, post, and a commit th
 ## Triage, 2026-12-04
 
 Add one run of the shared Genie suite with the gate switch on, on the three systems, to show the vendor-assistant doors still work through the gate. Take the Windows host with bashy claim; Sprints 786 and 787 use the same host.
+
+## Triage, 2026-12-04
+
+Split with Sprint 789 C6: this story owns the access assertions on the room tool; C6 owns delivery and does not repeat them.
