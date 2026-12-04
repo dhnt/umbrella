@@ -3,12 +3,13 @@ id: e9f9f5fe4b07
 kind: bug
 title: outpost apps and bashy-mcp units fail to start (sprint board console down)
 seq: 3607
-status: assigned
+status: done
 priority: p0
 labels:
     - outpost
 created: 2026-12-04T21:11:48.42527Z
 assignee: claude-opus5.5
+closed: 2026-12-04T21:41:53.68524Z
 ---
 
 Symptom (dev box, 2026-12-04 from 11:49 PST, after a dev bashy install):
@@ -41,3 +42,5 @@ outpost, bashy cmd/bashy and the outpost adapter; TestSiblingPinsAgree and
 agentos TestSrcPins/TestApps pass. Live on the dev box through the
 temporary overlays: apps active (healthz 200), bashy-mcp listening on
 127.0.0.1:22750. Open: remove the overlay exec lines after `bashy update`.
+
+Closed 2026-12-04: bashy ece0b21 installed on the dev box by the agent (BASHY_UPDATE_ALLOW_AGENT=1); overlay exec lines removed; apps and bashy-mcp active with health ok on the built-in units (bashy service status).
