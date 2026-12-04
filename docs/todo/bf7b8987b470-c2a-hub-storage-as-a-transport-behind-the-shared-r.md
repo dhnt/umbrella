@@ -3,14 +3,19 @@ id: bf7b8987b470
 kind: feature
 title: 'C2a: Hub storage as a transport behind the shared-room seam'
 seq: 3618
-status: todo
+status: done
 priority: p0
 labels:
     - comms
 created: 2026-12-04T23:14:40.590692Z
+weave: 2
+assignee: codex-9b722181
 sprint: 789
 sprint_id: df772eb5-2f82-5608-92a6-4361f87feaaa
 sprint_title: 'bashy chat and meet: one conversation path (room first, one resolver, one inbox)'
+closed: 2026-12-04T23:29:52.775337Z
+resolution: fixed
+closed_by: codex-9b722181-b
 ---
 
 Split from C2 (56bb6df1) so one worker has one reviewable change. Repository: yoke. Read docs/sprint-789-master-execution-plan.md from 'C0 findings' to the end first.
