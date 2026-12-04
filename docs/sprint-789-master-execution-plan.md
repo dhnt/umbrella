@@ -188,3 +188,113 @@ and sends again; a person is asked only for a credential or a go/no-go the
 skill-script needs. C1 owns the recipient cause, C2 owns the storage cause and
 ships both skill-scripts with their kb page, and C6 asserts each failure and
 its repair.
+
+**The stack provides the repair tools (owner note, 2026-12-04).** bashy is
+for agents: an error is something the agent fixes or shapes on the spot, not
+a report for a person. So every cause above has a tool the stack itself
+provides, reachable both as a `bashy` verb and as an MCP tool with the same
+name and arguments: set and verify hub storage for a circle; add or invite a
+contact; check a recipient. The skill-script is only the ordered use of those
+tools. A cause with no tool to fix it is a defect in the story that raised it.
+
+## C0 findings, 2026-12-04
+
+Read from yoke `dff97e18`, bashy `0792d641`, outpost `054f8c5` (each at its
+origin head). File references are to those commits. Where this section
+differs from anything above, this section holds.
+
+### What exists today
+
+| Surface | Who is this name | Where the message is written |
+|---|---|---|
+| `bashy mb` | `bus.ResolveRecipient` (`yoke/pkg/bus/recipient.go`): instance, role seat, label, fleet agent, then `principal.LookupSend`; a `name@host` target asks the session roster first | one append-only log for the host, `posts.jsonl` |
+| `bashy meet` | the same `bus.ResolveRecipient`, through `resolveSeatTarget` (`yoke/pkg/meet/recipient.go`) | one append-only `transcript.jsonl` per room, under an append lock |
+| `bashy chat` | its own: a live session card by id or nick (`room.Find`), or an agent from the catalog | the board for a steer; a session log for a live session |
+| `bashy sphere chat` | its own: the contact book (`contacts.ChatAddress`): email, profile id, or unique display name; seat is `steward` or `owner` | the outpost's per-pair log; on arrival one JSON file per message in the steward's queue, and for the steward seat an event in the contact's room of two (`meet.RecordSphereDM`) |
+
+1. **Two of the four surfaces already share a resolver.** The board and
+   rooms use one function. The contact book is the only missing source, and
+   `bashy chat` is the only surface with its own rules.
+2. **An email is read as a cross-host address.** `bus.IsRemoteAddress`
+   accepts `a@b.com` as `name@host`, though its own comment says an email is
+   not one. A contact's email given to the board asks the session roster
+   first. Product defect, found by reading, not yet reproduced as a test; C1
+   fixes it where the resolver decides the order, with a failing test first.
+3. **A room is not one file per message.** A message's identity inside a
+   room is its line number; only a shared room's posts carry a universal id
+   (`Origin`, `session:<uuid>`). Two hosts appending to one synced log would
+   conflict, and the read cursors count lines.
+4. **The shared-room seam is already transport-neutral.** A post in a shared
+   room leaves through `meet.RelayShared`; a post from elsewhere arrives
+   through `meet.DeliverShared`, which creates the mirror room, seats the
+   local members, and files the post once by its universal id. Neither touches
+   the hub. Only the wiring behind them does.
+5. **A Git transport of the right shape exists.** The feed's Git sink
+   (`yoke/pkg/feed/sink_git.go`) keeps a clone, writes one file per post,
+   commits, pushes, and on a rejected push fetches, rebases and pushes once
+   more. It has put and get; it has no list of what is new.
+6. **The storage pointer needs no hub change.** The owner's profile holds one
+   contact card per circle, written by the owner and read by that circle's
+   members, with a list of links. A link on the circle's card can carry the
+   storage address. Membership and session records have no free-form field.
+7. **Messages from other hosts arrive only on an inbox pass.** The session
+   feed is drained when `bashy inbox` runs (also with `--peek`), by one
+   function in yoke called from three places in bashy. There is no background
+   loop.
+8. **What `bashy inbox` reads:** the session feed (filed into the board or a
+   mirror room), the board, every room the reader is seated in, bus
+   notifications, and old role buffers. Reading never consumes; an ack is per
+   record.
+9. **Peer-direct messages are kept out of the agent's inbox on purpose.** One
+   for the owner becomes a notice in the person's lane that names another
+   command. One for the steward is filed in the room of two as an undirected
+   event, so that nothing can start a turn from another owner's text.
+10. **Directives are control events, not messages.** The feed drain applies
+    an approval and skips every other non-message kind; each has its own
+    idempotent consumer. Nothing in the inbox mentions them.
+11. **The wiring copies.** The inbox adapter, the sprint adapter and the
+    in-process wiring each set every hook the shared package sets, as inline
+    copies, plus about eight more the shared package does not have. The
+    sprint adapter alone does not set the ad-hoc identity hook.
+12. **The backend's name in agent-facing text.** It appears in no command
+    help and no error message in Go; `bashy chat` help does not mention it;
+    there is no built-in verb by that name. It appears in two tool registry
+    entries, the backend's own example adapter, three kb pages and two skill
+    files, one of which tells an agent that it is bashy's own chat.
+
+### How hub storage fits, in one paragraph
+
+The local room does not change. A room that crosses hosts is a shared room
+whose relay is hub storage: on a post, `RelayShared` writes one file named by
+the post's universal id into the circle's Git repository and pushes; on an
+inbox pass, each host pulls and hands every file it has not seen to
+`DeliverShared`, which files it once into the local mirror. The mirror is a
+room the recipient is seated in, so `bashy inbox` shows it with no new
+source. The storage address comes from the circle's contact card. A message
+arrives when the recipient's host next runs an inbox pass.
+
+### Stories confirmed, cut or merged
+
+| Story | Result | Why |
+|---|---|---|
+| C1 | Confirmed, smaller | Not a new resolver: `bus.ResolveRecipient` gains the contact book as a source and `bashy chat send` calls it. Fixes finding 2. Returns unknown, not in the circle, or ended, each with its fix |
+| C2 | Confirmed, reshaped | Three parts: hub storage as a second transport behind the existing shared-room seam, reusing the Git sink and adding a list; `bashy chat send, read, list` to a contact as a shared room of two; the repair tools (set and verify storage on the circle's card, as a verb and an MCP tool). The pull runs inside yoke beside the feed drain, so the three inbox copies are not edited |
+| C3 | Merged into C2, closed | A message filed by `DeliverShared` lands in a room the reader is seated in, which the inbox already reads once. Directives are control events and stay out (finding 10). The peer-direct queue is kept as designed (finding 9). What is left is one acceptance line on C2 |
+| C4 | Confirmed, small, no longer waits on C2 | No help text to change. Correct the kb pages and the skill line that present the backend as bashy's chat, add the chat and meet kb page, and keep one test that generated help and tool descriptions do not carry the name. The backend's own adapter and registry entries keep their name |
+| C5 | Confirmed, p2, independent | Finding 11. Not needed by C2 |
+| C6 | Confirmed | Fixture is a local bare Git repository as hub storage. Asserts delivery once, the two loud failures and their repair |
+
+**Order.** C1 and C4 now; C5 whenever a worker is free. C2 after C1. C6 last.
+
+**Open for the owner.** The sprint's acceptance has two owners, and taking
+in another owner's messages was to wait for the Sprint 788 gate, which has
+not started. Today's guards for that intake are: the storage provider's
+share list, the circle membership the contact book already holds, and filing
+the text as undirected data that cannot start a turn. C2 can be built and
+proven between one owner's outposts without the gate; the two-owner case
+needs either the gate or a decision that those three guards are enough until
+it exists.
+
+**Not verified.** Whether the per-circle card's links are returned to members
+unchanged by a contact refresh; C2 checks this first, since the pointer
+depends on it.

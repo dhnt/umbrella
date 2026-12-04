@@ -23,3 +23,7 @@ Absorbs todo 39e36a8a770b (2026-11-20: @NAME is the one addressing form for meet
 ## Rescope, 2026-12-04 (second)
 
 Owner note, 2026-12-04: an invalid recipient fails out loud. When the resolver answers unknown, not in the circle, or membership ended, the calling verb exits non-zero, sends nothing, and prints a stable cause code with the skill-script an agent runs to fix it (add or invite the contact). Add these cases to the table test.
+
+## C0 result, 2026-12-04
+
+C0 result: smaller than written. The board and rooms already share `bus.ResolveRecipient` (yoke/pkg/bus/recipient.go). This story adds the contact book (`contacts` book: email, profile id, unique display name; seat steward or owner) as a source of that function and makes `bashy chat send` call it; it does not write a second resolver. It also fixes a defect found by reading: `bus.IsRemoteAddress` accepts an email as `name@host`, so a contact's email asks the session roster first, against the function's own comment. Reproduce as a failing test, record the cause, then fix the order. Existing board and room addressing tests stay unchanged.

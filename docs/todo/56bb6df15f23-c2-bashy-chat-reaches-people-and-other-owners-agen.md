@@ -50,3 +50,16 @@ Owner decisions the same day replace the carrier list above. The stack no longer
 Acceptance changes only in the fake: a throwaway local Git repository stands in for hub storage; a member's message lands in the room and the inbox exactly once; a retry is not a second message. Taking in another owner's messages still waits on Sprint 788 T2 and T3; messages between one owner's own outposts do not.
 
 Owner note, 2026-12-04: fail out loud. A message that cannot be delivered is never dropped or held silently: the verb exits non-zero and names the one cause, either the recipient is not a valid member (from C1) or hub storage is not configured, not reachable or not writable. The message carries a stable cause code and the skill-script that repairs it. This story ships two Bash# skill-scripts with one kb page: configure hub storage for a circle (create or adopt the Git repository, record the pointer, verify a push and a pull), and add or invite a contact. An agent runs the skill-script and sends again without a person typing anything; a person is asked only for a credential or a go/no-go. Acceptance adds: each cause is reported by code with a non-zero exit; after the storage skill-script runs, the same send succeeds.
+
+Owner note, 2026-12-04: the stack provides the repair tools. Each cause has a tool reachable as a `bashy` verb and as an MCP tool with the same name and arguments (set and verify hub storage for a circle; add or invite a contact; check a recipient), so an agent on any vendor fixes the error on the spot. The skill-scripts only order those tools. Acceptance adds: each repair works through the CLI and through the MCP tool.
+
+## C0 result, 2026-12-04
+
+C0 result: three parts, in this order.
+1. Hub storage as a second transport behind the existing shared-room seam. Outbound: `meet.RelayShared` writes one file named by the post's universal id into the circle's Git repository and pushes. Inbound: on the inbox pass, inside yoke beside the session feed drain, pull and hand each unseen file to `meet.DeliverShared`, which already files a post once by that id. Reuse the feed's Git sink (yoke/pkg/feed/sink_git.go: clone, one file per post, rebase once on a rejected push) and add a list of what is new. The local `transcript.jsonl` is not changed and is not synced.
+2. `bashy chat send, read, list` to a contact: a shared room of two, recorded locally first.
+3. The repair tools, as a verb and an MCP tool: set and verify hub storage (the address is a link on the circle's contact card, written by the owner, read by members), and the two loud failures with their fix.
+First check: that a circle card's links reach members unchanged after a contact refresh; the pointer depends on it. If not, stop and record it.
+Absorbs C3 (250bcc70): add the acceptance line "a message pulled from hub storage shows once in `bashy inbox`, and a second pull does not show it again".
+A message arrives when the recipient's host next runs an inbox pass; no background loop is added.
+Between one owner's outposts this needs nothing from Sprint 788. Taking in another owner's messages waits on the owner's answer recorded in the plan ("Open for the owner").

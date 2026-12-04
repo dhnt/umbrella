@@ -4,7 +4,7 @@ kind: refactor
 title: 'C5: Fold the remaining wiring copies into the shared package'
 seq: 3586
 status: todo
-priority: p1
+priority: p2
 labels:
     - comms
 reporter: claude-fable5.2
@@ -15,3 +15,7 @@ sprint_title: 'bashy chat and meet: one conversation path (room first, one resol
 ---
 
 The inbox and sprint adapters and the in-process wiring still carry their own copies of the fleet and relay wiring that mb and meet now take from bashy yoke/internal/commswire (todo 48526f24b3f2). Move them to the same package so a hook added once is connected everywhere; each wiring test asserts every hook. Acceptance: one definition of each hook; existing tests green; standalone dependency check clean for each adapter. Independent of C1 to C4. Repository: bashy.
+
+## C0 result, 2026-12-04
+
+C0 result: confirmed. The inbox adapter, the sprint adapter and the in-process wiring each set every hook the shared package sets, as inline copies, plus about eight more that the shared package lacks; the sprint adapter alone does not set the ad-hoc identity hook. C2 does not need this story. Priority p2.

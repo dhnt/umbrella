@@ -3,7 +3,7 @@ id: 6674cc01528f
 kind: spike
 title: 'C0: Survey at source before any change'
 seq: 3582
-status: todo
+status: doing
 priority: p0
 labels:
     - comms
@@ -26,3 +26,7 @@ Priority raised to p0: this story is first. Owner decisions the same day changed
 - Is the room store one file per message today, named by message id? If not, what is the smallest change that makes two hosts writing at once safe.
 - Where does the storage pointer for a circle live, and how does a member's host learn it on today's public wire.
 - What does `meet --shared` need to use hub storage in place of the session relay.
+
+## C0 result, 2026-12-04
+
+Done. Findings are in docs/sprint-789-master-execution-plan.md, section "C0 findings, 2026-12-04", read from yoke dff97e18, bashy 0792d641 and outpost 054f8c5. Result: C1, C2, C4, C5 and C6 confirmed (C1 and C4 smaller, C2 reshaped); C3 merged into C2. The Sprint 788 T3 item was moved to C2 at triage. One item not verified, recorded there: whether a circle card's links reach members unchanged.
