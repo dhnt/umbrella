@@ -3,14 +3,19 @@ id: af78a717f325
 kind: feature
 title: 'C2b: Hub storage by circle and group: address, private rooms, and the repair tools'
 seq: 3619
-status: todo
+status: done
 priority: p1
 labels:
     - comms
 created: 2026-12-04T23:14:40.971311Z
+weave: 4
+assignee: codex-9b722181
 sprint: 789
 sprint_id: df772eb5-2f82-5608-92a6-4361f87feaaa
 sprint_title: 'bashy chat and meet: one conversation path (room first, one resolver, one inbox)'
+closed: 2026-12-04T23:53:50.132617Z
+resolution: fixed
+closed_by: codex-9b722181-d
 ---
 
 Split from C2 (56bb6df1). Repositories: yoke, bashy. Depends on C2a. Read docs/sprint-789-master-execution-plan.md from 'Hub storage is configured by circle' to the end first.
