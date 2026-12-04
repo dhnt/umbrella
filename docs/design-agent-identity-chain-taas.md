@@ -41,33 +41,39 @@ shared rooms. Three things are missing:
   per-principal cap proposed in `bashy-agent-permissions.md` section 5.
 - The message board, inbox, rooms, and the gateway with OAuth for vendor
   assistants.
+- Entity references: every entity, agents included, is addressed by uuid,
+  slug or relative-path name.
 - The hub holds relationship strings only and routes; it stores no content.
 
-Nothing here replaces these. The proposal adds an identity under them and
-one envelope over them.
+Nothing here replaces these, and nothing is named anew. The proposal adds a
+check on the existing references and one envelope over them.
 
 ## Proposal
 
-### 1. Identity: owner, outpost, agent instance
+### 1. Identity: the existing references, verified
 
-Every actor is named by three parts: the account owner it works for, the
-outpost it runs on, and its own instance. Vendor family and model are
-attributes, not identity.
+No new naming (owner, 2026-12-04). Every entity already has three
+references: a uuid, a slug, and a relative-path name under its owner and
+host. Agents are entities like any other: the agent registry holds the
+named bindings, and a running instance already carries a uuid, a label, its
+family and its bindings on the message board.
 
-- The outpost creates a key pair for each agent instance when it starts the
-  agent, and vouches for it. An agent never names itself.
-- A vendor assistant reaching bashy through the gateway is an agent of the
-  owner too: its instance is the gateway session, vouched for by the hub's
-  sign-in, with the client name as an attribute.
-- A worker started by another agent gets its own instance and a recorded
-  parent. This removes the wrong-holder defect.
-- The hub keeps the roster as strings: owner, outpost, instance, attributes,
-  last seen.
+What is missing is only that a reference is not yet checked against the
+process that uses it:
+
+- The outpost that starts an agent binds the instance uuid to a key and
+  vouches for it, so a reference cannot be claimed by another process.
+- A worker started by another agent gets its own instance reference with its
+  parent recorded, never the parent's. This removes the wrong-holder defect.
+- A vendor assistant reaching bashy through the gateway is an instance too,
+  vouched for by the hub's sign-in, with the client name as an attribute.
+- The roster on the hub is these same references, as strings, with last
+  seen.
 
 ### 2. One envelope, classified once
 
 Every message and every tool call carries the same envelope: who (the full
-chain: owner, outpost, instance, and any parent), to whom, the class of what
+chain of entity references, with any parent), to whom, the class of what
 it does, and a digest of the content.
 
 | Class | Examples | Default route |
@@ -155,13 +161,13 @@ authorization rules is to be checked before any story is written.
 ## Why this is the smallest change
 
 The alternative is three mechanisms: a meeting protocol, a tool permission
-system and a billing system. Here there is one identity, one envelope and
+system and a billing system. Here there are the existing references, now verified, one envelope and
 the existing chain; the ledger is a list of signed records.
 
 ## Suggested order, when scheduled
 
-1. Identity: instance keys, parent recorded, roster. Fixes the attribution
-   defect on its own.
+1. Verified references: instance keys, parent recorded, roster. Fixes the
+   attribution defect on its own.
 2. Envelope and class, applied to the board and to tool calls; per-principal
    effect cap (the MVP already written).
 3. Member tool calls through both chains; narrowing tokens.
