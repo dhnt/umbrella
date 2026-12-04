@@ -45,12 +45,12 @@ shared rooms. Three things are missing:
   slug or relative-path name.
 - The hub holds relationship strings only and routes; it stores no content.
 
-Nothing here replaces these, and nothing is named anew. The proposal adds a
-check on the existing references and one envelope over them.
+Nothing here replaces these, and nothing is named anew. The proposal adds the
+hub's stamp on the existing references and one envelope over them.
 
 ## Proposal
 
-### 1. Identity: the existing references, verified
+### 1. Identity: the existing references, stamped by the hub
 
 No new naming (owner, 2026-12-04). Every entity already has three
 references: a uuid, a slug, and a relative-path name under its owner and
@@ -58,17 +58,29 @@ host. Agents are entities like any other: the agent registry holds the
 named bindings, and a running instance already carries a uuid, a label, its
 family and its bindings on the message board.
 
-What is missing is only that a reference is not yet checked against the
-process that uses it:
+Owner direction, 2026-12-04: the only thing required of identity is the
+hub's authoritative stamp. The hub already knows who signed in and which
+outpost is paired; it stamps each request it forwards with the caller's
+reference and relation (owner, circle, member), and the hosting outpost
+trusts that stamp over the paired channel. No key per agent, no credential
+per instance.
 
-- The outpost that starts an agent binds the instance uuid to a key and
-  vouches for it, so a reference cannot be claimed by another process.
-- A worker started by another agent gets its own instance reference with its
-  parent recorded, never the parent's. This removes the wrong-holder defect.
-- A vendor assistant reaching bashy through the gateway is an instance too,
-  vouched for by the hub's sign-in, with the client name as an attribute.
-- The roster on the hub is these same references, as strings, with last
-  seen.
+Two cases the stamp does not reach, and how each is handled without adding
+a mechanism:
+
+- **Calls that never leave the outpost.** Agents on the same host are all
+  the owner, as processes of one host user are. Which agent did what is
+  bookkeeping, not authorization: the outpost records the instance
+  reference it gave each agent it started, and a worker started by another
+  agent gets its own reference with the parent recorded. This is what fixes
+  the wrong-holder defect.
+- **Peer-direct calls that bypass the hub.** To be checked before any story:
+  either the stamp is signed so the receiving outpost can check it alone, or
+  such calls are limited to one owner's own outposts.
+
+A vendor assistant reaching bashy through the gateway needs nothing extra:
+it is stamped like any other caller, with the client name as an attribute.
+The roster on the hub is these same references, as strings, with last seen.
 
 ### 2. One envelope, classified once
 
@@ -148,8 +160,8 @@ and outposts, so the three classic relations are enough:
   reach the person whatever the mode says, as some actions need the
   administrator on any system.
 - **Authentication is unchanged.** A caller is already known once, by the
-  sign-in and the pairing that exist. The verified reference in section 1 is
-  what makes "who is calling" reliable; no further credential is added.
+  sign-in and the pairing that exist. The hub's stamp (section 1) carries
+  that to the hosting outpost; no further credential is added.
 - **What is given up, knowingly:** an owner's agent has the owner's rights,
   as a process has its user's. Limits on a single agent come from the chain
   of command, not from a narrower credential.
@@ -173,12 +185,13 @@ public is setting its world permissions.
 ## Why this is the smallest change
 
 The alternative is three mechanisms: a meeting protocol, a tool permission
-system and a billing system. Here there are the existing references, now verified, one envelope and
+system and a billing system. Here there are the existing references, stamped by the hub, one envelope and
 the existing chain; the ledger is a list of signed records.
 
 ## Suggested order, when scheduled
 
-1. Verified references: instance keys, parent recorded, roster. Fixes the
+1. Stamped references on forwarded requests; on the outpost, each started
+   agent gets its own reference with the parent recorded. Fixes the
    attribution defect on its own.
 2. Envelope and class, applied to the board and to tool calls; per-principal
    effect cap (the MVP already written).
