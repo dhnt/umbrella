@@ -418,3 +418,21 @@ directory, group storage, and private storage for a room of two; it keeps the
 circle's address on the circle's card, the repair tools and the loud
 failures. C2 and C6 lose the "a circle member outside the group cannot read"
 lines.
+
+**What this means, in the owner's words (2026-12-04): every member of the
+circle has super admin access to the circle's messages.** That is accurate
+and is to be stated, not softened. With write access to the one repository a
+member can read every room, post into any room, post naming another member,
+and rewrite or delete history. Until todo `effe9f2063c2` ships:
+
+- The set tool and the kb page say exactly this when storage is set, and
+  that a circle sharing storage should hold only people the owner would give
+  that access to.
+- A conversation that must stay between two parties uses the existing
+  peer-direct `bashy sphere chat`, which is unchanged, stores nothing in the
+  repository and passes nothing through the hub. It needs both hosts online.
+- The set tool turns on what the provider offers against rewritten history
+  (no forced push on the branch) where the owner's credential allows it, and
+  reports whether it could.
+- Each host's local mirror keeps what it already pulled, so a deletion in
+  the repository does not remove a message a member has received.
