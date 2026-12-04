@@ -33,4 +33,24 @@ What is left for R4, after O2 is on bashy main:
    not, report it to the 783 conductor, do not fork the suite.
 3. One run of the merged suite on the gate host for Windows, macOS and Linux.
 
-Blocked until O2 merges. Do not stack on the O2 branch.
+Unblocked 2026-12-04: the Sprint 783 suite is on bashy main (9fdd9df1):
+`internal/agentos/genie_apps_e2e_test.go`, `genie_apps_profiles_e2e_test.go`,
+`genie_apps_routes_e2e_test.go`, `genie_apps_build_e2e_test.go`.
+
+## Worker brief (conductor, 2026-12-04)
+
+Branch `s785/r4` from bashy `origin/main`. Do items 1 and 2 above; item 3 is
+the conductor's.
+
+- Item 1 is one new test (or one subtest) that reuses the helpers already in
+  those files; add no second harness. It keeps the `GENIE_APPS_E2E_BIN` skip.
+  Use `filepath` and `os.PathListSeparator`; it must behave the same on
+  Windows, macOS and Linux. Pick the agent from the install-agent parts
+  table, not a name written in the test, and run every agent in the table
+  whose parts can be wired with no vendor binary present.
+- Item 2 is a read and a report. Change the profile test only if it hardcodes
+  what the catalog already holds, and then say so first in your report.
+- Do not edit `installagent.go` or the approval code.
+
+Verify on the dev box (compile and skip path only):
+`cd bashy && GOWORK=off go vet ./internal/agentos/ && GOWORK=off go test ./internal/agentos/ -run 'TestGenieApps|InstallAgent' -count=1`
