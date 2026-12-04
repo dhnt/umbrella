@@ -73,3 +73,10 @@ Two levels, both enforced. The circle is the hard boundary: nothing is stored, s
 A room of two is private by default: it gets its own storage, shared only with the two parties, created and shared by the repair tool; the circle's store is used only when the owner asks. This settles the open point above.
 
 bashy is not the security boundary: a modified client reads whatever its user's credential can read at the provider. Build to this rule: the readers of a store are exactly the people allowed to read everything in it; scope is enforced by which store a room lives in, never by a check in the client. The circle store's directory entry is a group id and a storage address only; the group's name and member list live in the group's own store. Acceptance adds: with direct access to the circle's store and no bashy, a circle member outside a group finds no message, name or member list of that group. Known limits, not fixed here (todo effe9f2063c2): unsigned files allow a member to post as another member of the same room; a forced push can rewrite the store's history.
+
+## Split, 2026-12-04
+
+Why: after the owner's decisions this story held a transport, a storage and access model with its repair tools, and a command, which is more than one worker can deliver as one reviewable change. Two parts moved out; nothing was added.
+- C2a (bf7b8987b470): hub storage as a transport behind the shared-room seam. First.
+- C2b (af78a717f325): storage by circle and group, private rooms of two, and the repair tools. After C2a.
+- This story keeps the command: `bashy chat send, read, list` to a contact as a shared room of two, recorded locally first, sent through C2a using the storage C2b resolves, with the inbox acceptance line absorbed from C3. After C2b. C1 already delivered `chat send` and `chat recipient` up to a known contact, which today fails with a route error naming its fix; this story makes that send succeed.

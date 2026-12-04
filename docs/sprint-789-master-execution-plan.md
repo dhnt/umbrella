@@ -368,3 +368,19 @@ every check in our code. So:
   host's local mirror keeps what it already pulled; a removed member keeps
   what they pulled. Signing each message with the sending outpost's identity
   and verifying on intake is todo `effe9f2063c2`, not in this sprint.
+
+### C2 split, 2026-12-04
+
+After the decisions above C2 held a transport, an access model with its
+tools, and a command. It is split so each part is one reviewable change;
+nothing was added.
+
+| Story | Part | Repository | After |
+|---|---|---|---|
+| C2a `bf7b8987b470` | Hub storage as a transport behind the shared-room seam | yoke | C1 |
+| C2b `af78a717f325` | Storage by circle and group, private rooms of two, repair tools | yoke, bashy | C2a |
+| C2 `56bb6df15f23` | `bashy chat send, read, list` to a contact over the two above | yoke, bashy | C2b |
+
+C1 is accepted (yoke `39fbc047`, bashy `b112f39a`, both on branch `s789`).
+The sprint's work lands on the default branches once, with one pin sync,
+after C2, so consumers are not left stale between stories.
