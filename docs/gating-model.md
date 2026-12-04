@@ -23,6 +23,19 @@ the hub at the top, then a satellite or sandbox, then an outpost, then the
 resources on it. A resource that holds others (a meeting tool and its rooms,
 an app and its records) is a directory; what it holds are its entries.
 
+## Names
+
+Every entity has three references, and they are the file-system ones: the
+uuid is the node id, the slug is the file path, and the relative-path name
+is the path read from a container. Two consequences, as on a file system:
+
+- The mode belongs to the node, not to the name. Renaming or moving an
+  entity does not change who may reach it, except through the containers it
+  now sits under.
+- A reference by uuid is not a way around the containers. Unix does not
+  open a file by its node id; here a call by uuid is resolved to the node's
+  place in the tree and checked along that path like any other.
+
 ## The mapping
 
 | Unix | Here |
@@ -32,6 +45,9 @@ an app and its records) is a directory; what it holds are its entries.
 | group | a circle |
 | others | any member |
 | not a user of the system | a non-member: refused, and cannot list |
+| inode number | the entity's uuid: its identity, unchanged by a rename or a move |
+| file path | the entity's slug: the readable name it is reached by, which can change |
+| relative path | the entity's relative-path name, read from its container |
 | file | a registered tool or other leaf resource |
 | directory | a container: a tool with rooms, an outpost, a satellite |
 | mode, `rwx` for owner, group, others | the same, on every node |
