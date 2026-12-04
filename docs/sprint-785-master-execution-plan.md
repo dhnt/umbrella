@@ -60,22 +60,42 @@ per vendor, no end); vendor-specific Go.
 | Mobile chat | no | yes, synced from the account | cards and elicitation unverified |
 | Phone driving a local session | yes, the session stays on the person's machine | yes | no hosted change needed |
 | Always-on assistant | no | account connectors; scheduled runs unverified | waitlisted |
-| Browser sidebar, chat-app and office add-ins | no | unverified or admin-only | recorded, not targeted |
+| Editor extensions, browser sidebar, chat-app and office add-ins | varies | unverified or admin-only | third-party hosts or closed: not targeted |
 
 Limits to design for: a remote call times out at 240 seconds, so long jobs use
 the gateway's task route; elicitation differs by surface, so approval goes by
 declared capability with the digest-bound `approve` tool as the fallback.
 
+## Which tools are supported (owner, 2026-12-04)
+
+Not every tool of a vendor is targeted. Favor the latest tools that are
+unlikely to be retired soon, and only the vendor's native tools: its own
+terminal agent, its own desktop app, its own mobile apps, and its web chat in
+a browser (a browser is a general tool, so it counts as native). The vendor's
+agent hosted inside a third party's product is not supported.
+
+For Anthropic that gives two doors, the remote connector and the terminal
+agent's plugin, and four surfaces: terminal, desktop app (chat with the
+co-working mode, and the agent tab), web chat and mobile.
+
+Not targeted, each recorded in the catalog with reason and date: editor
+extensions and chat-app and office add-ins (third-party hosts); the one-file
+desktop extension and the hand-edited desktop config (superseded by plugins);
+the SSE transport and sampling (deprecated or unsupported); the vendor's own
+browser extension (admits no third-party server); phone-to-laptop control,
+push into a session and the always-on assistant (previews: a kb page or an
+optional story at most, never acceptance).
+
 ## Scope
 
 | # | Story | Repository | Depends on | Acceptance |
 |---|---|---|---|---|
-| R1 | Surface capability profiles as catalog data: per surface, transport, elicitation mode, cards, push, install route, each with source and date. Anthropic and OpenAI rows first; fix the two stale statements in `client-setup-claude.md` and the catalog | bashy | none | Schema test passes; no Go names a vendor; `bashy connect --list` shows the profiles |
+| R1 | Surface capability profiles as catalog data: per surface, transport, elicitation mode, cards, push, install route, each with source and date; tools not targeted are rows too, with reason and date. Anthropic and OpenAI rows first; fix the two stale statements in `client-setup-claude.md` and the catalog | bashy | none | Schema test passes; no Go names a vendor; `bashy connect --list` shows the profiles |
 | R2 | Pair first: the journey install, pair the outpost with cloudbox, connect, as a tested path; an unpaired account gets one clear next step from the assistant | bashy | none | Fake-gateway test for paired, unpaired and offline host; kb page passes the kb lint |
-| R3 | One install step per agent: `bashy install-agent AGENT` wires shell, local server, skills, hook and the approval user together with one consent; parts per agent are data; bashy builds the plugin and one-file extension itself; with both doors present the local one wins on a paired host | bashy | R1 | Fresh host, one command, `--check` green on three systems; uninstall restores the prior state |
+| R3 | One install step per agent: `bashy install-agent AGENT` wires shell, local server, skills, hook and the approval user together with one consent; parts per agent are data; bashy builds the plugin itself; with both doors present the local one wins on a paired host | bashy | R1 | Fresh host, one command, `--check` green on three systems; uninstall restores the prior state |
 | R4 | End-to-end by profile: the Sprint 783 Genie suite takes capability profiles as data (form, URL only, none) and adds the bashy-only assertion: no other install, no hand-edited config | bashy, gate host | R1, R2, R3; Sprint 783 O2 | Passes on Windows, macOS and Linux with fakes, in minutes |
 | R5 | Attention, optional: push pending approvals and inbox into a running session where the client declares it; kb page for a phone driving the local session | bashy | R3 | Fake-session test; off by default |
-| R6 | Default-fish pilot, Anthropic: terminal, desktop (chat and agent tabs), web, mobile, phone to laptop; one third-party app added and used through bashy alone | bashy, owner account | R4 | Result per surface recorded in the catalog with date |
+| R6 | Default-fish pilot, Anthropic: native tools only: terminal, desktop app (chat with the co-working mode, and the agent tab), web chat in a browser, mobile; one third-party app added and used through bashy alone | bashy, owner account | R4 | Result per surface recorded in the catalog with date |
 | R7 | The rod, written down: kb page "add an agentic tool to bashy": catalog row, profile, `vendor-recheck`, pilot checklist | bashy | R1, R6 | kb lint; the page is complete enough that the Google and Meta pilots that follow need no new code |
 
 Shaping hook: the profiles and install parts are YAML and the glue is Bash#
@@ -90,7 +110,7 @@ never done twice. The O1 approval code is taken unchanged.
 
 ## Non-goals
 
-Chat-app and office add-in surfaces. Directory listings. Driving a vendor's
+Third-party hosts of a vendor's agent (editor extensions, chat-app and office add-ins). Legacy or preview install routes. Directory listings. Driving a vendor's
 settings pages by automation where its terms forbid it. Running apps for a
 person with no machine. Any release or deploy.
 
