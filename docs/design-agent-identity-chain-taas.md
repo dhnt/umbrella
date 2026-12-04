@@ -175,6 +175,21 @@ and outposts, so the three classic relations are enough:
   every call, outer or inner, meets the same check. The shell carries the
   original caller with the inner call; the tool cannot set or change it. A
   member therefore never borrows the owner's rights through a tool.
+- **The gate covers registered tools, not the shell and the core
+  utilities.** Owner direction, 2026-12-04: the check is made at the bashy
+  shell (a subshell per inbound call) for registered tools; `bash` and the
+  core utilities are the substrate a tool is written in and are not gated
+  one by one. Conditions that keep this safe (author's proposal):
+  1. No inbound request reaches the shell or a core utility directly, only
+     a registered tool. A tool that runs arbitrary commands is the host
+     user in full, so it is owner-only and its mode cannot be widened.
+  2. Caller input reaches a tool as arguments, never as shell text.
+  3. The subshell runs under an effect cap taken from the gate's decision,
+     using the effect classes commands already carry: a caller allowed only
+     to read cannot have the tool delete or overwrite on its behalf.
+  Residual risk: a program inside a tool that is neither a shell built-in
+  nor a core utility is outside the cap, and a tool author's own mistake is
+  not caught. Limiting which paths a tool may touch is later work.
 - **Audit:** every call is logged at the hosting outpost with the caller's
   reference and relation.
 
