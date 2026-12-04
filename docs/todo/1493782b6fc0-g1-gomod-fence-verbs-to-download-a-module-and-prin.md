@@ -22,3 +22,9 @@ Problem: the gomod fence has only tidy, build, vet, test and run, so a script th
 Manager rework acceptance. Start a private Bashy worktree at the FETCHED PUBLIC origin/main (at least c06ae996); the umbrella gitlink 6c5453df is stale, and its clone origin can point to the stale local checkout. Inspect refs/salvage/s757-g1-attempt2 in the shared Bashy object store as a reference. Both earlier worker commits 95f104bf and 89653853 are rejected. In BOTH download and dir include the actual -overlay {overlay} flag in addition to -modfile {file}. Without it Go cannot see the virtual go.mod from a fresh working directory outside every Go module. Keep net and write effects for both verbs. Add a regression on both argv overlay pairs, a functional one-file test with a local pinned fixture outside a module, and two independent read-only exit 126 checks. Do not publish, stage pins or commit documentation-only placeholders. Request manager's coordinated test host, no dev-host builds.
 
 Functional gate detail: use a fresh empty GOMODCACHE and file-only local GOPROXY with the pinned toolchain. Bare go mod download can return 0 yet leave go list -m -f {{.Dir}} empty; an explicit all or module target materializes the file in the independent probe. Assert a nonempty dependency directory, read exact pinned README bytes, and check that the fresh caller directory has no generated module files.
+
+## Sprint 757 outcome
+
+Accepted at Bashy 175b06b1792761ff0aa87339f1a163dd3f357596 with Yoke 8caad09a, published through umbrella ce20e43bf. The approved unprivileged Linux gate verified that a gomod fence in a fresh caller directory read the pinned README and that the read-only guard denied each new verb with exit 126. The verb-table regression passed. The private test cache uses `GOFLAGS=-modcacherw` so the fixture can remove its extracted module files.
+
+Shared Bashy gate evidence SHA-256 `e6c471e3890e83b7f35b8329bca3a3a93f16245b55ee9ff5359ca139a9915a64`.
