@@ -3,15 +3,19 @@ id: 67c01e6871bf
 kind: enhancement
 title: 'B18: stage statistics as a bashy default: every command and skill stage is traced and timed at negligible cost, with history used for progress estimates; bashy apps is the first consumer'
 seq: 3531
-status: assigned
+status: done
 priority: p1
 created: 2026-12-04T00:38:33.959549Z
-weave: 180
 assignee: codex-gpt6-sol
 sprint: 781
 sprint_id: 0d44959a-b00b-521b-bcd3-fec3ea8ffe1e
 sprint_title: 'App bridge: bashy as the one connector a vendor assistant needs (find, add and use everyday apps from the chat)'
+closed: 2026-12-04T02:01:31.449478Z
+closed_by: claude-fable5.2
 ---
+
+THIS RUN (review 1, continue your own work): your slice is pushed as yoke branch s781/b18-stage-history and bashy branch s781/b18-apps-telemetry. Check both out in the submodules of your run workspace, rebase each on its current origin/main, and finish. Review findings: (1) BLOCKER, a regression caused by my wording: you removed cmd.argv from the exec span and rewrote TestArgvIsRedactedBeforeItLeavesTheProcess. The existing design kept the redacted argv on purpose ('which command, which flags must stay answerable'). Restore that behavior and the original assertions for the exec span exactly as on origin/main. The strict allow-list (no argument values at all) applies to the NEW local history and stage records and to anything exported from them, not to the existing redacted exec span; keep your new leak test for those. (2) Budget, confirmed by the owner 2026-12-03: under 1 percent of a typical command and under 1 ms added to the fastest builtin; your measured 1.5 to 2.1 microseconds is fine; keep the gate. (3) Finish what you listed as remaining: live step progress against the estimate on the existing progress channel; per-step spans for build (reference fetch, contained agent run, the tool's own test, conform lint, approval wait, register); history removal for a removed app only; the estimate passed through the gateway apps tools' answers (machine end only: the hub passes the text through unread), and a line in docs/vendor-chat-gateway-mvp.md is NOT yours to write, list the wording you propose instead; compile-on-registration for a Go-fence skill is in scope if it is a small change, so a first call does not pay the build inside a live time limit, else say why not. (4) 'bashy check' failing on a Go-fence parse error on the unchanged base script: record the exact command and output in your result as a separate pre-existing finding; do not fix it here. Push both branches yourself this time (the brief authorizes it); no pin bump in the umbrella; in bashy, bump the yoke pseudo-version in go.mod and yoke/go.mod to your pushed yoke commit as its own first commit so the bashy branch builds with GOWORK=off.
+
 
 Owner direction 2026-12-03, widening this story: stage statistics are part of bashy's default support, not a feature of one skill, so that the metrics can later serve training, debugging and anomaly detection; on the condition that the impact on performance is negligible. bashy apps is the first consumer, not the owner of the mechanism.
 

@@ -299,6 +299,28 @@ execution key. A successful call records the key so a sync retry or pull
 fallback cannot execute it twice. Both the JSON payload and any error
 remain attributable to the chosen host and task.
 
+## Knowledge base tools (Sprint 781, todo c6e9e10f1067)
+
+Owner goal 2026-12-01, one address: an agent pointed at the site needs
+nothing else. The first line of `/agents.txt`, of `/llms.txt` and of every
+agent block says to start at `/kb/start-here.md` (the map), then
+`/kb/index.json`; the server card carries the same two addresses.
+
+The general gateway profile lists two read-only tools over the same pages:
+
+- `kb_search`: arguments `query` and optional `max` (10 by default, 20 at
+  most). Answers a ranked list of slug and title; an empty list for no
+  match.
+- `kb_show`: argument `slug` (with or without `.md`). Answers the page as
+  Markdown, the same bytes as `/kb/<slug>.md`, capped in size. An unknown
+  slug answers the same not-found shape as the other tools.
+
+Both need the read scope, take no idempotency key and change nothing. They
+are not on the shaping-only profile, whose tool list is fixed.
+
+Not done here: the local MCP server (`bashy mcp serve`) does not list these
+two tools; an agent on the machine reads the same pages with `bashy kb`.
+
 ## Typed shape tools (Sprint 767 V2)
 
 The walkthrough above stays as it is: `run shape …` keeps the verb's gate.
