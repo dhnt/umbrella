@@ -724,6 +724,10 @@ Master execution plan for Sprint 781, the app bridge (backlog, owner-approved fo
 
 Master execution plan for Sprint 782, social parity (backlog, filed and triaged by the owner 2026-12-03). The owner rule that bashy is for agents, the failed live test that showed write access was web-only, a parity table of every social operation against its CLI verb and typed MCP tool, and four stories that reuse what exists: T1 the agent writes its own profile with one owner approval, T2 typed MCP tools generated from the verbs' existing schemas with a guard test, T3 shapeable profile pages for any circle (the page spec, then the existing shaping workflow keyed by circle), T4 one sandbox acceptance run by CLI and by MCP.
 
+## sprint-783-master-execution-plan.md
+
+The OpenAI app bridge pilot builds on Sprint 781. It adds in-client approval on the paired Bashy host, requires Genie end-to-end tests before live client tests, and pilots Codex TUI, ChatGPT desktop, browser Work, mobile, and Dots.
+
 ## sprint-784-master-execution-plan.md
 
 Plan for the sprint board UI sprint, from an owner report: the board re-renders every 15 seconds and clears anything typed in a Needs-you input. Two stories: keep typed input and add a chat link to the asker; then replace the refresh with one data stream of differential updates, with the poll as fallback only.

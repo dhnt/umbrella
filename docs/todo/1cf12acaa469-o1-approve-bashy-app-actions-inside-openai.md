@@ -1,0 +1,15 @@
+---
+id: 1cf12acaa469
+kind: feature
+title: 'O1: Approve Bashy app actions inside OpenAI'
+seq: 3520
+status: assigned
+priority: p0
+created: 2026-12-03T21:07:08.069213Z
+assignee: codex-9b722181
+sprint: 783
+sprint_id: 50e7c7fd-0341-564c-bf48-01cb704ffb20
+sprint_title: OpenAI app bridge pilot
+---
+
+Start only after Sprint 781 closes and the Sprint 779 release manager announces freeze end. Reuse the host-owned digest-bound approval flow. Verify native user review in Codex TUI and ChatGPT Work. Resume the same pending action in Work from mobile or Dots where needed. Provider OAuth consent can open the provider page. Acceptance: the exact reviewed host, action and digest execute once after a valid user decision. Denied, expired, changed or unsupported approvals leave the action pending or unexecuted as appropriate.
