@@ -1,0 +1,26 @@
+---
+id: f54b13175c32
+kind: test
+title: A4 Add an accessibility release gate for the Niwota public landing page
+seq: 3606
+status: todo
+priority: p1
+labels:
+    - accessibility
+    - niwota
+created: 2026-12-04T21:01:59.115413Z
+sprint: 792
+sprint_id: 88d28449-dce7-53c9-b45d-b7a533dc4eaf
+sprint_title: Niwota public landing page accessibility pilot
+---
+
+Depends on A1 for the test matrix, and on A2 and A3 for final evidence. Reuse the hosted browser test venue and build on the Sprint 782 axe intent and existing route/privacy tests. Use Playwright and axe-core for detectable regressions and record manual evaluation separately. For a later owner-card shaping pilot, document where rendered accessibility evidence would attach to the existing verify/preview and owner approval for a candidate revision. This sprint exercises the public root and its settings.
+
+Acceptance
+- Run browser checks on the served root with default and supported preference combinations, including the Sign in entry. Smoke-test shared chrome on a public profile and the common 404. Keep the existing hidden/unknown parity and GET/HEAD checks. Record commands, revisions, scope and results.
+- Verify focus order and visibility, accessible names and structure, and the public journey with a keyboard and a supported screen-reader/browser pair. Record any residual usability findings and link the A1–A3 evidence. A clean automated scan is one part of the evaluation.
+- Run acceptance on the frozen hosted dev candidate on the gate host. Record a train smoke test for the live root and sign-in entry after the coordinated release. Follow the hosted release policy.
+
+References
+- https://playwright.dev/docs/accessibility-testing
+- https://www.w3.org/TR/wcag-em-2/
