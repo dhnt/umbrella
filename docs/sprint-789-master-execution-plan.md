@@ -310,8 +310,40 @@ other level. Not per account, not per room, not per message.
   fails with the fix (set storage for that circle).
 - Nothing crosses circles: a room belongs to one circle and is written to
   that circle's store only. This follows the one-circle-per-member ruling.
-- **Consequence to build to, not around.** Whoever can read a circle's store
-  can read every room in it, including a room of two. The circle is the
-  privacy boundary; a conversation that fewer people may read needs its own
-  circle. The repair tool and the kb page say this in one line when storage
-  is set.
+
+### Circle is the hard boundary; group or team is the access scope (owner correction, 2026-12-04)
+
+This replaces the earlier reading that everyone in a circle may read every
+room in it. Two levels, both enforced:
+
+- **Circle: the hard boundary.** Nothing is stored, sent or read across
+  circles. Unchanged from above.
+- **Group or team: the access scope inside the circle.** A room belongs to a
+  group (a team, a meeting, a pair). Only that group's members read and write
+  it. A group can only narrow: every member of a group is a member of the
+  circle, and a group never reaches outside it. This is the Sprint 788 rule
+  that groups are an app's own and never widen the relation.
+
+How storage carries both, kept as small as it can be:
+
+- The circle's storage address stays on the circle's contact card. A group
+  that needs fewer readers than the whole circle has its own storage address,
+  shared by the provider only with that group. The circle's store holds a
+  small directory from group to storage address; the address is not a secret,
+  the provider's share list is what limits reading.
+- A room with no group of its own is a circle-wide room and uses the circle's
+  store.
+- Setting a group's storage is refused when a member of the group is not in
+  the circle, with the fix (invite the member to the circle, or remove them
+  from the group).
+- On intake a host files a message only when its sender is seated in that
+  room; a file from anyone else is refused and reported, whatever the
+  provider's share list allowed.
+- The repair tool says who can read what when storage is set, as far as the
+  provider reports it.
+
+Open design point for C2, to settle by reading before building: whether a
+room of two always gets its own group storage, or uses the circle's store
+unless the owner asks for a private one. The first is private by default and
+costs one store per pair; the second is one store per circle and private only
+on request.
