@@ -151,3 +151,28 @@ bashy with the commands above, and
 unexplained failures. Anything still failing is filed as its own todo with
 an established cause and is named in the sprint's closing note. Not in
 scope: Windows, and the sealed-image gates.
+
+## Conductor notes for the F3 worker (Sprint 790, 2026-12-04)
+
+- Heads to use: bashy `be2709e4` (carries F2 9798c35b and the F1 pin
+  cascade), ycode `89f5459`, bashsharp `9467fab`, bash `9b47c19`, umbrella
+  `83355821f` or later. Start from current `origin/main` of each.
+- Venue: the Windows gate host's WSL lane only (the host F2's worker used;
+  `bashy outpost peers status` and the resource registry name it). Take it
+  with `bashy claim` before any run and release it after. Run each long job
+  as ONE foreground `bashy outpost ssh exec <gate host> -- ...` call (the lane's work dies when
+  its last session closes; never detach on the lane). The dev box is for
+  edits and single targeted tests only.
+- Part 1 also carries F1's remaining evidence: on the lane, in umbrella
+  workspace mode with Go 1.27.4 and no GOTOOLCHAIN override, run
+  `cd bashsharp && go test ./cli ./cmd/bashsharp -run 'TestSourceRoute|TestGoSourceWarmSessionEnvironment' -count=1`
+  and record the result.
+- Commit your fixes in the repository they belong to (bashy, ycode, the
+  umbrella `docs/build.md` gate-lane section), one cause per commit, with
+  this story's trailers and `Agent:` set to your own name. Do not push; the
+  conductor merges.
+- When the closing run is done, append to this file a section whose heading
+  is the words Closing run result after two hash marks, listing each suite's
+  pass and fail counts, every remaining failure with its cause and todo id,
+  and finally one line made of `closing-run-unexplained=` followed by the
+  number of failures that have no established cause.
