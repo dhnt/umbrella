@@ -74,9 +74,12 @@ a mechanism:
   reference it gave each agent it started, and a worker started by another
   agent gets its own reference with the parent recorded. This is what fixes
   the wrong-holder defect.
-- **Peer-direct calls that bypass the hub.** To be checked before any story:
-  either the stamp is signed so the receiving outpost can check it alone, or
-  such calls are limited to one owner's own outposts.
+- **Peer-direct calls.** Owner direction, 2026-12-04: all inbound traffic
+  passes one gateway check on the receiving outpost, whatever channel it
+  arrived on, hub relay or peer-direct. There is one place where relation
+  and mode are decided, so a channel cannot be a way around it. For a
+  caller that did not come through the hub, that check asks the hub for the
+  caller's relation; how long an answer may be reused is an open point.
 
 A vendor assistant reaching bashy through the gateway needs nothing extra:
 it is stamped like any other caller, with the client name as an attribute.
@@ -165,6 +168,13 @@ and outposts, so the three classic relations are enough:
 - **What is given up, knowingly:** an owner's agent has the owner's rights,
   as a process has its user's. Limits on a single agent come from the chain
   of command, not from a narrower credential.
+- **A tool that calls another tool.** Owner direction, 2026-12-04: the
+  inner call loops back through the same gateway check, made by the bashy
+  shell. A tool reaches another tool only by its registered name, never by
+  calling its program directly, so only registered tools can be called and
+  every call, outer or inner, meets the same check. The shell carries the
+  original caller with the inner call; the tool cannot set or change it. A
+  member therefore never borrows the owner's rights through a tool.
 - **Audit:** every call is logged at the hosting outpost with the caller's
   reference and relation.
 
