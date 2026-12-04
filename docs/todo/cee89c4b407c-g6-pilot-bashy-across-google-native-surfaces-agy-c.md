@@ -1,0 +1,15 @@
+---
+id: cee89c4b407c
+kind: test
+title: 'G6: Pilot bashy across Google native surfaces (agy CLI, Antigravity App, Web, Gemini Web/Mobile and Spark)'
+seq: 3567
+status: todo
+priority: p2
+reporter: agy
+created: 2026-12-04T14:45:20.491118Z
+sprint: 787
+sprint_id: dd73f5d9-4779-5a23-b8e7-0b8f100871d0
+sprint_title: 'Google native pilot: bashy gateway behind Antigravity and Gemini'
+---
+
+Backlog; depends on G2 and G4 (remote OAuth legs gated on the next hosted release train carrying G2's allowlist). Sister to Sprint 783 O3, Sprint 785 R6 and Sprint 786 M6. SCOPE: following [[kb:add-an-agentic-tool-to-bashy]] step 7 with a paired online host and owner consent clicks only, run the live pilot across Google's native non-IDE surfaces: (1) agy CLI on macOS, Linux and Windows (local stdio door + remote door), (2) Antigravity App desktop in both Knowledge Work and Software Engineering layouts (verifying live io.modelcontextprotocol/ui card rendering for L3 evidence, plus mobile browser Remote Control PWA), (3) Antigravity Web at antigravity.google.com (Remote Agents), (4) Gemini Web at gemini.google.com, (5) Gemini Mobile on Android and iOS (auto-synced Connected App), (6) Gemini Desktop on macOS/Windows (confirming G2's MCP visibility result), and (7) Gemini Spark background task/schedule. On each reachable surface: pass read-only hosts check (L1), trigger one consequential action settled via declared elicitation capability or digest-bound approve fallback, and discover/add/use one third-party app through bashy alone. Record dated live YYYY-MM-DD evidence per surface in connect_recipes.yaml (level + level_note) and save baseline vendor-recheck JSON. ACCEPTANCE: connect_recipes.yaml schema test passes with dated live results on every targeted Google surface; unverified/blocked surfaces carry concrete dated blockers with zero hand-edited workarounds.

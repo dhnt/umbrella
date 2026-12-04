@@ -1,0 +1,15 @@
+---
+id: 2b6a64e24816
+kind: test
+title: 'G4: Verify Google capability profiles in the shared Genie suite (bashy-only on Windows, macOS and Linux)'
+seq: 3565
+status: todo
+priority: p1
+reporter: agy
+created: 2026-12-04T14:45:16.64289Z
+sprint: 787
+sprint_id: dd73f5d9-4779-5a23-b8e7-0b8f100871d0
+sprint_title: 'Google native pilot: bashy gateway behind Antigravity and Gemini'
+---
+
+Backlog; depends on G1-G3, Sprint 783 O2 (merged on bashy main 9fdd9df1), and Sprint 785 R4. Sister to Sprint 786 M4. FINDINGS: Sprint 783 O2 landed real-Genie capability-profile cases (form, URL-only, none) reading profiles from connect_recipes.yaml without vendor names, and Sprint 785 R4 adds the bashy-only assertion across Windows, macOS and Linux. Antigravity's default MCP tool timeout is 180s (shorter than 240s in OpenAI/Anthropic), and privileged effects (destroy, spend, cred, priv) remain host-only per mcp_apps_review.go. SCOPE: exercise the shared Genie suite against Google's catalog surface profiles (agy terminal/desktop/web and gemini web/mobile) plus the bashy-only assertion with agy as AGENT on macOS, the Linux gate host and the Windows host, with zero vendor-specific test forks; verify timeout handling or async task guidance for >180s app builds. ACCEPTANCE: shared Genie profile + bashy-only suite passes with fakes on Windows, macOS and Linux; no Go test branches on a Google vendor name.
