@@ -19,3 +19,7 @@ One function answers who a name is: a local fleet agent, a contact from the cont
 ## Triage, 2026-12-04
 
 Absorbs todo 39e36a8a770b (2026-11-20: @NAME is the one addressing form for meet, mb send, chat steer and item comments, resolved through one roster). That todo is closed as a duplicate of this story; its three layers (address, resolver, carrier chosen by locality) are this story plus C2. The resolver returns the existing entity references (uuid, slug, relative-path name) and invents no naming. It decides who a name is, never what they may do: the relation comes from the hub's stamp at the Sprint 788 gate.
+
+## Rescope, 2026-12-04 (second)
+
+Owner note, 2026-12-04: an invalid recipient fails out loud. When the resolver answers unknown, not in the circle, or membership ended, the calling verb exits non-zero, sends nothing, and prints a stable cause code with the skill-script an agent runs to fix it (add or invite the contact). Add these cases to the table test.

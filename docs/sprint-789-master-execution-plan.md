@@ -172,3 +172,19 @@ bodies on the hub in any form; moving existing relay mail to hub storage.
 choice) and todo `999373baaf93` (move existing relay mail and shared rooms to hub
 storage). A hosted item for the storage pointer and a contentless notice is
 filed in the hosted store only if C0 finds it is needed.
+
+**Fail out loud (owner note, 2026-12-04).** A message that cannot be
+delivered is never dropped or queued silently. `bashy chat`, `bashy meet` and
+`bashy mb` exit non-zero and name the one cause:
+
+- the recipient is not a valid member (unknown name, not in the circle, or
+  membership ended), or
+- hub storage is not configured, or cannot be reached or written.
+
+The same message carries the fix for an agent to apply on the spot: the cause
+as a stable code, and the skill-script that repairs it (configure hub storage
+for the circle; add or invite the contact). The agent runs the skill-script
+and sends again; a person is asked only for a credential or a go/no-go the
+skill-script needs. C1 owns the recipient cause, C2 owns the storage cause and
+ships both skill-scripts with their kb page, and C6 asserts each failure and
+its repair.

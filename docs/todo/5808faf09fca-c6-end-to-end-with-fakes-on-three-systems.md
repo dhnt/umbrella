@@ -23,3 +23,5 @@ Split with Sprint 788 T8 so nothing is asserted twice. T8 owns access: non-membe
 ## Rescope, 2026-12-04 (second)
 
 Owner decisions the same day change the fixture, not what is asserted. The two sandbox owners share one throwaway local Git repository as hub storage; no fake relay is needed for chat and no live account is used. Add one case: with no hub storage configured, a cross-outpost send is refused with one next step and nothing is sent. Depends on C1 to C4 and on Sprint 788 T8.
+
+Owner note, 2026-12-04: assert the loud failures and their repair. An invalid recipient and missing hub storage each exit non-zero with their cause code and nothing sent; the fake user's agent runs the named skill-script and the same send then succeeds.
