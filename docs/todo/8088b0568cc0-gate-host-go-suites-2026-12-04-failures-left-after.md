@@ -6,6 +6,9 @@ seq: 3596
 status: todo
 priority: p2
 created: 2026-12-04T20:20:15.809044Z
+sprint: 790
+sprint_id: 106604b3-d324-531c-b894-93c89303d44b
+sprint_title: 'Green suites after the pin sync: reviewed Go toolchain, two bashy tests, gate-lane leftovers'
 ---
 
 Run by the Sprint 785 conductor on the Linux gate lane (the WSL distro, as
@@ -38,3 +41,7 @@ further.
 
 Not done: the same suites on Windows, and the sealed-image gates
 (`bashy dag test`, `test-bash-gate`). This run does not stand in for them.
+
+## Sprint 790 story F3
+
+Priority p2. Repositories: bashy, ycode. Depends on: F1 and F2 merged, so the closing run is on current heads. Work, in this order: (1) rerun both suites on the Linux gate lane in a correct venue (Go temporary directory outside the home directory, pinned toolchain, a terminal for the suite that needs one, not as root where a test refuses it) and see which of the listed failures remain; (2) find the test that leaves the registered command behind and make it clean up; (3) make the three shaping tests supply their own agent configuration, or establish why they should not; (4) establish the cause of the ycode stream test failure; (5) write the venue settings into the gate-lane notes so the next run starts right. Acceptance: the closing run on the gate lane has zero unexplained failures; anything left is filed with an established cause. Not in scope: Windows and the sealed-image gates.

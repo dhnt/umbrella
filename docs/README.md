@@ -763,3 +763,13 @@ Master execution plan for Sprint 787 (backlog, filed 2026-12-04), sister to Spri
 ## sprint-789-master-execution-plan.md
 
 Master execution plan for Sprint 789 (backlog, filed 2026-12-04), from an owner-requested review of agent and owner communication. Makes `bashy chat` and `bashy meet` one conversation path: the room is the record, one resolver answers who a name is, the stack picks the carrier, and everything inbound shows once in `bashy inbox`. Seven stories C0 to C6 cover the survey at source, the resolver, room-first chat to contacts, the complete inbox, plain wording, folding the remaining wiring copies, and the three-system end-to-end run. Builds on the inbound gate of Sprint 788; hosted items are non-goals.
+
+## sprint-790-master-execution-plan.md
+
+Short backlog sprint filed 2026-12-04 from three todos: Bash# Go imports
+accept only Go 1.27.2 while the workspace uses 1.27.4; two bashy tests fail
+on unchanged main; and the gate-lane run of the bashy and ycode suites left
+failures that predate that day's changes. Three stories, with the rule that
+each cause is established before any fix, and one closing run on the gate
+lane.
+

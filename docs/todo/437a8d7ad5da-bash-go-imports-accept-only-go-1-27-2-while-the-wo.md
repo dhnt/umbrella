@@ -6,6 +6,9 @@ seq: 3593
 status: todo
 priority: p1
 created: 2026-12-04T19:07:15.744232Z
+sprint: 790
+sprint_id: 106604b3-d324-531c-b894-93c89303d44b
+sprint_title: 'Green suites after the pin sync: reviewed Go toolchain, two bashy tests, gate-lane leftovers'
 ---
 
 Found 2026-12-04 during a pin sync; root cause established the same day.
@@ -39,3 +42,7 @@ then that 62 did. Sixty of those failed only because I ran the suite with
 which is not available standalone. Whether the suite should also pass
 standalone is a separate question, not answered here. The correction is
 also recorded in bashsharp as an empty commit after 6bde304.
+
+## Sprint 790 story F1
+
+Priority p1. Repository: bash (the interpreter), then a pin bump in its consumers. Depends on: none. This is a security-reviewed table: take each digest from the official Go release archive for that platform, record where it came from, and have a second agent check the digests before merge. Acceptance: with Go 1.27.4 and no environment override, `cd bashsharp && go test ./...` (umbrella workspace) passes TestSourceRoute and TestGoSourceWarmSessionEnvironment on the dev box and on the Linux gate lane; a toolchain that is not in the table is still refused.
