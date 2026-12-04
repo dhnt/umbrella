@@ -118,35 +118,47 @@ every line carries its class.
   different owners: routed by the hub, or peer-direct where available;
   content is not stored by the hub.
 
-### 5. Tool as a service
+### 5. Tool as a service: owner, group, world
 
 Every bashy service is offered as a tool, and reached the same way by the
 owner's agents and by members' agents.
 
-- **Who you are** is proven by the hub: the person's sign-in and their
-  membership.
-- **What you may do** is decided by the outpost that hosts the tool, from
-  three existing inputs: the share list (who), the effect class of the call
-  (what kind), and the chain of command (what must be asked).
-- **Tokens:** short-lived, bound to one instance and one tool or outpost,
-  and bound to the caller's key so a copied token is useless. No OS
-  password, ever.
-- **Delegation comes down narrower.** A link can hand the next link a token
-  with fewer tools, fewer effect classes or a shorter life, never more. The
-  token names every link it passed through.
-- **A member's call:** it leaves through the member's chain (the member's
-  side decides whether its agent may ask), enters the owner's chain at the
-  outer link, and is allowed automatically when it is inside the share
-  scope, passes the checks and carries no non-delegable tag. Otherwise it
-  goes up the owner's chain.
-- **Audit:** every call is logged at the hosting outpost with the full
-  chain.
+Owner direction, 2026-12-04: keep authorization as simple as file
+permissions. No token is minted per request. Authorization is implied by
+two facts the system already holds: the caller's membership, and the scope
+set on the tool. Everyone works inside the same ecosystem of hub, satellites
+and outposts, so the three classic relations are enough:
 
-Standards to use, not invent: OAuth 2.1 as the gateway already does;
-resource indicators so a token is good for one audience; token exchange for
-"on behalf of" with the actor chain; proof-of-possession for sender binding;
-protected-resource metadata for discovery. Whether each fits the current MCP
-authorization rules is to be checked before any story is written.
+| Relation | Who | File-system equivalent |
+|---|---|---|
+| owner | the tool owner's own agents, on the same outpost or account | the host user |
+| group | members in a circle the tool is shared with | the group |
+| world | any member | everyone |
+
+- **Scope on the tool:** one mode per tool, three permissions for each
+  relation, written the familiar way, for example `rwx r-x r--`. Proposed
+  meaning: `r` find the tool and make read-only calls; `w` make calls that
+  change its data; `x` make calls that act outside the tool. A new tool
+  starts owner-only, like a default umask.
+- **Deciding a call:** the hosting outpost looks up the caller's relation
+  from the existing membership and circle data, and compares the call's
+  effect class with the mode. Nothing else is issued or stored.
+- **The chain of command sits above the mode.** The mode says what a caller
+  may do; the chain says what must be asked first. The non-delegable tags
+  reach the person whatever the mode says, as some actions need the
+  administrator on any system.
+- **Authentication is unchanged.** A caller is already known once, by the
+  sign-in and the pairing that exist. The verified reference in section 1 is
+  what makes "who is calling" reliable; no further credential is added.
+- **What is given up, knowingly:** an owner's agent has the owner's rights,
+  as a process has its user's. Limits on a single agent come from the chain
+  of command, not from a narrower credential.
+- **Audit:** every call is logged at the hosting outpost with the caller's
+  reference and relation.
+
+This replaces the first draft's narrowing tokens. It also absorbs the share
+list: sharing a tool with a circle is setting its group, and making it
+public is setting its world permissions.
 
 ### 6. Metering and the ledger
 
@@ -170,7 +182,8 @@ the existing chain; the ledger is a list of signed records.
    attribution defect on its own.
 2. Envelope and class, applied to the board and to tool calls; per-principal
    effect cap (the MVP already written).
-3. Member tool calls through both chains; narrowing tokens.
+3. Tool modes (owner, group, world) decided at the hosting outpost; member
+   tool calls through both chains.
 4. Rooms with a facilitator and a budget.
 5. Usage records and the ledger.
 
@@ -183,6 +196,9 @@ release train.
   "inform" should be one.
 - How an owner with no outpost takes part: the vendor assistant is then the
   last link before the person, as already ruled for approvals.
+- Whether three permissions per relation are needed, or two (read, change)
+  are enough.
+- Whether one circle per tool is enough, or a tool needs several groups.
 - The unit of metering per tool: per call, per time, or declared by the
   tool.
 - Retention of usage records and who may ask for deletion.
