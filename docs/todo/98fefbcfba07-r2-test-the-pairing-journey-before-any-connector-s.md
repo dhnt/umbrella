@@ -3,13 +3,16 @@ id: 98fefbcfba07
 kind: test
 title: 'R2: Test the pairing journey before any connector step'
 seq: 3545
-status: todo
+status: done
 priority: p0
 reporter: claude-fable5.2
 created: 2026-12-04T08:33:07.914494Z
+assignee: muse-wonder
 sprint: 785
 sprint_id: c28c2650-f1ea-5c18-8b60-c1b6d8d2d70e
 sprint_title: 'Agent-tool bridge method: any vendor surface, Claude as second default'
+closed: 2026-12-04T09:11:09.347867Z
+closed_by: claude-fable5.2
 ---
 
 Plan: docs/sprint-785-master-execution-plan.md. Repository: bashy only; the hosted service is out of scope (public wire contract only). Assumption under test: the person has paired an outpost with cloudbox before adding the connector.

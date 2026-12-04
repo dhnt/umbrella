@@ -3,13 +3,16 @@ id: 2c1723214bc1
 kind: feature
 title: 'R1: Record what each agentic-tool surface can do, as catalog data'
 seq: 3544
-status: todo
+status: done
 priority: p1
 reporter: claude-fable5.2
 created: 2026-12-04T08:33:06.435025Z
+assignee: codex-9b722181
 sprint: 785
 sprint_id: c28c2650-f1ea-5c18-8b60-c1b6d8d2d70e
 sprint_title: 'Agent-tool bridge method: any vendor surface, Claude as second default'
+closed: 2026-12-04T09:16:01.295623Z
+closed_by: claude-fable5.2
 ---
 
 Plan: docs/sprint-785-master-execution-plan.md (read 'Which tools are supported' and 'Findings'). Repository: bashy. Extend the existing vendor catalog internal/agentos/connect_recipes.yaml and its loader and tests (connect_gateway.go, connect_gateway_test.go); do not add a second catalog.
