@@ -19,7 +19,7 @@ Pilot scope is the anonymous public landing page at https://niwota.info/, where 
 ## Research as of 2026-12-04
 
 - Engineering target is WCAG 2.2 AA, using semantic HTML, usable keyboard focus, accessible names and contrast. WCAG 3.0 remains a Working Draft. Confirm any applicable legal or procurement requirements independently of the engineering target.
-- WCAG-EM 2.0 provides the evaluation method. Use automation for detectable failures, keyboard and assistive technology for behavior, and feedback from people with disabilities for usability.
+- Use WCAG-EM 2.0 to scope the evaluation and report evidence. Use Playwright for keyboard navigation and accessibility semantics, and axe for detectable failures. Record manual assistive-technology testing and feedback from people with disabilities as follow-up.
 - Honor OS and browser preferences using CSS and support browser zoom and text-spacing overrides. WAI-Adapt and the experimental User Preferences API are future options. First-party display controls are personalization; require the default page to meet the accessibility target.
 - ATAG 2.0 is relevant when owners author and publish shared pages. Sprint 782 already has owner-controlled shaping. Record how its existing verify and preview can carry accessibility evidence if the pilot is later extended to owner cards.
 
@@ -36,5 +36,5 @@ Public sources
 - https://eur-lex.europa.eu/eli/dir/2019/882/oj
 
 Acceptance
-- Identify the hosted dev revision, confirm the anonymous root contract and the public journey through activation of the Sign in link, and record route and viewport coverage, third-party dependencies if present, browser and assistive-technology versions, and findings mapped to WCAG criteria with reproduction and severity.
+- Identify the hosted dev revision, confirm the anonymous root contract and the public journey through activation of the Sign in link, and record route and viewport coverage, third-party dependencies if present, browser and tool versions, and findings mapped to WCAG criteria with reproduction and severity. Identify applicable criteria the available evidence leaves unverified.
 - Check existing Sprint 782 evidence before repeating work. A read-only live check on 2026-12-04 returned HTTP 404 at the root. Audit the served dev candidate on the gate host and record public smoke testing as a release-train item. Scope conclusions to the evaluated page and entry link.
