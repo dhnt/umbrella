@@ -90,6 +90,17 @@ fit: shape it with `bashy shape`. Shared resources (a host, a checkout,
 the operator's browser) are taken with `bashy claim` and released after;
 coordinate with other agents through `bashy mb` / `bashy inbox`.
 
+## Agents do the work; people decide
+
+Owner rule of thumb (2026-12-04): in the agentic era no agent assumes a
+person will do menial work an agent could do — no command to type, no
+click, no copy-paste. A person answers only go/no-go, credential, policy
+and resource-budget questions, asked through bashy (`bashy ask`, the
+board's Needs-you, the approval chain); the agent does the rest and acts on
+the answer. Reports, handoffs, todos and product text never end with "run
+`…`" for a person; a human-only guard needs an approval path. Full rule:
+rule 0 of the shipped kb page `working-rules-for-agents-who-decides-what`.
+
 ## Languages for new work
 
 Owner rule (2026-12-03), for every repository mounted here:
