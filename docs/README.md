@@ -744,6 +744,10 @@ Design note (2026-12-04, no sprint). Records three owner rulings: the chain of c
 
 Design note (2026-12-04, Sprint 791 in backlog, no code). Turns the chain of command from knowledge-base policy into a record and a rule. A role names its parent, and every custom role must reach the host steward, which reports to the owner assistant and then the owner. A request from an agent lands on the first live link allowed to decide it, climbs on a deadline, and reaches the person at the top. Adds the `bashy team` verbs and templates, shows a sprint manager building and budgeting a team for its own sprint, and lists what is left out of the first build.
 
+## design-message-retention-prune.md
+
+Design note (2026-12-04, Sprint 793 in backlog, no code). The owner wants exchanged messages kept forever as context for agentic tools, with prune subcommands for disk pressure and storage limits. Records what exists (nothing deletes messages; a 7-day archive move; a shared prune framework that covers no message store; the bare overview unmounted), decides keep-forever with no automatic deletion, one filter vocabulary by date and fields across the mb, room, meet and chat nouns, a guard for unread directed messages, and pruned sequence numbers that resolve as pruned. Three stories.
+
 ## sprint-788-master-execution-plan.md
 
 Backlog plan (2026-12-04) for the first build of the design in design-agent-identity-chain-taas.md. Every bashy service is reached as a registered tool through one check at the bashy shell: the caller's relation (owner, group, world) from the hub's stamp, the tool's mode, and arguments verified against the tool's declaration. Covers every inbound channel, tool-to-tool calls, an effect cap on the subshell, and the chain of command above the mode. Starts with a survey at source that may cut or merge the stories. Meetings, the message envelope and the usage ledger are out of scope.
