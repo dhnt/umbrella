@@ -38,3 +38,13 @@ Depends on C1 and on Sprint 788 T2 and T3. Repositories: bashy, yoke. See docs/s
 ## Triage, 2026-12-04
 
 The refusal of launcher operations for a non-owner is not a check of its own here. Sprint 788 has one gate and no tool has its own check: this story declares the room tool's operations and their effects as data (send, read, list open to the mode; anything that starts or steers a session owner-only and not widenable), and Sprint 788 T2 and T4 enforce it. The test stays here. This is the only story with a hard dependency on Sprint 788 (T2, T3); also record here what T3 delivered for message channels.
+
+## Rescope, 2026-12-04 (second)
+
+Owner decisions the same day replace the carrier list above. The stack no longer picks among same host, peer-direct and the session relay:
+- Local: read and write the room directory.
+- Across outposts or owners: push to and pull from the configured hub storage, which holds the same room directory. Delivered first: a Git repository. One file per message, named by message id.
+- No hub storage configured: the send is refused with one next step (how to set the storage). Nothing is sent and nothing is held on the hub.
+- Peer-direct is not a chat carrier here; `bashy sphere chat` keeps working unchanged. The chat backend and its relay are not touched.
+- The wording bullet above is removed from this story; C4 owns all wording.
+Acceptance changes only in the fake: a throwaway local Git repository stands in for hub storage; a member's message lands in the room and the inbox exactly once; a retry is not a second message. Taking in another owner's messages still waits on Sprint 788 T2 and T3; messages between one owner's own outposts do not.

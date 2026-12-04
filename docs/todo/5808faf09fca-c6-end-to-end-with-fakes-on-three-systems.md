@@ -19,3 +19,7 @@ With a fake hub and two sandbox owners on Windows, macOS and Linux: owner A's ag
 ## Triage, 2026-12-04
 
 Split with Sprint 788 T8 so nothing is asserted twice. T8 owns access: non-member refused, member read and change, launcher operation refused, using the room tool as its example. This story owns delivery: recorded once in the room, read once in the inbox, reply, retry not a second message, and the cross-host checks from todo 48526f24b3f2. Run with the Sprint 788 gate switch on, after T8.
+
+## Rescope, 2026-12-04 (second)
+
+Owner decisions the same day change the fixture, not what is asserted. The two sandbox owners share one throwaway local Git repository as hub storage; no fake relay is needed for chat and no live account is used. Add one case: with no hub storage configured, a cross-outpost send is refused with one next step and nothing is sent. Depends on C1 to C4 and on Sprint 788 T8.

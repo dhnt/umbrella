@@ -30,7 +30,7 @@ C0 comes first and may shrink or merge the stories after it.
 
 | # | Story | Repository | Depends on | Acceptance |
 |---|---|---|---|---|
-| C0 | Survey at source: where each surface resolves a recipient and which store it writes; how a steward-addressed peer-direct message reaches or misses the inbox; what Sprint 788 T3 delivered; which user-facing texts carry the internal name. Story `6674cc01` | bashy, yoke, outpost | Sprint 788 T3 | Findings written into this plan; C1 to C6 confirmed, cut or merged, with reasons |
+| C0 | Survey at source: where each surface resolves a recipient and which store it writes; how a steward-addressed peer-direct message reaches or misses the inbox; what Sprint 788 T3 delivered; which user-facing texts carry the internal name. Story `6674cc01` | bashy, yoke, outpost | none | Findings written into this plan; C1 to C6 confirmed, cut or merged, with reasons |
 | C1 | One address resolver for chat, meet and the board: local fleet agent, contact (name, profile id or email, seat from the card), or unknown with one next step. Story `37d0300e` | yoke, bashy | C0 | Table test; existing addressing tests unchanged |
 | C2 | `bashy chat` reaches people and other owners' agents, room first: recorded in the room of two before sending; the stack picks the carrier (same host, peer-direct, session relay); outside callers get send, read and list only, never the launcher. Story `56bb6df15f23` | bashy, yoke | C1; Sprint 788 T2, T3 | Existing chat tests unchanged; with a fake hub a member's message lands in the room exactly once; a non-owner launcher call is refused |
 | C3 | One inbox: peer-direct messages and directives show in `bashy inbox` with the same read, ack and dedupe rules; one message id shows once. Story `250bcc70` | bashy, yoke | C0 | Unit tests per source; a message delivered by two carriers appears once |
@@ -110,3 +110,65 @@ declared data, early, so Sprint 788 T8 can use the room as its example.
 or 787.
 
 **For the owner, go or no-go only.** Nothing expected.
+
+## Owner decisions and rescope, 2026-12-04 (second)
+
+Where this section differs from anything above, this section holds.
+
+**Decisions.**
+
+- The hub is a free service for every owner with a paired outpost.
+  Communication never needs a satellite; a satellite is only for running
+  services and applications offered to external users.
+- A conversation across outposts or owners requires hub storage, and that
+  storage belongs to the parties: a free Git hosting repository, or a folder on
+  the circle owner's online drive. The hub itself never holds a message body,
+  in transit or at rest.
+- Local members read and write the room. Remote members push and pull.
+- The chat backend is left alone. The work is to extend the current `meet`,
+  `chat` and `inbox`, and it is meant to be quick and small.
+
+**One rule replaces the carrier ladder.** A room is a directory of messages.
+On one host, members read and write it. Across hosts, each host pushes to and
+pulls from the configured hub storage, which holds the same directory.
+Peer-direct is not a chat carrier in this sprint; `bashy sphere chat` keeps
+working unchanged.
+
+- No hub storage configured: a cross-outpost send is refused with one next
+  step (how to set the storage). Nothing is sent and nothing is held on the hub.
+- Storage is a listable choice per circle. Delivered first: a Git repository,
+  since bashy has git built in. The drive folder is the second choice, filed
+  as a follow-up unless C0 finds it equally small.
+- One store per circle, owned by the circle owner; never one store across
+  circles. Who can read and write is the storage provider's share list. Each
+  message is still checked at the Sprint 788 gate when a host takes it in, and
+  incoming text is data.
+- One file per message, named by message id, so two hosts writing at once
+  never conflict and a message shows once.
+- The satellite mailbox and a retention limit on the hub are no longer targets
+  for chat.
+- Existing cross-host board mail and shared rooms on the session relay keep
+  their behavior. Moving them to hub storage is a follow-up.
+
+**Stories after the rescope.**
+
+| Story | After the rescope |
+|---|---|
+| C0 | Priority p0, first. Adds three questions: is the room store one file per message today; where the storage pointer for a circle lives and how a member's host learns it on today's public wire; what `meet --shared` needs to use hub storage in place of the relay |
+| C1 | Unchanged |
+| C2 | Room first; local read and write; remote push and pull to hub storage (Git repository); refused with one next step when none is set. Carrier selection is dropped; wording moves wholly to C4 |
+| C3 | Messages pulled from hub storage, and directives, show once in `bashy inbox`. The peer-direct queue stays as it is unless C0 finds it blocks acceptance |
+| C4 | Unchanged: wording only, no backend change |
+| C5 | Unchanged; independent; lowest priority |
+| C6 | Two sandbox owners on three systems sharing one throwaway local Git repository as hub storage; no live account. Depends on C1 to C4 and on Sprint 788 T8 |
+
+**Non-goals added.** Any change to the chat backend; satellite work; message
+bodies on the hub in any form; moving existing relay mail to hub storage.
+
+**Sprint 788.** Taking in another owner's messages still waits on the gate
+(T2, T3). Messages between one owner's own outposts do not. C6 runs after T8.
+
+**Follow-ups filed.** Todo `9e31b467711d` (drive folder as a second hub storage
+choice) and todo `999373baaf93` (move existing relay mail and shared rooms to hub
+storage). A hosted item for the storage pointer and a contentless notice is
+filed in the hosted store only if C0 finds it is needed.

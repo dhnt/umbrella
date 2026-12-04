@@ -19,3 +19,7 @@ bashy inbox is the one place an agent reads. Peer-direct messages addressed to t
 ## Triage, 2026-12-04
 
 Sprint 786 M5 and Sprint 787 G5 show inbox hints inside a vendor session. They read bashy inbox, so they pick up this story's result with no change and no dependency either way. Do not add a second hint path here.
+
+## Rescope, 2026-12-04 (second)
+
+Owner decisions the same day narrow this story. The sources to show in `bashy inbox` are messages pulled from hub storage, and directives, each shown once by message id. The peer-direct queue and its notice stay as they are unless C0 finds they block the sprint's acceptance; removing them is no longer part of this story, so every existing peer-direct invocation keeps its behavior.

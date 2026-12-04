@@ -4,7 +4,7 @@ kind: spike
 title: 'C0: Survey at source before any change'
 seq: 3582
 status: todo
-priority: p1
+priority: p0
 labels:
     - comms
 reporter: claude-fable5.2
@@ -19,3 +19,10 @@ Confirm against current code, and write the findings into the plan before C1 sta
 ## Triage, 2026-12-04
 
 Start now; do not wait for Sprint 788. The one survey item that needs Sprint 788 T3 (what it delivered for message channels) moves to C2, which is the story that depends on it. Add to the survey: the open todo 39e36a8a770b (one @NAME addressing form through the roster), which C1 now absorbs.
+
+## Rescope, 2026-12-04 (second)
+
+Priority raised to p0: this story is first. Owner decisions the same day changed how a message crosses hosts: a room is a directory of messages; local members read and write it; remote members push to and pull from hub storage the parties own (a Git repository first); the hub holds no message body. Add three questions to the survey:
+- Is the room store one file per message today, named by message id? If not, what is the smallest change that makes two hosts writing at once safe.
+- Where does the storage pointer for a circle live, and how does a member's host learn it on today's public wire.
+- What does `meet --shared` need to use hub storage in place of the session relay.
