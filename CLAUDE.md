@@ -101,6 +101,14 @@ the answer. Reports, handoffs, todos and product text never end with "run
 `…`" for a person; a human-only guard needs an approval path. Full rule:
 rule 0 of the shipped kb page `working-rules-for-agents-who-decides-what`.
 
+**Built to run unattended (owner, 2026-12-04).** Every sprint is built to
+support autonomous software shaping through the chain of command: any
+question that would go to a person has a path on which an agent in the
+chain answers for them. For testing, an agent decides on the person's
+behalf (go/no-go, approval, a fake credential), so a test never waits for
+a human and never needs a real account. A feature whose test can only
+finish with a person present is not done.
+
 ## Every error says how to fix it
 
 Owner rule (2026-12-04), for every bashy tool, CLI and MCP alike: an error

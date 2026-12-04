@@ -459,3 +459,15 @@ and rewrite or delete history. Until todo `effe9f2063c2` ships:
 
 C6 owns both: delivery with fakes on three systems, and the three-vendor
 smoke as its last case.
+
+### No real-provider check for now; tests run unattended through the chain of command (owner, 2026-12-04)
+
+- The separate check against a real storage provider with a real credential
+  is not done for now.
+- General rule, now in the umbrella guidance: every sprint is built so that
+  an agent in the chain of command can decide on a person's behalf for
+  testing. Here that means every point where this sprint's tools would ask
+  a person (a credential to create or reach the storage, a go to invite a
+  contact) has an approval path an agent in the chain can answer, and C6's
+  run answers each one that way with fake values. Nothing in C6 waits for a
+  human.

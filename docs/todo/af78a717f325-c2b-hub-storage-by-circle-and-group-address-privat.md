@@ -39,3 +39,5 @@ C2a (yoke 6bf20a64, branch s789) delivered the transport. What it left for this 
 - Its fixes for a refused or invalid file and for store access are git recipes. The verify tool here should cover them, so an error can name a bashy tool.
 - An intake failure on an inbox read is shown as a warning and the read still exits zero. Keep that for reads (a down store must not hide local mail), but make the warning carry the cause code and the fix. A send still fails non-zero.
 - A storage room's roster is fixed when a host first sees it; invites and removals do not travel. Leave it; say so on the kb page.
+
+Owner, 2026-12-04: built to run unattended. Where a repair tool needs something only a person has (a provider credential, a go to invite), it asks through the existing approval path (`bashy ask`, the approval chain), never a terminal prompt, so an agent in the chain can answer on the person's behalf in a test. No tool here blocks on a human.
