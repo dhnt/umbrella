@@ -436,3 +436,26 @@ and rewrite or delete history. Until todo `effe9f2063c2` ships:
   reports whether it could.
 - Each host's local mirror keeps what it already pulled, so a deletion in
   the repository does not remove a message a member has received.
+
+### Two-owner intake is go; the smoke runs in a sandbox with fake accounts (owner, 2026-12-04)
+
+- **Go on two-owner intake before the Sprint 788 gate.** Another owner's
+  messages are taken in on today's guards: the storage provider's share
+  list, the circle membership in the contact book, the seated-sender check,
+  and filing the text as data that cannot start a turn. The Sprint 788 gate
+  goes in front when it exists. This closes "Open for the owner" above.
+- **The three-vendor smoke is a sandbox run, not a run on real outposts.**
+  Three sandboxed hosts, each with its own bashy home, a fake hub, fake
+  accounts for two owners in one circle, and a bare Git repository as the
+  circle's storage. On each host a different vendor's coding agent is the
+  fake user: it is told to send with `bashy chat`, post in a shared
+  `bashy meet` room, and read `bashy inbox`, and the run asserts what the
+  others received. No real account, no release, nothing installed on a
+  working outpost.
+- **What a sandbox cannot show**, and is therefore not claimed: the real
+  provider's sign-in, invitations and forced-push protection, and the real
+  hub handing a circle card to members. Those need one provider credential
+  and are a separate, later check.
+
+C6 owns both: delivery with fakes on three systems, and the three-vendor
+smoke as its last case.
