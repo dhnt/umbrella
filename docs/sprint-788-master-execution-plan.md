@@ -67,6 +67,7 @@ are recorded here before T1 starts.
 | T6 | Hub side: stamp every forwarded request with the caller's reference and relation, and strip anything stamp-like the caller sent | hosted service | T0 | Filed in the hosted service's own store against the public wire contract; merged to its dev branch and verified on the gate host; ships with a release train |
 | T7 | Chain of command above the mode: a call with a non-delegable tag, or one the owner's policy says to ask about, becomes a pending approval bound to the exact request, through the existing approval path | bashy, yoke | T2 | A world caller with full mode still cannot deploy, spend, delete or touch credentials without the person |
 | T9 | Metering at the gate: every allowed call, for every tool alike, writes one signed usage record at the point of the check (caller reference, relation, tool, operation, units, request id so a retry is not counted twice); the hosted side stores the records as an append-only ledger, sets no prices and moves no money | bashy, yoke; hosted service | T2, T6 | Unit test: one record per allowed call, none for a refused call, a retry counted once; the hosted part is filed in the hosted store and rides a release train |
+| T10 | `bashy chat` reaches people and other owners' agents, room first: a contact is addressed from the contact book; the message is recorded in the room of two before it is sent; the stack picks the carrier (same host, peer-direct, session relay); inbound arrives through the gate and shows once in `bashy inbox`; outside callers get the send, read and list operations only, never the launcher. Story `56bb6df15f23` | bashy, yoke | T2, T3 | Resolver table test; existing chat tests unchanged; with a fake hub a member's message lands in the room and inbox exactly once; a non-owner launcher call is refused |
 | T8 | End to end with fakes on Windows, macOS and Linux: member read allowed, member change refused, non-member refused and cannot list, tool-to-tool does not borrow rights, undeclared argument refused, text meant as a command stays an argument; one case uses the room tool (join, read, post, and a commit that must be asked about) to show a meeting needs no handling of its own | bashy, gate host | T1 to T5, T7, T9 | Passes on three systems in minutes; no live account |
 
 Shaping hook: a tool's mode, effect per operation and argument declaration
@@ -90,6 +91,11 @@ mode set, then becomes the default; the switch and its override are logged.
 
 T0. Then T1, T2. Then T3, T4, T5 and T7 in parallel. T6 alongside, on the
 hosted side. T9 after T2. T8 last.
+
+Owner decision, 2026-12-04: messages before tool calls. The room tool is the
+first registered tool put through the gate, T3 takes the message channels
+first, and T10 follows T3 directly. Member tool calls come after on the same
+gate. Externally the names are `bashy chat` and `bashy meet`.
 
 ## Rules for every story
 
