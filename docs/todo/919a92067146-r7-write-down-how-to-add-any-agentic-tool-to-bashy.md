@@ -3,13 +3,18 @@ id: 919a92067146
 kind: doc
 title: 'R7: Write down how to add any agentic tool to bashy'
 seq: 3550
-status: todo
+status: done
 priority: p2
+labels:
+    - takeover
 reporter: claude-fable5.2
 created: 2026-12-04T08:33:14.792465Z
+assignee: claude-opus5.5-s499
 sprint: 785
 sprint_id: c28c2650-f1ea-5c18-8b60-c1b6d8d2d70e
 sprint_title: 'Agent-tool bridge method: any vendor surface, Claude as second default'
+closed: 2026-12-04T10:20:36.59825Z
+closed_by: claude-fable5.2
 ---
 
 Plan: docs/sprint-785-master-execution-plan.md. Repository: bashy (kb/defaults). Write ONE kb page, 'add an agentic tool to bashy', that lets an agent take a tool the plan does not name from nothing to a verified connection by following the page alone. OpenAI and Anthropic are the worked defaults, never the list. Next users of the page: the Google (agy, Gemini) and Meta (Muse) pilots.
