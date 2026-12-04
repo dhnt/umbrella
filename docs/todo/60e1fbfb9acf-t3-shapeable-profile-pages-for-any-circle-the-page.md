@@ -3,12 +3,11 @@ id: 60e1fbfb9acf
 kind: feature
 title: 'T3: shapeable profile pages for any circle: the page spec, then shaping through the existing workflow with the circle as a parameter'
 seq: 3512
-status: assigned
+status: todo
 priority: p1
 labels:
     - hosted
 created: 2026-12-03T20:48:14.455745Z
-weave: 186
 assignee: codex-gpt6.2-sol
 sprint: 782
 sprint_id: 757454c9-e7d2-5d7c-8e41-6b6ad38a03a9
