@@ -442,6 +442,60 @@ out of arguments, output, logs, records and model context.
    default path. An ineligible request still gets the same 404. Neither case
    borrows another variant, including the public variant.
 
+### Wire, fixed at integration (2026-12-03)
+
+The two sides were written in parallel; these are the names both use.
+
+**Variant map** on the owner's profile read and conditional write, omitted
+when empty:
+
+```json
+"variants": {
+  "<circle>": {
+    "current":  {"host": "...", "app": "...", "revision": "...", "digest": "sha256:<64 hex>"},
+    "previous": {"revision": "...", "digest": "sha256:<64 hex>"}
+  }
+}
+```
+
+- A write that omits the map keeps the stored entries. A write that carries
+  it replaces it, so `{}` clears it. Undo writes the previous version as
+  current, or leaves the circle out.
+- A key must name a stored card (422 otherwise). An unknown member inside an
+  entry is 400. A write that changes or removes a card clears that circle's
+  entry in the same write. Authority and `If-Match` are those of any profile
+  write.
+- `host` and `app` are one path segment each; `revision` matches
+  `[A-Za-z0-9._:-]{1,128}`. A locator naming a host that is not the profile
+  owner's is never read.
+
+**Single-object read** on the app mount of the owner's machine. Only the
+serving hub's own read carries the stamp header; it is stripped from every
+proxied caller request.
+
+1. `POST /app/<app>/variant/read`, header `X-Periscope-Serving:
+   profile-variant`, body `{"revision", "circle", "digest", "request"}`
+   where `request` is a random id for this serving request. Answer 200 with
+   `{"reference": "<opaque, at most 1024 bytes>", "expires_in": <seconds>}`
+   only when the revision is an approved immutable version of this app, the
+   app is bound to that circle and the digest is that version's. Anything
+   else is not 200.
+2. `GET /app/<app>/variant/object`, headers `X-Periscope-Serving:
+   profile-variant`, `X-Variant-Read: <reference>`, `X-Variant-Request:
+   <the same id>`. Answer 200 with the exact approved bytes as the whole
+   body, redeemable once and before expiry. Anything else is not 200.
+
+The owner side refuses both paths without the stamp, admits them even for an
+app that requires sign-in (the hub sends no user or role), keeps the
+reference out of logs, and never answers with candidate or unapproved bytes.
+
+Serving decisions: both steps share one deadline of 3 seconds; a host counts
+as offline with no registry entry, a departing mark, no tunnel, or no
+successful poll for three poll intervals; the buffer is 64 KiB plus the
+selected card's field values; a variant is sent with exactly the default
+page's headers. Not covered yet: an owner machine attached through a
+satellite gets the default rendering.
+
 ### Acceptance tests
 
 These are Part 2 tests to add. File the hosted cases in the hosted store
