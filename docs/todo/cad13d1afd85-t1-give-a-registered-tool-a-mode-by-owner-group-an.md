@@ -12,3 +12,5 @@ sprint_title: 'Tool as a service: one inbound gate (relation, mode, declared arg
 ---
 
 Owner-only by default; group is one or more circles; set and shown through the existing tool and share verbs; existing shares keep working as group read and act. Acceptance: unit tests; mode is data. Depends on T0. See docs/sprint-788-master-execution-plan.md and docs/design-agent-identity-chain-taas.md.
+
+Added 2026-12-04: the mode attaches to the entity acted on, so one tool serving many rooms can scope each room.

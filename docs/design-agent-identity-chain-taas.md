@@ -133,6 +133,32 @@ every line carries its class.
   different owners: routed by the hub, or peer-direct where available;
   content is not stored by the hub.
 
+### 4a. A meeting is a tool (owner, 2026-12-04)
+
+A room is served by a registered tool like any other, so the gate in
+section 5 covers meetings with no handling of their own. Sections 2 to 4
+reduce to this:
+
+- Joining, reading and posting are operations of the room tool, each with a
+  declared effect and declared arguments. Who may do which is the tool's
+  mode: the circle is the group.
+- The message classes become operations, not a label on content. Speaking
+  is one operation. Committing an owner (accepting a task, approving a
+  change) is a different operation, marked to be asked about, so it goes up
+  the chain of command by the rule that already exists.
+- The facilitator, the budget and treating other owners' text as data are
+  behavior of the room tool, not of the gate.
+
+Two points the gate alone does not settle:
+
+- **Many rooms, one tool.** A mode per tool is too coarse when one tool
+  serves many rooms. Rooms are entities with their own references, so the
+  mode attaches to the entity being acted on; the gate hands the caller's
+  relation to the tool for anything finer.
+- **The sender's side.** The gate is for inbound calls. Whether an agent
+  must ask its own owner before it commits them is decided on the caller's
+  outpost by the existing approval path, before the call leaves.
+
 ### 5. Tool as a service: owner, group, world
 
 Every bashy service is offered as a tool, and reached the same way by the
