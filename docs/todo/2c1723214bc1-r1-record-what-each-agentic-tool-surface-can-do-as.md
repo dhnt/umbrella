@@ -12,4 +12,13 @@ sprint_id: c28c2650-f1ea-5c18-8b60-c1b6d8d2d70e
 sprint_title: 'Agent-tool bridge method: any vendor surface, Claude as second default'
 ---
 
-Backlog; see docs/sprint-785-master-execution-plan.md. Per surface: transport, elicitation mode, cards, push, install route, each with source and date, in the vendor catalog. Tools not targeted are rows too, with reason and date (third-party hosts, superseded or deprecated routes, previews), re-read at the monthly re-check. Anthropic and OpenAI rows first. Fix the stale card-on-mobile statement in client-setup-claude.md and the desktop-extension note in the catalog. Acceptance: schema test passes; no Go names a vendor; bashy connect --list shows the profiles.
+Plan: docs/sprint-785-master-execution-plan.md (read 'Which tools are supported' and 'Findings'). Repository: bashy. Extend the existing vendor catalog internal/agentos/connect_recipes.yaml and its loader and tests (connect_gateway.go, connect_gateway_test.go); do not add a second catalog.
+
+Do:
+1. Add a per-vendor 'surfaces' list. Each surface: id (terminal, desktop-chat, desktop-agent, web, mobile), door (local, remote or both), elicitation (form, form+url, none, unverified), cards (yes, no, unverified), push (yes, preview, no), install (how bashy is added), verified ('docs DATE' or 'live DATE') and sources (URLs). Fill it for the Anthropic and OpenAI entries from the plan's findings and the vendor's own documentation; write 'unverified' where no source says, never a guess.
+2. Add a per-vendor 'not_targeted' list: tool, reason (third-party host, superseded, deprecated, closed, preview), verified date. Fill it from the plan.
+3. Schema test: every surface and not_targeted row has all fields, a source and a date; unknown values are refused.
+4. 'bashy connect --gateway --list' (or the nearest existing list view; add the flag if none exists) prints vendors with their surfaces; --json too.
+5. Fix two stale statements: umbrella docs/client-setup-claude.md says cards render on mobile (unverified); the catalog's desktop note says desktop extensions work in the terminal agent (they do not).
+
+Constraints: no Go branches on a vendor name; data only. Acceptance: schema test passes; GOWORK=off go test ./internal/agentos/ -run 'Connect|Recipe|Catalog' passes; the list view shows the profiles.
