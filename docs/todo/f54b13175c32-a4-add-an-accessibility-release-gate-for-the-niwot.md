@@ -3,15 +3,18 @@ id: f54b13175c32
 kind: test
 title: A4 Add an accessibility release gate for the Niwota public landing page
 seq: 3606
-status: todo
+status: done
 priority: p1
 labels:
     - accessibility
     - niwota
 created: 2026-12-04T21:01:59.115413Z
+assignee: codex-gpt6.2-astra
 sprint: 792
 sprint_id: 88d28449-dce7-53c9-b45d-b7a533dc4eaf
 sprint_title: Niwota public landing page accessibility pilot
+closed: 2026-12-04T22:30:09.53618Z
+closed_by: codex-gpt6.2-sol
 ---
 
 Depends on A1 for the test matrix, and on A2 and A3 for final evidence. Reuse the hosted browser test venue and build on the Sprint 782 axe intent and existing route/privacy tests. Use Playwright and axe-core for agent-runnable evidence on the exact candidate. Capture media emulation, browser semantics and keyboard journeys, and document applicable WCAG criteria the available evidence leaves unverified. For a later owner-card shaping pilot, document where rendered accessibility evidence would attach to the existing verify/preview and owner approval for a candidate revision. This sprint exercises the public root and its settings.

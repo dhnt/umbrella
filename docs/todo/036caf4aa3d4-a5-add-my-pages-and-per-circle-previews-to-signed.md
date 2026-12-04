@@ -3,16 +3,19 @@ id: 036caf4aa3d4
 kind: feature
 title: A5 Add My pages and per-circle previews to signed-in Niwota navigation
 seq: 3608
-status: todo
+status: done
 priority: p1
 labels:
     - niwota
     - hosted
     - accessibility
 created: 2026-12-04T21:17:30.331036Z
+assignee: codex-gpt6.2-astra
 sprint: 792
 sprint_id: 88d28449-dce7-53c9-b45d-b7a533dc4eaf
 sprint_title: Niwota public landing page accessibility pilot
+closed: 2026-12-04T21:50:11.949922Z
+closed_by: codex-gpt6.2-sol
 ---
 
 The account owner needs a visible route from the public Niwota landing page to their own profile and each configured circle's page after sign-in. The live root returned HTTP 404 on 2026-12-04. Build on Sprint 782 T3 (60e1fbfb9acf), the hosted root landing page and existing sign-in, card selection, and shaping workflow.

@@ -3,15 +3,18 @@ id: 47d4ea4cdb54
 kind: spike
 title: A1 Audit the Niwota public landing page and record the accessibility baseline
 seq: 3603
-status: todo
+status: done
 priority: p1
 labels:
     - accessibility
     - niwota
 created: 2026-12-04T21:01:57.632164Z
+assignee: codex-gpt5.6-sol
 sprint: 792
 sprint_id: 88d28449-dce7-53c9-b45d-b7a533dc4eaf
 sprint_title: Niwota public landing page accessibility pilot
+closed: 2026-12-04T22:09:45.590917Z
+closed_by: codex-gpt6.2-sol
 ---
 
 Pilot scope is the anonymous public landing page at https://niwota.info/, where visitors learn about the account-owner network and find the sign-in entry to create a card. Use Sprint 782 root story 40fd62339405 and docs/design-niwota-profile-page.md as the existing contract. Profile cards and 404 pages are shared-chrome regression fixtures. Authenticated account screens and social features are outside the pilot.

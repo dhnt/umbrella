@@ -789,3 +789,15 @@ Sprint 792 A2 record for the niwota landing page. The shared chrome fixed body t
 ### [Sprint 792 Niwota accessibility gate](sprint-792-release-gate.md)
 
 Records the browser and route fixtures, evaluated revision, observable keyboard and media behavior, open WCAG criteria and coordinated train smoke.
+
+### [sprint-792-master-execution-plan.md](sprint-792-master-execution-plan.md)
+
+Defines the Niwota pilot scope, execution order and commit-pinned automated acceptance.
+
+### [sprint-792-accessibility-baseline.md](sprint-792-accessibility-baseline.md)
+
+Records served baseline evidence and the browser font-preference defect, with unverified WCAG criteria.
+
+### [sprint-792-reading-preferences-evidence.md](sprint-792-reading-preferences-evidence.md)
+
+Records keyboard, persistence, browser media and storage-denial checks for client-only reading settings.

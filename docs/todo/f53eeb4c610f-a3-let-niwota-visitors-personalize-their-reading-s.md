@@ -3,15 +3,18 @@ id: f53eeb4c610f
 kind: feature
 title: A3 Let Niwota visitors personalize their reading settings
 seq: 3605
-status: todo
+status: done
 priority: p1
 labels:
     - accessibility
     - niwota
 created: 2026-12-04T21:01:58.619647Z
+assignee: codex-gpt5.6-sol
 sprint: 792
 sprint_id: 88d28449-dce7-53c9-b45d-b7a533dc4eaf
 sprint_title: Niwota public landing page accessibility pilot
+closed: 2026-12-04T22:29:52.348567Z
+closed_by: codex-gpt6.2-sol
 ---
 
 Depends on the A2 shared tokens and base layout. Pilot a small first-party display settings control on the public root. Include Follow system and Reset and offer larger text and reduced motion as the initial independent controls. Only ship additional controls if the audit demonstrates a need. Use browser-local persistence and apply changes immediately. Respect forced colors and preserve reduced motion requested by the operating system. Avoid collecting or syncing these settings to an account during the pilot.
