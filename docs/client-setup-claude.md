@@ -51,7 +51,7 @@ This guide specifies how to configure Anthropic's **claude.ai** as the user inte
 ### Key Characteristics
 - **Client Surface**: Added as a **Custom Connector** on `claude.ai` web or desktop per the vendor's current connector settings. All plans including Free, Pro, Team, and Enterprise are supported (Free supports 1 custom connector; Team additions are Owner-only; Enterprise requires the libraries permission).
 - **Mobile Reuse**: Connectors added and authenticated on web or desktop automatically sync to the Claude mobile apps (iOS and Android). Mobile users reuse the connector immediately without re-authentication or mobile setup friction.
-- **MCP Apps Rendering**: Custom connectors render MCP Apps cards inline (`ui://` resource with MIME `text/html;profile=mcp-app`) on web, desktop, and mobile without requiring directory listing.
+- **MCP Apps Rendering**: Custom connectors can render MCP Apps cards inline (`ui://` resource with MIME `text/html;profile=mcp-app`) on web and desktop without requiring directory listing. Mobile card rendering is unverified.
 - **Transport**: Remote MCP over Streamable HTTP. Anthropic cloud connects directly to the public HTTPS master gateway (`https://<cloudbox-host>/mcp`).
 - **Workstation Independence**: Once a durable task or agent delegation is initiated, the originating client workstation may disconnect or sleep. The outpost conductor executes the task and writes results back to the Cloudbox master.
 
