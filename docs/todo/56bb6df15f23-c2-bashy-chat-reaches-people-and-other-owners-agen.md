@@ -83,4 +83,4 @@ Why: after the owner's decisions this story held a transport, a storage and acce
 
 ## Scope cut, 2026-12-04 (owner)
 
-For this sprint a circle shares all its messages. A room of two between contacts is a shared room in the circle's one repository, readable by the circle; it is not private, and help text must not say it is. Drop the group and private-storage acceptance lines above. Access by group and privacy for a room of two come with todo effe9f20c7f7.
+For this sprint a circle shares all its messages. A room of two between contacts is a shared room in the circle's one repository, readable by the circle; it is not private, and help text must not say it is. Drop the group and private-storage acceptance lines above. Access by group and privacy for a room of two come with todo effe9f2063c2.

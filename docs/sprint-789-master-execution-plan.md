@@ -405,7 +405,7 @@ to the provider.
 - **Said plainly where it is set.** The tool that sets a circle's storage and
   the kb page state it in one line: every member of this circle can read
   every message kept here.
-- **Follow-up, todo `effe9f20c7f7`:** group, team and room-of-two access by
+- **Follow-up, todo `effe9f2063c2`:** group, team and room-of-two access by
   encryption inside the circle's one repository, with message signing. Each
   group has a key, wrapped to each member outpost's existing identity key;
   messages are encrypted to the group and signed by the sender. The circle
