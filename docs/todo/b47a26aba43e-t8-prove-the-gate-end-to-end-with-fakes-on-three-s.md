@@ -1,0 +1,14 @@
+---
+id: b47a26aba43e
+kind: test
+title: 'T8: Prove the gate end to end with fakes on three systems'
+seq: 3578
+status: todo
+priority: p1
+created: 2026-12-04T15:05:15.240678Z
+sprint: 788
+sprint_id: cf51fc2b-8a69-58da-9778-b40c49bab622
+sprint_title: 'Tool as a service: one inbound gate (relation, mode, declared arguments)'
+---
+
+Member read allowed, member change refused, non-member refused and cannot list, tool-to-tool does not borrow rights, undeclared argument refused, text meant as a command stays an argument. Windows, macOS and Linux, in minutes, no live account. Depends on T1 to T5 and T7. See docs/sprint-788-master-execution-plan.md and docs/design-agent-identity-chain-taas.md.

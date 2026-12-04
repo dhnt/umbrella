@@ -739,3 +739,7 @@ Master execution plan for Sprint 785 (backlog, filed 2026-12-04), sister to Spri
 ## design-agent-identity-chain-taas.md
 
 Design note (2026-12-04, no sprint). Records three owner rulings: the chain of command governs an agent's messages in both directions; a member's tool call passes the same chain in reverse for delegation; tool as a service is metered only, with the hosted hub as the ledger and payment left to applications. Proposes a verified identity per agent instance, one classified envelope for messages and tool calls, meetings as rooms with a facilitator and a budget, narrowing tokens, signed usage records, and an order of work.
+
+## sprint-788-master-execution-plan.md
+
+Backlog plan (2026-12-04) for the first build of the design in design-agent-identity-chain-taas.md. Every bashy service is reached as a registered tool through one check at the bashy shell: the caller's relation (owner, group, world) from the hub's stamp, the tool's mode, and arguments verified against the tool's declaration. Covers every inbound channel, tool-to-tool calls, an effect cap on the subshell, and the chain of command above the mode. Starts with a survey at source that may cut or merge the stories. Meetings, the message envelope and the usage ledger are out of scope.
