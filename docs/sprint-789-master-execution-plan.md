@@ -342,8 +342,29 @@ How storage carries both, kept as small as it can be:
 - The repair tool says who can read what when storage is set, as far as the
   provider reports it.
 
-Open design point for C2, to settle by reading before building: whether a
-room of two always gets its own group storage, or uses the circle's store
-unless the owner asks for a private one. The first is private by default and
-costs one store per pair; the second is one store per circle and private only
-on request.
+**A room of two is private by default (owner, 2026-12-04).** It gets its own
+storage, shared only with the two parties, created and shared by the repair
+tool. The circle's store is used for a room of two only when the owner asks.
+
+### What a modified client can do (security review with the owner, 2026-12-04)
+
+bashy is not the security boundary. A modified or custom build reads
+whatever its user's credential can read at the storage provider and ignores
+every check in our code. So:
+
+- **Rule.** The readers of a store are exactly the people allowed to read
+  everything in it. Scope is enforced by which store a room lives in, never
+  by client logic. A group's rooms live in the group's store; a room of two
+  in its own; the circle's store holds only circle-wide rooms and the
+  directory of groups.
+- **The directory gives away as little as it can.** An entry is a group id
+  and a storage address. The group's name and member list live in the
+  group's own store, so a circle member cannot list who is in a group they
+  are not in.
+- **Known limits in this sprint**, inside a store a member legitimately has:
+  a member can post a file naming another member of the same room as sender
+  (files are unsigned; intake proves only that the named sender is seated);
+  a forced push can rewrite or delete history in the store, though each
+  host's local mirror keeps what it already pulled; a removed member keeps
+  what they pulled. Signing each message with the sending outpost's identity
+  and verifying on intake is todo `effe9f2063c2`, not in this sprint.
