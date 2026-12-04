@@ -13,3 +13,5 @@ sprint_title: 'Agent-tool bridge method: any vendor surface, Claude as second de
 ---
 
 Follow-up from R2 (98fefbcfba07). The assistant-facing contract for the three account states (paired online, no paired host, paired offline) is pinned in bashy examples/vendor-gateway/pairing_test.go and the bashy-apps guide. next_steps and the host list are answered by the hosted gateway, not by bashy, so the real answers must be made to match: unpaired gives exactly one next step (install and pair, with the commands); offline says so, names how to bring the host back, and queues nothing. File the hosted change in the hosted service's own store against this public contract; it ships with the next release train. Acceptance here: the hosted item is filed and linked, and after that train a live check of the unpaired and offline answers is recorded.
+
+Filed in the hosted service's store as item f8eea2f147df (2026-12-04).
