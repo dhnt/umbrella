@@ -204,6 +204,7 @@
 - `cimd-wire-contract.md` — public wire contract for OAuth Client ID Metadata Documents on the gateway (Sprint 767 V4), with the reference fixture in `script/cimd/`
 - [tessaro-qualify-772.md](tessaro-qualify-772.md) — Sprint 772 package/tool/OAuth qualification, artifact identities, shaping-only profile gap and deferred scoped reviewer mirror check
 - [plan-always-on-steward.md](plan-always-on-steward.md) — always-on steward: one seat, switchable backing agent, private chat keyed by role, tray chat item, shared agent memory
+- [gating-model.md](gating-model.md) — reference statement: access in the bashy ecosystem follows the Unix shell and file system (owner, group, world on a virtual tree; one gate at the shell); the mapping table and the recorded differences
 - [design-agent-identity-chain-taas.md](design-agent-identity-chain-taas.md) — design note: verified agent identity (owner, outpost, instance), one chain of command for messages in and out and for member tool calls, tool as a service, metering with the hub as ledger only (no sprint)
 - [design-agent-shared-memory.md](design-agent-shared-memory.md) — shared context/memory keyed by role, agent or private chat under ~/.bashy/agents; survives agent switches and sprint-manager handover (Sprint 776 S7)
 - [design-contact-card.md](design-contact-card.md) — per-circle contact card contract: visibility private/members/public, one card per circle plus public, agent role routes, one embed URL, 404 parity, size caps (Sprint 777)

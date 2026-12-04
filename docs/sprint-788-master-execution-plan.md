@@ -1,7 +1,9 @@
 # Sprint 788 master execution plan — tool as a service: one inbound gate
 
 Owner 2026-12-04: filed in backlog. Not started; review and rescope before a
-manager is assigned. Design and the owner's rulings:
+manager is assigned. Reference model: `gating-model.md` (the Unix shell and
+file system; answer every access question as Unix does unless that page
+records a difference). Design and the owner's rulings:
 `design-agent-identity-chain-taas.md`.
 
 ## Goal

@@ -4,6 +4,9 @@ Status: design note, 2026-12-04. No sprint, no code. The three rulings in
 "Owner rulings" are the owner's; everything else is the author's proposal
 and is open to change.
 
+The reference statement of the access model, with the Unix mapping table,
+is `gating-model.md`. Where this note and that page differ, that page wins.
+
 ## The gap
 
 Many agents from different vendors work for one account owner, on one
