@@ -101,6 +101,17 @@ the answer. Reports, handoffs, todos and product text never end with "run
 `…`" for a person; a human-only guard needs an approval path. Full rule:
 rule 0 of the shipped kb page `working-rules-for-agents-who-decides-what`.
 
+## Every error says how to fix it
+
+Owner rule (2026-12-04), for every bashy tool, CLI and MCP alike: an error
+never only says what is wrong. It names the cause and the fix, as the next
+command or tool call an agent can run as written, or the skill-script that
+does it. The reader is an agent that fixes or shapes the problem on the
+spot, so the fix must be one the stack itself provides; an error whose fix
+has no tool is a gap to file. Failures are loud: a non-zero exit, nothing
+dropped or deferred in silence. The rule is for new and changed errors; it
+does not authorize a sweep of existing ones (see mass changes below).
+
 ## Languages for new work
 
 Owner rule (2026-12-03), for every repository mounted here:
