@@ -777,3 +777,7 @@ failures that predate that day's changes. Three stories, with the rule that
 each cause is established before any fix, and one closing run on the gate
 lane.
 
+
+## sprint-792-owner-navigation-evidence.md
+
+Records the hosted candidate, Linux route tests and browser keyboard journey for Niwota owner navigation, including circle-only accounts, approved pages, fallback and copied-link privacy.
