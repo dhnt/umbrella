@@ -3,13 +3,16 @@ id: 420b0bd79d6b
 kind: feature
 title: 'R3: Wire any agent to bashy in one install step'
 seq: 3546
-status: todo
+status: done
 priority: p1
 reporter: claude-fable5.2
 created: 2026-12-04T08:33:09.270565Z
+assignee: muse-wonder
 sprint: 785
 sprint_id: c28c2650-f1ea-5c18-8b60-c1b6d8d2d70e
 sprint_title: 'Agent-tool bridge method: any vendor surface, Claude as second default'
+closed: 2026-12-04T09:40:27.89014Z
+closed_by: claude-fable5.2
 ---
 
 Plan: docs/sprint-785-master-execution-plan.md. Repository: bashy. Extend the existing verb in internal/agentos/installagent.go and its tests (installagent_*_test.go); do not write a second installer. Today a person runs three commands: bashy install-agent AGENT (shell), --mcp (local server) and --hooks (inbox hook).
