@@ -298,3 +298,20 @@ it exists.
 **Not verified.** Whether the per-circle card's links are returned to members
 unchanged by a contact refresh; C2 checks this first, since the pointer
 depends on it.
+
+### Hub storage is configured by circle (owner, 2026-12-04)
+
+Confirmed for privacy and simplicity: hub storage is set per circle and at no
+other level. Not per account, not per room, not per message.
+
+- The circle owner sets one storage address on that circle's contact card.
+  Every conversation with or among that circle's members uses it.
+- A circle with no storage set has no cross-outpost conversation; the send
+  fails with the fix (set storage for that circle).
+- Nothing crosses circles: a room belongs to one circle and is written to
+  that circle's store only. This follows the one-circle-per-member ruling.
+- **Consequence to build to, not around.** Whoever can read a circle's store
+  can read every room in it, including a room of two. The circle is the
+  privacy boundary; a conversation that fewer people may read needs its own
+  circle. The repair tool and the kb page say this in one line when storage
+  is set.

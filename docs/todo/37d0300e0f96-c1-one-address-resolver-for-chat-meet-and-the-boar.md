@@ -3,12 +3,13 @@ id: 37d0300e0f96
 kind: feature
 title: 'C1: One address resolver for chat, meet and the board'
 seq: 3583
-status: todo
-priority: p1
+status: assigned
+priority: p0
 labels:
     - comms
 reporter: claude-fable5.2
 created: 2026-12-04T18:04:01.293525Z
+assignee: codex-9b722181
 sprint: 789
 sprint_id: df772eb5-2f82-5608-92a6-4361f87feaaa
 sprint_title: 'bashy chat and meet: one conversation path (room first, one resolver, one inbox)'
