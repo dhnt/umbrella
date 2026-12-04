@@ -81,7 +81,9 @@ meaning, and the mark stays recognisable in one colour.
   from the page origin (WOFF2, subset, `font-display: swap`), with the
   system-ui stack as fallback. A page document loads its fonts from
   its own origin only; it never requests a font (or anything else)
-  from a third-party host (see §4).
+  from a third-party host (see §4). Review 2026-12-03: the family has
+  no self-hosted font files yet, so until it does the pages name the
+  family faces, fall back to system-ui and make no font request.
 
 ## 3. Card fields a variant may show, and the source of each
 
@@ -122,7 +124,10 @@ CSS in the document and no scripts**:
 - the dhnt mark and icons are the shared brand files served from the
   same origin (inline SVG for the in-band mark is permitted and
   preferred, so the band needs no request at all);
-- size cap: the complete document is at most **64 KiB** of UTF-8.
+- size cap: the document is at most **64 KiB** of UTF-8, not counting
+  the card's own field values. Review 2026-12-03: a card at the
+  contact-card contract's maximums is larger than 64 KiB by itself, and
+  a page never truncates or refuses a valid card.
 
 ### 4.2 What a shaped candidate may and may not change
 
@@ -234,8 +239,8 @@ for a circle, and the digest is how it knows the bytes it serves are
 the bytes the owner approved.
 
 The pages also keep the agent-ready contract of the family: the
-in-page agent block, the Markdown and JSON twins and the revision
-identifier, so a person and an agent read the same card at the same
+in-page agent block and the revision identifier (the Markdown and JSON
+twins are a follow-up, not part of Part 1), so a person and an agent read the same card at the same
 revision. No token ever appears in a page, a response, a log or a
 record.
 
