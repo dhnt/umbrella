@@ -179,11 +179,16 @@ and outposts, so the three classic relations are enough:
   utilities.** Owner direction, 2026-12-04: the check is made at the bashy
   shell (a subshell per inbound call) for registered tools; `bash` and the
   core utilities are the substrate a tool is written in and are not gated
-  one by one. Conditions that keep this safe (author's proposal):
+  one by one. Conditions that keep this safe (accepted by the owner,
+  2026-12-04):
   1. No inbound request reaches the shell or a core utility directly, only
      a registered tool. A tool that runs arbitrary commands is the host
      user in full, so it is owner-only and its mode cannot be widened.
-  2. Caller input reaches a tool as arguments, never as shell text.
+  2. Caller input reaches a tool as arguments, never as shell text. The
+     check is the kind MCP already uses: every registered tool declares its
+     command and the name and type of each argument, and the gate verifies
+     each call against that declaration before anything runs. An argument
+     that is not declared, or does not fit its type, refuses the call.
   3. The subshell runs under an effect cap taken from the gate's decision,
      using the effect classes commands already carry: a caller allowed only
      to read cannot have the tool delete or overwrite on its behalf.
