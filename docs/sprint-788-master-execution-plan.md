@@ -50,6 +50,17 @@ access lists, roles or a policy language.
    gate covers it and no tool gets handling of its own.
 7. The chain of command sits above the mode: non-delegable actions reach the
    person whatever the mode says.
+11. One circle per member (owner, 2026-12-04, later the same day). For any
+    owner, a member belongs to exactly one circle, so an owner's circles
+    never overlap. The gate decides the group relation from that one circle,
+    as stamped by the hub, and from nothing else. Groups, teams or any other
+    subdivision an app keeps are the app's own and may narrow what a caller
+    does inside it; they never decide, widen or stand in for the relation at
+    the gate. A person who is in two of the owner's sets (say family and
+    coworker) gets a circle of their own kind, named by the owner, which
+    inherits nothing from either. This is the data boundary between circles
+    and is enforced strictly: a caller with no single stamped circle does
+    not get the group relation.
 
 ## Scope
 
@@ -58,7 +69,7 @@ are recorded here before T1 starts.
 
 | # | Story | Repository | Depends on | Acceptance |
 |---|---|---|---|---|
-| T0 | Survey at source: where inbound calls enter an outpost on each channel; what the hub stamps today; where the share list is kept; which registered tools have no argument declaration; whether an effect cap can be set on a subshell | bashy, yoke, outpost | none | Findings written into this plan; stories T1 to T8 confirmed, cut or merged, with reasons |
+| T0 | Survey at source: where inbound calls enter an outpost on each channel; what the hub stamps today; where the share list is kept; which registered tools have no argument declaration; whether an effect cap can be set on a subshell; every place an inbound decision is made on a group or an email without a circle (a share rule with an empty circles list is one), and whether the hub refuses a second member row for the same owner and email | bashy, yoke, outpost | none | Findings written into this plan; stories T1 to T8 confirmed, cut or merged, with reasons |
 | T1 | Mode on a registered tool: owner, group (one or more circles), world; a container and what it contains are a directory and its files along the entity's existing relative-path name, each node with its own mode and the file-system rules unchanged (list, add or remove, pass through; reach an entry only through its containers; no inheritance); a new tool is owner-only; set and shown through the existing tool and share verbs; existing shares keep working as group read and act | bashy, yoke | T0 | Unit tests; an existing share behaves as before; mode is data, no tool named in Go |
 | T2 | The gate: one check at the bashy shell for an inbound call to a registered tool: relation from the stamp, mode against the call's declared effect, arguments against the tool's declaration; refuse by default with one next step | bashy, yoke | T1 | Table test: owner, group and world callers against read, change and act; undeclared or mistyped argument refused |
 | T3 | Every channel through the gate: hub relay and peer-direct arrive at the same check; a caller with no hub stamp has its relation looked up from the hub | outpost, bashy | T2 | Test per channel with a fake hub; no inbound path reaches a tool without the check |

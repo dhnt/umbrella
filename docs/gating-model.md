@@ -78,6 +78,14 @@ is the path read from a container. Two consequences, as on a file system
    the gate's decision.
 6. A tool that runs arbitrary commands is the host user in full: it is
    owner-only and its mode cannot be widened.
+6. One circle per member (owner, 2026-12-04). For any owner, a member
+   belongs to exactly one circle, so an owner's circles never overlap; this
+   is the one place Unix is not followed, where a user may be in several
+   groups. The gate takes the group relation from that one circle, as
+   stamped by the hub, and from nothing else. Groups or teams an app keeps
+   may narrow what a caller does inside the app; they never decide or widen
+   the relation at the gate. A person who belongs to two of the owner's sets
+   gets a circle of their own, named by the owner, which inherits nothing.
 
 ## Recorded differences from Unix
 
