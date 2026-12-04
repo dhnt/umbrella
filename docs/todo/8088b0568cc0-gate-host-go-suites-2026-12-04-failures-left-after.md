@@ -45,3 +45,109 @@ Not done: the same suites on Windows, and the sealed-image gates
 ## Sprint 790 story F3
 
 Priority p2. Repositories: bashy, ycode. Depends on: F1 and F2 merged, so the closing run is on current heads. Work, in this order: (1) rerun both suites on the Linux gate lane in a correct venue (Go temporary directory outside the home directory, pinned toolchain, a terminal for the suite that needs one, not as root where a test refuses it) and see which of the listed failures remain; (2) find the test that leaves the registered command behind and make it clean up; (3) make the three shaping tests supply their own agent configuration, or establish why they should not; (4) establish the cause of the ycode stream test failure; (5) write the venue settings into the gate-lane notes so the next run starts right. Acceptance: the closing run on the gate lane has zero unexplained failures; anything left is filed with an established cause. Not in scope: Windows and the sealed-image gates.
+
+## Work brief for F3 (written so any agent can pick it up)
+
+Start only after F1 and F2 are merged, on current heads. Five parts, in
+this order. Each ends with a recorded cause, not only a green run.
+
+### Part 1. Rerun in a correct venue
+
+Host: the Linux gate lane (take the lane's resource with `bashy claim` first; `bashy claim list`
+and the resource registry name it; release it after). Use fresh `git archive` copies of bashy and ycode at their
+heads; build the candidate from the same archive
+(`GOWORK=off go build -o <dir>/bin/bashy ./cmd/bashy`) and put it first on
+the path.
+
+Settings that the 2026-12-04 run got wrong or lacked:
+
+| Setting | Use | Why |
+|---|---|---|
+| Go temporary directory | a directory outside the home directory, for example under `/var/tmp` | under the home directory the product prints paths as `$HOME/...` and six tests compare full paths |
+| Toolchain | `GOROOT=$(go env GOROOT)`, `GOTOOLCHAIN=local`, that `bin` first on the path | otherwise a second toolchain is fetched into a test's temporary home and its cleanup fails |
+| Account | a non-root user where a test refuses root; note which account you used | the 2026-12-04 run was root |
+| Terminal | run the `tools/bash53suite` package from a session that owns a terminal | two tests there need the controlling terminal |
+| Session | start the remote job from a local detached process and write logs on the host; the lane's work dies when its last session closes | see the gate-lane notes |
+
+Commands:
+
+    cd ycode && GOWORK=off go test -short -timeout 30m ./...
+    cd bashy && GOWORK=off go test -timeout 40m ./...
+
+Expected after this part: the six path tests
+(`confirm_test.go:182` and its three neighbours, `mcp_test.go:218`,
+`mcp_test.go:259`) and the two terminal tests
+(`tools/bash53suite/proc_unix_test.go:77` and `:102`; message from
+`foreground_unix.go:38`) pass. If any still fails, it is not venue: record
+the message and treat it as its own cause.
+
+### Part 2. The test that leaves a registered command behind
+
+Symptom: in the full bashy run, `TestAtlasCoversEveryCommand`
+(`atlas_test.go:60`), `TestCommandsDefaultJSONUnchanged`
+(`atlas_views_test.go:238`) and `TestAllListedCommandsAreSupported`
+(`commands_supported_test.go:28`) fail with `registered = [apps], want an
+empty list under an isolated ring` and `front-door verb "apps" is listed ...
+but has no synopsis`. All three pass alone. So some test registers a command
+named `apps` in the ring the package's `TestMain` isolates, and does not
+remove it.
+
+Find it by bisection, not by reading: run the package with a `-run` set
+that is the three tests plus half of the others, and halve until one test
+remains. Candidates to try first, because they touch app registration:
+`apps_verb_test.go`, `apps_registry_e2e_test.go`, `apps_launcher_e2e_test.go`,
+`apps_remote_approval_test.go`, `genie_apps_e2e_test.go`,
+`commands_registry_e2e_test.go`, `commands_e2e_test.go`.
+
+Fix in the offending test: give it its own ring (its own `BASHY_HOME`) or
+remove what it registered in `t.Cleanup`. Do not weaken the three atlas
+tests. Done when the full package run passes these three.
+
+### Part 3. The three shaping tests
+
+`TestGatewayShapeLedgerNamesClient` (`mcp_gateway_shape_test.go:278`),
+`TestSiteMCPUnscopedWishUsesOwnerQueue` (`mcp_site_scope_test.go:97`),
+`TestShapeBashyTargetRecordsDefectReport` (`shape_bashy_test.go:15`) fail
+on the lane with `shape: no shaping agent configured`, raised at
+`internal/agentos/shape_local.go:149` (and in yoke `pkg/shape/service.go:737`).
+They pass on the dev box, where a shaping agent is configured for the
+person. That points to tests reading the developer's real configuration;
+confirm it by running one of them on the dev box with `HOME` and
+`BASHY_HOME` set to empty temporary directories. If it then fails the same
+way, the fix is in the tests: each sets the shaping agent it needs (a fake
+one) inside its own isolated home. If it still passes, the cause is
+something else on the lane: find what differs before changing anything.
+
+### Part 4. ycode `TestHarnessStreamWaitsForAppendNotifications`
+
+`ycode/pkg/ycode/harness_test.go:101`. It fails on the lane 3 of 3, alone,
+at the commit before the cycle removal too, with `provider did not start`:
+the stub provider's stream function was not called within the one second
+the test allows (line about 131). It passes on the dev box.
+
+Not established: whether the run is slow to reach the provider on that host
+or never reaches it. Establish it first: rerun with the wait raised to 30
+seconds as a probe only. If it then passes, measure where the time goes
+before the provider is called and fix that or justify a longer budget in the
+test; do not simply raise the number. If it still fails, the run is blocked
+on something the lane lacks: log what `harness.Run` is waiting on.
+
+### Part 5. `TestTUIClearOverPTY` and the venue notes
+
+`ycode/pkg/ycodecli`, `tui_clear_test.go:79`. It failed once in the full
+run and passes alone on both commits. Rerun the full package three times in
+the Part 1 venue. If it never fails again, record it as load sensitive and
+leave it. If it does, treat it as a real ordering or timing defect.
+
+Then write the Part 1 settings into the gate-lane section of
+`docs/build.md` (hosts by role, no host names), so the next run starts
+right.
+
+### Closing run and acceptance
+
+One run of the three suites in the Part 1 venue at final heads: ycode and
+bashy with the commands above, and
+`cd bashsharp && go test ./...` (workspace mode, no `GOWORK=off`). Zero
+unexplained failures. Anything still failing is filed as its own todo with
+an established cause and is named in the sprint's closing note. Not in
+scope: Windows, and the sealed-image gates.

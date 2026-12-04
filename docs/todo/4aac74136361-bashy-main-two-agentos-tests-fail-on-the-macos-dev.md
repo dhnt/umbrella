@@ -32,3 +32,72 @@ neither.
 ## Sprint 790 story F2
 
 Priority p2. Repository: bashy. Depends on: none; can run beside F1. Confirm each cause before changing anything (root cause first). For the golden: diff it against the commit that added the flag, then regenerate. For the adapter fetch test: run it on the Linux gate lane with an empty cache to tell a test that reads the developer's real cache from a change in the resolver's order. Acceptance: both tests pass on the dev box and on the gate lane, with the cause of each written here.
+
+## Work brief for F2 (written so any agent can pick it up)
+
+Repository `bashy`, package `internal/agentos`. Reproduce both, on the dev
+box, with the 1.27.4 toolchain first on the path:
+
+    cd bashy
+    GOWORK=off go test ./internal/agentos -run '^TestSkillHelpGoldens$' -count=1
+    GOWORK=off go test ./internal/agentos -run '^TestResolveGoAdapterFetchesPinnedSourceBeforeEmbeddedFallback$' -count=1
+
+### 1. `TestSkillHelpGoldens/mcp`
+
+- Test: `internal/agentos/skillhelp_test.go` (comparison at about line 235;
+  the update switch is read at lines 88 and 224).
+- Golden: `internal/agentos/testdata/skillhelp/mcp.skill`.
+- What changed: `bashy mcp serve` gained `--app-approval-user USER` in
+  commit `4609e0f9` (2026-12-04, Sprint 783). The generated help now shows
+  it; the golden does not.
+- Confirm the cause before regenerating:
+  `git show 4609e0f9 --stat` should not list the golden, and
+  `git diff 4609e0f9~1 4609e0f9 -- internal/agentos/` should show the usage
+  line change. Then regenerate only this golden:
+  `BASHY_UPDATE_SKILL_GOLDEN=1 GOWORK=off go test ./internal/agentos -run '^TestSkillHelpGoldens$' -count=1`
+- Review the diff of `mcp.skill` line by line. It must contain only the new
+  flag and its help text. If any other golden changes, or the diff shows
+  something else, stop: that is a second cause.
+- Done when the test passes without the switch and the diff is only that flag.
+
+### 2. `TestResolveGoAdapterFetchesPinnedSourceBeforeEmbeddedFallback`
+
+- Test: `internal/agentos/adapter_dispatch_test.go`, about lines 66 to 100.
+- Code: `resolveAdapterScript` in `internal/agentos/adapter_dispatch.go`
+  (line 442). The branch under test is the one guarded by
+  `embeddedAdapterBuildsGo(relSlash)` (about line 485): for an adapter that
+  compiles Go beside its wrapper, fetch the pinned source first, and only
+  otherwise use the embedded copy.
+- Cause, established 2026-12-04 by reading the tree at `d0dddee0`: the test
+  uses `yoke/sprint` as its example of such an adapter.
+  `embeddedAdapterBuildsGo` returns true only when the embedded script
+  contains `gomod="$here/go.mod"` and does not contain
+  `# bashy-inproc-fallback`. Commit `0661e0ea` (2026-12-03, "no self-clone
+  and no go download on a fresh HOME") changed
+  `internal/agentos/adapterembed/yoke/sprint/sprint.bsh`: it now carries
+  `# bashy-inproc-fallback` and no `gomod` line. So the resolver, correctly,
+  never fetches for it and returns the embedded copy. The product is doing
+  what that commit intended; the test's example is stale. This is a test
+  defect, not a venue problem (it fails the same on macOS and Linux).
+- Also established: no embedded adapter currently has the `gomod` marker
+  without the fallback marker
+  (`grep -rl 'gomod="$here/go.mod"' internal/agentos/adapterembed | xargs grep -L bashy-inproc-fallback`
+  prints nothing). So the fetch-first branch has no real adapter exercising
+  it today.
+- Fix options, choose one and record why:
+  1. Keep the branch and test it honestly: make `embeddedAdapterBuildsGo` a
+     package variable (as `adapterSourceFetch` and `adapterCandidateRoots`
+     already are), set it to return true in this test, and keep the rest.
+  2. If the owner of `0661e0ea` confirms that no adapter will build Go that
+     way again, remove the branch and this test together. Ask on the board
+     first; do not remove on your own reading.
+  Option 1 is the default.
+- Add the mirror case either way: for `yoke/sprint` as shipped, the resolver
+  returns the embedded copy and makes zero fetches.
+- Done when both cases pass on the dev box and the Linux gate lane.
+
+### Deliver
+
+One commit per test, each naming its cause. No pin changes are needed. Run
+`GOWORK=off go test ./internal/agentos -run 'SkillHelp|ResolveGoAdapter|AdapterScript' -count=1`
+before pushing.
