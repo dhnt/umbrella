@@ -80,3 +80,7 @@ Why: after the owner's decisions this story held a transport, a storage and acce
 - C2a (bf7b8987b470): hub storage as a transport behind the shared-room seam. First.
 - C2b (af78a717f325): storage by circle and group, private rooms of two, and the repair tools. After C2a.
 - This story keeps the command: `bashy chat send, read, list` to a contact as a shared room of two, recorded locally first, sent through C2a using the storage C2b resolves, with the inbox acceptance line absorbed from C3. After C2b. C1 already delivered `chat send` and `chat recipient` up to a known contact, which today fails with a route error naming its fix; this story makes that send succeed.
+
+## Scope cut, 2026-12-04 (owner)
+
+For this sprint a circle shares all its messages. A room of two between contacts is a shared room in the circle's one repository, readable by the circle; it is not private, and help text must not say it is. Drop the group and private-storage acceptance lines above. Access by group and privacy for a room of two come with todo effe9f20c7f7.

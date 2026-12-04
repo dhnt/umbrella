@@ -384,3 +384,37 @@ nothing was added.
 C1 is accepted (yoke `39fbc047`, bashy `b112f39a`, both on branch `s789`).
 The sprint's work lands on the default branches once, with one pin sync,
 after C2, so consumers are not left stale between stories.
+
+### Scope for this sprint: one repository per circle, readable by the circle (owner, 2026-12-04)
+
+Where this differs from the group, private-room and directory text above,
+this holds. The owner's question was how a team is granted access when Git
+hosting grants per repository only. It cannot be, short of a repository per
+group, which does not hold up: rooms of two alone would need one repository
+per contact, and every grant and every change of membership would be a call
+to the provider.
+
+**Decided.**
+
+- **This sprint:** one repository per circle. Every member of the circle can
+  read every message in it. No group storage, no directory of groups, no
+  separate storage for a room of two. A room's roster still decides who is
+  seated and who sees it in `bashy inbox`, and intake still refuses a sender
+  who is not seated, but that is not a privacy boundary and nothing may
+  present it as one.
+- **Said plainly where it is set.** The tool that sets a circle's storage and
+  the kb page state it in one line: every member of this circle can read
+  every message kept here.
+- **Follow-up, todo `effe9f20c7f7`:** group, team and room-of-two access by
+  encryption inside the circle's one repository, with message signing. Each
+  group has a key, wrapped to each member outpost's existing identity key;
+  messages are encrypted to the group and signed by the sender. The circle
+  stays the hard boundary by the provider's share list; the group becomes
+  the access scope by who holds the key. "Private by default" for a room of
+  two arrives with that work.
+
+**What changes in the stories.** C2a is unchanged. C2b loses the group
+directory, group storage, and private storage for a room of two; it keeps the
+circle's address on the circle's card, the repair tools and the loud
+failures. C2 and C6 lose the "a circle member outside the group cannot read"
+lines.
