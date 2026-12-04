@@ -3,9 +3,11 @@ id: e722e326d41a
 kind: test
 title: 'F1 check: independently re-derive the six Go 1.27.4 bin/go digests'
 seq: 3620
-status: todo
+status: assigned
 priority: p1
 created: 2026-12-04T23:18:16.816108Z
+weave: 3
+assignee: muse-conductor
 sprint: 790
 sprint_id: 106604b3-d324-531c-b894-93c89303d44b
 sprint_title: 'Green suites after the pin sync: reviewed Go toolchain, two bashy tests, gate-lane leftovers'

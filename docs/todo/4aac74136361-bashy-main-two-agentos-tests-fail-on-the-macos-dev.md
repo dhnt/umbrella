@@ -3,12 +3,15 @@ id: 4aac74136361
 kind: bug
 title: 'bashy main: two agentos tests fail on the macOS dev box before any change (mcp skill golden, pinned adapter source fetch)'
 seq: 3594
-status: todo
+status: done
 priority: p2
 created: 2026-12-04T19:20:25.196125Z
+assignee: muse-wonder
 sprint: 790
 sprint_id: 106604b3-d324-531c-b894-93c89303d44b
 sprint_title: 'Green suites after the pin sync: reviewed Go toolchain, two bashy tests, gate-lane leftovers'
+closed: 2026-12-04T23:20:56.740633Z
+closed_by: claude-opus5.5
 ---
 
 Found 2026-12-04 during a pin sync, macOS dev box, bashy main b0bc77cc,
