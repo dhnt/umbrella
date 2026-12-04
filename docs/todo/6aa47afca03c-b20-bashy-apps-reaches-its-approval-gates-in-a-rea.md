@@ -3,14 +3,15 @@ id: 6aa47afca03c
 kind: bug
 title: 'B20: bashy apps reaches its approval gates in a real home: doors resolve without registered defaults, installed commands found on PATH, an OpenAPI document yields an api route (real-home proof run)'
 seq: 3535
-status: assigned
+status: done
 priority: p1
 created: 2026-12-04T02:33:13.337803Z
-weave: 187
 assignee: muse-wonder
 sprint: 781
 sprint_id: 0d44959a-b00b-521b-bcd3-fec3ea8ffe1e
 sprint_title: 'App bridge: bashy as the one connector a vendor assistant needs (find, add and use everyday apps from the chat)'
+closed: 2026-12-04T04:06:20.255174Z
+closed_by: claude-fable5.2
 ---
 
 THIS RUN (second attempt; the first worker ran 80 minutes and produced nothing). Work in small pushed steps. In the bashy submodule of your run workspace run 'git fetch origin' and branch s781/b20-real-home-gates from origin/main (NOT from the workspace's checked-out commit, which may be older). Step 1, the blockers, then commit and push the branch before anything else: items 1, 2 and 3 below with their tests. Step 2: items 5, 6, 7, 8. Step 3 if time remains: items 4 and 9. After each step: run the examples/apps tests, regenerate the embedded mirror, commit, push. Say in your result which steps are done.
