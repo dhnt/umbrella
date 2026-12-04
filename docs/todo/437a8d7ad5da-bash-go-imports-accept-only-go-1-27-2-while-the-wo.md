@@ -140,3 +140,20 @@ showing nothing stale, and announce the bash merge on the board.
 **Do not.** Do not widen the check to "any Go at or above 1.27.0": that rule
 already exists for a toolchain the embedder names through `BASHPP_GO` and is
 a deliberate, separate path. Do not skip or delete either failing test.
+
+## Conductor notes for the F1 worker (Sprint 790, 2026-12-04)
+
+- Your scope is the `bash` repository only: Steps 1 to 3 and the checks.
+  Commit there with this story's trailers, rebase onto the current
+  `origin/main` of `bash`, and push it yourself. Do NOT bump pins in any
+  consumer and do not touch the umbrella gitlinks: the conductor runs that
+  cascade after the second agent has checked your six digests.
+- Put the six archive names, each archive's SHA-256 from go.dev's JSON, and
+  each `bin/go` digest in the commit message, one line per platform, so the
+  checker can compare line by line.
+- Download the archives into a temporary directory outside the repository
+  and delete it afterwards; nothing downloaded is committed.
+- Dev box venue rule: only the targeted tests named in this brief
+  (`go test ./interp -run ...`). No full suites, no `bashy dag build`.
+- Verify before submitting:
+  `cd bash && GOWORK=off go test ./interp -run 'BashPP|GoSource|Identity' -count=1`

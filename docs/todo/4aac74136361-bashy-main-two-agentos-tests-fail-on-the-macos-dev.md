@@ -101,3 +101,16 @@ box, with the 1.27.4 toolchain first on the path:
 One commit per test, each naming its cause. No pin changes are needed. Run
 `GOWORK=off go test ./internal/agentos -run 'SkillHelp|ResolveGoAdapter|AdapterScript' -count=1`
 before pushing.
+
+## Conductor notes for the F2 worker (Sprint 790, 2026-12-04)
+
+- Repository `bashy` only. One commit per test, each naming its cause, with
+  this story's trailers. Rebase onto the current `origin/main` of `bashy`
+  and push it yourself.
+- Part 2: take option 1 (package variable for `embeddedAdapterBuildsGo`,
+  plus the mirror case for `yoke/sprint` as shipped). Do not remove the
+  branch.
+- Dev box venue rule: only the targeted tests in this brief. No full
+  suites, no `bashy dag build`.
+- Verify before submitting:
+  `cd bashy && GOWORK=off go test ./internal/agentos -run 'SkillHelp|ResolveGoAdapter|AdapterScript' -count=1`
