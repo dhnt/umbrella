@@ -735,3 +735,7 @@ Plan for the sprint board UI sprint, from an owner report: the board re-renders 
 ## sprint-785-master-execution-plan.md
 
 Master execution plan for Sprint 785 (backlog, filed 2026-12-04), sister to Sprint 783 in the app-bridge epic. It tests two claims: a vendor agentic tool is the user interface on any platform, and bashy is the only tool required for third-party integration. The assumption is a person who has paired an outpost with cloudbox. Seven stories deliver the method, not one vendor: surface capability profiles as catalog data, the pairing journey as a tested path, one install step per agent, the end-to-end suite run by capability profile with a bashy-only assertion, optional attention in an open session, a live pilot on Anthropic surfaces, and a kb page for adding any other agentic tool.
+
+## design-agent-identity-chain-taas.md
+
+Design note (2026-12-04, no sprint). Records three owner rulings: the chain of command governs an agent's messages in both directions; a member's tool call passes the same chain in reverse for delegation; tool as a service is metered only, with the hosted hub as the ledger and payment left to applications. Proposes a verified identity per agent instance, one classified envelope for messages and tool calls, meetings as rooms with a facilitator and a budget, narrowing tokens, signed usage records, and an order of work.
