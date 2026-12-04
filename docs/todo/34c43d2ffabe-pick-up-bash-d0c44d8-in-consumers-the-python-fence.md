@@ -3,9 +3,10 @@ id: 34c43d2ffabe
 kind: chore
 title: 'Pick up bash d0c44d8 in consumers: the Python fence reads PATH the Windows way'
 seq: 3589
-status: todo
+status: done
 priority: p2
 created: 2026-12-04T18:47:33.507853Z
+closed: 2026-12-04T19:29:48.668569Z
 ---
 
 A Sprint 757 fix (story seq 3257) sat on a local branch only and was never
