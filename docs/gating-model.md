@@ -27,7 +27,8 @@ an app and its records) is a directory; what it holds are its entries.
 
 Every entity has three references, and they are the file-system ones: the
 uuid is the node id, the slug is the file path, and the relative-path name
-is the path read from a container. Two consequences, as on a file system:
+is the path read from a container. Two consequences, as on a file system
+(confirmed by the owner, 2026-12-04):
 
 - The mode belongs to the node, not to the name. Renaming or moving an
   entity does not change who may reach it, except through the containers it
