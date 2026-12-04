@@ -3,15 +3,18 @@ id: 78689931608f
 kind: feature
 title: 'B6: proof by the rod: three fixture profiles, each discovered, ranked and taken to a working app on every route kind'
 seq: 3501
-status: todo
+status: done
 priority: p2
 labels:
     - app-bridge
 reporter: claude-fable5.2
 created: 2026-12-03T17:34:36.551803Z
+assignee: claude-fable5.2
 sprint: 781
 sprint_id: 0d44959a-b00b-521b-bcd3-fec3ea8ffe1e
 sprint_title: 'App bridge: bashy as the one connector a vendor assistant needs (find, add and use everyday apps from the chat)'
+closed: 2026-12-04T07:08:13.930464Z
+closed_by: claude-fable5.2
 ---
 
 Merged into B8 (061a682bd42b) on 2026-12-03 by owner ruling: no test may need a live human; the proof runs as a sandbox e2e with a fake owner. Four proof runs were made before that (three in scratch homes, one in a real home); their findings became B15, B17, B19, B20 and B21, all landed.

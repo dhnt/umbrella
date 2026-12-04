@@ -3,15 +3,18 @@ id: 061a682bd42b
 kind: feature
 title: 'B8: acceptance: a fake vendor client connects, discovers, adds, builds and calls an app; bashy apps check on three systems; monthly re-check'
 seq: 3503
-status: todo
+status: done
 priority: p1
 labels:
     - app-bridge
 reporter: claude-fable5.2
 created: 2026-12-03T17:34:37.388664Z
+assignee: claude-fable5.2
 sprint: 781
 sprint_id: 0d44959a-b00b-521b-bcd3-fec3ea8ffe1e
 sprint_title: 'App bridge: bashy as the one connector a vendor assistant needs (find, add and use everyday apps from the chat)'
+closed: 2026-12-04T07:08:02.337454Z
+closed_by: claude-fable5.2
 ---
 
 Owner ruling 2026-12-03: no test may need a live human; human-QA checks become sandbox e2e with a fake user, equally stringent, headless through the bashy CLI. B6 (proof by the rod) is merged into this story: the acceptance scenario also runs three fixture profiles through discover and suggest, takes every route kind to its end (cli, api built and called, mcp, channel, site, guide), shapes one built app, checks, lists and removes each, with a fake owner answering every approval through the real approval path.
