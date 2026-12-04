@@ -3,12 +3,15 @@ id: 1ee70307163d
 kind: bug
 title: 'B19: a candidate becomes a registered app: cli and channel register, mcp selectable, interface evidence tightened, access field, need and fit, apps list shows apps only (third B6 run)'
 seq: 3532
-status: todo
+status: done
 priority: p1
 created: 2026-12-04T01:02:15.73509Z
+assignee: codex-gpt6-sol
 sprint: 781
 sprint_id: 0d44959a-b00b-521b-bcd3-fec3ea8ffe1e
 sprint_title: 'App bridge: bashy as the one connector a vendor assistant needs (find, add and use everyday apps from the chat)'
+closed: 2026-12-04T02:27:10.951644Z
+closed_by: claude-fable5.2
 ---
 
 Found by the third B6 proof run (2026-12-03, bashy main 3e0508ff): routes above guide now appear from starters and from live evidence, and four api builds reached the approval gate. No candidate became an app. What stands between a candidate and a registered, shapeable app, and what makes the ranking misleading, is below. Fix in bashy examples/apps and examples/defaults, a test per item; no app is named in code. Owner rule (docs/design-portal-discovery.md, Rules): a discovery result is a candidate; it is an app only when added or built, registered with bashy and shapeable.
