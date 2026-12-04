@@ -3,9 +3,10 @@ id: 645d7d188d6e
 kind: test
 title: 'O3: Pilot the Bashy connector on five OpenAI surfaces'
 seq: 3522
-status: todo
+status: assigned
 priority: p2
 created: 2026-12-03T21:07:08.947031Z
+assignee: codex-9b722181
 sprint: 783
 sprint_id: 50e7c7fd-0341-564c-bf48-01cb704ffb20
 sprint_title: OpenAI app bridge pilot
