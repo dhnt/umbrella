@@ -105,3 +105,49 @@ Conductor: not assigned. Workers: fleet by capability. Tests: the Linux gate hos
 - Hosted OAuth allowlist waits on the next release train: local `agy` CLI + Antigravity App (`stdio` MCP + Remote Control PWA) can complete before the train; remote `gemini` Web/Mobile/Spark and Antigravity Remote Agents wait for the train.
 - Gemini Desktop may confirm no MCP support in G2: recorded honestly in the catalog while Antigravity App (*Knowledge Work* layout) serves desktop users across macOS, Linux and Windows.
 - Rollback: every change is an added catalog row, doc update, or reversible table entry in `install-agent` (`--all --uninstall` restores prior state).
+
+## Review, triage and handoff, 2026-12-04
+
+Where this section differs from the text above, this section holds. Shared
+rules for Sprints 786, 787 and 788 are in
+`sprints-786-787-788-coordination.md`.
+
+**Review.** The sprint fits the strategy and is the largest of the three in
+reach: the Gemini web and mobile apps are the surfaces most people will use.
+What stands between them and bashy is a hosted allowlist change, which the
+plan treated as a maybe. Changes:
+
+| Story | Change | Why |
+|---|---|---|
+| G0 `cfe46ce6` (new, p0) | Shared installer groundwork: approval-user slot, native Windows shell part, real-executable install case | M3 and G3 both planned these in the same file; done once, first |
+| G2 | Closes on the fake-gateway test of the three redirect shapes; owner-account checks are optional | closure on automated evidence |
+| G2h `bd8d4071` (new, p1) | Hosted allowlist for the Gemini and Antigravity redirects, its own story | the live rejection of 2026-12-01 shows it is needed |
+| G3 | Depends on G0; keeps the project skill path fix and agy's rows; no `.cmd` wrapper written here | how agy starts a command on Windows is established in G0 first |
+| G4 | Unblocked (783 O2 and 785 R4 are merged); catalog data only; does not decide the risky-effects rule | Sprint 788 T7 owns that rule |
+| G5 | Adds agy's entry to the existing hooks part; waits for nothing | Sprint 785 R5 was moved out |
+| G6 | Closes on automated evidence; the eight live surfaces are optional later checks, after the release train | owner rule, as Sprint 785 R6 |
+
+**State at handoff.** Nothing started. agy is installed on the dev box. On
+Windows the installer reports the shell part missing for agy and antigravity
+after a successful install; reproduction and a practice note are on todo
+`7cc0a76e0df5`, which G0 closes together with `ae456f9950d2`.
+
+**First moves for the manager.**
+1. G0 and G1 now, side by side. G0 is the one story another sprint waits on:
+   keep it small and announce the merge on the board and on the Sprint 786
+   card.
+2. G2 after G1. File G2h in the hosted store as soon as G2 names the exact
+   redirect shapes; it rides the next release train with Sprint 788's hosted
+   stories.
+3. G3 after G0, then G4, then G6.
+
+**What you owe other sprints.** G0 to Sprint 786. You hold the suite's test
+code: if M4 or G4 needs a code change, make one change for both. Edit only
+Google's entries in the catalog.
+
+**What you need from them.** From Sprint 788: nothing; test with its gate
+switch off.
+
+**For the owner, go or no-go only.** Sign-ins on the owner's Google account
+for live checks (credentials), optional for closure. Submitting to a vendor
+directory stays out of scope without explicit approval.

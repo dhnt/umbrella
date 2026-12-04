@@ -193,3 +193,45 @@ verification. No paid vendor runs without owner approval.
   included); M4 records the limit and the risky-effects rule.
 - Rollback: every piece is an added catalog row, parts-table entry,
   writer, example or doc.
+
+## Review, triage and handoff, 2026-12-04
+
+Where this section differs from the text above, this section holds. Shared
+rules for Sprints 786, 787 and 788 are in
+`sprints-786-787-788-coordination.md`.
+
+**Review.** The sprint fits the strategy: Muse's terminal is the one Meta
+surface that can take bashy today, and the consumer Meta AI app is recorded
+as blocked, not worked around. Changes:
+
+| Story | Change | Why |
+|---|---|---|
+| M2 | Proves each door against the loopback fake gateway with the real Muse executable; live sign-in is optional | closure on automated evidence |
+| M3 | Depends on G0 (Sprint 787, `cfe46ce6`), not on Sprint 783; adds the real-executable install sequence | one owner for the shared installer changes; a fake hid a defect in Sprint 785 |
+| M4 | Catalog data only; does not decide the risky-effects rule | Sprint 788 T7 owns that rule |
+| M5 | Adds Muse's entry to the existing hooks part; waits for nothing | Sprint 785 R5 was moved out |
+| M6 | Closes on automated evidence; a live session is an optional later check | owner rule, as Sprint 785 R6 |
+| M7 | Tracking only, p3, done with M1; the session-protocol question moved out (todo `2e09ba5b`) | bashy hosting Muse is the opposite direction from this sprint |
+
+**State at handoff.** Nothing started. Sprints 783 and 785 are closed, so the
+card's start condition is met. Muse is installed on the dev box. On Windows
+the installer reports Muse's shell part missing after a successful install
+(todo `7cc0a76e0df5`); G0 fixes that.
+
+**First moves for the manager.**
+1. M1 and M2 now; they need nothing from another sprint. M2 sizes the rest:
+   if Muse takes neither door, M3 to M6 shrink to CLI and skill, and the
+   catalog says so.
+2. M3 only after G0 merges. Watch the Sprint 787 card for it.
+3. Verify Muse on the Windows host and a Linux host before recording any
+   system as supported (M1). Take the host with `bashy claim`.
+
+**What you owe other sprints.** Tell the Sprint 787 manager before changing
+the catalog schema or the suite's test code. Edit only Meta's entries in the
+catalog.
+
+**What you need from them.** G0 from Sprint 787. From Sprint 788: nothing;
+test with its gate switch off.
+
+**For the owner, go or no-go only.** One sign-in of Muse to the live gateway
+(credentials), optional for closure.

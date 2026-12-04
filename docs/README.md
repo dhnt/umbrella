@@ -744,6 +744,14 @@ Design note (2026-12-04, no sprint). Records three owner rulings: the chain of c
 
 Backlog plan (2026-12-04) for the first build of the design in design-agent-identity-chain-taas.md. Every bashy service is reached as a registered tool through one check at the bashy shell: the caller's relation (owner, group, world) from the hub's stamp, the tool's mode, and arguments verified against the tool's declaration. Covers every inbound channel, tool-to-tool calls, an effect cap on the subshell, and the chain of command above the mode. Starts with a survey at source that may cut or merge the stories. Meetings, the message envelope and the usage ledger are out of scope.
 
+## sprints-786-787-788-coordination.md
+
+Review and triage of 2026-12-04 for the managers of Sprints 786 (Meta), 787
+(Google) and 788 (tool as a service): what changed after Sprints 783 and 785
+closed, the four lanes that can run at once, each shared file or rule and
+who holds it, how the managers talk through the chain of command, and traps
+found in Sprint 785.
+
 ## gating-model.md
 
 Reference statement (owner, 2026-12-04). bashy is a Bash shell with agentic features, and the hub, satellites, sandboxes, outposts and their resources are treated as one virtual file system. Access is decided as Unix decides access to a file: owner, group and others on every node of the tree, one gate at the shell, a tool and its declared arguments in place of a command and its argument vector. Gives the mapping table, the rules that follow, the three recorded differences from Unix (no superuser, no set-user-id, the hub vouches for identity) and the open points. When a question about access comes up, the answer is what Unix does unless this page records otherwise.

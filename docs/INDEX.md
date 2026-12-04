@@ -219,4 +219,5 @@
 - [sprint-785-master-execution-plan.md](sprint-785-master-execution-plan.md) — the agent-tool bridge method: surface capability profiles as data, pairing tested first, one install step per agent, end-to-end by profile, Anthropic as the second default pilot (backlog)
 - [sprint-787-master-execution-plan.md](sprint-787-master-execution-plan.md) — Google native pilot: bashy gateway behind Antigravity (CLI, App, Web) and Gemini (Web, Mobile, Desktop, Spark); no IDEs, legacy gemini-cli excluded, MCP + CLI with minimal changes (backlog)
 - [sprint-788-master-execution-plan.md](sprint-788-master-execution-plan.md) — tool as a service: one inbound gate at the bashy shell; tool mode by owner, group and world; declared arguments; effect cap on the subshell (backlog)
+- [sprints-786-787-788-coordination.md](sprints-786-787-788-coordination.md) — running Sprints 786, 787 and 788 side by side: lanes, shared files and who holds each, how the managers coordinate
 - [sprint-789-master-execution-plan.md](sprint-789-master-execution-plan.md) — bashy chat and meet as one conversation path: room first, one address resolver, one inbox, plain names; seven stories C0 to C6 (backlog)

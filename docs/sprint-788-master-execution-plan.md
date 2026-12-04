@@ -136,3 +136,43 @@ on the gate host. No paid vendor runs.
 - The hub's stamp is trusted. Non-delegable actions still need the person on
   the host's own approval channel.
 - Rollback: turn the switch off; modes are data and are ignored when off.
+
+## Review, triage and handoff, 2026-12-04
+
+Shared rules for Sprints 786, 787 and 788 are in
+`sprints-786-787-788-coordination.md`.
+
+**Review.** This sprint is the other half of the same strategy: Sprints 786
+and 787 let a vendor's assistant reach bashy; this one decides what any
+caller may do once it has. It shares no files with them. Three points of
+contact, each now written on a story:
+
+| Story | Added | Why |
+|---|---|---|
+| T3 | The vendor doors (the local server and calls relayed by the hosted gateway) are inbound channels: listed in T0, routed here | otherwise the most used inbound path would be outside the gate |
+| T7 | Owns the risky-effects rule that Sprints 783 and 785 left open and that 786 M4 and 787 G4 were each going to decide | one rule, decided once |
+| T8 | One run of the shared Genie suite with the gate switch on, on three systems | shows the vendor doors still work through the gate |
+
+**State at handoff.** Nothing started. The reference is `gating-model.md`;
+answer any access question as Unix does unless that page records a
+difference. Messages come before tool calls (owner, 2026-12-04): the room
+tool is the first tool through the gate, and Sprint 789 builds on it.
+
+**First moves for the manager.**
+1. T0 now. It needs nothing from another sprint and may cut or merge the
+   stories after it. Include the vendor doors in the survey.
+2. T1 and T2, then T3, T4, T5 and T7 side by side. File T6 in the hosted
+   store early; it rides the same release train as Sprint 787's G2h.
+3. Keep T2 and T5 behind the switch, off, until T8 passes.
+
+**What you owe other sprints.** No change in behaviour while the switch is
+off: Sprints 786 and 787 test with it off. Announce on the board before
+merging anything in the shell's command path. Publish T7's rule text early
+so M4 and G4 can point to it.
+
+**What you need from them.** Nothing to start. For T8: the shared suite as
+it stands on main after G0.
+
+**For the owner, go or no-go only.** Nothing expected. A change to the shell
+interpreter or core utilities beyond a hook is a stop-and-report to the
+owner under this plan's own rules.
