@@ -109,10 +109,20 @@ skill-scripts under `examples/`, so an owner or agent adds a tool by data.
 
 ## Coordination with Sprint 783
 
-Its conductor has the review (card thread, 2026-12-04). If 783 adopts the
-pairing test (R2), the approval-user install step (part of R3) or profiles in
-the Genie suite (R4), the matching story here is reduced to the remainder,
-never done twice. The O1 approval code is taken unchanged.
+Split agreed on the 783 card (its conductor's decision, 2026-12-04). Nothing
+is done twice:
+
+| Work | Owner | State |
+|---|---|---|
+| Pairing contract for the assistant: guide, kb page, public fake-gateway test | 785 R2 | merged |
+| Pairing verified against the hosted handlers | 783 O2 | in progress there; R2h here is only the hosted answer text, and is dropped if O2 covers it |
+| One install step, `install-agent AGENT --all` | 785 R3 | merged |
+| The approval user written by the installer, with consent | 783 O1 | on its branch; rebases onto R3 and plugs into `--all` |
+| Suite cases keyed by form, URL-only and no elicitation | 783 O2 | in progress there |
+| The bashy-only assertion, one case added to that suite, and the three-system run | 785 R4 | waits for O2 on main |
+| Live pilot | 783 O3 (OpenAI), 785 R6 (Anthropic) | same checklist, different account |
+
+The O1 approval code is taken unchanged.
 
 ## Non-goals
 
