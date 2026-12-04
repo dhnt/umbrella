@@ -781,3 +781,7 @@ lane.
 ## sprint-792-owner-navigation-evidence.md
 
 Records the hosted candidate, Linux route tests and browser keyboard journey for Niwota owner navigation, including circle-only accounts, approved pages, fallback and copied-link privacy.
+
+## niwota-a2-accessibility-evidence.md
+
+Sprint 792 A2 record for the niwota landing page. The shared chrome fixed body text at 16px, defeating text-only resize; it now sizes from the browser default and adds a skip link, stronger focus, target size and contrast, reduced-motion and forced-colors rules. Lists tagged results by criterion for the candidate commit, the baseline comparison, and the criteria that remain unverified.

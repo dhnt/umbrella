@@ -224,3 +224,4 @@
 - [sprint-790-master-execution-plan.md](sprint-790-master-execution-plan.md) — green suites after the pin sync: reviewed Go toolchain for Bash# imports, two bashy tests, gate-lane leftovers (backlog, three stories)
 - [sprint-789-master-execution-plan.md](sprint-789-master-execution-plan.md) — bashy chat and meet as one conversation path: room first, one address resolver, one inbox, plain names; seven stories C0 to C6 (backlog)
 - [sprint-792-owner-navigation-evidence.md](sprint-792-owner-navigation-evidence.md) — Linux route and keyboard checks for Niwota My pages and owner-only circle previews
+- [niwota-a2-accessibility-evidence.md](niwota-a2-accessibility-evidence.md) — Sprint 792 A2: shared niwota chrome fix for WCAG 2.2 AA, root cause (fixed 16px text), 46-check results by criterion, unverified list
