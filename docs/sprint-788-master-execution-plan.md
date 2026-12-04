@@ -40,6 +40,8 @@ access lists, roles or a policy language.
    caller input arrives as arguments checked against the tool's declaration,
    as MCP does, never as shell text; the subshell runs under an effect cap
    taken from the gate's decision.
+9. Every app, service or anything else that can be called is a registered
+   tool, and gating and metering are identical for all of them.
 8. A meeting is a tool: a room is served by a registered tool, so the same
    gate covers it and no tool gets handling of its own.
 7. The chain of command sits above the mode: non-delegable actions reach the
@@ -60,14 +62,15 @@ are recorded here before T1 starts.
 | T5 | Effect cap on the subshell from the gate's decision, using the effect classes commands already carry | bashy, yoke, sh | T2 | A read-only caller cannot make a tool delete or overwrite; the known bypasses in `bashy-agent-permissions.md` are covered or listed as open |
 | T6 | Hub side: stamp every forwarded request with the caller's reference and relation, and strip anything stamp-like the caller sent | hosted service | T0 | Filed in the hosted service's own store against the public wire contract; merged to its dev branch and verified on the gate host; ships with a release train |
 | T7 | Chain of command above the mode: a call with a non-delegable tag, or one the owner's policy says to ask about, becomes a pending approval bound to the exact request, through the existing approval path | bashy, yoke | T2 | A world caller with full mode still cannot deploy, spend, delete or touch credentials without the person |
-| T8 | End to end with fakes on Windows, macOS and Linux: member read allowed, member change refused, non-member refused and cannot list, tool-to-tool does not borrow rights, undeclared argument refused, text meant as a command stays an argument; one case uses the room tool (join, read, post, and a commit that must be asked about) to show a meeting needs no handling of its own | bashy, gate host | T1 to T5, T7 | Passes on three systems in minutes; no live account |
+| T9 | Metering at the gate: every allowed call, for every tool alike, writes one signed usage record at the point of the check (caller reference, relation, tool, operation, units, request id so a retry is not counted twice); the hosted side stores the records as an append-only ledger, sets no prices and moves no money | bashy, yoke; hosted service | T2, T6 | Unit test: one record per allowed call, none for a refused call, a retry counted once; the hosted part is filed in the hosted store and rides a release train |
+| T8 | End to end with fakes on Windows, macOS and Linux: member read allowed, member change refused, non-member refused and cannot list, tool-to-tool does not borrow rights, undeclared argument refused, text meant as a command stays an argument; one case uses the room tool (join, read, post, and a commit that must be asked about) to show a meeting needs no handling of its own | bashy, gate host | T1 to T5, T7, T9 | Passes on three systems in minutes; no live account |
 
 Shaping hook: a tool's mode, effect per operation and argument declaration
 are data on its registration, so an owner or agent changes access by data.
 
 ## Non-goals
 
-Usage records and the ledger. Room features of their own (facilitator,
+Pricing, invoicing and payment, which belong to applications. Room features of their own (facilitator,
 budget). Limiting which paths a tool may touch. Capping programs that
 are neither shell built-ins nor core utilities. Fixing agent attribution on
 the sprint board. Each is in the design note and is later work. No release
@@ -82,7 +85,7 @@ mode set, then becomes the default; the switch and its override are logged.
 ## Order
 
 T0. Then T1, T2. Then T3, T4, T5 and T7 in parallel. T6 alongside, on the
-hosted side. T8 last.
+hosted side. T9 after T2. T8 last.
 
 ## Rules for every story
 

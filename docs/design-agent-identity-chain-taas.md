@@ -31,6 +31,13 @@ shared rooms. Three things are missing:
 3. **Metered only.** The hosted hub is only the ledger. Payment and
    transaction details belong to the applications.
 
+## The one rule (owner, 2026-12-04)
+
+In the bashy ecosystem every app, service or anything else that can be
+called is a registered tool, offered as a service. Gating and metering are
+identical for all of them: one check and one usage record, made at the same
+place, with no kind of tool handled differently.
+
 ## What exists and is reused
 
 - The chain of command and `bashy approve` with one scoped delegate and the
@@ -230,6 +237,8 @@ public is setting its world permissions.
 
 ### 6. Metering and the ledger
 
+- Metering is part of the gate, not a second mechanism: the same check that
+  allows a call writes its usage record, for every tool alike.
 - The hosting outpost writes one usage record per call: caller chain, tool,
   units, time, and a unique id so a retry is not counted twice. It signs the
   record.
