@@ -42,6 +42,8 @@ access lists, roles or a policy language.
    taken from the gate's decision.
 9. Every app, service or anything else that can be called is a registered
    tool, and gating and metering are identical for all of them.
+10. Any container and its contents are modeled as a directory and its
+    files, with the same owner, group and world permissions.
 8. A meeting is a tool: a room is served by a registered tool, so the same
    gate covers it and no tool gets handling of its own.
 7. The chain of command sits above the mode: non-delegable actions reach the
@@ -55,7 +57,7 @@ are recorded here before T1 starts.
 | # | Story | Repository | Depends on | Acceptance |
 |---|---|---|---|---|
 | T0 | Survey at source: where inbound calls enter an outpost on each channel; what the hub stamps today; where the share list is kept; which registered tools have no argument declaration; whether an effect cap can be set on a subshell | bashy, yoke, outpost | none | Findings written into this plan; stories T1 to T8 confirmed, cut or merged, with reasons |
-| T1 | Mode on a registered tool: owner, group (one or more circles), world; the mode attaches to the entity acted on, so one tool serving many rooms can scope each; a new tool is owner-only; set and shown through the existing tool and share verbs; existing shares keep working as group read and act | bashy, yoke | T0 | Unit tests; an existing share behaves as before; mode is data, no tool named in Go |
+| T1 | Mode on a registered tool: owner, group (one or more circles), world; a container and what it contains are a directory and its files along the entity's existing relative-path name, each node with its own mode and the file-system rules unchanged (list, add or remove, pass through; reach an entry only through its containers; no inheritance); a new tool is owner-only; set and shown through the existing tool and share verbs; existing shares keep working as group read and act | bashy, yoke | T0 | Unit tests; an existing share behaves as before; mode is data, no tool named in Go |
 | T2 | The gate: one check at the bashy shell for an inbound call to a registered tool: relation from the stamp, mode against the call's declared effect, arguments against the tool's declaration; refuse by default with one next step | bashy, yoke | T1 | Table test: owner, group and world callers against read, change and act; undeclared or mistyped argument refused |
 | T3 | Every channel through the gate: hub relay and peer-direct arrive at the same check; a caller with no hub stamp has its relation looked up from the hub | outpost, bashy | T2 | Test per channel with a fake hub; no inbound path reaches a tool without the check |
 | T4 | Tool-to-tool: an inner call loops back through the gate with the original caller carried by the shell; a tool cannot set the caller; a tool that runs arbitrary commands is owner-only and its mode cannot be widened | bashy, yoke | T2 | A member calling tool A that calls tool B gets the member's rights on B; widening a command-running tool is refused |

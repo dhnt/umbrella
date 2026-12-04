@@ -158,10 +158,20 @@ reduce to this:
 
 Two points the gate alone does not settle:
 
-- **Many rooms, one tool.** A mode per tool is too coarse when one tool
-  serves many rooms. Rooms are entities with their own references, so the
-  mode attaches to the entity being acted on; the gate hands the caller's
-  relation to the tool for anything finer.
+- **Many rooms, one tool: directories and files.** Owner direction,
+  2026-12-04: any container and what it contains is modeled as a directory
+  and its files, with the same owner, group and world permissions. Nothing
+  new is needed for names: every entity already has a relative-path name,
+  and that path is the tree. A tool is a directory; its rooms, or whatever
+  it contains, are entries under it; each node has its own mode. The
+  file-system rules carry over unchanged:
+  - on a container, `r` lists what it holds, `w` adds or removes entries,
+    `x` passes through to what is inside;
+  - a caller reaches an entry only with `x` on every container above it;
+  - a new entry starts with its creator's default mode, owner-only unless
+    the owner has set otherwise; modes are not inherited.
+  So a private room in a public meeting tool is an owner-and-group entry in
+  a world-searchable directory, exactly as with files.
 - **The sender's side.** The gate is for inbound calls. Whether an agent
   must ask its own owner before it commits them is decided on the caller's
   outpost by the existing approval path, before the call leaves.
