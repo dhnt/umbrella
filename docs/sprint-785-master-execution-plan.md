@@ -86,6 +86,12 @@ browser extension (admits no third-party server); phone-to-laptop control,
 push into a session and the always-on assistant (previews: a kb page or an
 optional story at most, never acceptance).
 
+The shape is: vendor assistant (the UI) → bashy (the gateway) → the rest of
+the world. "Not supported" above means not supported as a UI host. What such
+a product does well (an editor's debugger or language tooling, for example)
+can sit on the far side of the gateway as a service, found and added through
+the app bridge like any other app, with no story of its own here.
+
 ## Scope
 
 | # | Story | Repository | Depends on | Acceptance |
