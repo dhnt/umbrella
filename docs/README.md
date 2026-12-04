@@ -751,3 +751,7 @@ Reference statement (owner, 2026-12-04). bashy is a Bash shell with agentic feat
 ## sprint-787-master-execution-plan.md
 
 Master execution plan for Sprint 787 (backlog, filed 2026-12-04), sister to Sprints 783, 785 and 786 in the app-bridge epic. Audits Google's native non-IDE agentic tools across macOS, Linux, Windows, mobile and browser — Antigravity (CLI, App in Knowledge Work and Software Engineering layouts, Web) and Gemini (Web, Mobile, Desktop and Spark) — excluding all IDEs and legacy gemini-cli, and preferring MCP plus CLI with minimal changes (relying on bashy mcp serve outside Antigravity's Terminal Sandbox with no sandbox rewrite). Six stories G1 to G6 cover catalog surface profiles and exclusions, the remote OAuth and desktop/web door spike, cross-OS install-agent agy parity, the shared Genie profile suite, optional turn-boundary inbox hooks, and the live Google pilot.
+
+## sprint-789-master-execution-plan.md
+
+Master execution plan for Sprint 789 (backlog, filed 2026-12-04), from an owner-requested review of agent and owner communication. Makes `bashy chat` and `bashy meet` one conversation path: the room is the record, one resolver answers who a name is, the stack picks the carrier, and everything inbound shows once in `bashy inbox`. Seven stories C0 to C6 cover the survey at source, the resolver, room-first chat to contacts, the complete inbox, plain wording, folding the remaining wiring copies, and the three-system end-to-end run. Builds on the inbound gate of Sprint 788; hosted items are non-goals.

@@ -1,0 +1,75 @@
+# Sprint 789 master execution plan — bashy chat and meet: one conversation path
+
+Filed 2026-12-04 from an owner-requested review of how agents and their owners communicate across the hub, satellites and outposts. Plan only; backlog. Not started; review again before a manager is assigned. Sprint uuid `df772eb5-2f82-5608-92a6-4361f87feaaa` (789 is this host's local label). Epic `comms`.
+
+## Goal
+
+A person or an agent reaches any contact with `bashy chat` or `bashy meet`. The message is recorded once in a room, and the recipient reads it in `bashy inbox`, whichever carrier delivered it.
+
+## The gap
+
+Read from current source on 2026-12-04; C0 confirms each point before any change.
+
+1. **The sender picks the carrier by picking a verb.** Board mail to another host rides the session relay; a direct message to another owner rides the peer-direct protocol; a room post rides the gateway or the relay. Each has its own addressing rules.
+2. **No shared resolver.** The board, rooms and peer-direct chat each decide who a name is. A contact in the contact book cannot be addressed from the board or a room by the same name.
+3. **Not everything reaches `bashy inbox`.** Peer-direct messages for the steward are kept in their own queue, and directives are left out.
+4. **"chat" names several unrelated things**, and agents did not recognise the internal name of the chat backend as a chat app.
+5. **Wiring copies drift.** The adapters for the board and for rooms lost their cross-host hooks when they were split out (todo `48526f24b3f2`, fixed for those two); three more copies remain.
+
+## Owner decisions this sprint builds (2026-12-04)
+
+- Externally the names are `bashy chat` and `bashy meet`. `bashy` is the one tool an agentic tool needs to know; chat and meet are its subcommands. The backend's own name stays internal. No verb-name poll.
+- Room first: the room on the hosting outpost is the conversation of record; a direct message is a room of two; every other surface is a view of it.
+- Messages go through the inbound gate before member tool calls (recorded on Sprint 788).
+- The hub keeps no message content: a retention limit now, a reference-only hub with a satellite mailbox as the target (recorded on Sprint 788; hosted work, not in this sprint).
+- Design details are left to the agents.
+
+## Scope
+
+C0 comes first and may shrink or merge the stories after it.
+
+| # | Story | Repository | Depends on | Acceptance |
+|---|---|---|---|---|
+| C0 | Survey at source: where each surface resolves a recipient and which store it writes; how a steward-addressed peer-direct message reaches or misses the inbox; what Sprint 788 T3 delivered; which user-facing texts carry the internal name. Story `6674cc01` | bashy, yoke, outpost | Sprint 788 T3 | Findings written into this plan; C1 to C6 confirmed, cut or merged, with reasons |
+| C1 | One address resolver for chat, meet and the board: local fleet agent, contact (name, profile id or email, seat from the card), or unknown with one next step. Story `37d0300e` | yoke, bashy | C0 | Table test; existing addressing tests unchanged |
+| C2 | `bashy chat` reaches people and other owners' agents, room first: recorded in the room of two before sending; the stack picks the carrier (same host, peer-direct, session relay); outside callers get send, read and list only, never the launcher. Story `56bb6df15f23` | bashy, yoke | C1; Sprint 788 T2, T3 | Existing chat tests unchanged; with a fake hub a member's message lands in the room exactly once; a non-owner launcher call is refused |
+| C3 | One inbox: peer-direct messages and directives show in `bashy inbox` with the same read, ack and dedupe rules; one message id shows once. Story `250bcc70` | bashy, yoke | C0 | Unit tests per source; a message delivered by two carriers appears once |
+| C4 | Wording: help, tool descriptions, kb pages and the skill say `bashy chat` and `bashy meet`; the internal name does not appear in agent- or user-facing text. Story `8f2ae050` | bashy | C2 | A test over generated help and tool descriptions |
+| C5 | Fold the remaining wiring copies (inbox adapter, sprint adapter, in-process) into the shared internal package. Story `9864582a` | bashy | none | One definition of each hook; each wiring test asserts every hook |
+| C6 | End to end with fakes on Windows, macOS and Linux, including the cross-host checks left open on todo `48526f24b3f2`. Story `5808faf0` | bashy, gate host | C1 to C4 | Passes on three systems in minutes; no live account |
+
+## Non-goals
+
+- The gate, modes, stamp and metering: Sprint 788.
+- Renaming, moving or removing the agent launcher; removing any verb.
+- Changes to the chat backend's server or its helper.
+- Seats beyond steward and owner for peer-direct messages (needs an outpost change; follow-up).
+- Message bodies on the hub relay, the satellite mailbox, and a push channel to people: hosted work, filed separately and shipped by a release train.
+- A new envelope format or a store rewrite: other shapes are projected at the inbox and the gate.
+
+## Compatibility
+
+Every existing `bashy chat`, `bashy meet`, `bashy mb`, `bashy inbox` and peer-direct chat invocation keeps its behavior. New addressing is additive. A name that is both a local agent and a contact keeps meaning the local agent.
+
+## Order
+
+C0. Then C1 and C3 in parallel; C5 at any time. Then C2. Then C4. C6 last.
+
+## Rules for every story
+
+- Start on current heads; rebase before submitting; `bashy mod drift` clean.
+- Reuse first: the room, the contact book, the inbox and the three carriers exist. A story that finds its mechanism already present reduces to tests and says so.
+- New code is Go; skills are Bash# skill-scripts; data is YAML.
+- Windows native first; the same behavior on all three systems.
+- Public repository rules: hosts by role; no hosted internals.
+
+## Owners, hosts, budget
+
+Conductor: not assigned. Workers: the Meta and OpenAI coding agents by default. Tests: targeted unit tests on the branch; the end-to-end run once on the gate host. No paid vendor runs.
+
+## Risks and rollback
+
+- **Duplicate or lost messages while two paths coexist.** Dedupe is by message id at the room and the inbox; C3 and C2 each test the two-carrier case.
+- **The launcher becoming reachable from outside.** C2 refuses launcher operations for any non-owner relation and tests it; Sprint 788's gate is the second line.
+- **Scope creep into the hosted side.** Hosted items are listed as non-goals and filed in the hosted store.
+- Rollback: each story is additive and reverts on its own; C5 is a refactor with no behavior change.
