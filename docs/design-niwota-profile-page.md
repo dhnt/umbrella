@@ -493,8 +493,16 @@ Serving decisions: both steps share one deadline of 3 seconds; a host counts
 as offline with no registry entry, a departing mark, no tunnel, or no
 successful poll for three poll intervals; the buffer is 64 KiB plus the
 selected card's field values; a variant is sent with exactly the default
-page's headers. Not covered yet: an owner machine attached through a
-satellite gets the default rendering.
+page's headers. An owner machine attached through a satellite (the usual case: a master
+hub has no tunnel of its own) is read over the route the gateway already
+uses for such a machine. Conductor decision 2026-12-03, open to the
+owner's review: for one read the serving hub mints a token for the
+profile's owner that can do nothing but this read (`profile:serve`), lives
+one minute and is deleted when the read returns; the satellite accepts it
+on one route, checks that the machine belongs to that owner and is online
+there, performs the two-step read on the machine's tunnel itself and is
+the only party that adds the stamp. A viewer's own credential never
+reaches the satellite or the machine.
 
 ### Acceptance tests
 

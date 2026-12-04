@@ -3,14 +3,15 @@ id: 9aa0f6953b74
 kind: bug
 title: 'B24: apps shape names a worker, the toolbox launcher ships in the embedded copy, remove is complete on a cold home, the channel attach, and door failures say why (acceptance runs)'
 seq: 3540
-status: assigned
+status: done
 priority: p0
 created: 2026-12-04T06:23:24.332135Z
-weave: 191
 assignee: muse-wonder
 sprint: 781
 sprint_id: 0d44959a-b00b-521b-bcd3-fec3ea8ffe1e
 sprint_title: 'App bridge: bashy as the one connector a vendor assistant needs (find, add and use everyday apps from the chat)'
+closed: 2026-12-04T07:55:57.106944Z
+closed_by: claude-fable5.2
 ---
 
 Found by the Sprint 781 acceptance runs (2026-12-03, gate host run 3 on bashy f5da1ea4 and a macOS walk on c2212387). Fix in bashy, a test per item through the REAL door; small pushed steps.
