@@ -18,6 +18,18 @@ Rod, not fish: OpenAI (Sprint 783) and Anthropic (this sprint's pilot) are the
 default fish. The delivery is the method, so that any other agentic tool costs
 one catalog row and one pilot run, with no new code.
 
+## What this sprint is, and is not
+
+The foundations are in place and are not rebuilt: the gateway and connect
+catalog (Sprints 646 and 767), the app bridge (781) and approval inside the
+client (783) already integrate these tools over MCP. This sprint broadens
+that support to every surface and makes the experience seamless for all
+OpenAI and Anthropic users, with bashy as the backend bridge. Every story
+extends an existing verb, data file or suite.
+
+Next verification of the rod, after this sprint: Google (agy and Gemini) and
+Meta (Muse), each as one pilot that follows R7's page with no new code.
+
 ## Assumption and honest limits
 
 - The person has installed bashy on a machine they own or can reach and has
@@ -64,7 +76,7 @@ declared capability with the digest-bound `approve` tool as the fallback.
 | R4 | End-to-end by profile: the Sprint 783 Genie suite takes capability profiles as data (form, URL only, none) and adds the bashy-only assertion: no other install, no hand-edited config | bashy, gate host | R1, R2, R3; Sprint 783 O2 | Passes on Windows, macOS and Linux with fakes, in minutes |
 | R5 | Attention, optional: push pending approvals and inbox into a running session where the client declares it; kb page for a phone driving the local session | bashy | R3 | Fake-session test; off by default |
 | R6 | Default-fish pilot, Anthropic: terminal, desktop (chat and agent tabs), web, mobile, phone to laptop; one third-party app added and used through bashy alone | bashy, owner account | R4 | Result per surface recorded in the catalog with date |
-| R7 | The rod, written down: kb page "add an agentic tool to bashy": catalog row, profile, `vendor-recheck`, pilot checklist | bashy | R1, R6 | kb lint; a tool not named in this plan is taken to L1 by following the page alone |
+| R7 | The rod, written down: kb page "add an agentic tool to bashy": catalog row, profile, `vendor-recheck`, pilot checklist | bashy | R1, R6 | kb lint; the page is complete enough that the Google and Meta pilots that follow need no new code |
 
 Shaping hook: the profiles and install parts are YAML and the glue is Bash#
 skill-scripts under `examples/`, so an owner or agent adds a tool by data.
