@@ -8,9 +8,6 @@ priority: p1
 labels:
     - release-train
 created: 2026-12-03T07:54:10.19709Z
-sprint: 782
-sprint_id: 757454c9-e7d2-5d7c-8e41-6b6ad38a03a9
-sprint_title: 'Social parity: the user''s agent does every niwota.info operation through the bashy CLI or MCP; niwota.info landing page'
 ---
 
 Also on hosted dev (6b4ea92): POST /api/v1/peer/chat-ticket for Sprint 777 sphere chat (story 6). Train live check: two members' outposts exchange a sphere chat message; a non-member gets the same 404 as an unknown id.

@@ -3,7 +3,7 @@ id: 60e1fbfb9acf
 kind: feature
 title: 'T3: shapeable profile pages for any circle: the page spec, then shaping through the existing workflow with the circle as a parameter'
 seq: 3512
-status: todo
+status: done
 priority: p1
 labels:
     - hosted
@@ -12,6 +12,8 @@ assignee: codex-gpt6.2-sol
 sprint: 782
 sprint_id: 757454c9-e7d2-5d7c-8e41-6b6ad38a03a9
 sprint_title: 'Social parity: the user''s agent does every niwota.info operation through the bashy CLI or MCP; niwota.info landing page'
+closed: 2026-12-04T08:32:46.884946Z
+closed_by: claude-fable5.2
 ---
 
 THIS RUN (run 5, conform to the integration wire). Your Part 2 public code is pushed as yoke branch s782/t3-variants (18fc119a) and bashy branch s782/t3-profile-pages (cb8dff6d). The hosted side was written in parallel and chose different names for the same wire. The agreed wire is now in docs/design-niwota-profile-page.md, section 'Wire, fixed at integration (2026-12-03)' (umbrella main e6321ee97): read it and make BOTH branches conform exactly; where your code differs, yours changes. In particular: (1) the variant map entry is current{host,app,revision,digest} and previous{revision,digest}, not locator+digest; the validation and status codes listed there; omission keeps, {} clears. (2) The single-object read is the two-step POST /app/<app>/variant/read then GET /app/<app>/variant/object with the header X-Periscope-Serving: profile-variant, body {revision,circle,digest,request}, answer 200 {reference,expires_in}, then X-Variant-Read and X-Variant-Request on the GET; not 204 with X-Niwota-* headers; no profile_id in the body. (3) The owner-machine side of that read is YOURS to implement for real, not only in the fake: the shaped profile-page app (or the app mount that serves it on the owner's machine: find where a registered shaped app's HTTP surface is served, in bashy or in the public outpost module, and put it at the smallest correct place) answers those two paths as the section states: only with the stamp, only for an approved immutable revision of this app bound to that circle with that digest, one-use and expiring, never candidate bytes, reference kept out of logs, admitted even when the app requires sign-in. If the app gate lives in the outpost module, make that change on an outpost branch s782/t3-variant-read and say so. (4) The size rule is the amended 4.1 everywhere: 64 KiB not counting the card's own field values; the serving buffer is that plus the selected card's field values; remove your fake's whole-response 64 KiB fallback and test a card at the contract maximums. (5) The sandbox fake (yoke pkg/fleet cloudboxfake) must behave as the hub does per that section, including stripping the stamp from proxied caller requests, the offline rule and the fallback to the default page. Check out both branches in the submodules of your run workspace, rebase each on its current origin/main (bashy main has moved), keep the yoke pin commit first in bashy and update it to your final pushed yoke commit. Push ALL branches yourself this time: the brief authorizes it and the conductor cannot review unpushed work. Targeted tests only; never the whole agentos package; no browser tests on this machine; regenerate the embedded mirror; no umbrella pin bump; no side clones; do not edit the hosted repository.
