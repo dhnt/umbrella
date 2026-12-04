@@ -3,7 +3,7 @@ id: 575433b18795
 kind: feature
 title: 'B4: gateway reach: member-host list_tools and run_tool, plus apps_discover, apps_list, apps_add, apps_build'
 seq: 3499
-status: todo
+status: done
 priority: p1
 labels:
     - app-bridge
@@ -13,6 +13,8 @@ assignee: codex-gpt6-sol
 sprint: 781
 sprint_id: 0d44959a-b00b-521b-bcd3-fec3ea8ffe1e
 sprint_title: 'App bridge: bashy as the one connector a vendor assistant needs (find, add and use everyday apps from the chat)'
+closed: 2026-12-04T01:10:43.906525Z
+closed_by: claude-fable5.2
 ---
 
 THIS RUN (review 4, local end only): the hub side now exists on a hosted branch and its review found two defects in the local end, from reading the code; verify each first, then fix what is real. In the bashy submodule of your run workspace, branch s781/b4-approve-fix from the current origin/main. (1) Approving through the gateway. The apps script's gated JSON for apps_add and apps_build reports the content digest as 'digest' and the ask id as 'approval', while the gateway approve tool sends approval_id and digest to the machine, where the conductor's approve path (yoke ask.ApplyRemote) compares the digest against the approval's plan token derived from the key apps-<verb>-<digest>. Write a test that takes the real gated answer of apps_add (fake doors), feeds exactly its approval id and digest through the same code path the gateway approve directive uses on the machine, and then repeats the call and sees it done and registered once. If it fails, fix it so the gated answer carries 'approval_id' and a 'digest' that this path accepts (keep 'approval' as an alias if something reads it), with the approval still bound to the digest of what was shown: a changed tool must need a new approval, and that must stay asserted. (2) Flag guard. internal/agentos/mcp_gateway_apps.go puts name and need on the script's command line unchecked: refuse values that start with '-' (and pass them after '--' where the script accepts it), with a test. Core Go change in bashy is authorized for this story. If the fix belongs in yoke, say so in the result and do not edit yoke. Targeted tests only: go test ./internal/agentos/ -run '<your tests>' and the examples/apps module tests; never the whole agentos package. Regenerate the embedded mirror if examples change. Push the bashy branch yourself; no pin bumps; no side clones.

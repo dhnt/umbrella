@@ -3,9 +3,11 @@ id: 67c01e6871bf
 kind: enhancement
 title: 'B18: stage statistics as a bashy default: every command and skill stage is traced and timed at negligible cost, with history used for progress estimates; bashy apps is the first consumer'
 seq: 3531
-status: todo
+status: assigned
 priority: p1
 created: 2026-12-04T00:38:33.959549Z
+weave: 180
+assignee: codex-gpt6-sol
 sprint: 781
 sprint_id: 0d44959a-b00b-521b-bcd3-fec3ea8ffe1e
 sprint_title: 'App bridge: bashy as the one connector a vendor assistant needs (find, add and use everyday apps from the chat)'

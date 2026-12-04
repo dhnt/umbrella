@@ -60,8 +60,11 @@ The person needs a machine running bashy. When there is none, the gateway's
   and a link.
 - **Terms decide automation.** The terms basis found for a candidate is
   recorded with its source. Unknown terms mean the `guide` route.
-  - Conductor ruling 2026-12-03, open to the owner's review: an interface
-    the publisher itself documents for outside use is its own terms basis.
+  - Ruling 2026-12-03, confirmed by the owner the same day with one
+    addition: an interface the publisher itself documents for outside use
+    is its own terms basis, and it must be open to an individual: an
+    interface that needs review, approval or payment is a guide with the
+    reason and the publisher's application link, never a proposed route.
     A `cli`, `api` or `mcp` route is allowed when the publisher check passes
     and the route fact comes from the publisher's own domain or repository
     (an official API reference, command line or MCP server), unless a terms
