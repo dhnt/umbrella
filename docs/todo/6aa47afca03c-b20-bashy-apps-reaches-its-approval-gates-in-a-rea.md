@@ -6,12 +6,15 @@ seq: 3535
 status: assigned
 priority: p1
 created: 2026-12-04T02:33:13.337803Z
-weave: 183
-assignee: codex-gpt6-sol
+weave: 187
+assignee: muse-wonder
 sprint: 781
 sprint_id: 0d44959a-b00b-521b-bcd3-fec3ea8ffe1e
 sprint_title: 'App bridge: bashy as the one connector a vendor assistant needs (find, add and use everyday apps from the chat)'
 ---
+
+THIS RUN (second attempt; the first worker ran 80 minutes and produced nothing). Work in small pushed steps. In the bashy submodule of your run workspace run 'git fetch origin' and branch s781/b20-real-home-gates from origin/main (NOT from the workspace's checked-out commit, which may be older). Step 1, the blockers, then commit and push the branch before anything else: items 1, 2 and 3 below with their tests. Step 2: items 5, 6, 7, 8. Step 3 if time remains: items 4 and 9. After each step: run the examples/apps tests, regenerate the embedded mirror, commit, push. Say in your result which steps are done.
+
 
 Found by the Sprint 781 B6 proof run in a real bashy home (2026-12-03, bashy main 941ae508, binary run by path in a home whose registered defaults come from an older install). Neither a cli add nor an api build reached its approval gate. Fix in bashy examples/apps (and examples/defaults or examples/inventory if that is where the cause is), a test per item; no app is named in code.
 
