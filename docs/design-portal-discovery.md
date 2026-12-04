@@ -40,6 +40,13 @@ The person needs a machine running bashy. When there is none, the gateway's
 
 ## Rules
 
+- **An app is shapeware-enabled and registered with bashy.** Owner
+  2026-12-03: apps are not random applications. Discovery yields
+  candidates. A candidate becomes an app only when it is added or built,
+  registered with bashy and shapeable. A candidate that stops at `guide` is
+  a pointer with steps and a link, never an app, and `bashy apps list` and
+  `bashy apps check` show registered apps only. A registered app runs on a
+  bashy installation, so it may assume the toolchains bashy provides.
 - **Rod, with a few fish.** Discovery is the method; a short starter file
   covers the most popular apps. No app-specific and no vendor-specific Go.
   Sources, weights and starters are data.

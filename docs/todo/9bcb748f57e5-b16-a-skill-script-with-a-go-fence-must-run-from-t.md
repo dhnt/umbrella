@@ -3,14 +3,15 @@ id: 9bcb748f57e5
 kind: bug
 title: 'B16: a skill-script with a Go fence must run from the installed binary: the embedded mirror lacks its module file (bashy apps fails outside a source checkout)'
 seq: 3528
-status: assigned
+status: done
 priority: p0
 created: 2026-12-03T23:44:15.298923Z
-weave: 173
 assignee: codex-gpt6.2-sol
 sprint: 781
 sprint_id: 0d44959a-b00b-521b-bcd3-fec3ea8ffe1e
 sprint_title: 'App bridge: bashy as the one connector a vendor assistant needs (find, add and use everyday apps from the chat)'
+closed: 2026-12-04T00:25:40.880895Z
+closed_by: claude-fable5.2
 ---
 
 Found by the gateway acceptance run on the gate host (2026-12-03, bashy main 625a75c6): apps_host_list failed with 'apps.bsh: polyglot: Go source fence requires a nearest go.mod (or a ~~~gomod fence in the unit)'. Reproduced on the dev box: copy examples/apps/apps.bsh alone into an empty directory with a scratch home and run 'bashy ./apps.bsh list --json': same error. Root cause (product defect): the embedded mirror (internal/agentos/adapterembed, sync.go) carries only the .bsh file, while the skill's Go fence needs the module file that sits beside it in the source tree. So bashy apps works from a source checkout and fails from an installed binary or any staged adapters root. examples/toolbox has the same layout (Go fence, go.mod beside it): verify whether bashy toolbox has the same defect from the embedded mirror and say so.

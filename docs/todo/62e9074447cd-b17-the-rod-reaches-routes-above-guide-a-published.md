@@ -3,12 +3,15 @@ id: 62e9074447cd
 kind: bug
 title: 'B17: the rod reaches routes above guide: a published interface is its own terms basis, starters carry verified route facts, need and reach weigh in (second B6 run)'
 seq: 3529
-status: todo
+status: done
 priority: p1
 created: 2026-12-03T23:51:28.301873Z
+assignee: codex-gpt6.2-sol
 sprint: 781
 sprint_id: 0d44959a-b00b-521b-bcd3-fec3ea8ffe1e
 sprint_title: 'App bridge: bashy as the one connector a vendor assistant needs (find, add and use everyday apps from the chat)'
+closed: 2026-12-04T00:49:42.590303Z
+closed_by: claude-fable5.2
 ---
 
 Found by the second B6 proof run (2026-12-03, bashy main 6c5453df, no seeded records): 0 of 239 ranked candidates across three profiles rose above guide, so nothing was proposed for add or build. B15 made the facts flow (route, publisher and terms facts are collected, the guide floor works, keyless doors run); what still blocks is below. Fix in bashy examples/apps and examples/defaults (Bash# skill-script with its Go fence, data in YAML), a test per item; no app is named in code.
