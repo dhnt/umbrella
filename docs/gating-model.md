@@ -80,17 +80,21 @@ is the path read from a container. Two consequences, as on a file system
    owner-only and its mode cannot be widened.
 7. One circle per member (owner, 2026-12-04). For any owner, a member
    belongs to exactly one circle, so an owner's circles never overlap. The
-   gate takes the group relation from that one circle, as
-   stamped by the hub, and from nothing else. Groups or teams an app keeps
-   may narrow what a caller does inside the app; they never decide or widen
-   the relation at the gate. A person who belongs to two of the owner's sets
+   gate takes the group relation from that one circle, as stamped by the
+   hub, and from nothing else. This does not limit apps: groups, meeting
+   rooms, teams, classes and the like are features an app provides. A
+   member may be in many of them, and an app may grant access to several.
+   Each of those memberships is held by a person who has one circle with
+   the owner, so every one resolves to that single circle at the gate. A
+   person who belongs to two of the owner's sets (say family and coworker)
    gets a circle of their own, named by the owner, which inherits nothing.
 
 ## Recorded differences from Unix
 
-- **One group per user.** A Unix user may be in several groups. Here a
-  member is in exactly one of an owner's circles (rule 7), which keeps the
-  boundary between circles strict.
+- **Circles are not Unix groups in number.** There is no conflict with
+  Unix here: many groups per person exist, at the app level (rule 7). What
+  differs is the gate, which reads one circle per member where Unix would
+  read the whole group list.
 - **No superuser.** Nobody passes the check by rank. The actions Unix would
   reserve for the administrator go up the chain of command to the person,
   and can be delegated only as that chain allows.

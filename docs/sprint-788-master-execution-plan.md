@@ -53,10 +53,11 @@ access lists, roles or a policy language.
 11. One circle per member (owner, 2026-12-04, later the same day). For any
     owner, a member belongs to exactly one circle, so an owner's circles
     never overlap. The gate decides the group relation from that one circle,
-    as stamped by the hub, and from nothing else. Groups, teams or any other
-    subdivision an app keeps are the app's own and may narrow what a caller
-    does inside it; they never decide, widen or stand in for the relation at
-    the gate. A person who is in two of the owner's sets (say family and
+    as stamped by the hub, and from nothing else. Apps are not limited by
+    this: groups, meeting rooms, teams, classes and the like are app-level
+    features, a member may be in many of them, and an app may grant access
+    to several. All of them resolve to the member's one circle at the gate;
+    none decides, widens or stands in for the relation there. A person who is in two of the owner's sets (say family and
     coworker) gets a circle of their own kind, named by the owner, which
     inherits nothing from either. This is the data boundary between circles
     and is enforced strictly: a caller with no single stamped circle does
