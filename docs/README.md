@@ -731,3 +731,7 @@ The OpenAI app bridge pilot builds on Sprint 781. It adds in-client approval on 
 ## sprint-784-master-execution-plan.md
 
 Plan for the sprint board UI sprint, from an owner report: the board re-renders every 15 seconds and clears anything typed in a Needs-you input. Two stories: keep typed input and add a chat link to the asker; then replace the refresh with one data stream of differential updates, with the poll as fallback only.
+
+## sprint-785-master-execution-plan.md
+
+Master execution plan for Sprint 785 (backlog, filed 2026-12-04), sister to Sprint 783 in the app-bridge epic. It tests two claims: a vendor agentic tool is the user interface on any platform, and bashy is the only tool required for third-party integration. The assumption is a person who has paired an outpost with cloudbox. Seven stories deliver the method, not one vendor: surface capability profiles as catalog data, the pairing journey as a tested path, one install step per agent, the end-to-end suite run by capability profile with a bashy-only assertion, optional attention in an open session, a live pilot on Anthropic surfaces, and a kb page for adding any other agentic tool.

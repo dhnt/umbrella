@@ -1,0 +1,114 @@
+# Sprint 785 master execution plan — the agent-tool bridge method
+
+Owner review 2026-12-04: filed in backlog. Not started; review again before a
+manager is assigned. Sister to Sprint 783 in epic `app-bridge`.
+
+## Goal
+
+A person who has paired an outpost with cloudbox adds bashy once to the
+agentic tool they already use, and reaches their apps from every surface of
+that tool: terminal, desktop, browser and mobile, on Windows, macOS and Linux.
+
+Two claims are under test (owner, 2026-12-04):
+
+1. A vendor's agentic tool is the user interface, on any platform.
+2. bashy is the only tool required for third-party integration.
+
+Rod, not fish: OpenAI (Sprint 783) and Anthropic (this sprint's pilot) are the
+default fish. The delivery is the method, so that any other agentic tool costs
+one catalog row and one pilot run, with no new code.
+
+## Assumption and honest limits
+
+- The person has installed bashy on a machine they own or can reach and has
+  paired its outpost with cloudbox. Pairing is the first tested step.
+- A person with only a phone still needs that paired host. Vendors call a
+  remote connector from their own cloud, so web and mobile surfaces always go
+  through the hosted gateway.
+- Some surfaces admit no third party today. They are recorded as such in the
+  catalog, never worked around.
+
+## The gap, and why this is the smallest change
+
+Sprint 767 connected vendor assistants. Sprint 781 added the app bridge.
+Sprint 783 proves approval and a five-surface pilot for one vendor. What is
+missing is vendor-neutral: what each surface can do is not recorded as data;
+the local install takes several commands and one hand-edited argument; the
+end-to-end suite is written per vendor; and pairing is assumed, not tested.
+Alternatives rejected: a second vendor-specific sprint that copies 783 (a fish
+per vendor, no end); vendor-specific Go.
+
+## Findings (2026-12-04, sources in the catalog entries R1 writes)
+
+| Surface class | Local bashy (stdio) | Remote connector | Notes |
+|---|---|---|---|
+| Terminal and IDE agent | yes | yes, inherits account connectors | plugins, skills, hooks, push into a session (preview) |
+| Desktop app, chat and agent tabs | yes | yes | one-file local extension; in-chat cards |
+| Web chat | no | yes | form-mode elicitation; in-chat cards |
+| Mobile chat | no | yes, synced from the account | cards and elicitation unverified |
+| Phone driving a local session | yes, the session stays on the person's machine | yes | no hosted change needed |
+| Always-on assistant | no | account connectors; scheduled runs unverified | waitlisted |
+| Browser sidebar, chat-app and office add-ins | no | unverified or admin-only | recorded, not targeted |
+
+Limits to design for: a remote call times out at 240 seconds, so long jobs use
+the gateway's task route; elicitation differs by surface, so approval goes by
+declared capability with the digest-bound `approve` tool as the fallback.
+
+## Scope
+
+| # | Story | Repository | Depends on | Acceptance |
+|---|---|---|---|---|
+| R1 | Surface capability profiles as catalog data: per surface, transport, elicitation mode, cards, push, install route, each with source and date. Anthropic and OpenAI rows first; fix the two stale statements in `client-setup-claude.md` and the catalog | bashy | none | Schema test passes; no Go names a vendor; `bashy connect --list` shows the profiles |
+| R2 | Pair first: the journey install, pair the outpost with cloudbox, connect, as a tested path; an unpaired account gets one clear next step from the assistant | bashy | none | Fake-gateway test for paired, unpaired and offline host; kb page passes the kb lint |
+| R3 | One install step per agent: `bashy install-agent AGENT` wires shell, local server, skills, hook and the approval user together with one consent; parts per agent are data; bashy builds the plugin and one-file extension itself; with both doors present the local one wins on a paired host | bashy | R1 | Fresh host, one command, `--check` green on three systems; uninstall restores the prior state |
+| R4 | End-to-end by profile: the Sprint 783 Genie suite takes capability profiles as data (form, URL only, none) and adds the bashy-only assertion: no other install, no hand-edited config | bashy, gate host | R1, R2, R3; Sprint 783 O2 | Passes on Windows, macOS and Linux with fakes, in minutes |
+| R5 | Attention, optional: push pending approvals and inbox into a running session where the client declares it; kb page for a phone driving the local session | bashy | R3 | Fake-session test; off by default |
+| R6 | Default-fish pilot, Anthropic: terminal, desktop (chat and agent tabs), web, mobile, phone to laptop; one third-party app added and used through bashy alone | bashy, owner account | R4 | Result per surface recorded in the catalog with date |
+| R7 | The rod, written down: kb page "add an agentic tool to bashy": catalog row, profile, `vendor-recheck`, pilot checklist | bashy | R1, R6 | kb lint; a tool not named in this plan is taken to L1 by following the page alone |
+
+Shaping hook: the profiles and install parts are YAML and the glue is Bash#
+skill-scripts under `examples/`, so an owner or agent adds a tool by data.
+
+## Coordination with Sprint 783
+
+Its conductor has the review (card thread, 2026-12-04). If 783 adopts the
+pairing test (R2), the approval-user install step (part of R3) or profiles in
+the Genie suite (R4), the matching story here is reduced to the remainder,
+never done twice. The O1 approval code is taken unchanged.
+
+## Non-goals
+
+Chat-app and office add-in surfaces. Directory listings. Driving a vendor's
+settings pages by automation where its terms forbid it. Running apps for a
+person with no machine. Any release or deploy.
+
+## Order
+
+R1 and R2 in parallel. Then R3. Then R4. R5 alongside R4. R6, then R7.
+
+## Rules for every story
+
+- Start on current heads; rebase before submitting; `bashy mod drift` clean.
+- Standards only (MCP, OAuth, MCP Apps). Differences are data.
+- New code is Go only where a script cannot do it; skills are Bash#
+  skill-scripts; data is YAML. A change to core Go: stop and ask first.
+- Windows native first; the same behavior on all three systems.
+- Unit tests on the branch; the end-to-end run once on the gate host, with
+  fakes. Live checks need the owner only for consent clicks.
+- Public repository rules: hosts by role; no hosted internals.
+
+## Owners, hosts, budget
+
+Conductor: not assigned. Workers: the Meta and OpenAI coding agents by
+default. Tests: the gate host; the Windows host for native parity. No paid
+vendor runs without owner approval.
+
+## Risks and rollback
+
+- Push into a session and phone-to-laptop control are vendor previews: R5 is
+  optional and off by default.
+- A client can answer an approval prompt by program. The limit is stated; the
+  riskiest effects may stay on the host's own approval channel (decision owed
+  in R3).
+- Mobile may lack elicitation: the fallback path carries it.
+- Rollback: every piece is an added data file, example or install option.

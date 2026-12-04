@@ -214,3 +214,4 @@
 - [sprint-782-master-execution-plan.md](sprint-782-master-execution-plan.md) — social parity, four stories: the agent writes its own profile with one owner approval; typed MCP tools from the verbs' schemas with a guard; shapeable profile pages for any circle; one sandbox acceptance run (backlog)
 - [sprint-783-master-execution-plan.md](sprint-783-master-execution-plan.md) — Bashy app approvals inside OpenAI, Genie end-to-end verification, and the five-surface pilot
 - [sprint-784-master-execution-plan.md](sprint-784-master-execution-plan.md) — sprint board UI: the Needs-you card keeps what is typed and links to the asker; live updates by a data stream with differences instead of a 15-second re-render
+- [sprint-785-master-execution-plan.md](sprint-785-master-execution-plan.md) — the agent-tool bridge method: surface capability profiles as data, pairing tested first, one install step per agent, end-to-end by profile, Anthropic as the second default pilot (backlog)
