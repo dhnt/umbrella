@@ -42,3 +42,26 @@ configurations as data, no new workflow code per case:
 - If a case cannot run because the product does not support it (for example
   the owner's own seat dispatching to itself), stop at that stage and report
   it by name: a finding for the owner, not something to work round.
+
+## Manager send-back 1, 2026-12-05 (03:50 PST): narrow to `recipe` on the existing seated flow
+
+Run 245 delivered input helpers only (bashy `b0232498`, agent-bench `d0277f1`,
+kept on branch `s794-r2i` in both repos; build on them). No workflow ran. The
+continuity note planned new per-OS-scope transport: that is out of scope.
+
+Narrowed scope for this story:
+
+- `recipe` IS the existing seated workflow (the one the landing passed in the
+  container: same container, same seat isolation, same fakes, same stand-in),
+  parameterised by the seats row and the pack. No new transport, no new
+  per-seat sandboxing. Changes: the admin's request text comes from the pack's
+  `request` step; after `after_change`, run the pack's `judge` step (38 + 7
+  PASS); then the pack's `scrub.bsh` and `publish-scratch` (PUBLISH=scratch)
+  over the run's action record; evidence carries the fake-layer disclosure.
+- Seats rows as data, one container workflow per row: `recipe-aoc`,
+  `recipe-solo`, `recipe-owner-admin` (per the owner requirement above).
+  Stop and report by name if the product cannot run a row.
+- `three-host` moves to a separate story after `recipe` is green.
+- Done = the launcher lists the new workflows, `go test
+  ./tests/starter-gate-e2e/...` passes, the seven existing workflows are
+  unchanged; the manager runs the container lane.
