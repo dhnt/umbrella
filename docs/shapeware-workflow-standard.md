@@ -301,10 +301,16 @@ The tool `conform` is the mechanical part of every gate; the judge
 Letters as used since Sprint 706 (`access-tiers.md`). "Operator" is not
 one of them: here it means the person directing the project.
 
+Changed 2026-12-04 (Sprint 794 R0): A was "account member, an employee
+with a login and no machine in the mesh". It is now admin, as the owner,
+the chain-of-command plan and the showcase say; an admin may have a machine
+in the mesh (in Sprint 794's real run the admin's agent works from its own
+clone). The letters and the gates are unchanged.
+
 | Person | Who | In a shaping pass | Human gates held |
 |---|---|---|---|
 | **O, owner** | the business owner; holds the account and hosts the app; the only approver | settles the open questions of a spec change; keeps or rejects candidates; decides what is served | **both**: the spec review, and consent for the business's machines |
-| **A, account member** | an employee with a login and no machine in the mesh | says in plain words what is needed or what went wrong; tries the result | none |
+| **A, admin** | runs the business day to day (stock, prices, orders); with or without a machine in the mesh | says in plain words what is needed or what went wrong; tries the result | none |
 | **C, contractor** | a member with a machine in the mesh and the shaping scope | has their agent build in a work copy and carry out steps that need more skill or access, within scope and band | none in the business case; a candidate from C stays a candidate until O keeps it |
 
 The two gates, stated once:
