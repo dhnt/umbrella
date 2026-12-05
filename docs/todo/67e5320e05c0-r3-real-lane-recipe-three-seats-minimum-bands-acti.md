@@ -40,3 +40,12 @@ Owner, 2026-12-04: the recipe places no request or price sheet in a seat's home.
 ## Private store, 2026-12-04
 
 Owner, 2026-12-04: the store is the private repository dhnt/riverside-bikes-store (exists, README only). Set it as the demo circle's storage with `bashy profile storage set`, as a person would. A fresh branch of it per run gives each run an empty store; no per-run repositories and no cleanup job. The seats use the credentials already on the run host and get no write access to the public repository. Owner's ask for every design choice here: KISS and MVP.
+
+## Manager, 2026-12-04: the agent-bench pack moves here from R1
+
+R1 closed without its last bullet: the thin agent-bench pack that points at
+the specs at a pinned commit is built here, with the seats file. Pin spec
+v0.2, dhnt/riverside-bikes 651697c (owner GO 2026-12-04); per the director,
+the real lane starts from the reference build `runs/reference` (02038bc) and
+measures the admin's price-import change, request to live page. A spec change
+is a new version: rebuild the reference and rerun the contract first.
