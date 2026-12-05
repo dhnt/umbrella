@@ -18,3 +18,5 @@ Gap today: automatic approval is a delegation. The owner names one agent to appr
 What is asked: the owner states rules as data (YAML), each with a limit; a request inside the rules is approved under delegation and the decision records which rule allowed it; a request outside them goes to the owner. The check is code, not the agent's judgement. Show it on Riverside Bikes: Saturday hours allowed by rule, a 5 percent price request allowed, a 20 percent one sent to the owner.
 
 Not started. Review and scope before any work; reuse the approval chain and delegation as they are. Related: Sprint 794 (visitor row), Sprint 795.
+
+Owner, 2026-12-05 (second note): the shape of it is that customers bargain with a pricing agent the owner appoints. The agent talks to the customer and may agree a price; the limit the owner set is what the code checks, so the agent can negotiate freely but cannot agree anything outside it. Each shop names its own agent and limits.
