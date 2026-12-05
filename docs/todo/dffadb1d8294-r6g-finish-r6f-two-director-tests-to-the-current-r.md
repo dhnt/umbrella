@@ -3,9 +3,11 @@ id: dffadb1d8294
 kind: task
 title: 'R6g: finish R6f (two director tests to the current rulings) and rebase R6''s bashy half'
 seq: 3655
-status: todo
+status: assigned
 priority: p1
 created: 2026-12-05T05:44:41.540312Z
+weave: 226
+assignee: codex-gpt6-astra
 sprint: 794
 sprint_id: c6c603c6-6f3e-5660-9443-ccf80abfb72e
 sprint_title: 'Riverside Bikes: shaping with three real agents from public specs, and a genie-driven workflow gate'
@@ -17,3 +19,18 @@ R6f (652ea67f) delivered yoke b6283c47 on branch origin/s794-r6f-info (on R6e a6
 Change no other test; change no code in pkg/ask or pkg/team; change director.go only if a test shows a real defect, and say so.
 3. bashy: rebase R6's bashy commits (branch origin/s794-r6e-verdict, 445c8cd4) onto bashy origin/main (the manager names the head at assignment; 001a09c2 or later), resolve conflicts at the root, and run bashy go test ./internal/agentos -run 'Director|Steward' against this yoke via the workspace go.work.
 Done when yoke go test ./pkg/meet ./pkg/ask ./pkg/team passes and the bashy director/steward tests pass. Commit in yoke (on top of b6283c47) and bashy; do not push; do not touch umbrella pins or kb. Go only.
+
+## CORRECTION, 2026-12-04 (22:25 PST), from the director: item 2 is wrong as written
+
+TestDirectorRefusesNonStewardBeforeModelCall is NOT a superseded ruling. Do
+not change it to expect a forward.
+- A caller that is not the seat's steward has no business running the
+  director's pass: it must be REFUSED, non-zero, with the cause and the fix,
+  before any model call and before anything is forwarded or recorded. R6f
+  turned this into "forwarded with a note"; that weakened a guard. Restore the
+  refusal in director.go (check ask.CanDecideNeed / the steward link first, as
+  R6e did) and keep the test as it was.
+- The case that forwards is different: the seat's steward running the pass,
+  with no delegation covering this request. It forwards up with a note, no
+  error, no model call. Add a separate test for that.
+Item 1 (the information test) stands: update it to the current ruling.
