@@ -164,3 +164,16 @@ Holds over the scope table above where they differ.
 H0 confirms each of these at source, including what a signed-out and a
 signed-in customer can do from the page today, and re-cuts H1 and H2.
 
+## Owner direction, 2026-12-05 (later): end-to-end tests only, keep it simple
+
+- Sprint 794's real tests are skipped by the owner; its sandbox end-to-end
+  tests stand for the price change. This sprint follows the same line: its
+  acceptance is end-to-end tests in sandboxes with fake accounts. No real
+  run with vendor agents, no real hosts, nothing for the owner to sign in to
+  or confirm, unless the owner asks later. The "one real run published"
+  item in H2 above is dropped.
+- The goal in one line: make Saturday opening available as a change a
+  visitor can ask for, matching the demo video, through the admin, with the
+  owner approving.
+- Keep the story count small. H0 may merge H1 and H2 if that is simpler.
+

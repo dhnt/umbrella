@@ -20,3 +20,5 @@ Read docs/sprint-795-master-execution-plan.md first; this story's text holds ove
 
 This story's case changes: the customer starts it, four persons (customer, admin, owner, contractor), and the change is Saturday opening as in the demo video, not the price change. Read "Owner direction, 2026-12-05" in docs/sprint-795-master-execution-plan.md; it holds over the text above. H0 decides the base version (Saturday closed) and the new contract before this story starts.
 
+Later the same day: no real run in this story. Acceptance is the end-to-end test in sandboxes with fake accounts only (plan section "end-to-end tests only, keep it simple").
+
