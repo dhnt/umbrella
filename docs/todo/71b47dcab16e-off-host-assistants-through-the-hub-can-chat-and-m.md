@@ -31,3 +31,17 @@ What an account-level seat breaks in today's resolver, to handle in the fix:
 - Admission (meet admitOwnedStoreSender) admits only owned outposts; an account seat is admitted only on the owner store and only from a post written by one of the owner's outposts on behalf of a gateway caller whose member is the owner.
 - localSeatName/LocalSeatAddress never strip it (correct: it stays qualified on every outpost).
 - Cursor files seen/<reader> map '@' to '_' (works; one cursor per account seat on each outpost).
+
+## Owner's cases and the two designs (2026-12-05, no code)
+
+The deciding fact (source and the live connector): the hub connector is ACCOUNT-level, not bound to one outpost. Every gateway tool takes the target outpost as a call parameter (`host`: "Target outpost name"; room_post requires it), and `hosts` lists the account's reachable outposts; the hub routes each call to the outpost the assistant names. Nothing today stores a preferred outpost for an off-host assistant, so with several outposts the assistant picks per call.
+
+Cases (owner):
+- (a) no outpost at all (a web visitor or customer reaching a support channel): not this story. The existing path is the site visitor entry (site_request, a visitor room nothing dispatches from); Sprint 796 (bashy in the browser) may answer chat and meet without an outpost.
+- (b) one outpost (the majority): no issue in either design; the assignment is implicit.
+- (c) several outposts.
+
+Design 1, the owner's suggestion (director leans to it): the user assigns one HOME outpost to the off-host (browser or phone) assistant; its seat is an ordinary seat `product@home-outpost` (e.g. chatgpt@dragon), readable, with no account branch in sending, resolving or admission. One outpost: implicit. Several and none assigned: the call is refused with the cause and the fix (choose the home outpost by a tool or the console, no terminal). A call that names a different outpost of the same account is refused with the home outpost named (or forwarded, if the owner prefers). Where the assignment is stored, with no hub change: on the owner's own profile card under the reserved `owner` audience (never served to members; readable by every outpost of the account through the owner view), as one typed entry naming the home outpost per product; set and shown by a bashy tool (MCP and CLI) and the console. Alternative storage: an outpost-local flag on the home outpost, with other outposts refusing and listing the owned outposts; simpler, but the other outposts cannot name the home in their error.
+Same product registered twice: one seat (owner, 2026-12-05).
+
+Design 2, the alternative: an account-level seat `product@<profile-id>` with its rooms in the owner store, so any outpost can serve it (analysis above). Needs an account branch in IsRemoteAddress/Send, ResolveRemoteParticipant and admission.
