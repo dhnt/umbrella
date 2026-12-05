@@ -118,6 +118,25 @@ An engineering conformance run is not an official certification award. Report
 FAIL, UNRESOLVED, INSPECT, skipped and incomplete outcomes explicitly, together
 with the exact candidate and suite coverage.
 
+## Linux gate lane venue
+
+Heavy suites run on the Linux gate lane (the WSL distro on the Windows gate
+host; take it with `bashy claim` first and release it after). Start every run
+from fresh `git archive` copies of the repositories at their heads, build the
+candidate from the same archive (`GOWORK=off go build -o <dir>/bin/bashy
+./cmd/bashy`) and put that `bin` first on the path. Run each long job as one
+foreground `bashy outpost ssh exec <gate host> -- ...` call; the lane's work
+dies when its last session closes, so never detach on the lane. Source the
+lane's `gate-lane.sh env` (or use its `check`/`run` forms) and add:
+
+| Setting | Use | Why |
+|---|---|---|
+| Go temporary directory | `GOTMPDIR` under `/var/tmp` (outside the home directory) | under the home directory the product prints paths as `$HOME/...` and path-comparing tests fail |
+| Toolchain | `GOROOT=$(go env GOROOT)`, `GOTOOLCHAIN=local`, that `bin` first on the path | otherwise a second toolchain is fetched into a test's temporary home and its cleanup fails |
+| Account | a non-root user where a test refuses root; note which account you used | running as root is refused by some tests |
+| Terminal | run the `tools/bash53suite` package from a session that owns a terminal (for example under `script -qec`) | two tests there need the controlling terminal |
+| Suites | `cd ycode && GOWORK=off go test -short -timeout 30m ./...`; `cd bashy && GOWORK=off go test -timeout 40m ./...`; `cd bashsharp && go test ./...` | the closing-run commands for the three Go suites |
+
 ## Public workspace checks
 
 The umbrella CI checks every shell script, each gitlink and public-content

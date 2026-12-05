@@ -62,3 +62,4 @@
 {"op":"update","slug":"managing-a-multi-vendor-sprint-dispatch-review-and-merge-traps","id":"01a1e062-f27b-74ba-9c9d-3b243264168e","tool":"claude-5d4bab32","at":"2026-12-03T15:05:46.345335Z"}
 {"op":"add","slug":"squarespace-dns-point-a-domain-at-the-front-door-live-browser","id":"01a23cd2-5cec-77e7-b7ca-1c4fcf9dda75","tool":"claude-c81c0715","at":"2026-12-03T16:52:29.038123Z"}
 {"op":"validate","slug":"squarespace-dns-point-a-domain-at-the-front-door-live-browser","id":"01a23cd2-5cec-77e7-b7ca-1c4fcf9dda75","tool":"claude-c81c0715","at":"2026-12-03T16:52:35.129322Z"}
+{"op":"add","slug":"gate-lane-archive-copies-break-git-tracked-tree-tests","id":"01a243b9-3a9d-7330-ada4-d5a639cbf92d","tool":"muse-wonder-e","episode":"ep-8c079362c3e21860","parent_episode":"ep-5accb9c802235e92","at":"2026-12-05T01:02:22.366476Z"}
