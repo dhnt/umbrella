@@ -23,3 +23,10 @@ Answer, separately:
 Revisit each path from your first read (pass entry; recorded-holder trust; person-kind principal; resolver precedence) and say whether it is closed, with file:line.
 
 Result: first two lines exactly 'DISPATCH: SAFE' or 'DISPATCH: UNSAFE', then 'ANSWERING: SAFE' or 'ANSWERING: UNSAFE'. Then the per-path detail. Keep it in the run (private); do not post details on the board.
+
+## Manager, 2026-12-05: reviewer binding
+
+The first reviewer's binding (agy-gemini4-carbon) was refused as busy, so this
+read runs on its clone agy-gemini4-carbon-s654 (same model and binding, fresh
+conversation). The first read's four paths are listed above in this story's
+question; check each.
