@@ -1,5 +1,7 @@
 # Umbrella docs — catalog
 
+- [Sprint 794 R2k handoff](sprint-794-r2k-handoff.md) — Records the row-specific v0.4 source, test-only Saturday patch, anonymous public-site question and opt-out negative, manager-authorized shipped serving composition, fake-layer limits and focused validation. Price rows stay on v0.3; container acceptance remains with the manager.
+
 - [dhnt.io renovation pilot](dhnt-site-renovation-pilot.md) — Sprint 707 tests everyday language and the developer promise by shaping the existing homepage. Its form pilot covers personal scope, understandable refusal, voluntary adoption and one upstream update.
 
 - **`sprint-656-master-execution-plan.md`** — Current RC38 pipeline and QA-follow-up status, preserving the original rc.37 venue plan. Separates accepted infrastructure from frozen-candidate security/build/upload qualification, records the warm-cache benchmark limits, and leaves unresolved defects, design work and operator-held publication explicit.

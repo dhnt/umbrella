@@ -6,9 +6,9 @@ seq: 3682
 status: todo
 priority: p1
 created: 2026-12-05T11:54:54.481526Z
-sprint: 794
-sprint_id: c6c603c6-6f3e-5660-9443-ccf80abfb72e
-sprint_title: 'Riverside Bikes: shaping with three real agents from public specs, and a genie-driven workflow gate'
+sprint: 795
+sprint_id: 5e960a5b-3a65-51be-be6f-12329464a109
+sprint_title: Shape button to the director, shown on Riverside Bikes
 ---
 
 The rehearsal for the real run (owner decision 2026-12-05: one real run, three hosts, director dispatching, answering off). A starter-gate container workflow `three-host`, built on R2i's `recipe` (rows as data, R3's pack files read in place, same judge/scrub/publish-scratch), with three sandboxes standing for the three hosts.
@@ -32,3 +32,7 @@ first story to decide.
 
 The real tests go ahead as planned; R2j is needed again as the rehearsal for
 the three-host real test. Assigned after R2i's recipe rows are green.
+
+## Moved to Sprint 795, 2026-12-05 (owner decision via the director)
+
+Not built in Sprint 794. The three-sandbox, two-account rehearsal moves with the real-run work; it waits on todo f78d9c0c.

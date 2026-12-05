@@ -768,3 +768,54 @@ The real lane therefore splits in two:
 
 Seating a steward is a grant of authority confirmed by a person at a terminal;
 no agent answers it for the owner. The seat directors land with answering off.
+
+## Closure, 2026-12-05 (owner decision via the director: wrap up and close)
+
+**Result.** The sandbox end-to-end lane is green for the owner's cases on the
+Linux gate host's containers (run 2, 2026-12-05, 51.2 min in total, no row over
+5 min): single owner, single owner without delegation (refuses as required),
+owner-admin-contractor, owner-admin, the visitor's Saturday question, visitor
+questions off (refused, nothing sent), and the established landing rows. The
+two answering-on opt-in rows are red with cause open (todo `f282dd7a`), as at
+this sprint's landing; answering stays off and may not be proposed until they
+are green. Run 1 was red on two test defects in R2k (the pack's judge used a
+jq flag bashy's jq lacks; the visitor setup registered a cli app without build
+and test argv); both fixed, proven locally, then run 2. R2k rows: 2 of 3 tries.
+
+**Landed.** bashy `e5cf456d`, agent-bench `5502b68f`, umbrella pins `578cb5c6`.
+Riverside Bikes `results/README.md` lists only what was run.
+
+**What each row runs as shipped and what it replaces** (no row proves a step it
+replaces):
+
+| Step | solo | owner-admin, aoc, visitor-aoc |
+|---|---|---|
+| Hub, accounts, owner authorize | fake | fake |
+| Visitor asks (visitor-aoc only) | - | shipped site MCP and website layer, anonymous on loopback; the outpost/satellite route in front is fake-replaced |
+| Admin reads the visitor room (visitor-aoc only) | - | shipped `bashy inbox`, `bashy meet read` |
+| Request between seats | none (the owner's own wish) | shipped `bashy chat send/read` |
+| Starting the change | shipped `bashy shape wish`, `bashy delegate` | shipped steward and `bashy director` dispatch |
+| The change | stand-in applies a prepared patch | same |
+| Verify | in-process shape service with the gate's fixture verifier (real build and judge), not `bashy shape verify` | same |
+| Preview | not run (a judge that the served app is unchanged) | same |
+| Approval decision | shipped `bashy approve request`, `approve delegate`, `bashy genie` (stub model), `approve allow` | same |
+| Activation | in-process approve with a fixture activator, not `bashy shape approve` | same |
+
+The shipped `bashy shape verify/preview/approve` path fails today for a cli app
+(todo `35320d70`, found preparing the real single-owner run).
+
+**Visitor row, wall clock** (seconds from the visitor's question; UTC
+18:25:42.759 in run 2): admin reads 0.1; admin's request 0.5 to 1.2; the test
+starts the contractor's steward 1.2 to 27.5 (setup inside the clock); director
+dispatch and the stand-in's change 27.5 to 47.6; harness question round 47.6
+to 68.0; verify done 71.2; owner's agent approves under delegation 86.4; a
+Saturday booking accepted on the served app 86.5. The model is a stand-in, so
+the change step is not an agent's time (real baselines: 64 s price, 89 s
+Saturday).
+
+**Story states.** All 29 stories left on the card are closed (done, or
+wontfix as recorded: R6c, R7); R2i and R2k accepted at closure. Moved to Sprint 795, not done: R2 (the
+native lanes; Linux native stopped after four failures and covered by
+containers), R2j, R3, R4, R5, and todo `35320d70`. The real tests were stopped
+by the owner (tries 0/3, 0/3); they wait on the signed-in decision page (todo
+`f78d9c0c`) and the shipped single-owner path (todo `35320d70`).

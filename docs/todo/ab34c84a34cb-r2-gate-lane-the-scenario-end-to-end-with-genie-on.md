@@ -9,9 +9,9 @@ labels:
     - showcase
 created: 2026-12-05T01:47:50.164625Z
 assignee: muse-ember
-sprint: 794
-sprint_id: c6c603c6-6f3e-5660-9443-ccf80abfb72e
-sprint_title: 'Riverside Bikes: shaping with three real agents from public specs, and a genie-driven workflow gate'
+sprint: 795
+sprint_id: 5e960a5b-3a65-51be-be6f-12329464a109
+sprint_title: Shape button to the director, shown on Riverside Bikes
 ---
 
 Read docs/sprint-794-master-execution-plan.md first, starting with its last section, 'State and handoff'. Where an older section of the plan differs from this story, this story holds.
@@ -95,3 +95,7 @@ Windows or macOS (follow-up filed).
 - macOS native: not run (no tests on the dev box).
 - Gap for closing: the gate's preconditions are spread over five helpers with
   bare messages; no single place states them with the fix for each.
+
+## Moved to Sprint 795, 2026-12-05 (owner decision via the director)
+
+Not done in Sprint 794. The container lane is green for the owner's cases (single owner, three persons, owner with admin, visitor row, negatives; run 2 on 2026-12-05). Not met: the native lanes. Linux native stopped after four failures (venue, covered by containers); macOS native not run (no gate runs on the dev box); Windows native passed earlier. The answering-on opt-in rows are red, cause open (todo f282dd7a). Sprint 795 is the human live e2e sprint; its prerequisites are the signed-in decision page (todo f78d9c0c) and the shipped single-owner path (todo 35320d70).

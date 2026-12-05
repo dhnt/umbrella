@@ -3,12 +3,15 @@ id: 3c4a9038cdc2
 kind: test
 title: 'R2k: the gate''s four-person row: a visitor''s Saturday question through the site to the admin, the contractor''s director, the owner''s approval'
 seq: 3699
-status: todo
+status: done
 priority: p1
 created: 2026-12-05T15:19:37.701739Z
+assignee: codex-gpt6-astra
 sprint: 794
 sprint_id: c6c603c6-6f3e-5660-9443-ccf80abfb72e
 sprint_title: 'Riverside Bikes: shaping with three real agents from public specs, and a genie-driven workflow gate'
+closed: 2026-12-05T19:02:24.348069Z
+closed_by: claude-opus5.5
 ---
 
 The four-person row of the starter gate's recipe workflow (director's go, 2026-12-05): the visitor's Saturday question end to end in sandboxes with fake accounts. Build on bashy main 0de7b547 plus the gate branch `s794-r2i` (2195a713: recipe rows, adapter staging, stand-in subscription answer, failure logs). The price rows stay as they are.

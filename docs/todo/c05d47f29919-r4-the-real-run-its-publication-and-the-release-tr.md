@@ -8,9 +8,9 @@ priority: p1
 labels:
     - showcase
 created: 2026-12-05T01:47:50.792592Z
-sprint: 794
-sprint_id: c6c603c6-6f3e-5660-9443-ccf80abfb72e
-sprint_title: 'Riverside Bikes: shaping with three real agents from public specs, and a genie-driven workflow gate'
+sprint: 795
+sprint_id: 5e960a5b-3a65-51be-be6f-12329464a109
+sprint_title: Shape button to the director, shown on Riverside Bikes
 ---
 
 Read docs/sprint-794-master-execution-plan.md first, starting with its last section, 'State and handoff'. Where an older section of the plan differs from this story, this story holds.
@@ -54,3 +54,7 @@ the director confirms; the single-host `recipe` workflow (R2i) stays as a
 regression test. Store access by per-seat deploy keys, removed after
 publication. The run notes state the side-by-side bashy build on the
 admin's host and why.
+
+## Moved to Sprint 795, 2026-12-05 (owner decision via the director)
+
+Not done in Sprint 794: the real runs were stopped by the owner (2026-12-05, about 09:50 PST). A business owner or admin must not be expected to type a terminal command, and the delegation and seat confirmations are terminal-only today. Real-test tries stayed 0/3 and 0/3. Waits on todo f78d9c0c (signed-in decision page) and todo 35320d70 (shipped shape CLI path for a cli app). Baselines stay published: v1.1.0 price import 64 s, v1.2.0 Saturday 89 s.

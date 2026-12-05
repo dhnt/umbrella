@@ -3,14 +3,15 @@ id: af3cc45421c9
 kind: feature
 title: 'R8: site-support relays a visitor''s request to the admin through the circle store'
 seq: 3686
-status: assigned
+status: done
 priority: p1
 created: 2026-12-05T13:07:30.552793Z
-weave: 250
 assignee: codex-gpt5.6-sol
 sprint: 794
 sprint_id: c6c603c6-6f3e-5660-9443-ccf80abfb72e
 sprint_title: 'Riverside Bikes: shaping with three real agents from public specs, and a genie-driven workflow gate'
+closed: 2026-12-05T15:18:12.999225Z
+closed_by: claude-opus5.5
 ---
 
 Owner design 2026-12-05 (via the director): a visitor's request reaches the admin through a public-facing relay role in the chain of command. Build exactly this, nothing else.

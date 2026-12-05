@@ -23,3 +23,16 @@ is cancelled; 0 model calls. Classified as a product issue in the answering
 path, related to Sprint 791's follow-up on seats recorded by name only. Must be
 resolved before answering is proposed to the owner. Evidence: Sprint 794's
 container gate evidence at bashy 595ca163 / yoke d3c3531b.
+
+## Observed again 2026-12-05, current main (Sprint 794 lane, run 1 of the R2k rows)
+
+Same result at bashy 4db9c154 / yoke cd65174, in both opt-in rows
+(answering-on, answering-no-delegation), at harness_question_answering_on
+after about 20 s. The steward log shows the running steward fenced off the
+seat while the director pass runs ("heartbeat rejected: the seat has moved
+on; standing down", "director inbox pass failed: signal: killed",
+"stopping (fenced: the seat was taken over)"), and the harness's question
+is never asked. The launcher records it as the separate opt-in verdict
+("landing verdict: PASS; answering-on (opt-in) verdict: FAIL"), as at the
+s794 landing, which had the same FAIL. Not bisected. Reproduce: the starter
+gate's container lane, answering-on row.

@@ -1,5 +1,7 @@
 # Umbrella docs — index
 
+- [Sprint 794 R2k handoff](sprint-794-r2k-handoff.md) — Four-seat Saturday row, anonymous loopback site MCP composition, focused checks and pending container acceptance.
+
 - [dhnt.io renovation pilot](dhnt-site-renovation-pilot.md) — Sprint 707 positioning, owner-led homepage renovation and two-person shaping test.
 
 - `sprint-656-release-handoff.md` — Next-TUI RC38 handoff: operator hold, accepted infrastructure, remaining security/candidate qualification, release route and preserved POSIX evidence.

@@ -3,14 +3,15 @@ id: 64d15c4ac589
 kind: test
 title: 'R2i: the gate rehearses the real run: recipe and three-host workflows on R3''s files'
 seq: 3680
-status: assigned
+status: done
 priority: p1
 created: 2026-12-05T11:35:10.624216Z
-weave: 246
 assignee: codex-gpt6-astra
 sprint: 794
 sprint_id: c6c603c6-6f3e-5660-9443-ccf80abfb72e
 sprint_title: 'Riverside Bikes: shaping with three real agents from public specs, and a genie-driven workflow gate'
+closed: 2026-12-05T19:02:28.290645Z
+closed_by: claude-opus5.5
 ---
 
 Two new starter-gate container workflows (data-driven, same launcher `tests/starter-gate-e2e/container`, official base + recorded git step) that rehearse the real run with fakes. Director's ruling A, 2026-12-05.
@@ -95,3 +96,33 @@ toolchain adapter (staged 843d4cfc); jq, mktemp optional adapters (staged
    at the owner's approval with the delegation refusal.
 4. Launcher order unchanged (solo, solo negative, aoc, owner-admin, then the
    established seven). Launcher unit tests pass. The manager runs the lane.
+
+## Worker 249 delivery — send-back 2
+
+Candidate: bashy `f06c66ac` on the supplied `4b939b1d` base; agent-bench
+`44d95b0` (the supplied seats rows, unchanged by this worker).
+
+Solo now selects `harness_tools` and `shape_wish`, with no circle request,
+director, steward or harness-question stages. The owner registers the CLI
+source and invokes the shipped `shape wish` command pinned to the row's
+adapter/model. The existing stand-in patches the delegate's candidate cwd;
+that output enters the existing verify/preview and distinct owner-genie
+approval stages, including the no-owner-delegation mutation. A failure in
+that shipped path stops at `shape_wish`; there is no fallback dispatcher.
+The solo catalog uses the owner's default catalog directory because the
+production delegate intentionally does not inherit BASHY_FLEET_DIR.
+
+Owner-admin explicitly routes the request from admin a to owner c. Missing
+roles still share the existing seated-flow owner object, initialized at c so
+its HOME and account name remain the owner seat. The seven established
+workflows retain their setup order, stage sequence and launcher order.
+Launcher validation requires solo's shape/verification/approval evidence
+and rejects director-stage evidence for solo.
+
+Validation: `go test ./tests/starter-gate-e2e/... -count=1` PASS with fresh
+HOME and BASHY_HOME; gate, container and recipe test packages passed, harness
+and seat-host packages compiled (no unit tests). `git diff --check` PASS.
+This is launcher/input validation, not a container workflow verdict.
+The manager's one allowed Linux container run remains unspent and required
+for acceptance, including recipe rows, the solo negative and established
+seven. No product code or runner added. No push performed.
