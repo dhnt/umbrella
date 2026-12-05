@@ -8,6 +8,7 @@ priority: p1
 labels:
     - showcase
 created: 2026-12-05T01:47:50.164625Z
+assignee: muse-ember
 sprint: 794
 sprint_id: c6c603c6-6f3e-5660-9443-ccf80abfb72e
 sprint_title: 'Riverside Bikes: shaping with three real agents from public specs, and a genie-driven workflow gate'
@@ -64,3 +65,17 @@ Where this section differs from the text above, it holds.
   (no new Python); reuse tests/circle-chat-e2e and tests/group-shaping-e2e.
 - Commit on the `s794-r6-director` branch in bashy; do not push; do not touch
   umbrella pins or kb.
+
+## Director, 2026-12-05: acceptance narrowed, with its cause
+
+A host has one steward seat (per OS account, by design) and no test may take a
+real host's seat. So the seated cases (dispatch, approval_by_genie, the harness
+question, the four negatives) run with each seat in its own container on the
+official bashy image (never alpine), with no network beyond what a case needs,
+on the Linux gate host. The native run on each system runs only the cases that
+need no steward seat, and its evidence lists by name every case it did not run
+and why ("needs a steward seat; runs in the container target"); a case not run
+is reported as not run, never as passed. Landing condition: the container run
+green by case name plus the native subset green on macOS; Windows and Linux
+native subsets follow in the lanes. The seated flow has no native coverage on
+Windows or macOS (follow-up filed).

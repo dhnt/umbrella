@@ -1,0 +1,11 @@
+---
+id: 507ce19c9df3
+kind: task
+title: 'Steward seat claim: a confirmation path a person can answer away from the terminal'
+seq: 3665
+status: todo
+priority: p2
+created: 2026-12-05T07:22:27.489572Z
+---
+
+Follow-up from Sprint 794 (director's ruling 2026-12-05). Seating a steward needs the person's confirmation at a terminal today, which is a step an unattended circle cannot take. Design question (kept with the private design question already with the owner): a confirmation that goes through the approval path so the person can answer it away from the terminal, without letting an agent confirm a seat claim for the person. Not a change for Sprint 794.
