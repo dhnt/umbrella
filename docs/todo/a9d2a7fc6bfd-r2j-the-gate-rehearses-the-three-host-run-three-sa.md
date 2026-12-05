@@ -1,0 +1,23 @@
+---
+id: a9d2a7fc6bfd
+kind: test
+title: 'R2j: the gate rehearses the three-host run: three sandboxes, two accounts, one circle'
+seq: 3682
+status: todo
+priority: p1
+created: 2026-12-05T11:54:54.481526Z
+sprint: 794
+sprint_id: c6c603c6-6f3e-5660-9443-ccf80abfb72e
+sprint_title: 'Riverside Bikes: shaping with three real agents from public specs, and a genie-driven workflow gate'
+---
+
+The rehearsal for the real run (owner decision 2026-12-05: one real run, three hosts, director dispatching, answering off). A starter-gate container workflow `three-host`, built on R2i's `recipe` (rows as data, R3's pack files read in place, same judge/scrub/publish-scratch), with three sandboxes standing for the three hosts.
+
+- Three containers, one seat each, each its own account scope, its own home volume (mounted by that container only) and its own steward registry (`BASHY_HOST_ID` fixed per container: the official base has no machine-id). Derived image = official base + recorded platform-git step, as the gate already does.
+- Two fake owners on the fake hub (reuse the two-owner pattern of `tests/circle-chat-e2e`): account A for the owner and contractor seats, account B for the admin seat. Mutual membership made the way the real run makes it: A `bashy member add <B email> --circle <circle>`, B `bashy member invitations --json` then `bashy member accept <id>`.
+- Circle storage: one throwaway bare Git store reachable from all three containers, shared with account B by the store's own access (in the real run: the private repository's collaborator access).
+- Flow: admin (B) asks over circle chat -> contractor seat's director dispatches the gate's headless stand-in -> change -> owner's genie approves under the owner's delegation (A) -> admin loads the sheet -> pack judge (38 + 7) -> scrub -> publish-scratch. Every stage PASS by name.
+- Evidence says, in words, which layer is faked (hub, owner authorize/seat confirmation, harness launch, store access) and that the real run is the first to exercise it.
+- Stop and report by name if the product's cross-account membership path or cross-container dispatch does not work end to end: that is a finding for the owner, not something to work round.
+
+Acceptance: `three-host` green in the container lane on the Linux gate host (manager runs it); existing workflows and `recipe-*` unchanged; launcher tests pass. No product change. Dev box: no agentos e2e tests except with HOME=$(mktemp -d) BASHY_HOME=$(mktemp -d).
