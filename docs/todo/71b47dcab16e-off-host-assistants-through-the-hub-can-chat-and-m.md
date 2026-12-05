@@ -45,3 +45,7 @@ Design 1, the owner's suggestion (director leans to it): the user assigns one HO
 Same product registered twice: one seat (owner, 2026-12-05).
 
 Design 2, the alternative: an account-level seat `product@<profile-id>` with its rooms in the owner store, so any outpost can serve it (analysis above). Needs an account branch in IsRemoteAddress/Send, ResolveRemoteParticipant and admission.
+
+## Agreed (owner, 2026-12-05): design (c), the home outpost
+
+The off-host assistant's seat is product@home-outpost. The home outpost is stored on the owner's own profile card under the reserved `owner` audience, one entry per product; set and shown by a bashy tool (MCP and CLI) and the console. One outpost: implicit. Several and none set: refused with the cause and the fix. A call that names another of the account's outposts is refused naming the home (no forwarding in the first version). The same product registered twice is one seat. Not coded until 102e70fe has landed; gets its own independent read.
