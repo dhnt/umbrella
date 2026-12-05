@@ -3,7 +3,7 @@ id: 102e70fe3cf6
 kind: question
 title: Should an owner's own outposts, and the assistants on them, chat and meet with each other?
 seq: 3712
-status: todo
+status: done
 priority: p0
 labels:
     - chat
