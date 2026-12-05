@@ -240,3 +240,36 @@ Open, the owner's: which hub the admin's host is paired to and which second
 account the admin uses. P1 needs an independent read before any release.
 Order: P2 and P3 first (no approval code), P1 beside them, then H1, H2, then
 the live tests. Review and size with the manager before starting.
+
+## Review and triage, 2026-12-05 (owner asked; director's read)
+
+Three live tests are added that do not depend on Sprint 794 or Riverside
+Bikes. They run first, and may run before Sprint 794 closes, so that
+unrelated defects show early.
+
+| Order | Story | Id | State after triage |
+|---|---|---|---|
+| 1 | L2: two vendor assistants chat across two hosts over the private Git store | `b358ef6a9e9b` | new, p0, start now; needs no new code |
+| 2 | L3: three vendor assistants meet in one shared room over the same store | `bf29341e6016` | new, p0, after L2 |
+| 3 | The served shaped site starts and registers its site MCP; `outpost apps add` takes the MCP port | `176ec492`, `8f2f0458` | p1 bugs, kept; they block L1, so they come before it |
+| 4 | L1: the Shape button on a served shaped site sends a visitor's request to the designated store | `abbad5cb9e0f` | new, p0, after 3 |
+| 5 | P1: owner and admin decide on a signed-in page | `f78d9c0c` | p0, kept; needs an independent read |
+| 6 | P2: the shipped single-owner shape path, and the gate row that drives it | `35320d70` | p1, arrives from Sprint 794 at its closure |
+| 7 | H0: confirm at source and settle the open points | `a4dbd2acb0e7` | kept, narrowed: what L1 and P1 to P3 did not already settle |
+| 8 | H1: the Shape button hands a member's wish to the shaping seat's director | `b91233b6f124` | kept, after L1 and P1 |
+| 9 | H2 and the Riverside Bikes live tests | `a1fb1accde7a` | kept, last; needs Sprint 794 closed and 5 to 8 done |
+
+Moved off the sprint: `7f16a82a` (lend a signed-in agent CLI as an LLM
+service) was linked here by mistake; it stays a standalone todo.
+
+Rules for the live tests: real accounts and the installed main build;
+nothing built from a branch; shipped commands and MCP tools only; a person
+answers only a go or no-go, and any step that would need a person at a
+terminal is recorded as a finding; one success each, at most three tries,
+then pause and report; a product defect found is filed with its cause and
+fixed in the product, never worked around in the test. Vendor quota and a
+private repository for the store are within the standing preapproval.
+
+Open, the owner's: whether two outposts of one owner may be the two ends of
+L2, or a second account is needed (L2's first step reports which the
+product requires).
