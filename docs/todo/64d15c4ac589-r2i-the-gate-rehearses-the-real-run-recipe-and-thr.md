@@ -6,7 +6,7 @@ seq: 3680
 status: assigned
 priority: p1
 created: 2026-12-05T11:35:10.624216Z
-weave: 245
+weave: 246
 assignee: codex-gpt6-astra
 sprint: 794
 sprint_id: c6c603c6-6f3e-5660-9443-ccf80abfb72e
@@ -65,3 +65,33 @@ Narrowed scope for this story:
 - Done = the launcher lists the new workflows, `go test
   ./tests/starter-gate-e2e/...` passes, the seven existing workflows are
   unchanged; the manager runs the container lane.
+
+## Manager send-back 2, 2026-12-05: two row fixes before the one allowed run
+
+The lane failed 3 of 3 (attempt 3: aoc at judge, `bashy jq` adapter not
+staged; solo and owner-admin at request, chat to the owner's own principal
+refused). The owner allowed ONE more run after these fixes. Build on branch
+`s794-r2i` (bashy 4b939b1d: git-scm, jq, mktemp adapters now staged).
+
+Adapter audit (candidate tree, every verb the pack's steps call): cat, grep,
+mkdir, mv, rm in-process; dag, conform yoke adapters (staged); git-scm
+toolchain adapter (staged 843d4cfc); jq, mktemp optional adapters (staged
+4b939b1d).
+
+1. `recipe-solo` runs the shipped shape path, no chat to self, no director:
+   the owner (seat c) runs `bashy shape wish "<request>"` on the app; the
+   shaping delegate (`yoke/pkg/shape` `BashyDelegate`: headless `bashy
+   delegate` pinned to one tool:model) runs the gate's existing stand-in,
+   wired exactly as the dispatch case wires it (`bashy tools set codex --set
+   cli.binary=<stand-in>`); then the candidate's verify and preview, the
+   owner's approval (the gate's existing approval stage), admin_load, judge,
+   result, scrub, publish. Stage names by what they are. If `bashy shape
+   wish` cannot run the stand-in for an owner, stop and report by name; do not
+   work round it.
+2. `recipe-owner-admin`: the admin (seat a) asks the owner's seat (seat c)
+   by circle chat; the owner's seat director dispatches the owner's harness.
+   No contractor principal is addressed in that row.
+3. `recipe-aoc` unchanged. `recipe-solo-no-owner-delegation` must still fail
+   at the owner's approval with the delegation refusal.
+4. Launcher order unchanged (solo, solo negative, aoc, owner-admin, then the
+   established seven). Launcher unit tests pass. The manager runs the lane.
