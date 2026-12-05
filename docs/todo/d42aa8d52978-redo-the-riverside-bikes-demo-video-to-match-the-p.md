@@ -17,3 +17,7 @@ Owner decision, 2026-12-05: the showcase change is the price change (the admin's
 
 Do not redo the video to the price change. The owner prefers the video's story: a customer asks for Saturday opening and the owner approves, four persons. Sprint 795 adopts that story as its Riverside Bikes case. Redo the video only as far as needed after Sprint 795: keep the story, bring the seats and the measured times in line with the published runs. The price change stays as Sprint 794's three-person case.
 
+
+## Owner, 2026-12-05 (second)
+
+The case for adopting shapeware is stronger if the automated flow takes only minutes. The video states the measured time from the visitor asking "Can I book on Saturday?" to the visitor being able to book, with the owner's approval automatic under delegation. Use the figure from the Sprint 794 real run (rehearsal step timings as the estimate until then; measured change alone: 89 seconds). Never a figure that was not measured. Related: todo 36f57254 (owner policy for automatic approval).
