@@ -3,11 +3,13 @@ id: 55f6ace1ef7e
 kind: feature
 title: 'R6: The director in the product: a seat''s steward dispatches circle messages to its harness'
 seq: 3631
-status: todo
+status: assigned
 priority: p1
 labels:
     - showcase
 created: 2026-12-05T02:06:22.204844Z
+weave: 208
+assignee: codex-gpt5.6-sol
 sprint: 794
 sprint_id: c6c603c6-6f3e-5660-9443-ccf80abfb72e
 sprint_title: 'Riverside Bikes: shaping with three real agents from public specs, and a genie-driven workflow gate'
@@ -52,3 +54,41 @@ command line; a non-member's message is ignored and reported; the director's
 tool list enforced; one verb (and the same-named MCP tool) sets the seat's
 harness and director model. Unit tests for each. Go only; no new daemon.
 Commit in yoke (and bashy only if the verb's wiring needs it); do not push.
+
+## Director's rulings, 2026-12-04: before R6 is accepted
+
+Base: yoke branch `r6-rebase` in run 208's workspace (commit 9a324f65, the
+first delivery rebased onto yoke c153eee1); bashy 7744aef9. Re-check the base
+against origin/main immediately before handing back.
+
+Accepted as built: dispatch is plain code with no model; the director's
+model is used only when it answers a chain request (Sprint 791 link). Record
+that exactly: the director record and the `bashy director --json` output carry
+a count of model calls (0 for a dispatch-only run), not just the model name.
+
+Add before acceptance, each with unit tests:
+1. **Steward liveness during a harness turn (a defect).** bashy
+   `steward_supervise.go` calls `pollDirectorInbox` synchronously inside the
+   liveness loop, and the pass runs the harness synchronously, so a long turn
+   blocks the liveness tick and the steward seat lapses (Sprint 791 routing
+   skips a lapsed seat). Run the pass off the liveness loop (at most one pass
+   in flight; a tick that finds one running skips it). Test: a stubbed harness
+   turn of several minutes (use a fake clock or a short scaled duration), and
+   the steward's liveness keeps ticking and the seat stays live throughout.
+2. **Start cap per room.** A configurable cap on harness starts per room per
+   period (small default, e.g. 10 per hour). On reaching it the director stops
+   dispatching for that room, the pass exits non-zero with a cause code
+   (`[start-cap-reached]`), and the report names the verb that raises or resets
+   the cap. Reported up the seat's chain when Sprint 791's routing exists; until
+   then, recorded in the director record and on stderr.
+3. **Wall-time limit on a harness turn.** Configurable, with a default (e.g.
+   30m). On the limit the harness is stopped, the room lease released, cause
+   `[harness-timeout]`, same reporting as (2).
+4. **One start per message id.** A message already dispatched is never started
+   again (cursor and record agree), tested together with (2).
+5. **MCP parity.** Show with a test that `director` is offered as an MCP tool
+   with the same name and arguments (`harness`, `model`, `json`) as the CLI
+   verb, as the story requires.
+
+Commit in yoke (on r6-rebase) and bashy; do not push; do not touch the
+umbrella pins or the kb. Go only.
