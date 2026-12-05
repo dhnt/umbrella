@@ -68,3 +68,40 @@ director: the question climbs. The recipe states this, and each seat's
 instruction tells its harness to proceed on its best reading and record the
 assumption rather than stop to ask. A run that stalls on a question is
 classified "needs director answering": evidence, not a failure of the agents.
+
+## Manager brief, 2026-12-05 (03:45 PST): KISS shape and the rehearsal
+
+Build R3 as data on the existing agent-bench runner, not a new program:
+
+- A new pack `agent-bench/packs/riverside-bikes/` driven by the runner that
+  exists (`bashy dag bench` / `bashy dag dry` in agent-bench `DAG.md`, K runs,
+  `results.jsonl`, the benchbot stand-in). New glue is Bash# (dag steps or a
+  skill-script); no new Python, no new Go program unless a step cannot be
+  done with shipped bashy verbs.
+- `seats.yaml` (data): per seat (owner, admin, contractor) the director's
+  model, the harness and its model, the seat's minimum band (L3). Rows: the
+  real three (muse / OpenAI agent / claude) and `rehearsal` (stand-in harness
+  in every seat, controlled model). A binding below the seat's minimum is
+  refused by name with the fix, before anything starts.
+- Per seat: its own bashy home and account scope; the seat's steward and its
+  director started with shipped verbs (dispatch on, answering OFF, as landed
+  in bashy bb627c8a); harness wired with `bashy install-agent`. Seats get only
+  a clone of dhnt/riverside-bikes at spec v0.3 (7d95edc) from runs/reference
+  (02038bc); nothing from bashy's tests directory (answer key).
+- The run: the admin's request (scenario/admin/request.txt) -> contractor's
+  director dispatches -> owner's approval through the owner seat's genie under
+  the owner's delegation -> admin loads the sheet -> conform judge on the
+  contract incl. CONTRACT.price-import.md -> result row (what ran, bands,
+  versions, step times, request-to-live) -> action record scrubbed fail-closed
+  (test with planted secrets) -> publish (a `PUBLISH=scratch` mode writes to a
+  scratch directory/branch; only the real run publishes to dhnt/riverside-bikes).
+- Rehearsal = acceptance: the `rehearsal` seats row run end to end inside a
+  sandbox (`bashy oci`, official base image + the recorded platform git step,
+  as the starter gate does) on the gate host, fake owner/admin/contractor, a
+  throwaway local Git store as circle storage, PUBLISH=scratch. Green = every
+  stage PASS by name, evidence saved. Same runner, seats file, request,
+  approval step, judge and publish step as the real run.
+- Never run a test-built bashy with the dev box account home (todo 4d45f9f5);
+  candidate builds run only in the sandbox with their own HOME/BASHY_HOME.
+- Out of scope here: the three-sandbox cross-host rehearsal for R4b (filed
+  separately as a starter-gate workflow).
