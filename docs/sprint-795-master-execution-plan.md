@@ -166,8 +166,8 @@ signed-in customer can do from the page today, and re-cuts H1 and H2.
 
 ## Owner direction, 2026-12-05 (later): end-to-end tests only, keep it simple
 
-- Sprint 794's real tests are skipped by the owner; its sandbox end-to-end
-  tests stand for the price change. This sprint follows the same line: its
+- (Corrected the same day: the owner took back the skip, and Sprint 794's
+  real tests go ahead as planned. This sprint is unaffected.) This sprint's
   acceptance is end-to-end tests in sandboxes with fake accounts. No real
   run with vendor agents, no real hosts, nothing for the owner to sign in to
   or confirm, unless the owner asks later. The "one real run published"
@@ -176,4 +176,17 @@ signed-in customer can do from the page today, and re-cuts H1 and H2.
   visitor can ask for, matching the demo video, through the admin, with the
   owner approving.
 - Keep the story count small. H0 may merge H1 and H2 if that is simpler.
+
+## Owner direction, 2026-12-05 (last): what this sprint is
+
+- It is about the workflow only. The app's code stays as it is, published as
+  v1.0.0; no different base is made and nothing published is rewritten.
+- From the demo video take the workflow: a visitor asks from the page, the
+  request goes through the admin, the contractor's director starts the work,
+  the owner approves. H0 reviews the latest video and writes its steps down.
+- Add, beside the price change and replacing nothing: a small contract for
+  the Saturday change as a new spec version, and its end-to-end test as
+  another data row of the same workflow. H0 names the exact Saturday change
+  against v1.0.0 first.
+- It starts after Sprint 794 is done.
 
