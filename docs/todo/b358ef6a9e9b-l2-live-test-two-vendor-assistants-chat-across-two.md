@@ -16,7 +16,7 @@ sprint_title: Shape button to the director, shown on Riverside Bikes
 
 Owner, 2026-12-05: a real live test that does not depend on Sprint 794 or Riverside Bikes, run early to expose unrelated issues.
 
-Two different vendors' assistants, each on its own host with its own paired outpost, exchange messages with the shipped commands only (bashy chat send, bashy chat read, bashy inbox; MCP chat_send, chat_read), stored in a private GitHub repository the circle owner owns. Runbook: kb chat-and-meet-across-outposts.
+Two different vendors' assistants, each on its own host with its own paired outpost, exchange messages with the shipped commands only (bashy chat send, bashy chat read, bashy inbox; the bashy MCP server's typed tools chat_send, chat_read, chat_list from bashy internal/agentos/mcp_social.go, not the outpost MCP server's chat_send of the same name, which is the mesh direct-message path), stored in a private GitHub repository the circle owner owns. Runbook: kb chat-and-meet-across-outposts.
 
 First, at source and on the hosts (no code): which two hosts have a signed-in vendor assistant and a paired outpost today; whether two outposts of one owner can be the two ends, or two accounts are needed (if two accounts: stop and ask the director, that is the owner's decision); how the store is set (bashy fix-hub-storage) and with which credential.
 
