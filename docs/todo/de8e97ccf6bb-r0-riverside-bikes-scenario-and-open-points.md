@@ -41,3 +41,7 @@ Acceptance: a Scenario section added to the plan; the five answers recorded on t
 
 Riverside Bikes is a starter app: a real, simple online shop a small business could take and shape. Settle the starter's line in the scenario and bring it to the owner. Proposed: a catalogue of bikes and parts with prices and stock; a basket and an order that is placed and then paid in the shop or on collection; the repair and tune-up booking; a staff view of orders and bookings; staff editing of stock and prices. Not in the starter: taking payment online (a payment provider, money and credentials), accounts for customers, delivery. Keep the lanes and the director free of anything that names Riverside Bikes, so the second starter (todo db0e4553e698) is data, not a second harness.
 
+## Owner, 2026-12-04: the five points in item 3 are the manager's
+
+The owner leaves the five points in item 3 above (run host, minimum band, K, series pinning, whether R6 stays) to the sprint manager's best judgement. Do not bring them to the owner. Decide each, record the decision and its reason on the sprint card, and revise on evidence if needed. The recommendations stand as the starting point. What still goes to the owner here: the starter's line, and later the spec review in R1.
+

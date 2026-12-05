@@ -412,3 +412,23 @@ nothing in it.
   pointed at, so a second starter is a second spec folder and a second row,
   not a second harness.
 
+## Owner, 2026-12-04: the five open points are the sprint manager's to decide
+
+This replaces "Open, for the owner at R0" in 'State and handoff'. The owner
+leaves these to the sprint manager's best judgement; they are no longer
+questions for the owner. The planner's recommendation for each is the
+starting point, not a ruling:
+
+| Point | Recommended |
+|---|---|
+| Run host for the real lane | the dev box, for that lane only |
+| Minimum band per seat | L3 for all three |
+| Runs per verdict (K) | 3 |
+| A series pins one specs version and one bashy version | yes |
+| The director story (R6) stays in this sprint | yes |
+
+The manager decides each at R0, records the decision and its reason on the
+sprint card, and may revise one later on evidence, recording that too. Still
+the owner's, at R0: the starter's line (what the shop does and does not do)
+and the spec review of R1.
+
