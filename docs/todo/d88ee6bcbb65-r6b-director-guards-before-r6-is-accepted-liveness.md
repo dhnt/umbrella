@@ -3,12 +3,15 @@ id: d88ee6bcbb65
 kind: task
 title: 'R6b: director guards before R6 is accepted (liveness, start cap, time limit, MCP parity)'
 seq: 3638
-status: todo
+status: done
 priority: p1
 created: 2026-12-05T03:38:55.934645Z
+assignee: codex-gpt5.6-sol
 sprint: 794
 sprint_id: c6c603c6-6f3e-5660-9443-ccf80abfb72e
 sprint_title: 'Riverside Bikes: shaping with three real agents from public specs, and a genie-driven workflow gate'
+closed: 2026-12-05T04:03:57.116691Z
+closed_by: claude-opus5.5
 ---
 
 Continue R6 (55f6ace1ef7e). Read that story's section 'Director's rulings, 2026-12-04: before R6 is accepted' and do exactly items 1 to 5 there, plus the model-call count.
