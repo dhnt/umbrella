@@ -28,3 +28,11 @@ markers, as shapeware/hitl's `session human` launcher now does):
 `--kind decision` for typed decision requests). Genie's tool calls carry its
 agent identity. Assert the record: by=<genie's name>, on_behalf_of=<owner>,
 via=delegate.
+
+## Manager, 2026-12-04 (22:00 PST): a container target
+
+R2's acceptance includes Linux containers, and the gate's dag has only
+`native`. Add a `container` task that runs the same gate inside a Linux
+container built from the bashy base image (never alpine), with podman through
+`bashy oci`, the gate's evidence written to a mounted path. Keep `native` the
+default. The manager runs it on the Linux gate host.
