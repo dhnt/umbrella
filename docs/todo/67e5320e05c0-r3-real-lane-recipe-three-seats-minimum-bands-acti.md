@@ -3,11 +3,13 @@ id: 67e5320e05c0
 kind: feature
 title: 'R3: Real lane recipe: three seats, minimum bands, action record'
 seq: 3628
-status: todo
+status: assigned
 priority: p1
 labels:
     - showcase
 created: 2026-12-05T01:47:50.480414Z
+weave: 244
+assignee: codex-gpt6-astra
 sprint: 794
 sprint_id: c6c603c6-6f3e-5660-9443-ccf80abfb72e
 sprint_title: 'Riverside Bikes: shaping with three real agents from public specs, and a genie-driven workflow gate'
@@ -105,3 +107,33 @@ Build R3 as data on the existing agent-bench runner, not a new program:
   candidate builds run only in the sandbox with their own HOME/BASHY_HOME.
 - Out of scope here: the three-sandbox cross-host rehearsal for R4b (filed
   separately as a starter-gate workflow).
+
+## Manager answers to the worker, 2026-12-05 (03:40 PST)
+
+1. No gate host for the worker: the manager runs the rehearsal there.
+   Deliver a `rehearse` dag target that runs inside `bashy oci` (official
+   base `localhost/bashy-base:v1.0.0-rc.40` plus the platform git step, as
+   `bashy/tests/starter-gate-e2e/container/main.go` does), and unit tests:
+   seats preflight refusal by name, scrub with planted secrets, `dag validate`.
+   Nothing heavy on the dev box.
+2. Seats are not launched by the bench runner's interactive agent start: in
+   this pack the directors start the harnesses. Per-run steps are shipped
+   bashy verbs: per-seat HOME and account, circle and store, steward plus
+   `bashy meet director` (dispatch on, answering off), the admin's request
+   over circle chat, approval by the owner seat's genie under the owner's
+   delegation, the conform judge. Reuse the runner only for K, results.jsonl
+   and scoring.
+3. Port, do not reinvent: the gate's Go helpers wrap CLI verbs. Read
+   `bashy/tests/starter-gate-e2e/setup_test.go`, `steward_test.go` and
+   `approval_test.go` for the verb sequence. Fake accounts = per-seat HOME
+   plus `bashy agent add`; stand-in harness = `bashy tools set <tool> --set
+   cli.binary=<path>` pointing at the gate's stand-in harness built from
+   `tests/starter-gate-e2e/harness`, given by path in the seats `rehearsal`
+   row; controlled model = an OpenAI-compatible stub URL in that row. Never
+   copy `starters/riverside-bikes` (the answer key) into the pack.
+4. A seam with no shipped verb: stop at that step, commit what works, list
+   the gap by name with the verb it needs. No workaround.
+5. Dev box rule until todo 4d45f9f5 lands: no `go test` of
+   `bashy/internal/agentos` e2e tests unless prefixed with
+   `HOME=$(mktemp -d) BASHY_HOME=$(mktemp -d)`; never run a test-built bashy
+   with the real home.
