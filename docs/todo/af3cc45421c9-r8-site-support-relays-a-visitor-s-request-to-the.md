@@ -97,3 +97,12 @@ enters a channel any director reads.
 4. Keep the "quoted data" wording in the body but never count it as a
    safeguard in notes or comments.
 Then the independent read repeats on the fixed code with the same question.
+   Where to look first (director, who conducted Sprint 789): the hub-storage
+   transport is built on the shared meet room seam in yoke, `meet.RelayShared`
+   and `meet.DeliverShared`, one file per message under
+   `rooms/<room>/msg/<id>.json` through `pkg/feed/gitstore`. Contact chat is
+   layered on that. Questions: can a room whose only members are the serving
+   seat and the admin be opened and posted to from the site's call, and does
+   the post show for the admin on the admin's host. The two room rules (no
+   agent participants; the post addresses only the admin, a person) go into
+   the pinning test.
