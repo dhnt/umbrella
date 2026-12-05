@@ -741,3 +741,30 @@ public. It adds no scope; it is the standard R4's publication is held to:
   stated and match.
 - If meeting this needs more than R4 can do, the manager says what is missing
   rather than stretching R4.
+
+## Manager and director, 2026-12-05: the real lane's hosts, corrected
+
+The R0 decision ran all three seats of the real lane on the dev box. It does
+not work with the product as shipped, and the product is right: a steward seat
+is one per OS account on a host (the seat registry lives in the account's own
+home, by design), and in production each seat is its own host. Three seats on
+one account would mean one steward, so one director across the three parties,
+which this plan forbids.
+
+The real lane therefore splits in two:
+
+- **R4a (tonight):** the real three-vendor run on the dev box with each seat's
+  harness started directly by the runner from the seats data; no steward and
+  no director in the loop. It measures what the real lane exists to measure
+  (real agents, public specs, the price-import change from the reference build,
+  worst of K, time from request to live page) and is labelled exactly so in
+  the recipe, the results and the published notes: "harness started directly;
+  director not in the loop".
+- **R4b (after the owner acts):** the same run with one seat per host (owner on
+  the dev box, admin and contractor on the two test hosts), each seat's steward
+  seated and its director dispatching. It needs from the owner only: sign-ins
+  for the OpenAI agent and Claude on the two other hosts, one seat confirmation
+  per seat at its terminal, and go.
+
+Seating a steward is a grant of authority confirmed by a person at a terminal;
+no agent answers it for the owner. The seat directors land with answering off.

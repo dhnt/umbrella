@@ -34,3 +34,11 @@ Owner details, 2026-12-04: publish the conversation as a scrubbed copy under the
 ## Private store, 2026-12-04
 
 Owner, 2026-12-04: after a run, copy the conversation out of the private store (dhnt/riverside-bikes-store), scrub it, and publish it under the run's branch of the public repository with one line saying the live store was private. A short script, not a feature.
+
+## Director, 2026-12-05: R4 splits into R4a (tonight) and R4b (after the owner)
+
+See the plan's section 'the real lane's hosts, corrected'. R4a: harnesses
+started directly by the runner, no director in the loop, labelled so. R4b:
+one seat per host with stewards seated and directors dispatching; waits for the
+owner's sign-ins on two hosts, one seat confirmation per seat, and go. This
+story stays open for R4b; the sprint is not closed as complete without it.
