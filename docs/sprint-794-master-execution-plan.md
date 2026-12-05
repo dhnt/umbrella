@@ -306,3 +306,22 @@ who runs that pass.
   in. R0, R1 and R2's workflow cases do not wait; R2's chain case is added
   when 791 lands.
 
+## Owner, 2026-12-04: this is the production configuration of a circle
+
+Genie as each seat's director, inside the chain of command, is how a circle
+works in production, not an arrangement for this test. Two things follow.
+
+- **The director is product code.** It was written above as something the
+  recipe starts and bounds. It moves into yoke and bashy as story R6
+  `55f6ace1ef7e`: the holder of a seat's steward seat runs the inbox pass, starts
+  the seat's configured harness on a circle member's request, is the next
+  link above it, and works within a declared tool list. Split out, not added
+  on: R3 would otherwise have built production behaviour inside a test
+  recipe.
+- **The showcase runs the product as shipped.** R2 and R3 configure the
+  director with the same verb a person would use and build nothing of their
+  own in its place. What Riverside Bikes proves is then what a circle does.
+
+Order with this change: R0, R1 now; R6's dispatch now, its chain link when
+Sprint 791 lands; R2 after R1 and R6; R3 and R4 after Sprint 791.
+
