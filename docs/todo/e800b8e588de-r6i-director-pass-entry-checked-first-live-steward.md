@@ -3,12 +3,15 @@ id: e800b8e588de
 kind: task
 title: 'R6i: director pass entry checked first, live steward seat only, and answering as a separate switch (off by default)'
 seq: 3658
-status: todo
+status: done
 priority: p1
 created: 2026-12-05T06:27:55.077729Z
+assignee: codex-gpt6-astra
 sprint: 794
 sprint_id: c6c603c6-6f3e-5660-9443-ccf80abfb72e
 sprint_title: 'Riverside Bikes: shaping with three real agents from public specs, and a genie-driven workflow gate'
+closed: 2026-12-05T06:48:09.035568Z
+closed_by: claude-opus5.5
 ---
 
 Specification first; the code follows it. Base: yoke origin/s794-r6h (d71c47ec); bashy origin/s794-r6g (08a8989c) only if the verb's wiring needs it. Change only pkg/meet (director.go and its tests); nothing in pkg/ask, pkg/team or pkg/principal.
