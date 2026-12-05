@@ -1,0 +1,28 @@
+---
+id: 2ad7e635c6dc
+kind: enhancement
+title: The backing store is a property of the circle, not a link on the owner's profile card
+seq: 3734
+status: todo
+priority: p1
+labels:
+    - chat
+    - meet
+    - storage
+created: 2026-12-05T22:12:27.524647Z
+sprint: 795
+sprint_id: 5e960a5b-3a65-51be-be6f-12329464a109
+sprint_title: Chat and meet between vendor assistants
+---
+
+Owner, 2026-12-05: the address of a circle's backing store should be a property of the circle itself.
+
+Today (read at source and on the public wire): the store is one address per circle in meaning, but it is kept on the owner's PROFILE, as a tagged link on the profile card for that circle, set with bashy profile storage set CIRCLE. The reason is that a circle is not a record of its own on the hub: it is a name that members carry (the public members wire says a circle exists while some member carries it), so there is nowhere to hang a property; the per-circle card was the one per-circle place an owner had, and it needed no hub change (Sprint 789).
+
+What that costs: the owner has to think about a profile card instead of the circle; chat is tied to profile visibility (a private profile could not hold a store, which is what made todo 102e70fe take five rounds, and the own-outposts store had to go under a reserved card audience); setting the store is a profile write, which the live hub cannot take from a paired machine until its next release.
+
+Asked, in two steps, neither started:
+1. bashy side, no hub change: the owner sets and reads the store on the circle (a circle verb and its MCP tool; errors and help speak of the circle, never of a profile card). Underneath it still writes the card. Existing commands keep working.
+2. With a hub release: a circle becomes a record with attributes on the hub, the backing store the first; the store address is then served to exactly the circle's members by the circle; the card link is dropped after a compatibility period. This half is a hub change and is filed in the hosted store when step 1 is planned; public notes refer to the public wire only.
+
+Keep the owner's governing assumption (story b358ef6a): one private GitHub repository per circle, every member has a GitHub account, the owner adds members as collaborators. Design note first; not started.
