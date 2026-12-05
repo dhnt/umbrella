@@ -4,7 +4,7 @@ kind: feature
 title: bashy records every refused flag in its telemetry, so agents' flag wishes are collected without anyone filing them
 seq: 3706
 status: todo
-priority: p1
+priority: p2
 labels:
     - otel
     - applets
@@ -24,3 +24,12 @@ Asked, smallest robust change:
 - Local only, like the rest of bashy otel; nothing leaves the host.
 
 Check at source first: how exec spans are recorded today (bashy otel failed already groups failed exec spans by command), whether the refusal can ride on that span as an attribute, and what happens when the telemetry stack is not running (must cost nothing and fail silent for the recording only). Related: todo 1c027053 (jq flags).
+
+## Owner, 2026-12-05 (second): this is part of a bigger topic
+
+Recorded refusals are a feed for automatic shaping of a bashy installation, the same shaping workflow as the field loop (runtime errors and issue feeds), not a feature of its own. A wish may be right for one installation and not apply generally, so each one has two possible outcomes, decided separately:
+
+- shaped locally for that installation (`bashy shape`, `bashy commands add`), by that installation's own agents under its owner's rules;
+- proposed for the product, only when it holds generally. A flag the real tool documents always belongs here.
+
+Nothing collected on one installation changes another, and nothing leaves the host unless its owner sends it. Do not build this todo alone: plan it with the automatic feed and shaping design. The recording part stays small and may come first if that plan wants it.
