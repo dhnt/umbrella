@@ -225,7 +225,9 @@ agent-bench keeps only a thin pack that points at this repository's specs at
 a pinned commit, so its runner, isolation and scoring are reused and nothing
 is copied.
 
-**Proposed to the owner, not yet decided: the app and its stack.**
+**Decided by the owner, 2026-12-04: a Go server and a TypeScript frontend.**
+Go to keep it simple; TypeScript for the frontend because it is more
+realistic. The bullets below were the proposal and stand as the reasons.
 
 Owner correction, 2026-12-04: the rule that new code is Go is for bashy, not
 for apps built by people who use it. Riverside Bikes is such an app, so its
