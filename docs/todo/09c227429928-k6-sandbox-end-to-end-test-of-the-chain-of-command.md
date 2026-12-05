@@ -3,9 +3,11 @@ id: 09c227429928
 kind: feature
 title: 'K6: Sandbox end-to-end test of the chain of command with a fake user'
 seq: 3642
-status: todo
+status: assigned
 priority: p1
 created: 2026-12-05T04:48:14.253035Z
+weave: 220
+assignee: codex-9b722181
 sprint: 791
 sprint_id: cf52e05a-7f96-5129-b0b6-75ef7318472f
 sprint_title: 'Team: a codified chain of command (bashy team)'
@@ -53,3 +55,32 @@ Run it only with `go test -tags e2e -run TestTeamChainE2E ./internal/agentos`
 in your workspace; it must finish in under two minutes. The conductor runs it
 again on the gate host in the bashy sandbox. Commit in bashy with the sprint
 trailers and your `Agent:` trailer; do not push.
+
+## Conductor addendum after run #220, 2026-12-04
+
+Run #220 stopped correctly at the boundary: `steward claim` needs a grant
+minted at a real terminal, and routing finds the steward seat through the
+registry under the OS account's home (not `$HOME`, not
+`BASHY_STEWARD_DIR`). Both are deliberate singleton protections
+(`yoke/pkg/steward/registry.go`, `cli.go` ptyVerifier); do not add a seam
+that weakens them.
+
+The design's acceptance already says **in a sandbox**: inside the bashy OCI
+sandbox the OS account and its home belong to the container, so the registry
+is fresh, and the fake user can answer at a pseudo-terminal. So:
+
+- The test skips unless `BASHY_E2E_SANDBOX=1` (set only by the sandbox
+  runner); natively it must never touch the real host's steward registry.
+- Seat the steward as the fake user would: drive `bashy steward authorize
+  --action claim --actor <fake person> --grantee genie-fake ...` under a pty
+  (`github.com/creack/pty/v2`, already in bashy's go.mod), typing the
+  confirmation ptyVerifier asks for; then `bashy steward claim --grant <id>`
+  as `genie-fake`. A sprint conductor seat via `bashy sprint add` / `take`.
+- Everything else as in the brief above.
+- Add a `bashy dag` target `test-team-chain-e2e` in `bashy/dag.md` that builds
+  linux bashy and runs this one test inside the sandbox
+  (`bashy sandbox`/`bashy oci` with the bashy base image, never alpine),
+  setting `BASHY_E2E_SANDBOX=1`.
+- Your verify: `go vet -tags e2e ./internal/agentos` and the test skipping
+  natively. If `bashy sandbox` works in your workspace, run the target once
+  and paste its result; if not, say so. The conductor runs it on the gate host.
