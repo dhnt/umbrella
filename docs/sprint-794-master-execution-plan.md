@@ -385,3 +385,30 @@ agent-bench (they live in the new repository); a server-rendered frontend
 with no build (it is TypeScript); the director as part of the recipe (it is
 R6); the real lane as advisory (it is a gate).
 
+## Owner note, 2026-12-04: Riverside Bikes is a starter
+
+Written after 'State and handoff'; it adds to that section and changes
+nothing in it.
+
+- **Riverside Bikes is a starter app:** a real, simple online shop a small
+  business could take and shape. That sharpens its scope for R0 and R1: it is
+  a small shop that sells online, not only a shop's information pages. R0
+  settles the starter's line. Proposed: a catalogue of bikes and parts with
+  prices and stock; a basket and an order that is placed and then paid in the
+  shop or on collection; the repair and tune-up booking; the staff view of
+  orders and bookings; staff editing of stock and prices. Taking payment
+  online is not in the starter: it brings a payment provider, money and
+  credentials into a demo, and is the first thing a more sophisticated
+  version adds.
+- **More sophisticated versions come later,** taking features from
+  open-source e-commerce projects: their behaviour, written as specs, never
+  their source, and only after a licence check. Future input, not a story.
+- **A second starter** for a one-person creator shop (podcaster, YouTuber,
+  TikToker, vlogger) is filed as todo `db0e4553e698`, outside this sprint. It reuses
+  this sprint's method and both lanes, and waits until Riverside Bikes has
+  one published, reproducible run.
+- **What this sprint does for both now:** nothing in the gates, the recipe or
+  the director names Riverside Bikes. The scenario is data the lanes are
+  pointed at, so a second starter is a second spec folder and a second row,
+  not a second harness.
+

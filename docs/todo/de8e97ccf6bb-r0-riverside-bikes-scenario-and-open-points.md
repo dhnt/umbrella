@@ -36,3 +36,8 @@ To do:
 4. Confirm at current source what the plan's 'What exists' section says, and correct it where the code has moved.
 
 Acceptance: a Scenario section added to the plan; the five answers recorded on the sprint card; the workflow standard reconciled; R1 to R6 confirmed, cut or merged, with reasons.
+
+## Owner note, 2026-12-04: a starter
+
+Riverside Bikes is a starter app: a real, simple online shop a small business could take and shape. Settle the starter's line in the scenario and bring it to the owner. Proposed: a catalogue of bikes and parts with prices and stock; a basket and an order that is placed and then paid in the shop or on collection; the repair and tune-up booking; a staff view of orders and bookings; staff editing of stock and prices. Not in the starter: taking payment online (a payment provider, money and credentials), accounts for customers, delivery. Keep the lanes and the director free of anything that names Riverside Bikes, so the second starter (todo db0e4553e698) is data, not a second harness.
+
