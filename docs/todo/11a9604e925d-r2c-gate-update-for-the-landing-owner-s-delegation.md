@@ -42,3 +42,13 @@ default. The manager runs it on the Linux gate host.
 Do not assert `need.route == "human"` or the `need.delegate` field on needs
 requests: those are the pre-chain shape, under change in Sprint 791. Assert
 the decision record (by, on_behalf_of, via) and the outcomes instead.
+
+## Manager, 2026-12-04 (23:05 PST): exact bases for this run
+
+- yoke: origin/s794-r6h (d71c47ec): the director with the 60-row policy table.
+- bashy: origin/s794-r6g (08a8989c): R6's bashy half on bashy main bf6f0c9a.
+- The gate: bashy origin/s794-r2b-gate (6e8a8234, 5e85b770 + 6e8a8234 on b3d43cb9).
+  Replay those two gate commits onto 08a8989c and build on top.
+An independent review of the director runs in parallel; if it changes
+director.go, the gate's interface (director verb, delegation grant, records)
+stays the same and the manager rebases at the landing.
