@@ -6,9 +6,6 @@ seq: 3636
 status: todo
 priority: p2
 created: 2026-12-05T03:24:50.367552Z
-sprint: 794
-sprint_id: c6c603c6-6f3e-5660-9443-ccf80abfb72e
-sprint_title: 'Riverside Bikes: shaping with three real agents from public specs, and a genie-driven workflow gate'
 ---
 
 Tooling defect, cause not yet identified (classified 2026-12-04 by the Sprint 794 manager at the director's ruling; not a known muse quirk).
