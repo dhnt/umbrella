@@ -26,3 +26,7 @@ The real run and its publication.
 Not here: a leaderboard, a runner over a matrix of teams, cost accounting, any ranking. They are future input.
 
 Acceptance: worst of K meets the pass line with the three named agents; a different agent reproduces from a fresh clone using only the README; every failure met on the way is classified on this story. Depends on R2, R3 and Sprint 791.
+
+## Admin files and the store, 2026-12-04
+
+Owner details, 2026-12-04: publish the conversation as a scrubbed copy under the run's branch, with one line saying the live store was a private repository, as a real circle's must be. The headline time ends when the live page shows the prices from the admin's sheet.

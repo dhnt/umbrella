@@ -481,3 +481,52 @@ R6.
    verifies Windows and Linux. The real lane on the dev box needs neither.
    A manager who picks another run host depends on M1.
 
+## Owner details, 2026-12-04: the admin's files, and where the conversation is stored
+
+**(a) Decided: an email request and a price sheet, already saved on the
+admin's outpost.** The scenario starts there, with no mail or drive service
+involved. Proposed by the planner for R0, so the flow is realistic and small:
+
+- Both are fake fixture files, kept public in `spec/examples/` and placed in
+  the admin seat's home by the recipe: an email asking for new-season prices
+  to go live, and the price sheet it refers to.
+- The admin's agent reads them where they are. It asks the contractor, in
+  `bashy chat`, for the change the app needs to take the sheet: a price
+  import in the staff view. The message carries the request in words plus
+  the sheet's column names and two sample rows; a message is limited to
+  1024 bytes, so the sheet itself cannot and should not travel in one.
+- The sheet's data never goes to the contractor. Once the owner has approved
+  the shaped change, the admin loads the sheet through the app. The live
+  page then shows the new prices, and that moment ends the headline time.
+- This is also the right boundary for a real shop: an outside contractor
+  sees the shape of the data, not the data.
+
+**(b) Open, for the owner: the circle's store for the real run.** Two
+options were raised: a real private repository for the store (for example
+`dhnt/riverside-bikes-store`), or a folder of messages in the public
+`dhnt/riverside-bikes` repository with a note that a real store should be
+private. The planner recommends the private repository, with a scrubbed copy
+of the conversation published into the public repository after each run:
+
+- **The product already refuses a public store.** Setting a circle's storage
+  to a GitHub repository that is not private fails with "repository
+  visibility must be private". A folder in the public repository would need
+  that check weakened or bypassed for the demo, and the demo would then show
+  a configuration the product rejects.
+- **The seats would need to write to the repository that holds the judge.**
+  Messages are commits pushed by each seat. Write access to a GitHub
+  repository is for the whole repository, so the contractor's agent, the one
+  being judged, could change `spec/CONTRACT.md`.
+- **Nothing would pass the scrub first.** The plan publishes the action
+  record only after a scrub that fails closed. Messages pushed straight to a
+  public repository are published the moment they are sent.
+- **The owner's aim is kept:** the conversation is visible in the same
+  public repository, as a scrubbed copy under the run's branch, with one
+  line saying the live store was a private repository, as a real circle's
+  must be.
+- A stranger reproducing the run creates their own private store with the
+  shipped tool (`bashy fix-hub-storage CIRCLE --create`). The gate lane keeps
+  using a local bare repository.
+- Each run starts from an empty store, so one run never reads another's
+  messages.
+

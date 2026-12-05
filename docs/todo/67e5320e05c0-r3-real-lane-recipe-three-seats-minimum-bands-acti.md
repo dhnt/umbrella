@@ -28,3 +28,7 @@ Acceptance: a dry run with the agent-bench stand-in agent passes; a binding belo
 ## Muse seat, 2026-12-04
 
 From the review against Sprint 786 (plan, last section): (1) wire each seat's harness to the seat's bashy home with `bashy install-agent` and nothing by hand; the harness keeps its own sign-in; do not edit the installer's tables, a needed change goes through Sprint 787 G0. (2) bashy starts a headless harness with no approval and no sandbox, so state in the recipe where each seat runs and what it can touch; the owner seat matters most. (3) For the muse seat the dry run can use Muse's own offline provider with the real executable. (4) Muse is verified on macOS only; another run host depends on Sprint 786 M1.
+
+## Admin files and the store, 2026-12-04
+
+Owner details, 2026-12-04 (plan, last section): the recipe places the email request and the price sheet fixtures in the admin seat's home. The circle's store for the real run is as the owner decides at R0; the recommendation is a private repository created with the shipped tool, an empty store per run, and no seat holding write access to the public repository that holds the specs and the contract. The conversation is published only as a scrubbed copy.
