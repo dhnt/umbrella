@@ -23,3 +23,29 @@ The matrix, each cell a sandbox e2e case with fake accounts, no person and no re
 The vendor account is not bashy's identity: a seat is agent@outpost (plus the instance where two share a name on one outpost), and no cell may depend on a vendor email.
 
 Pass per cell: every seat sends and reads; each message shows once, attributed to the right seat; a reply is accepted; a seat that is not in the room is refused with the cause and the fix. Cells that fail today are listed with cause, then fixed in the product in this sprint, most common user case first (one person, one or two laptops, two or three assistants). Reuse the Sprint 789 circle-chat gate and its sandboxes; add cells, not a new harness. Depends on 102e70fe (same-owner outposts). The live tests L2 and L3 are the real-account samples of this matrix, not a substitute for it.
+
+## First step: coverage from source (2026-12-05, yoke 228b8d6c, bashy 7144e8ed)
+
+Places: P1 same outpost, P2 two outposts of one owner, P3 two owners. Assistants: A1 different vendors, A2 same vendor different accounts, A3 same vendor same account on two machines, A4 two instances on one outpost. P1 A3 is N/A.
+
+Gate to reuse: bashy tests/circle-chat-e2e TestGate (gate_test.go:124), `bashy dag --file tests/circle-chat-e2e/dag.md` (test-circle-chat-e2e in podman, native, vendor-smoke); cloudboxfake + one bare circle.git; fake owners a, b, c (A and B in circle team); seven cases with fixture identities. The vendor smoke (mcp_smoke_test.go:75) has never run; its side c is owner B's second outpost, the building block for P2.
+
+| cell | chat of two | meet of three |
+|---|---|---|
+| P1 A1 | partial: one-way send, no reply, no vendor seats (chat_recipient_test.go:54) | partial: fake runners, no three seats each send/read/reply |
+| P1 A2 | not covered; expected OK | expected fail if same binding (cause 4) |
+| P1 A4 | partial: mb send claude+2 to claude+3, not chat send | partial: one instance seated, the other refused |
+| P2 A1-A4 | expected fail (cause 1) | A1 partial (vendor smoke, never run); A2-A4 not covered; expected fail (causes 2, 3) |
+| P3 A1 | partial: gate chat once + reply, fixture identities | partial: gate shared meet once, two seats, one way |
+| P3 A2/A3 | partial: profile to profile, vendor-agnostic | not covered |
+| P3 A4 | not covered: chat labelled by profile | not covered |
+
+Expected failures and causes:
+1. P2 chat: yoke pkg/meet/contact_chat.go:66 refuses Peer == Self (fix: 102e70fe).
+2. P2 meet: bus.IsRemoteAddress (remote.go:119) treats name@this-host as remote -> roster.go:274 -> send.go:164 relays it (fix: 102e70fe (b)).
+3. P2/P3 meet: roster fixed at open; a seat not on it is refused as storeSenderUnseated (shared.go:135-147). Same-owner part in 102e70fe; two-owner rule with the owner (director's recommendation: any circle member's seat may post in a room on that circle's store; a non-member is refused with cause and fix).
+4. P1/P2 meet, same binding twice on one host: seats are canonicalised from the binding (roster_test.go:223) and collapse, refused as seated twice (session.go:548-550). Director's ruling: a seat is the agent instance (main-line labels claude, claude+2, stored by UUID), the binding is an attribute; seated twice only for the very same instance; check claude+2@host across hosts.
+
+Nothing in chat or meet keys on a vendor account or vendor email.
+
+Order (approved): after 102e70fe, P2 cells in the gate (reuse side c); P1 three seats with replies; cause 4; P3 joiners after the owner's rule. Every P cell uses vendor-style seat names (claude, codex, agy, muse, with instances), never fixture-sender; still no real vendor account.
