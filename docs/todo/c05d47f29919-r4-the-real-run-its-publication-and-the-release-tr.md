@@ -18,3 +18,7 @@ See docs/sprint-794-master-execution-plan.md; read it whole first. Create the re
 ## Measuring teams, 2026-12-04
 
 Owner note, 2026-12-04: publish results append-only and keyed by the run's description (seats, harnesses, models, specs version, bashy version), with the headline time from request to live page, so later runs of other teams sit beside this one. A leaderboard and a matrix over many teams are future input, not this story.
+
+## Genie as the director, 2026-12-04
+
+Owner direction, 2026-12-04: the real run is started by the three directors; nobody starts a harness by hand. The headline time from request to live page includes the director noticing the request. Blocked on Sprint 791 through R3.

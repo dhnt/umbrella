@@ -18,3 +18,7 @@ See docs/sprint-794-master-execution-plan.md; read it whole first. An agent-benc
 ## Measuring teams, 2026-12-04
 
 Owner note, 2026-12-04 (see the plan's last section): the seats file names the harness and the model per seat, so one harness with three models, three harnesses, or one agent in every seat are rows of data. Every result row records, per seat, the harness, the model and its band, plus the specs' version and the bashy version. Record step times so that one number can be read off: from the admin's request to the changed page being live; also the time to the first working app and the count of turns and approvals. No matrix runner or ranking here.
+
+## Genie as the director, 2026-12-04
+
+Owner direction, 2026-12-04 (plan, last section): the recipe starts three directors, not three harnesses. One genie per seat holds that seat's steward seat, reads its inbox, and starts the seat's harness (muse, the OpenAI agent, claude) with the incoming message as its task. The seats file names per seat the director's model and the harness; both are recorded in the result row. The director's allowed tools are a list enforced by the recipe, and it does not do the seat's work. Blocked on Sprint 791 (the chain the director sits in).

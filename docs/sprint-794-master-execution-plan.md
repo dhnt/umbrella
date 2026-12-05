@@ -259,3 +259,50 @@ recorded field of every result, so another stack is another series.
   with prices; a service menu; a repair and tune-up booking form; a staff
   view of bookings with a status; staff editing of stock and prices.
 
+## Owner direction, 2026-12-04: the chain of command, with genie as the director
+
+The run uses the chain of command, and genie is the director that starts the
+harnesses (muse, the OpenAI agent, claude). Nobody types "start working" to
+an agent, in the test or in the showcase.
+
+**What the director is.** On each seat's host, genie holds the steward seat,
+the role that already exists for receiving what comes from outside and
+dispatching it. It reads that seat's inbox, starts the seat's harness with
+the message as its task, watches it, and is the next link above the harness
+in that seat's chain: a harness that is blocked raises a request and the
+director answers it or passes it up. This also closes a gap Sprint 789 left
+open: a message arrives on the next inbox pass, and until now nothing said
+who runs that pass.
+
+**Four conditions, so the run still measures the agents and the specs.**
+
+1. **One director per seat, never one above all three.** The owner, the admin
+   and the contractor are three parties; nothing may sit across them. This
+   also matches Sprint 791's first build, where a chain does not cross hosts.
+   Between seats the steps stay as they are: the conversation over chat and
+   meet, and the owner's approval on the owner's line.
+2. **The director directs and does not do the seat's work.** Its tools are a
+   list: read the inbox, start and stop the seat's harness, answer or forward
+   a chain request, record. It does not edit the app and does not write a
+   seat's messages. Where it decides for the absent person in a test, the
+   record says so.
+3. **The director's model is part of the run.** It is recorded in every
+   result row beside the seats. In the gate lane it is the controlled model.
+   The README says what a stranger needs for it.
+4. **Its time counts.** The headline time from request to live page includes
+   the director noticing the request and starting the harness.
+
+**What changes in the stories.**
+
+- R2 (gate lane): genie is the director on the controlled model in each
+  seat, and the seat's harness is a stand-in with fixed edits, as the
+  existing group-shaping gate uses. The gate then tests the director, the
+  chain and the workflow, which is what it is for. One case: a blocked
+  harness raises a request and it is answered up the chain.
+- R3 (real lane recipe): the recipe starts three directors, not three
+  harnesses. The seats file names, per seat, the director's model and the
+  harness.
+- R3 and R4 wait for Sprint 791, which builds the chain the director sits
+  in. R0, R1 and R2's workflow cases do not wait; R2's chain case is added
+  when 791 lands.
+
