@@ -3,12 +3,15 @@ id: 9ec0ceba9978
 kind: task
 title: 'R6j: director forwarding after Sprint 791''s route-field change (ForwardNeed recognises chain requests by RequestRoute)'
 seq: 3660
-status: todo
+status: done
 priority: p1
 created: 2026-12-05T06:48:22.687362Z
+assignee: codex-gpt6-astra
 sprint: 794
 sprint_id: c6c603c6-6f3e-5660-9443-ccf80abfb72e
 sprint_title: 'Riverside Bikes: shaping with three real agents from public specs, and a genie-driven workflow gate'
+closed: 2026-12-05T06:58:03.449596Z
+closed_by: claude-opus5.5
 ---
 
 Base: yoke origin/s794-r6-rebased (5a145655): the director chain (R6d..R6i) rebased cleanly onto yoke main c5cf6343. On that base five director tests fail with 'did not forward': TestDirectorRequestPolicyTable, TestDirectorInformationAndDelegation, TestDirectorDecisionOutcomes, TestDirectorForwardsRiskTaggedRequestWithoutModelCall, TestDirectorStewardWithoutDelegationForwardsWithoutModelCall. All pass at the old base (ad77776c).
