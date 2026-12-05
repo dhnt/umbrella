@@ -33,3 +33,22 @@ Acceptance: unit tests for dispatch, for the tool list being enforced, and for a
 ## Muse seat, 2026-12-04
 
 From the review against Sprint 786 (plan, last section): start a harness by its command line, as bashy does today (this settles todo 2e09ba5b5143 for now; hosting a vendor agent over its session protocol is future work). A headless harness has no prompts, so when it is blocked it ends its turn with a question in its output: the director turns that into a request on the seat's chain and resumes the same session with the answer. Use each harness's own resume; say which harnesses have one and what happens for one that does not.
+
+## Manager, 2026-12-04: scope of this run (dispatch only)
+
+This run does the dispatch part only; the chain link waits for Sprint 791 K1
+and K2 (K1 is in flight now in yoke's team and approval code: do not touch
+that code). Facts from the R0 source recheck (plan, 'What exists, rechecked'):
+nothing starts a harness when a circle chat message arrives; reuse `bashy meet
+dispatch` (yoke `pkg/meet/dispatch.go`, today run by hand, one turn per
+addressed participant), the steward seat (`pkg/role`, `pkg/meet/contact_chat.go`
+`@steward`), and `runRelayDMTurn` (`pkg/meet/relay_dm.go`). Only claude records a
+headless resume in `pkg/fleet/baseline/tools/*.yaml`; find and record muse's
+and codex's, or state at source that none exists.
+
+Deliver: the steward holder's inbox pass calls the existing dispatch for a
+circle member's work request, starting the seat's configured harness by its
+command line; a non-member's message is ignored and reported; the director's
+tool list enforced; one verb (and the same-named MCP tool) sets the seat's
+harness and director model. Unit tests for each. Go only; no new daemon.
+Commit in yoke (and bashy only if the verb's wiring needs it); do not push.
