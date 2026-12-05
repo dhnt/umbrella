@@ -130,7 +130,9 @@ additions. R5 adds two environment switches that do nothing when unset.
 - Reuse first: the spec runbooks, conform, the agent-bench runner and scoring,
   the existing gates. A story that finds its mechanism present reduces to
   composition and says so.
-- New code is Go; skills are Bash# skill-scripts; data is YAML.
+- For this sprint's work in bashy, yoke and agent-bench: new code is Go; skills
+  are Bash# skill-scripts; data is YAML. The app itself is not bound by this
+  (see the stack section).
 - Windows native first; tools are the ones bashy provisions, never a bare
   name from PATH (Sprint 789 found two Windows defects that way).
 - Every error names the cause and the fix an agent can run as written.
@@ -223,17 +225,34 @@ agent-bench keeps only a thin pack that points at this repository's specs at
 a pinned commit, so its runner, isolation and scoring are reused and nothing
 is copied.
 
-**Proposed to the owner, not yet decided: the app and its stack.** The specs
-state behaviour only; the venue section of `spec/SKILL.md` states the stack
-so that runs are comparable.
+**Proposed to the owner, not yet decided: the app and its stack.**
 
-- Go for the server, standard library only, one binary, data in plain files.
-- A Bash# launcher and the five-step dag, as bashy `examples/desk/form` does.
-- Pages rendered by the server, with plain CSS and a little plain script. No
-  frontend build step and no framework: a shaping change is then a small,
-  readable diff that is live at once, which is what the headline time
-  measures. TypeScript would add a toolchain and a build to every change.
-- Not Python: new code is Go, and Go is what bashy provisions on every system.
+Owner correction, 2026-12-04: the rule that new code is Go is for bashy, not
+for apps built by people who use it. Riverside Bikes is such an app, so its
+stack is chosen on merit. The rule still applies to this sprint's own work in
+bashy, yoke and agent-bench (the gates, the runner, the recorder).
+
+The specs state behaviour only, so in principle any stack that passes the
+judge is Riverside Bikes. A series of runs fixes one stack in the venue
+section of `spec/SKILL.md` so its times are comparable, and the stack is a
+recorded field of every result, so another stack is another series.
+
+- **First series: a Go server and a TypeScript frontend, with a Bash#
+  launcher and the five-step dag** (the owner's first proposal).
+  - Go for the server because it is one binary with nothing to install on
+    Windows, macOS or Linux and starts at once; that is a deployment reason,
+    not the rule.
+  - TypeScript for the pages because it is what a real small-business web
+    app looks like, and what coding agents are most practised in. Its cost is
+    a toolchain and one build command; the build sits in the dag's build step
+    and is honestly part of the time from request to live page.
+  - Kept small: no hosted platform, a light or no framework, the built pages
+    served by the Go binary, data in plain files.
+- **A Python server is a good second series**, for the comparison the owner
+  wants to build up to. It costs an interpreter and an environment per
+  system, which matters most on Windows.
+- bashy provisions go, node, npm, python and uv, so none of these needs
+  anything installed by hand.
 - The app: opening hours and the shop's details; bikes for sale and for hire
   with prices; a service menu; a repair and tune-up booking form; a staff
   view of bookings with a status; staff editing of stock and prices.
