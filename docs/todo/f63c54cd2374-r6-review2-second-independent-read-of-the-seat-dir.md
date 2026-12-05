@@ -30,3 +30,9 @@ The first reviewer's binding (agy-gemini4-carbon) was refused as busy, so this
 read runs on its clone agy-gemini4-carbon-s654 (same model and binding, fresh
 conversation). The first read's four paths are listed above in this story's
 question; check each.
+
+## Manager, 2026-12-05 (01:00 PST): reviewer changed
+
+Per the director, this read runs on Meta's agent (muse-spark1.3), a different
+vendor from the codex authors and not Claude, instead of waiting for the
+Gemini binding. The first read's findings are given to the reviewer privately.
