@@ -3,12 +3,15 @@ id: 5bad511b3ae3
 kind: feature
 title: 'K8: Independent review of caller resolution and holder matching (yoke c5cf6343)'
 seq: 3659
-status: todo
+status: done
 priority: p1
 created: 2026-12-05T06:44:13.034561Z
+assignee: agy-gemini4-carbon
 sprint: 791
 sprint_id: cf52e05a-7f96-5129-b0b6-75ef7318472f
 sprint_title: 'Team: a codified chain of command (bashy team)'
+closed: 2026-12-05T07:24:27.153047Z
+closed_by: claude-opus5.5
 ---
 
 Director's requirement before close: the same independent reviewer reads the final state of two fixes. Review only; findings go in a doc that the conductor keeps with the sprint evidence.

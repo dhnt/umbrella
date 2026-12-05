@@ -3,13 +3,15 @@ id: 09c227429928
 kind: feature
 title: 'K6: Sandbox end-to-end test of the chain of command with a fake user'
 seq: 3642
-status: todo
+status: done
 priority: p1
 created: 2026-12-05T04:48:14.253035Z
 assignee: codex-9b722181
 sprint: 791
 sprint_id: cf52e05a-7f96-5129-b0b6-75ef7318472f
 sprint_title: 'Team: a codified chain of command (bashy team)'
+closed: 2026-12-05T07:00:29.825263Z
+closed_by: claude-opus5.5
 ---
 
 The design's Acceptance as one durable e2e test, run once on the gate host in the bashy sandbox. K5's acceptance names it; filed separately so K5 closes on its code review and this test has its own run. Spec: docs/design-team-chain-of-command.md (Acceptance).

@@ -3,12 +3,15 @@ id: 6a047bcd90da
 kind: feature
 title: 'K9: Final independent read of the identity fixes (yoke aa7ab5da, ycode 123a4ad)'
 seq: 3667
-status: todo
+status: done
 priority: p1
 created: 2026-12-05T07:24:45.013016Z
+assignee: agy-gemini4-carbon
 sprint: 791
 sprint_id: cf52e05a-7f96-5129-b0b6-75ef7318472f
 sprint_title: 'Team: a codified chain of command (bashy team)'
+closed: 2026-12-05T08:20:28.898833Z
+closed_by: claude-opus5.5
 ---
 
 Director's stop rule: one more read by the same reviewer; the conductor classifies each finding (falsifies a sprint claim: blocks; further instance of the owner's design question: follow-up). Review only.
