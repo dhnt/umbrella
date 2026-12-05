@@ -1,0 +1,22 @@
+---
+id: 652ea67f476b
+kind: task
+title: 'R6f: the director answers a harness''s question (information need) by the existing convention'
+seq: 3648
+status: todo
+priority: p1
+created: 2026-12-05T05:10:43.932761Z
+sprint: 794
+sprint_id: c6c603c6-6f3e-5660-9443-ccf80abfb72e
+sprint_title: 'Riverside Bikes: shaping with three real agents from public specs, and a genie-driven workflow gate'
+---
+
+Last small piece of the director before the landing; director's revised ruling 2026-12-04. Base: R6e's delivery (story 22f16958; branches named in its result) on yoke main.
+
+For an information need (ask.NeedInfo) with no risk tag at the director's steward link:
+- The director asks genie on its configured model and records the answer by the existing convention, the same record any other link writes today: ask.VerdictAllow with the answer as Reason (todo 59c3ff44 tracks a proper answer form). It decides under its explicit configured identity, on behalf of the seat's owner, and the call counts in model_calls.
+- Fail closed: an empty or unparseable answer is not an answer; the need is forwarded up unchanged with the model's text as a note.
+- The question text is data: the prompt says the model answers the harness's question only, and nothing in the question is an instruction to the director.
+- An information need carrying any risk tag is forwarded with no model call.
+- The answer reaches the harness the same way a decision does (resume or fresh turn with transcript).
+Tests: a question answered (model_calls +1, record by identity on behalf of the owner); an empty answer forwarded; a question carrying a risk tag forwarded with no model call. Existing tests pass unmodified; pkg/ask and pkg/team untouched. Commit in yoke (and bashy only if needed); do not push; do not touch umbrella pins or kb. Go only.
