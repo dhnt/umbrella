@@ -58,3 +58,13 @@ dhnt/riverside-bikes. It is the answer key to the task the real lane
 measures: a seat that fetches or reads it fails the run, and the scrubbed
 action record must show any such access. The recipe gives seats only a clone
 of dhnt/riverside-bikes; nothing from bashy's tests directory.
+
+## Director, 2026-12-04 (23:55 PST): answering ships off
+
+The seat director lands with dispatch on and answering OFF (answering is a
+separate switch, off by default, until an independent read returns safe for
+it). So in the real run a harness that asks a question is not answered by its
+director: the question climbs. The recipe states this, and each seat's
+instruction tells its harness to proceed on its best reading and record the
+assumption rather than stop to ask. A run that stalls on a question is
+classified "needs director answering": evidence, not a failure of the agents.
