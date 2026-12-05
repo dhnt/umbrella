@@ -36,3 +36,13 @@ For the director this means:
   need it may not decide, and records why.
 - The director verb's help names the exact command the owner runs to grant the
   delegation. Tests: decides with the delegation; forwards without it.
+
+## Manager, 2026-12-04 (21:55 PST): exact bases
+
+yoke: branch origin/s794-r6e-verdict (6313032c) rebased onto yoke origin/main
+ad77776c. bashy: branch origin/s794-r6e-verdict (445c8cd4) rebased onto bashy
+origin/main 001a09c2. On that base an agent's approval for a person needs the
+person's delegation naming the agent with the right kind (`approval`; add
+`decision` for typed decision requests at the steward link) and sprint, granted
+by the person from a process with no agent identity. ask.ForwardNeed must only
+ever climb, never decide (Sprint 791's condition).

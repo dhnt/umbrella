@@ -18,3 +18,13 @@ Update the generic gate (bashy tests/starter-gate-e2e, from R2b, branch s794-r2b
 4. New case: the stand-in harness asks a question (an information need); the director answers it on the controlled model; the harness continues.
 5. Check the stand-in harness and the approval step for any agent approving its own request, and remove it.
 Starter values stay in starters/riverside-bikes only. Done when the gate passes natively via its dag and the negatives fail at their intended cases. Commit on a bashy branch; do not push; do not touch umbrella pins or kb. Go only.
+
+## Manager, 2026-12-04 (21:55 PST): setup facts from Sprint 791
+
+The fake owner grants genie's delegation from a process that plays the person
+and carries no agent identity (unset BASHY_AGENT, BASHY_INSTANCE and harness
+markers, as shapeware/hitl's `session human` launcher now does):
+`bashy approve delegate --to <genie's agent name> --kind approval` (and
+`--kind decision` for typed decision requests). Genie's tool calls carry its
+agent identity. Assert the record: by=<genie's name>, on_behalf_of=<owner>,
+via=delegate.

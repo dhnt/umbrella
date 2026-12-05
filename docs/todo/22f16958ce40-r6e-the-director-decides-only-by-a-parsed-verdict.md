@@ -3,12 +3,15 @@ id: 22f16958ce40
 kind: task
 title: 'R6e: the director decides only by a parsed verdict, as its configured identity; anything else goes up'
 seq: 3646
-status: todo
+status: done
 priority: p1
 created: 2026-12-05T05:08:41.815908Z
+assignee: codex-gpt6-astra
 sprint: 794
 sprint_id: c6c603c6-6f3e-5660-9443-ccf80abfb72e
 sprint_title: 'Riverside Bikes: shaping with three real agents from public specs, and a genie-driven workflow gate'
+closed: 2026-12-05T05:35:38.85871Z
+closed_by: claude-opus5.5
 ---
 
 Follow-up to R6d (f3e08b0d), whose delivery is on branches s794-r6d-chain (yoke 754ca0be, bashy 5c484dd2). Read R6's story and R6d's. R6d is not accepted for two defects in the director's answer path (yoke pkg/meet/director.go): every answer is recorded as allow with the model's text as the reason, and the decision's acting identity is not set explicitly.
