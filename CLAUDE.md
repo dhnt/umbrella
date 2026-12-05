@@ -101,6 +101,12 @@ tool's documented behaviour. The caller may switch to a supported spelling
 to get unblocked; that never replaces the fix, and never becomes advice to
 other agents to avoid the flag.
 
+The same holds one step further: when an agent reaches for a flag that no
+existing tool has, and it is reasonable or would make the work easier or
+faster, that is a wish worth hearing, not a mistake. File a todo with the
+flag as the agent wrote it, what it expected and the task it was doing.
+Nothing is built on one sighting; the todos show which wishes recur.
+
 ## Agents do the work; people decide
 
 Owner rule of thumb (2026-12-04): in the agentic era no agent assumes a
