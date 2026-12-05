@@ -3,15 +3,18 @@ id: 56bb6df15f23
 kind: feature
 title: 'C2: bashy chat reaches people and other owners'' agents, room first'
 seq: 3581
-status: todo
+status: done
 priority: p1
 labels:
     - comms
 reporter: claude-fable5.2
 created: 2026-12-04T18:01:30.802014Z
+assignee: claude-fable5.2
 sprint: 789
 sprint_id: df772eb5-2f82-5608-92a6-4361f87feaaa
 sprint_title: 'bashy chat and meet: one conversation path (room first, one resolver, one inbox)'
+closed: 2026-12-05T00:25:21.00737Z
+closed_by: claude-fable5.2
 ---
 
 Owner decision 2026-12-04: externally the names are `bashy chat` and `bashy meet`; klatch is an internal name only. `bashy chat` already means "talk to an agent", so this extends it instead of renaming anything.
