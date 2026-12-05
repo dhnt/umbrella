@@ -1,5 +1,9 @@
 # Sprint 794 master execution plan — Riverside Bikes: three real agents from public specs, and a genie-driven workflow gate
 
+**Read the last section, 'State and handoff', first.** This plan grew by dated
+sections on the day it was filed; a later section holds over an earlier one,
+and each story's own text holds over the plan.
+
 Filed 2026-12-04 at the owner's direction, after Sprint 789 could not run its
 three-vendor smoke. Plan only; backlog. Not started; review with the owner
 before a manager is assigned. Sprint uuid
@@ -324,4 +328,60 @@ works in production, not an arrangement for this test. Two things follow.
 
 Order with this change: R0, R1 now; R6's dispatch now, its chain link when
 Sprint 791 lands; R2 after R1 and R6; R3 and R4 after Sprint 791.
+
+## State and handoff, 2026-12-04
+
+Backlog. Nothing started. No manager. Written for a fresh session to take up.
+
+**In force (owner decisions, all 2026-12-04).**
+
+| Topic | Decision |
+|---|---|
+| What this is | A public, reproducible showcase that is also a test: real specs, real agents, real results |
+| Repository | github.com/dhnt/riverside-bikes, public, MIT. `spec/`, reference build on `main`, `runs/<team>` branches, `results/`. Holds a README and a licence so far |
+| Stack, first series | Go server, TypeScript frontend, Bash# launcher. "New code is Go" is for bashy, not for this app |
+| Two lanes | Real agents: a release-train gate. Genie on a controlled model: every change |
+| Real lane seats | owner muse, admin the OpenAI agent, contractor claude; the video's mapping as a second row |
+| Real lane verdict | Must pass. A failure is classified as product, spec, band or venue; only venue is waivable, by a named person, on the record |
+| Replay | Genie only. Vendor agents are never replayed or pointed at a fake model |
+| Director | Genie is each seat's director, in the chain of command; this is the production configuration of a circle; it is product code (R6) |
+| Measuring teams | Future input. Runs are described by data and every result records what ran and how long, so nothing is reworked later |
+
+**Open, for the owner at R0.** The run host for the real lane; the minimum
+band per seat; K; whether a series pins one specs version and one bashy
+version; whether R6 stays in this sprint.
+
+**Stories and order.**
+
+| Story | What | Can start |
+|---|---|---|
+| R0 `de8e97ccf6bb` | Scenario; open points; reconcile "A" as admin | now |
+| R1 `978b808630b9` | The spec folder in the new repository; the thin agent-bench pack | after R0 |
+| R6 `55f6ace1ef7e` | The director, in yoke and bashy | dispatch now; its chain link after Sprint 791 K1 and K2 |
+| R2 `ab34c84a34cb` | Gate lane on three systems | after R1 and R6 |
+| R3 `67e5320e05c0` | Real lane recipe, seats file, band check, scrubbed action record | after R1, R6 and Sprint 791 |
+| R4 `c05d47f29919` | The real run, publication, the train rule | after R2 and R3 |
+| R5 `fb43940d04bf` | Record and replay for genie (p2) | after R2 |
+
+**What this sprint needs from Sprint 791.** K1 (the role store and the graft
+rule), K2 (requests routed along the chain) and the discovery part of K5,
+within one host. Not chains across hosts. Sprint 791 can run at the same time
+as R0, R1 and R6's dispatch; they touch different code.
+
+**First moves for the manager.** Take the sprint; do R0 with the owner; start
+R1; start R6's survey. Do not start R3 or R4 before Sprint 791 is on the
+default branches.
+
+**Where to work.** Start from current origin heads in a fresh plain clone of
+the umbrella, not from a shared checkout that is behind. This card was
+created from a plain clone, so it has one story store. Lessons from Sprint
+789 that apply here are in its plan's 'Acceptance evidence' section and in
+todo `53ada12c70f5`: confirm each push before pinning to it; on Windows use
+the tools bashy provisions; a gate's fake services must outlive its setup
+step.
+
+**Do not carry over from the older sections above.** The specs living in
+agent-bench (they live in the new repository); a server-rendered frontend
+with no build (it is TypeScript); the director as part of the recipe (it is
+R6); the real lane as advisory (it is a gate).
 

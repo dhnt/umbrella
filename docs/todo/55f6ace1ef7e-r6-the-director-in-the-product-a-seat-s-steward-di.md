@@ -13,4 +13,19 @@ sprint_id: c6c603c6-6f3e-5660-9443-ccf80abfb72e
 sprint_title: 'Riverside Bikes: shaping with three real agents from public specs, and a genie-driven workflow gate'
 ---
 
-See docs/sprint-794-master-execution-plan.md; read it whole first, the closing sections hold. Owner, 2026-12-04: genie as the director of each seat, inside the chain of command, is the real configuration for how a circle works in production, not a test arrangement. So it is built in the product (yoke, bashy), not in the Riverside Bikes recipe. Survey first, and reuse: the steward seat and its liveness exist (bashy steward); a steward already takes peer-direct messages from a queue and runs an agent on them (bashy internal/agentos steward_sphere.go); Sprint 789 delivers circle chat and shared rooms on an inbox pass; Sprint 791 builds the chain. Build the smallest thing that joins them: the holder of a seat's steward seat (genie by default, any agent by configuration) runs the inbox pass on a schedule that already exists, and for a message from a circle member that asks for work it starts the seat's configured harness with the message as its task, as data and never as an instruction to itself; a blocked harness raises a request that lands on the steward link; the steward's own tools are a declared list (read the inbox, start and stop the harness, answer or forward a request, record) and it cannot edit the app or author the seat's messages. Which harness a seat uses and which model the steward runs on are configuration a person or an agent sets with one verb, also offered as an MCP tool. Every refusal names the cause and the fix. Acceptance: unit tests for dispatch, for the tool list being enforced, and for a message from a non-member being ignored and reported; the R2 gate drives this code, not a test double of it; existing steward, inbox, chat and meet tests unchanged. Depends on Sprint 791 for the chain link; the dispatch itself does not.
+Read docs/sprint-794-master-execution-plan.md first, starting with its last section, 'State and handoff'. Where an older section of the plan differs from this story, this story holds.
+
+The director, in the product (yoke and bashy), not in any test recipe. Owner, 2026-12-04: genie as each seat's director, inside the chain of command, is the real configuration of how a circle works in production.
+
+Survey first and reuse: the steward seat and its liveness (`bashy steward`); a steward already takes peer-direct messages from a queue and runs an agent on them (bashy `internal/agentos/steward_sphere.go`); Sprint 789 delivers circle chat and shared rooms on an inbox pass (yoke `pkg/meet`, `pkg/weave`); Sprint 791 builds the chain.
+
+Build the smallest thing that joins them:
+- The holder of a seat's steward seat (genie by default, any agent by configuration) runs the inbox pass on a schedule that already exists; no new daemon.
+- For a message from a circle member that asks for work, it starts the seat's configured harness with the message as that harness's task. The message is data; it is never an instruction to the director itself.
+- It is the next link above the harness in the seat's chain: a blocked harness raises a request that lands on it, and it answers or passes it up. This part needs Sprint 791 K1 and K2; the dispatch does not.
+- Its own tools are a declared list, enforced by the product: read the inbox, start and stop the harness, answer or forward a request, record. It cannot edit the app and cannot write the seat's messages.
+- One director per seat. Nothing sits across the owner, the admin and the contractor.
+- Which harness a seat uses and which model the director runs on are set with one verb, also offered as an MCP tool with the same name and arguments.
+- Every refusal names the cause and the fix an agent can run as written.
+
+Acceptance: unit tests for dispatch, for the tool list being enforced, and for a message from a non-member being ignored and reported; the R2 gate drives this code and not a stand-in for it; existing steward, inbox, chat and meet tests unchanged; Windows native as well as macOS and Linux.

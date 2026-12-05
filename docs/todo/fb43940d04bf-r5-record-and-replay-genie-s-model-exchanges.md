@@ -13,4 +13,10 @@ sprint_id: c6c603c6-6f3e-5660-9443-ccf80abfb72e
 sprint_title: 'Riverside Bikes: shaping with three real agents from public specs, and a genie-driven workflow gate'
 ---
 
-See docs/sprint-794-master-execution-plan.md; read it whole first. Build the facility designed in bashy docs/plan-bashy-llm.md and not yet built: BASHY_LLM_RECORD writes genie's model exchanges, BASHY_LLM_REPLAY answers from them and a miss fails. Both do nothing when unset. Use it so the gate lane's controlled model comes from a real genie run. Match by order, not by exact prompt text where the text holds times or paths. Acceptance: the R2 gate passes from a recording; a changed prompt fails loudly, naming the missing exchange and the command that re-records. Depends on R2.
+Read docs/sprint-794-master-execution-plan.md first, starting with its last section, 'State and handoff'. Where an older section of the plan differs from this story, this story holds.
+
+Record and replay for genie's model exchanges, as designed in bashy `docs/plan-bashy-llm.md` and not yet built: `BASHY_LLM_RECORD` writes the exchanges, `BASHY_LLM_REPLAY` answers from them, and a miss fails. Both do nothing when unset. This is for genie only; vendor agents are never replayed or pointed at a fake model.
+
+Use it so the gate lane's controlled model comes from a real genie run and is not written by hand. Match by order, not by exact prompt text where the text holds times or paths.
+
+Acceptance: the R2 gate passes from a recording; a changed prompt fails loudly, naming the missing exchange and the command that re-records. Depends on R2. Lowest priority: R2 ships first on the scripted model server that exists.

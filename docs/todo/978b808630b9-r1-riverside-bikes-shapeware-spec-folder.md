@@ -13,4 +13,14 @@ sprint_id: c6c603c6-6f3e-5660-9443-ccf80abfb72e
 sprint_title: 'Riverside Bikes: shaping with three real agents from public specs, and a genie-driven workflow gate'
 ---
 
-See docs/sprint-794-master-execution-plan.md; read it whole first. Write the spec folder from the R0 scenario with the shipped kb runbook shapeware-spec-from-plan: SKILL.md, CONTRACT.md, features.yaml (one feature per capability, each with an acceptance line and a band), examples, and the five-step dag.md. Behaviour only, no implementation, no vendor tool named. Place it where R0 decided (recommended: a pack in agent-bench). Model: bashy examples/desk/form. Acceptance: 'conform spec check DIR' is clean; 'conform mutate' shows the contract notices a broken app; the owner passes the spec review (the existing Gate 1). Depends on R0.
+Read docs/sprint-794-master-execution-plan.md first, starting with its last section, 'State and handoff'. Where an older section of the plan differs from this story, this story holds.
+
+Write the Riverside Bikes shapeware spec folder in github.com/dhnt/riverside-bikes under `spec/`, from the R0 scenario, with the shipped kb runbook `shapeware-spec-from-plan`. Model: bashy `examples/desk/form`.
+
+- `SKILL.md`, `CONTRACT.md`, `features.yaml`, `examples/`, and the five-step `dag.md` (source, build, test, install, run, each with effects and a band).
+- Behaviour only: one feature per capability, each with an acceptance line and a band; contract assertions a judge can run; no implementation and no vendor tool named.
+- The venue section of `SKILL.md` states the stack of the first series: a Go server, a TypeScript frontend, a Bash# launcher, tools as bashy provisions them (go, node, npm), no hosted platform, data in plain files. The frontend build is the dag's build step.
+- Each seat's minimum band, as R0 decided, is stated where the runner can read it.
+- Add the thin pack in agent-bench that points at these specs at a pinned commit.
+
+Acceptance: `conform spec check spec/` is clean; `conform mutate` shows the contract notices a broken app; the owner passes the spec review (the existing first gate). Depends on R0.

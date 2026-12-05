@@ -194,3 +194,21 @@ In a sandbox with a fake user, run headless through the bashy CLI:
   the fake user's notify route, and `bashy approve allow` wakes the worker;
 - a role with no path to the steward is refused;
 - the existing approval, steward and sprint tests stay green.
+
+## Added 2026-12-04: a consumer, and rules that arrived after this note
+
+Appended by the Sprint 794 planner; the design above is unchanged.
+
+- **A consumer.** Sprint 794 (Riverside Bikes) runs three vendors' agents
+  unattended, one per seat, with genie holding each seat's steward seat as
+  the director that starts the harness. The owner called that the production
+  configuration of a circle. It needs, within one host: the role store and
+  graft rule, requests routed along the chain, and discovery. It does not
+  need chains across hosts. Its stories R3 and R4 wait for this sprint.
+- **Order that serves it.** K1, K2, then the discovery part of K5; K3 and K4
+  beside them; templates last.
+- **Owner rules of the same day that apply to every story here.** Built to
+  run unattended: every question has a path on which an agent in the chain
+  answers for the person, and a test never waits for a human. Every error
+  names the cause and the fix. Every verb is also an MCP tool.
+
