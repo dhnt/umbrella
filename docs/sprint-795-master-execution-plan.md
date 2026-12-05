@@ -117,3 +117,42 @@ uses the three vendors' agents on the host Sprint 794's manager chose.
 ## Folded in
 
 Todo `b91233b6f124` (the owner's idea as first filed) is story H1.
+
+## Owner direction, 2026-12-05: the customer starts it, four persons, Saturday opening
+
+Holds over the scope table above where they differ.
+
+- The shaping workflow was designed for a customer to start a change and the
+  owner to approve it. That is four persons: customer, admin, owner,
+  contractor. Sprint 794's scenario (the admin forwards a supplier's price
+  sheet) is a valid three-person case, but a visitor would not ask for a
+  price change, so it does not show the designed entry.
+- The demo video tells the better story: a customer asks for Saturday
+  opening from the page. This sprint adopts it as its Riverside Bikes case,
+  because the customer's entry is the Shape button, which is what this sprint
+  builds.
+- The four-person flow: the customer presses Shape on the shop page and asks
+  in their own words; the request lands on the owner's queue (the existing
+  rule for someone without the shape scope); the admin sees and can add to
+  it; the owner approves the request; the contractor seat's director starts
+  the harness; the change is verified and previewed; the owner approves the
+  result; the page shows it.
+- The change: Saturday opening. The published reference app already opens
+  on Saturdays (spec v0.1), so H0 must decide the base: a base version with
+  Saturday closed, and a new contract for the change, as a new spec version.
+  Nothing published is rewritten; versions are added.
+- The contract for the change is for measuring and testing: the judge runs
+  it. The request reaches the workflow in the customer's plain words. The
+  notes for every run state exactly what the agent was given.
+- Order of every run: the base without the change, software shaping enabled
+  on it first (setup, before the clock), then the workflow takes over.
+  Measure request to live page, beside Sprint 794's published rows.
+- End-to-end coverage as data rows of one workflow: single owner; owner and
+  admin; admin, owner and contractor; and the four-person case with the
+  customer.
+- The demo video is redone only as far as needed after this: the story
+  stays, the seats follow the published runs.
+
+H0 confirms each of these at source, including what a signed-out and a
+signed-in customer can do from the page today, and re-cuts H1 and H2.
+
