@@ -36,3 +36,7 @@ Owner details, 2026-12-04 (plan, last section): the recipe places the email requ
 ## Request and price sheet in the repository, 2026-12-04
 
 Owner, 2026-12-04: the recipe places no request or price sheet in a seat's home. They are files in the one repository and each seat works from its clone.
+
+## Private store, 2026-12-04
+
+Owner, 2026-12-04: the store is the private repository dhnt/riverside-bikes-store (exists, README only). Set it as the demo circle's storage with `bashy profile storage set`, as a person would. A fresh branch of it per run gives each run an empty store; no per-run repositories and no cleanup job. The seats use the credentials already on the run host and get no write access to the public repository. Owner's ask for every design choice here: KISS and MVP.

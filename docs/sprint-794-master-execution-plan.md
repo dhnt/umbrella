@@ -553,3 +553,26 @@ stands.
 Point (b), where the agents' conversation is stored for the real run, is not
 changed by this and is still open for the owner.
 
+## Owner, 2026-12-04: a private store repository; details to the planner; keep it simple
+
+- **Decided.** The circle's store for the real run is a private repository,
+  and it now exists: `dhnt/riverside-bikes-store`, private, holding a README
+  only. Point (b) above is closed.
+- **Design details are left to the planner and the sprint manager.** The
+  owner's one ask is KISS and MVP: the smallest thing that works, nothing
+  built ahead of need.
+
+What that means for the store, kept to the minimum:
+
+- One repository, one circle. It is set as the demo circle's storage with
+  the shipped tool (`bashy profile storage set`), exactly as a person would.
+- A run starts from an empty store by using a fresh branch of it per run,
+  named for the run. No per-run repositories, no cleanup job.
+- The seats reach it with the credentials already on the run host. Nothing
+  new is built for access.
+- After a run the conversation is copied out, scrubbed, and published under
+  the run's branch of the public repository, with the one line that the live
+  store was private. That copy step is part of R4 and is a short script, not
+  a feature.
+- The seats get no write access to the public repository.
+

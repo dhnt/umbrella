@@ -30,3 +30,7 @@ Acceptance: worst of K meets the pass line with the three named agents; a differ
 ## Admin files and the store, 2026-12-04
 
 Owner details, 2026-12-04: publish the conversation as a scrubbed copy under the run's branch, with one line saying the live store was a private repository, as a real circle's must be. The headline time ends when the live page shows the prices from the admin's sheet.
+
+## Private store, 2026-12-04
+
+Owner, 2026-12-04: after a run, copy the conversation out of the private store (dhnt/riverside-bikes-store), scrub it, and publish it under the run's branch of the public repository with one line saying the live store was private. A short script, not a feature.
