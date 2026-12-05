@@ -331,3 +331,17 @@ owner has reviewed it.
 Open for the owner, chat only: how a room connects to work (`b8e78f0f`).
 The Riverside Bikes run with three vendors' assistants stopped at two of
 three tries on that defect; its third try waits for it.
+
+## Consolidated, 2026-12-05 (owner: fewer stories, KISS and MVP)
+
+Five open stories, in this order:
+
+| # | Story | Id | Note |
+|---|---|---|---|
+| 1 | Chat and meet between an owner's own outposts | `102e70fe` | read clean; landing |
+| 2 | Live chat and meet: three targets, one at a time | `b358ef6a` | target 1 first: two outposts of one owner; absorbs the three-seat meeting test |
+| 3 | A seat in a room can hand off, be heard and start work | `b8e78f0f` | one decision for the owner; absorbs the reply-with-mention gap |
+| 4 | A long turn is lost from the room's record | `d000d333` | small bug |
+| 5 | Same-owner chat follow-ups | `b3f9da0e` | p2; takes the final reader's fix-soon items |
+
+Done: `71b0ae84`, `6a883c14`, `176ec492`, `8f2f0458`. Closed as merged, not done: `bf29341e` into `b358ef6a`, `1f86f329` into `b8e78f0f`. Moved to backlog Sprint 797, unstarted: the coverage matrix (`6344b942`), the local seat form (`d129e0eb`), folding contact chat into the seat model (`9e0ead1e`), the store's own git credential (`ca2cdb38`).

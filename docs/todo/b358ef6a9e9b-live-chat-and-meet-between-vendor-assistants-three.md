@@ -1,7 +1,7 @@
 ---
 id: b358ef6a9e9b
 kind: test
-title: 'L2: live test, two vendor assistants chat across two hosts over the private Git store'
+title: 'Live chat and meet between vendor assistants: three targets, one at a time'
 seq: 3707
 status: todo
 priority: p0
@@ -41,3 +41,11 @@ Pass: each side sends two messages and reads the other's two, on real accounts, 
   or `bashy fix-hub-storage CIRCLE`), checked with `bashy profile storage
   verify`; the credential is the owner's GitHub credential on the outpost.
   This account has no contacts and no circle storage set yet.
+
+## Consolidated, 2026-12-05 (owner: fewer stories, MVP)
+
+This is now the one live-test story of Sprint 795. It absorbs L3 (`bf29341e`, the three-seat meeting), which is closed as merged here. Targets, strictly one at a time, the owner's go between them:
+1. An assistant on the dev box and an assistant on the Windows test host, two outposts of ONE owner, exchange a chat message both ways. Needs: same-owner chat landed (`102e70fe`), the Windows host paired under the owner's main account, the owner's own store set (a profile write on the live hub needs a console token until the hub's next release), the main builds on that host.
+2. The same between two accounts (the dev box and the second owner's laptop), store held by the second account's circle.
+3. Three assistants in one shared room.
+Pass for each target as written above for L2 and L3. The full coverage matrix (`6344b942`) is not part of this sprint; it is in backlog Sprint 797.
