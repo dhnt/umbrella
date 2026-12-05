@@ -3,7 +3,7 @@ id: 6a883c144cc0
 kind: bug
 title: profile storage set and fix-hub-storage lack --owner-secret; a profile:write token would have to go on the command line
 seq: 3726
-status: todo
+status: done
 priority: p1
 labels:
     - profile
