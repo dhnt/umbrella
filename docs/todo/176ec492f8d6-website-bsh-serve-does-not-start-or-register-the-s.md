@@ -3,7 +3,7 @@ id: 176ec492f8d6
 kind: bug
 title: website.bsh serve does not start or register the site MCP
 seq: 3700
-status: todo
+status: done
 priority: p1
 labels:
     - site
