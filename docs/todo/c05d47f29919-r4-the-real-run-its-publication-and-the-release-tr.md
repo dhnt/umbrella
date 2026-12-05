@@ -42,3 +42,15 @@ started directly by the runner, no director in the loop, labelled so. R4b:
 one seat per host with stewards seated and directors dispatching; waits for the
 owner's sign-ins on two hosts, one seat confirmation per seat, and go. This
 story stays open for R4b; the sprint is not closed as complete without it.
+
+## Owner decision, 2026-12-05: one real run, the three-host one
+
+R4a (a direct-start run on one host) is dropped. The real run is director
+dispatching across three hosts, answering off: owner seat on the macOS dev
+box, admin seat on a Windows host under a second account (cross-account
+circle by invite and accept), contractor seat in a bashy oci sandbox on the
+gate host. It starts only after the R2j three-host rehearsal is green and
+the director confirms; the single-host `recipe` workflow (R2i) stays as a
+regression test. Store access by per-seat deploy keys, removed after
+publication. The run notes state the side-by-side bashy build on the
+admin's host and why.
