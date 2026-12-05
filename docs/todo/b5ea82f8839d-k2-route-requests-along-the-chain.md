@@ -3,9 +3,11 @@ id: b5ea82f8839d
 kind: feature
 title: 'K2: Route requests along the chain'
 seq: 3598
-status: todo
+status: assigned
 priority: p1
 created: 2026-12-04T20:34:27.415215Z
+weave: 212
+assignee: codex-9b722181
 sprint: 791
 sprint_id: cf52e05a-7f96-5129-b0b6-75ef7318472f
 sprint_title: 'Team: a codified chain of command (bashy team)'
