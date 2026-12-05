@@ -206,3 +206,35 @@ Not in this sprint: a leaderboard, a matrix runner over many teams, cost
 accounting, or any ranking. They follow once one team's run is published and
 reproducible.
 
+## Owner decision, 2026-12-04: the repository
+
+Decision 1 is answered. The owner asked for a repository in the dhnt
+organisation, and `dhnt/riverside-bikes` now exists, public, MIT, holding
+only a README and the licence. It holds everything a stranger needs:
+
+| Path or branch | Holds |
+|---|---|
+| `spec/` | the shapeware specs (R1 writes them here, not in agent-bench) |
+| `main` | the specs, the README, and the reference build from the first accepted run |
+| `runs/<team>` branches | one run each: the generated app, its shaping history and its result |
+| `results/` | one row per run |
+
+agent-bench keeps only a thin pack that points at this repository's specs at
+a pinned commit, so its runner, isolation and scoring are reused and nothing
+is copied.
+
+**Proposed to the owner, not yet decided: the app and its stack.** The specs
+state behaviour only; the venue section of `spec/SKILL.md` states the stack
+so that runs are comparable.
+
+- Go for the server, standard library only, one binary, data in plain files.
+- A Bash# launcher and the five-step dag, as bashy `examples/desk/form` does.
+- Pages rendered by the server, with plain CSS and a little plain script. No
+  frontend build step and no framework: a shaping change is then a small,
+  readable diff that is live at once, which is what the headline time
+  measures. TypeScript would add a toolchain and a build to every change.
+- Not Python: new code is Go, and Go is what bashy provisions on every system.
+- The app: opening hours and the shop's details; bikes for sale and for hire
+  with prices; a service menu; a repair and tune-up booking form; a staff
+  view of bookings with a status; staff editing of stock and prices.
+
