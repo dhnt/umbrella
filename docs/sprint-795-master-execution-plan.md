@@ -137,7 +137,11 @@ Holds over the scope table above where they differ.
   asks for the change, which from there is Sprint 794's workflow unchanged:
   the contractor seat's director starts the harness; the change is verified
   and previewed; the owner approves; the page shows it. The customer never
-  reaches the contractor or the owner directly. H0 settles how a request from
+  reaches the contractor or the owner directly. Why the admin: the admin
+  holds the details and the data the change needs (the hours, the price
+  sheet, the product codes); the owner usually does not, and approves the
+  result without having to supply them. So the admin's step adds those
+  details to the customer's words before the work starts. H0 settles how a request from
   the page reaches the admin with what ships today (the owner's queue with
   the admin as its reader, or a room the admin is in) and what is missing.
 - The change: Saturday opening. The published reference app already opens
