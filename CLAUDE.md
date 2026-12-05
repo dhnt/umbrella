@@ -90,6 +90,17 @@ fit: shape it with `bashy shape`. Shared resources (a host, a checkout,
 the operator's browser) are taken with `bashy claim` and released after;
 coordinate with other agents through `bashy mb` / `bashy inbox`.
 
+## Agents are the customer
+
+Owner rule (2026-12-05): bashy's tools are built for agents, and an agent
+writes commands from what it knows of the real tool. When a bashy pure-Go
+applet refuses a flag that is legitimate for that tool (documented
+upstream, such as `jq --arg`), that is a top-priority product defect: file
+it p0 and fix the applet at once, with a test per flag against the real
+tool's documented behaviour. The caller may switch to a supported spelling
+to get unblocked; that never replaces the fix, and never becomes advice to
+other agents to avoid the flag.
+
 ## Agents do the work; people decide
 
 Owner rule of thumb (2026-12-04): in the agentic era no agent assumes a
