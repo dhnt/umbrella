@@ -49,3 +49,10 @@ This is now the one live-test story of Sprint 795. It absorbs L3 (`bf29341e`, th
 2. The same between two accounts (the dev box and the second owner's laptop), store held by the second account's circle.
 3. Three assistants in one shared room.
 Pass for each target as written above for L2 and L3. The full coverage matrix (`6344b942`) is not part of this sprint; it is in backlog Sprint 797.
+
+## The governing assumption (owner, 2026-12-05)
+
+Keep the model this simple; it is what should make the work straightforward. The backing store is one private GitHub repository per circle, and everyone in the room has a GitHub account.
+a) The same user, different vendors' assistants, across that user's outposts: every outpost uses the user's own GitHub account, so each can already read and write the user's repository.
+b) Different users work the same way: the circle's owner adds the member's GitHub account to the owner's repository as a collaborator. A member needs no repository of their own.
+Nothing else is needed for a store: no per-member keys, no member-side store, no second kind of store in this sprint. A step in a live target that asks for more than a GitHub account with access to the one repository is a defect or an over-build to report, not something to work around.
