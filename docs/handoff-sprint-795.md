@@ -32,9 +32,9 @@ All nineteen umbrella gitlinks equal their remote heads and `bashy mod
 drift` is in sync. The dev box's installed bashy is `d456bf4` and its
 host source checkout matches. The hosted control plane is not in this
 workspace; its two pins of nested yoke modules are older than yoke main, a
-two-line change that was tried and NOT pushed, because its standalone build
-could not be completed in a scratch checkout; it belongs with the next
-release train.
+two-line change that was tried three times and NOT pushed: the hub's own
+tidy target cannot run as shipped, so the bump could not be validated. It
+is recorded as a todo in the hosted store and rides the next release train.
 
 ## The owner's rules for this sprint
 
@@ -161,12 +161,12 @@ alone in 89 s; the end-to-end time with real agents is not measured.
 
 ## Left in place (by host role)
 
-- Dev box: private evidence directories; one bashy backup from today; the
-  outpost binary there is an older build than outpost main and should be
-  updated before a live test.
-- Gate host: the Sprint 794 lane directory (kept for later lanes). The
-  wildcard git safe.directory entry was removed there; a lane that needs
-  one adds a path entry.
+- Dev box: private evidence directories and one bashy backup from today.
+  The installed outpost was updated to outpost main (`cba8328`) during the
+  clean-up, with its rollback copy kept.
+- Gate host: the Sprint 794 lane directories are removed with the rest of
+  that sprint's leftovers. The wildcard git safe.directory entry was
+  removed there earlier; a lane that needs one adds a path entry.
 - Windows test host: unchanged, paired as before; a backup of that pairing.
 - The second owner's laptop: unchanged; possibly one partial temporary
   file; it left the LAN before its builds could be installed. Agents may
@@ -189,3 +189,26 @@ director's private notes hold them.
   run exercises the step; read the assertions and say what was not run.
 - Do not let a sprint collect designs: Sprint 795 reached thirty stories in
   one day before the reset.
+
+## Clean-up done before handoff (owner: nothing is inherited)
+
+- Worker runs: every run of this sprint's managers is closed through
+  weave after proof that its work is on main or was a review; salvage refs
+  are kept locally; no workspace remains for the umbrella or yoke queues.
+  Two finished runs of an earlier sprint were closed the same way.
+- Branches: merged and superseded branches of today's work are deleted in
+  yoke and bashy; the related checkouts hold only their default branch.
+  Finished branches and worktrees of an earlier, closed sprint were removed
+  from the hosted repository's checkout after the same proof; one stray
+  uncommitted change there was saved as a private patch first.
+- Dev box: staged builds, idle throwaway test homes (about 11 GB), eleven
+  older binary backups and a set-aside stale source checkout are removed
+  (salvage refs kept for its two commits that are on no remote branch).
+- Not cleaned, on purpose: five older remote branches in the hosted
+  repository each hold one commit whose files differ from the current dev
+  branch; they need a review by whoever owns that work. A preserved
+  migration directory on the dev box (about 5 GB) predates this sprint and
+  is covered by the migration preservation policy; it needs the owner's
+  decision. The Windows test host's pairing backup, the second owner's
+  laptop, the unlock, the vault entry and the store repository stay as
+  described above, because the first two targets need them.
