@@ -48,3 +48,7 @@ The owner leaves the five points in item 3 above (run host, minimum band, K, ser
 ## Admin files and the store, 2026-12-04
 
 Owner detail, 2026-12-04 (plan, last section): the scenario starts from an email request and a price sheet already saved on the admin's outpost. Write both as fake fixture files for `spec/examples/`. Proposed flow to confirm: the admin's agent reads them locally and asks the contractor in `bashy chat` for a price import in the staff view, sending the column names and two sample rows (a message is limited to 1024 bytes; the sheet's data never goes to the contractor); the owner approves the shaped change; the admin loads the sheet through the app; the live page showing the new prices ends the headline time. Also bring to the owner the one open point there: the circle's store for the real run (recommended: a private repository, with a scrubbed copy of the conversation published into the public repository after each run).
+
+## Request and price sheet in the repository, 2026-12-04
+
+Owner, 2026-12-04, replacing the placement step in the note above: the email request and the price sheet are files in dhnt/riverside-bikes itself (proposed: `scenario/admin/`, marked as fake data). The admin's agent reads them from its clone and gives the contractor the sheet's path; no sample rows go in the message. The contractor can read the whole sheet, which is fine for fake data; the README says in one line that a real shop's sheet would stay on the admin's machine. The store for the conversation is still open for the owner.

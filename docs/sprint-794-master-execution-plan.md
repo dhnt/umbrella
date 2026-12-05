@@ -530,3 +530,26 @@ of the conversation published into the public repository after each run:
 - Each run starts from an empty store, so one run never reads another's
   messages.
 
+## Owner, 2026-12-04: the request and the price sheet live in the same repository
+
+To keep it simple, the email request and the price sheet are files in
+`dhnt/riverside-bikes` itself, not files placed on the admin's outpost by the
+recipe. This replaces the placement step in (a) above; the rest of (a)
+stands.
+
+- Proposed place: `scenario/admin/`, next to the scenario text, as fake data
+  with a line saying so. R0 writes them; R1 may also use the sheet as an
+  example input for the import's contract assertions.
+- The admin's agent reads them from its clone and points the contractor at
+  the sheet by its path in the repository. A message stays well inside the
+  1024-byte limit, and no sample rows need to be copied into it.
+- The contractor can therefore read the whole sheet. That is fine for fake
+  data and makes the import easier to build and to judge. The README says in
+  one line that in a real shop the sheet would stay on the admin's own
+  machine and the contractor would be given only its columns.
+- The recipe places nothing in a seat's home for this; each seat has a clone
+  of the one repository.
+
+Point (b), where the agents' conversation is stored for the real run, is not
+changed by this and is still open for the owner.
+

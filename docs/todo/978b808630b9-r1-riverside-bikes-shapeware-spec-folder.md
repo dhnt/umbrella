@@ -24,3 +24,7 @@ Write the Riverside Bikes shapeware spec folder in github.com/dhnt/riverside-bik
 - Add the thin pack in agent-bench that points at these specs at a pinned commit.
 
 Acceptance: `conform spec check spec/` is clean; `conform mutate` shows the contract notices a broken app; the owner passes the spec review (the existing first gate). Depends on R0.
+
+## Request and price sheet in the repository, 2026-12-04
+
+Owner, 2026-12-04: the price sheet is a file in the repository (proposed `scenario/admin/`). Use it as the example input for the price import's contract assertions, so the judge and the demo read the same sheet.

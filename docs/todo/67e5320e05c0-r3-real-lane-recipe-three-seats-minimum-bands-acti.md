@@ -32,3 +32,7 @@ From the review against Sprint 786 (plan, last section): (1) wire each seat's ha
 ## Admin files and the store, 2026-12-04
 
 Owner details, 2026-12-04 (plan, last section): the recipe places the email request and the price sheet fixtures in the admin seat's home. The circle's store for the real run is as the owner decides at R0; the recommendation is a private repository created with the shipped tool, an empty store per run, and no seat holding write access to the public repository that holds the specs and the contract. The conversation is published only as a scrubbed copy.
+
+## Request and price sheet in the repository, 2026-12-04
+
+Owner, 2026-12-04: the recipe places no request or price sheet in a seat's home. They are files in the one repository and each seat works from its clone.
