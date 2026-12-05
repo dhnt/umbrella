@@ -8,9 +8,9 @@ priority: p1
 labels:
     - shaping
 created: 2026-12-05T17:34:52.162559Z
-sprint: 795
-sprint_id: 5e960a5b-3a65-51be-be6f-12329464a109
-sprint_title: Shape button to the director, shown on Riverside Bikes
+sprint: 797
+sprint_id: 455dfa19-e0e1-5945-8e7b-2457d28f106d
+sprint_title: Shape button, decision page and Riverside Bikes live tests (moved out of Sprint 795)
 ---
 
 A dry run on the dev box with the installed bashy (main 4db9c154), a throwaway home and the hand-made Saturday change (shape wish --from) found four things the solo gate row cannot see: the gate verifies and approves through an in-process shape.Service with a fixture verifier and activator, not through bashy shape verify/preview/approve.

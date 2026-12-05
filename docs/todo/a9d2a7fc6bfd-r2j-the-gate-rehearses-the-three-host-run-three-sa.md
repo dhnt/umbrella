@@ -6,9 +6,9 @@ seq: 3682
 status: todo
 priority: p1
 created: 2026-12-05T11:54:54.481526Z
-sprint: 795
-sprint_id: 5e960a5b-3a65-51be-be6f-12329464a109
-sprint_title: Shape button to the director, shown on Riverside Bikes
+sprint: 797
+sprint_id: 455dfa19-e0e1-5945-8e7b-2457d28f106d
+sprint_title: Shape button, decision page and Riverside Bikes live tests (moved out of Sprint 795)
 ---
 
 The rehearsal for the real run (owner decision 2026-12-05: one real run, three hosts, director dispatching, answering off). A starter-gate container workflow `three-host`, built on R2i's `recipe` (rows as data, R3's pack files read in place, same judge/scrub/publish-scratch), with three sandboxes standing for the three hosts.

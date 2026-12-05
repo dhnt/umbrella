@@ -10,9 +10,9 @@ labels:
     - shaping
     - site
 created: 2026-12-05T18:04:44.993103Z
-sprint: 795
-sprint_id: 5e960a5b-3a65-51be-be6f-12329464a109
-sprint_title: Shape button to the director, shown on Riverside Bikes
+sprint: 797
+sprint_id: 455dfa19-e0e1-5945-8e7b-2457d28f106d
+sprint_title: Shape button, decision page and Riverside Bikes live tests (moved out of Sprint 795)
 ---
 
 Owner, 2026-12-05: independent of Sprint 794's Riverside Bikes flow; any small shaped site will do.

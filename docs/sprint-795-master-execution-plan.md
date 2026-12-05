@@ -297,3 +297,37 @@ New order of the sprint:
 4. The site wiring bugs and L1 (Shape button to the store).
 5. The decision page, the shipped single-owner path, H0 to H2 and the
    Riverside Bikes live tests.
+
+## Reset, 2026-12-05 afternoon (owner): Sprint 795 is chat only
+
+The owner called a reset: the day's work had spread too wide. Sprint 795 is
+trimmed to chat and meet between vendor assistants and nothing else. This
+section replaces every order of work given above.
+
+One target at a time. The first: an assistant on the dev box and an
+assistant on the Windows test host, two outposts of one owner, exchange a
+chat message both ways. Nothing else starts until that works.
+
+Stays in Sprint 795: same-owner chat (`102e70fe`) and its follow-ups
+(`b3f9da0e`), the room defects found in the Riverside Bikes run
+(`b8e78f0f` the turn prompt forbids commands, `1f86f329` a reply with a
+mention reaches nobody, `d000d333` a long turn is lost from the record),
+the coverage matrix (`6344b942`), the live chat and meet tests (`b358ef6a`,
+`bf29341e`), the local seat form (`d129e0eb`, planned, owner's go), folding
+contact chat into the seat model (`9e0ead1e`), and the store's git
+credential (`ca2cdb38`). Done here: `71b0ae84`, `6a883c14`, `176ec492`,
+`8f2f0458`.
+
+Moved, unstarted, to backlog Sprint 797 (uuid
+`455dfa19-e0e1-5945-8e7b-2457d28f106d`; 797 is this host's local label):
+the Shape button stories (H0, H1, H2, L1), the decision page (`f78d9c0c`),
+the shipped single-owner shape path (`35320d70`), the Riverside Bikes real
+runs and lanes carried from Sprint 794 (R2, R2j, R3, R4, R5), the site MCP
+read tools (`b29c4480`), the off-host seat (`71b47dca`, design agreed), the
+S3-compatible store (`6457c353`) and the parked member-key design
+(`a6a63589`). Sprint 797 starts only after the chat target works and the
+owner has reviewed it.
+
+Open for the owner, chat only: how a room connects to work (`b8e78f0f`).
+The Riverside Bikes run with three vendors' assistants stopped at two of
+three tries on that defect; its third try waits for it.
