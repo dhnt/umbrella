@@ -31,10 +31,12 @@ chat manager session.
 All nineteen umbrella gitlinks equal their remote heads and `bashy mod
 drift` is in sync. The dev box's installed bashy is `d456bf4` and its
 host source checkout matches. The hosted control plane is not in this
-workspace; its two pins of nested yoke modules are older than yoke main, a
-two-line change that was tried three times and NOT pushed: the hub's own
-tidy target cannot run as shipped, so the bump could not be validated. It
-is recorded as a todo in the hosted store and rides the next release train.
+workspace; its two pins of nested yoke modules were older than yoke main and
+were brought to yoke main at the end of the clean-up, on its dev branch
+(the modules differ only in a toolchain line; verified by a Linux build
+and vet; its tests were not run and it ships with the next release train).
+Its own tidy target cannot run as shipped, which is noted in the hosted
+store.
 
 ## The owner's rules for this sprint
 
@@ -204,9 +206,11 @@ director's private notes hold them.
 - Dev box: staged builds, idle throwaway test homes (about 11 GB), eleven
   older binary backups and a set-aside stale source checkout are removed
   (salvage refs kept for its two commits that are on no remote branch).
-- Not cleaned, on purpose: five older remote branches in the hosted
-  repository each hold one commit whose files differ from the current dev
-  branch; they need a review by whoever owns that work. A preserved
+- Five older remote branches in the hosted repository were reviewed and
+  removed: four had a same-subject commit on its dev branch with nearly
+  every line present, the fifth was an early draft of a file that exists
+  there in a later form; salvage refs are kept locally.
+- Not cleaned, on purpose: a preserved
   migration directory on the dev box (about 5 GB) predates this sprint and
   is covered by the migration preservation policy; it needs the owner's
   decision. The Windows test host's pairing backup, the second owner's
