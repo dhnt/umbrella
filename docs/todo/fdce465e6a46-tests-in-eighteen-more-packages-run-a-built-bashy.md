@@ -1,0 +1,26 @@
+---
+id: fdce465e6a46
+kind: task
+title: Tests in eighteen more packages run a built bashy with the real home (follow-up to 4d45f9f5)
+seq: 3681
+status: todo
+priority: p2
+labels:
+    - tests
+created: 2026-12-05T11:35:15.017206Z
+---
+
+Follow-up from todo 4d45f9f5 (2026-12-05). The 4d45f9f5 fix gave internal/agentos, cmd/bashy and yoke pkg/ask an isolated home through TestMain (yoke pkg/testenv.IsolateHome, which also exports BASHY_TEST_FORBIDDEN_HOME). The packages below still run a test-built bashy with the account's real home and are out of that change. The product guard now keeps them from moving the bashy source checkout (an unstamped branch build is refused). They can still write any other state under the real home that the commands they run touch: the decisions journal, the message board and inbox stores, todo and sprint stores, adapter and tool caches, shims and config under $HOME. They do not carry BASHY_TEST_FORBIDDEN_HOME, so the loud write guard does not fire for them.
+
+Inherit both HOME and BASHY_HOME (everything above, under the real ~/.bashy and ~):
+- examples/api-rods, examples/backup-pull, examples/cast, examples/chrome, examples/clip, examples/shape-feed, examples/trove, examples/vendor-recheck
+- tests/starter-gate-e2e (app build and judge commands). This is Sprint 794's gate: tell the Sprint 794 manager before anyone edits it.
+- yoke pkg/artifact (the fixed-point runner)
+
+Isolate BASHY_HOME but inherit HOME (no ~/.bashy writes; still HOME-relative state such as ~/.config, ~/.cache, ~/.local and shims):
+- examples/apps, examples/defaults, examples/film, examples/oss-rods, examples/service-door, examples/triage, examples/workflow
+
+Set a fixture HOME but inherit an exported BASHY_HOME (writes into the real bashy home when the caller has exported BASHY_HOME, as weave workers and managers often do):
+- examples/onboard, examples/satellite-member, examples/satellite-provision
+
+Eighteen packages is a sweep: it needs its own short plan (the mass-change rule) before code. The likely shape is one TestMain per package calling testenv.IsolateHome, checked by the same gate-host reproduction (throwaway home, watcher on the source checkout, plus a diff of the fake home after the run).
