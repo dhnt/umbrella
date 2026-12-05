@@ -6,8 +6,8 @@ seq: 3686
 status: assigned
 priority: p1
 created: 2026-12-05T13:07:30.552793Z
-weave: 248
-assignee: codex-gpt6-astra
+weave: 250
+assignee: codex-gpt5.6-sol
 sprint: 794
 sprint_id: c6c603c6-6f3e-5660-9443-ccf80abfb72e
 sprint_title: 'Riverside Bikes: shaping with three real agents from public specs, and a genie-driven workflow gate'
@@ -63,3 +63,37 @@ designated agent, no relay code on the admin's outpost in this cut.
 - Follow-up (Sprint 795 plan, not built now): site-support as a role under the
   steward on the admin's outpost, the designated reader and later answerer of
   visitors' questions.
+
+## Send-back 1, 2026-12-05: independent read found a blocker; deliver into a room no director reads
+
+The independent read (different vendor) answered "no": the relay went through
+the owner's contact chat, and on the admin's host a director with dispatch on
+starts its harness from a contact peer's message (`director.go` 816, 872),
+with full authority by default. A sentence in the body is not a boundary.
+
+Director's ruling: the boundary holds by construction; a visitor's text never
+enters a channel any director reads.
+
+1. FIRST, verify from the code and a unit test, before changing delivery:
+   does the product ship a multi-member circle room that is NOT a contact chat,
+   travels between hosts through the circle's store (as Sprint 789 made rooms
+   do), and shows in the admin's `bashy inbox` or `meet read`? If yes: post the
+   visitor's question there (one dedicated room for visitor questions; members
+   the serving seat and the admin; no agent participants; the post addresses
+   only the admin). If no, or the admin would not see it: STOP and report.
+   Manager's reading of the code: the director walks only contact chats; the
+   steward supervisor reads its bus seat inbox, the board and sphere contacts;
+   only relay DMs spawn automatically; room dispatch needs an explicit
+   `meet dispatch` and wakes only addressed agent participants.
+2. Pin the boundary from the director's side: a test in yoke `pkg/meet`
+   named for why it exists (a visitor-room message starts nothing): a message
+   in that room, from any speaker, with dispatch on, starts no harness. No
+   behaviour change in the director.
+3. Should-fix: `site_request` calls the read-tier check (`allowRead`) like the
+   other site tools; a server-side visitor key (from the site caller, not the
+   caller-chosen reference) drives the per-visitor limit and the attribution;
+   the caller's chosen reference appears only as the visitor's own words;
+   the size check (whole body) runs before the quota is taken.
+4. Keep the "quoted data" wording in the body but never count it as a
+   safeguard in notes or comments.
+Then the independent read repeats on the fixed code with the same question.
