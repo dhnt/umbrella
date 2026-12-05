@@ -3,14 +3,15 @@ id: 9b9493441361
 kind: task
 title: 'R2d: the gate seats each seat''s steward live, as a circle does, before the director''s pass'
 seq: 3663
-status: assigned
+status: done
 priority: p1
 created: 2026-12-05T07:17:16.333325Z
-weave: 234
 assignee: codex-gpt6-astra
 sprint: 794
 sprint_id: c6c603c6-6f3e-5660-9443-ccf80abfb72e
 sprint_title: 'Riverside Bikes: shaping with three real agents from public specs, and a genie-driven workflow gate'
+closed: 2026-12-05T07:32:58.079984Z
+closed_by: claude-opus5.5
 ---
 
 Gate setup update after R6i. At the landing heads (bashy origin/s794-bashy-land 2852cf7a, yoke origin/s794-r6-final 9354e7ae, other siblings at umbrella main) the gate fails at dispatch_zero_model: 'director: [not-steward] caller does not hold the steward link: caller="" configured="owner-genie" live_holder="" liveness=vacant'. Root cause (manager): a test-fixture defect. R6i (reviewed, DISPATCH SAFE) requires the pass's caller to be the agent that holds the seat's LIVE steward seat and equals the director's configured identity; the gate's setup predates R6i and never seats a steward, and runs director-pass without a resolvable agent identity.

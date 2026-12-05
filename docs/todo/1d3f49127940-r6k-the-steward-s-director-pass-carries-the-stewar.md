@@ -3,12 +3,15 @@ id: 1d3f49127940
 kind: task
 title: 'R6k: the steward''s director pass carries the steward''s identity'
 seq: 3664
-status: todo
+status: done
 priority: p1
 created: 2026-12-05T07:19:01.52736Z
+assignee: codex-gpt5.6-sol
 sprint: 794
 sprint_id: c6c603c6-6f3e-5660-9443-ccf80abfb72e
 sprint_title: 'Riverside Bikes: shaping with three real agents from public specs, and a genie-driven workflow gate'
+closed: 2026-12-05T07:47:18.381706Z
+closed_by: claude-opus5.5
 ---
 
 Product gap found at the landing gate (manager, 2026-12-05). bashy internal/agentos: starting the steward takes the live seat itself (startStewardSession -> acquireHostStewardSeat; steward.go ~312), but the loop's director pass runs 'bashy meet director-pass --reader <agent>' as a subprocess with cmd.Env = os.Environ() (steward_director.go invokeDirectorInboxPass), so it carries whatever identity the supervisor's launcher had: none when a person starts the steward. The director (R6i, reviewed) then refuses it as not the steward.
