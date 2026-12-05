@@ -43,11 +43,6 @@ Also: checking for new messages should not need a list call per machine per minu
 
 Not started. Design note first; reuse the Sprint 789 store interface and gate; no second room layout.
 
-## Owner, 2026-12-05: the backing store is a setting of each room
+## Owner, 2026-12-05: the backing store is per circle
 
-The store is chosen per room, not fixed per circle. Design points to settle in the note, smallest first:
-- A circle (and the owner's own outposts) has a default store; a room may name another when it is opened. The choice is part of the room's own record and does not change afterwards, so a conversation never splits across stores.
-- A member's outpost must be able to find a room without being told out of band: the circle card lists the stores the circle uses, default first, and intake reads each of them. A room in a store the card does not list is not found, which is the refusal case to test.
-- Access follows the store kind: a GitHub store asks every member of that room for a GitHub account, a Drive store for a Google account, an S3-compatible store for neither. Opening a room in a store that some invited seat cannot reach fails with the cause and the fix (pick another store, or name what the member lacks).
-- The own-outposts store from todo 102e70fe is the same idea: a room on the owner's own store. One mechanism, not two.
-Check at source how much of this the Sprint 789 store interface already carries (the store address is per circle today), and what the room record already stores.
+Kept simple: one store per circle, as today. The owner considered a store per room and decided against it the same day. A circle picks one of the store kinds (GitHub, Drive, S3-compatible); every member of the circle must be able to reach that kind. The own-outposts store from todo 102e70fe stays as it is. No per-room setting, no list of stores on the card.
