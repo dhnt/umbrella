@@ -3,7 +3,7 @@ id: 1c027053521e
 kind: bug
 title: bashy jq accepts only -c -e -n -r; common jq flags exit 2
 seq: 3705
-status: todo
+status: done
 priority: p1
 labels:
     - jq
