@@ -3,12 +3,14 @@ id: 90e9ecc1bae0
 kind: feature
 title: 'R7: a visitor''s filed wish is posted to the circle''s admin'
 seq: 3685
-status: todo
+status: wontfix
 priority: p1
 created: 2026-12-05T13:03:39.413826Z
+assignee: codex-gpt6-astra
 sprint: 794
 sprint_id: c6c603c6-6f3e-5660-9443-ccf80abfb72e
 sprint_title: 'Riverside Bikes: shaping with three real agents from public specs, and a genie-driven workflow gate'
+closed: 2026-12-05T13:06:21.437599Z
 ---
 
 Owner cut 2026-12-05 (via the director): a visitor's wish reaches the admin. One thing only.
