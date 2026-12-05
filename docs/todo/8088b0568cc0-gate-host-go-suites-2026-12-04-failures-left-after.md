@@ -6,7 +6,7 @@ seq: 3596
 status: assigned
 priority: p2
 created: 2026-12-04T20:20:15.809044Z
-weave: 4
+weave: 5
 assignee: muse-wonder
 sprint: 790
 sprint_id: 106604b3-d324-531c-b894-93c89303d44b
