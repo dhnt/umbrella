@@ -49,3 +49,9 @@ Expected failures and causes:
 Nothing in chat or meet keys on a vendor account or vendor email.
 
 Order (approved): after 102e70fe, P2 cells in the gate (reuse side c); P1 three seats with replies; cause 4; P3 joiners after the owner's rule. Every P cell uses vendor-style seat names (claude, codex, agy, muse, with instances), never fixture-sender; still no real vendor account.
+
+## Owner, 2026-12-05: the vendor sign-up email differs from the hub account email
+
+A real case to support and to prove: the outpost's owner is registered with the hub under one email, and the vendor assistant on that outpost is signed up with the vendor under a different email (even a different person's). The vendor email is never registered with the hub, never invited to a circle and never appears in an address. The seat is agent@outpost under the outpost's owner; an invite or a chat between owners names the hub account only.
+
+Add as explicit cells, sandbox and in the owner's live case 2: (a) the assistant's vendor identity differs from the outpost owner's hub email on one side; (b) on both sides; (c) two outposts of one hub account whose assistants use two different vendor emails. Pass: chat and meet work with no step that asks for, stores or compares a vendor email; attribution shows the seat and the hub profile. Anything in the product that asks for the vendor email to match is a defect.
