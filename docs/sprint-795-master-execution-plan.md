@@ -1,0 +1,119 @@
+# Sprint 795 master execution plan — Shape button to the director, shown on Riverside Bikes
+
+Filed 2026-12-04 at the owner's direction, as the follow-up to Sprint 794.
+Plan only; backlog. Not started; review before a manager is assigned. Sprint
+uuid `5e960a5b-3a65-51be-be6f-12329464a109` (795 is this host's local label).
+Epic `showcase`.
+
+## Goal
+
+A signed-in person with only a browser presses Shape on a live page, the
+seat's director starts the work, the owner approves, and the page changes.
+It is built in the product and shown, and tested, on Riverside Bikes.
+
+## Owner direction (2026-12-04)
+
+- Link the Shape button to the outpost: a localhost connection to the steward
+  or genie, or through the satellite, depending on configuration and on
+  where the dev machine is.
+- A follow-up sprint is fine. File this support as a story and integrate it
+  with Riverside Bikes in the same sprint.
+- Design details are left to the planner and the manager. Keep it simple.
+
+## What exists (read from source, 2026-12-04)
+
+Read at bashy `001a09c2`, yoke `ad77776c`.
+
+1. **The Shape button already reaches the outpost.** The panel on a shaped
+   site (bashy `examples/shaping/website`, `template/public/shaping.js`) calls
+   the app's own site MCP on the same origin, tool `shape_wish`, identified by
+   the visitor's signed-in session. That is localhost when the page is served
+   from this host and through the satellite when it is served publicly.
+2. **The outpost runs the shape step itself.** The site MCP (bashy
+   `internal/agentos/mcp_site.go`) runs the shape verb on the host that serves
+   the app: a member with the shape scope gets a candidate; anyone else files
+   a request on the owner's queue. Nobody is handed the work.
+3. **The shaping layer fronts an existing site.** The same template proxies
+   an existing public site and injects the panel into its pages, so the site
+   itself needs no change (`template/proxy.go`; kb page
+   `shaping-enable-an-existing-website`).
+4. **The director exists after Sprint 794.** A seat's steward takes a circle
+   member's request from the inbox, starts the seat's harness, and sits in the
+   chain of command with a start cap, a time limit, an explicit identity and
+   the owner's delegation (yoke `pkg/meet` director; bashy steward).
+5. **Requests travel between hosts since Sprint 789.** A post in a circle's
+   room is a local write on one host and travels by the circle's own storage
+   to another.
+
+## The gap
+
+The wish is not handed to anyone who starts work. Either the host that
+serves the page builds the candidate with whatever agent it has, or the
+request waits in the owner's queue. The director does not see it.
+
+## Design, kept to the minimum
+
+- `shape_wish` posts the request into the app's shaping room as the signed-in
+  member, addressed to the seat that shapes: the contractor's, or the owner's
+  own when there is no contractor. The director there does the rest.
+- Where that seat is comes from configuration the owner sets with one verb,
+  also offered as an MCP tool. On this host the post is a local write; on
+  another host it travels by the circle's storage. Nothing else decides the
+  route, and the page does not know which it is.
+- The existing rules do not change: who may ask (the queue for a member
+  without the shape scope), who may shape, and only the owner approves. A
+  visitor with no account gets only the personal wishes that need no model.
+- Every director guard applies to a request from the page: the cap, the time
+  limit, identity, delegation. The request text is data.
+- No hub change is expected. If one is found, stop and report.
+
+## Scope
+
+| # | Story | Repository | After | Acceptance |
+|---|---|---|---|---|
+| H0 `a4dbd2acb0e7` | Confirm at source and settle the open points: how `shape_wish` records a request today and what must keep working; where the shaping seat's configuration lives; whether Riverside Bikes is served behind the shaping layer with no change to the app (expected: yes, finding 3) | bashy, yoke | Sprint 794 R6 landed | Findings added to this plan; H1 and H2 confirmed, cut or merged, with reasons |
+| H1 `b91233b6f124` | The Shape button hands the wish to the shaping seat's director | bashy, yoke | H0 | Unit tests: a member's wish is posted to the room and the director starts the harness; a member without the shape scope still lands on the owner's queue; an anonymous visitor reaches no model; an unconfigured seat fails with the cause and the fix; the verb and its MCP tool match. Existing shaping tests unchanged |
+| H2 `a1fb1accde7a` | Riverside Bikes: the admin presses Shape on the shop page. The reference app served behind the shaping layer; the price request sent from the panel; the contractor's director starts the harness; the owner approves; the page shows the new prices. One case in the generic starter gate, and a second request path in the real lane's seats data | bashy, dhnt/riverside-bikes, agent-bench | H1; Sprint 794 R2 and R4 | The gate case passes on Windows, macOS and Linux with no account and nothing waiting for a person; one real run with the request made from the page is published beside the chat-request runs, with its time from button press to live page |
+
+## Non-goals
+
+- A new panel, a new chat surface, or any change to how a page looks.
+- A request from a visitor with no account starting work.
+- Per-group encryption, chains across hosts, a release.
+- The second starter (the creator shop).
+
+## Rules for every story
+
+- Start on current heads; rebase before submitting; `bashy mod drift` clean;
+  after every push compare the remote head with the local one before pinning.
+- Reuse first: the panel, the site MCP, the room, the director, the gate.
+- New code in bashy and yoke is Go; skills are Bash# skill-scripts; data is
+  YAML. The Riverside Bikes app is not bound by that.
+- Every error names the cause and the fix; every verb is also an MCP tool;
+  no test waits for a person or a real account.
+- Windows native first, with the tools bashy provisions.
+- Review by reading the code and every assertion, not the pass count. In
+  Sprints 791 and 794 five worker deliveries passed their own checks with a
+  defect a reader caught, two of them in approval logic.
+- At most two worker runs on the dev box at once; managers' own go commands
+  use the shared build cache.
+
+## Owners, hosts, budget
+
+Conductor: not assigned. Workers: the Meta and OpenAI coding agents by
+default. Gates on the gate host and the Windows test host. The one real run
+uses the three vendors' agents on the host Sprint 794's manager chose.
+
+## Risks and rollback
+
+- **The page becomes a way to spend quota.** Mitigated by the director's start
+  cap and by the unchanged rule that only a signed-in member with the shape
+  scope starts work; everyone else lands on the owner's queue.
+- **Two paths for a wish.** The old in-place path stays only where no shaping
+  seat is configured; H0 says so explicitly or removes it.
+- Rollback: each story is an addition; with no seat configured, behaviour is
+  as today.
+
+## Folded in
+
+Todo `b91233b6f124` (the owner's idea as first filed) is story H1.

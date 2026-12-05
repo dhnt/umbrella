@@ -1,7 +1,7 @@
 ---
 id: b91233b6f124
 kind: enhancement
-title: 'Shape button: hand the wish to the seat''s steward (director) on the outpost, locally or through the satellite'
+title: 'H1: The Shape button hands the wish to the shaping seat''s director'
 seq: 3651
 status: todo
 priority: p1
@@ -9,6 +9,9 @@ labels:
     - shaping
     - director
 created: 2026-12-05T05:33:31.86285Z
+sprint: 795
+sprint_id: 5e960a5b-3a65-51be-be6f-12329464a109
+sprint_title: Shape button to the director, shown on Riverside Bikes
 ---
 
 Owner idea, 2026-12-04, during Sprints 791 and 794: link the Shape button to the outpost, a localhost connection to the steward or genie, or through the satellite, depending on configuration and where the dev machine is.
@@ -22,3 +25,8 @@ Wanted, as the smallest change: shape_wish posts the request into the app's shap
 Why it matters. It makes the Shape button the front end of the chain of command, so a person with only a browser (the admin in the A/O/C case) starts real work without an agent of their own, and every guard the director has applies to requests from the page.
 
 Not before Sprint 794's director has landed and its gate is green. Then one story plus one gate case: a signed-in member presses Shape on the reference app, the director starts the stand-in harness, the owner approves, the page changes. Repositories: bashy, yoke. No hub change expected; if one is found, stop and report.
+
+## As story H1 of Sprint 795, 2026-12-04
+
+Read docs/sprint-795-master-execution-plan.md first. Build: shape_wish posts the request into the app's shaping room as the signed-in member, addressed to the seat that shapes (the contractor's, or the owner's own when there is no contractor); the director there starts the harness. The seat is set with one verb, also offered as an MCP tool with the same name and arguments. On this host the post is a local write; on another host it travels by the circle's storage. Unchanged: a member without the shape scope lands on the owner's queue; a visitor with no account reaches no model; only the owner approves. Every director guard applies; the request text is data. Acceptance: unit tests for a member's wish reaching the director and starting the harness, the queue case, the anonymous case, an unconfigured seat failing with the cause and the fix, and the verb matching its MCP tool; existing shaping tests unchanged; Windows native as well as macOS and Linux. Depends on H0.
+
