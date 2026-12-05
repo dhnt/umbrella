@@ -3,9 +3,11 @@ id: 64d15c4ac589
 kind: test
 title: 'R2i: the gate rehearses the real run: recipe and three-host workflows on R3''s files'
 seq: 3680
-status: todo
+status: assigned
 priority: p1
 created: 2026-12-05T11:35:10.624216Z
+weave: 245
+assignee: codex-gpt6-astra
 sprint: 794
 sprint_id: c6c603c6-6f3e-5660-9443-ccf80abfb72e
 sprint_title: 'Riverside Bikes: shaping with three real agents from public specs, and a genie-driven workflow gate'
@@ -19,3 +21,24 @@ Two new starter-gate container workflows (data-driven, same launcher `tests/star
 Evidence states in words which layer is faked (hub, owner authorize, harness launch) and that the real run is the first to exercise it. A change to any R3 file reruns the rehearsal. The seats `rehearsal` row's harness field points at the gate's stand-in (adjust seats.yaml in agent-bench if needed, with the reason). The answer-key patch stays in bashy tests; the stand-in may use it (it is the gate's stand-in), the pack never does.
 
 Acceptance: both workflows green in the container lane on the Linux gate host at the delivered heads (manager runs it); existing seven workflows unchanged and green; `go test ./tests/starter-gate-e2e/...` (launcher tests) pass. No product code change; no new runner. Dev box: no agentos e2e tests except with HOME=$(mktemp -d) BASHY_HOME=$(mktemp -d) (todo 4d45f9f5).
+
+## Owner requirement, 2026-12-05 (via the director): three business cases as seats rows
+
+Folded into R2i (the worker had just started). One workflow, three seat
+configurations as data, no new workflow code per case:
+
+- Rows in the same seats file: `solo` (owner only; the owner has the outpost
+  and acts as the admin), `owner-admin` (no contractor), `aoc` (admin, owner,
+  contractor; what the gate runs today). Required: solo and aoc; owner-admin
+  preferred (only if it costs no more than a row and a rerun).
+- Who asks: the admin when the row has one, else the owner. Who shapes: the
+  contractor's seat when the row has one, else the owner's own seat (its
+  director dispatches the owner's harness). Who approves: always the owner,
+  through the owner seat's genie under the owner's delegation.
+- Solo: the same seat asks, shapes and approves; the approval stays a distinct
+  recorded step, and the `no-owner-delegation` negative must still fail there.
+- Same starter, same price request, same judge for every row. A stage that
+  needs a branch for a missing seat reads it from the row.
+- If a case cannot run because the product does not support it (for example
+  the owner's own seat dispatching to itself), stop at that stage and report
+  it by name: a finding for the owner, not something to work round.
