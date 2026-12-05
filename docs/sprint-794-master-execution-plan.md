@@ -178,3 +178,31 @@ proposes K.
 
 Todo `0a4ff80619e2` (the Sprint 789 three-vendor smoke) is replaced by R3 and
 R4: the real run is the smoke.
+
+## Owner note, 2026-12-04: build up to measuring harnesses, models and teams
+
+The same scenario can become a measurement: different harnesses and models,
+and which team of tools works best. Examples the owner gave: all three seats
+on one harness with different models from the same vendor, and other
+variations, each kept on its own branch or release of the results, measured
+by the time from the request to the live page.
+
+This is future input, not stories in this sprint. What this sprint does so
+that it needs no rework later:
+
+- **A run is described by data, never by code.** The seats file (R3) names,
+  per seat, the harness and the model. One harness with three models, three
+  harnesses, or one agent in every seat are rows in that file.
+- **Every result row records what ran and how long it took** (R3, R4): per
+  seat the harness, the model and its band; the specs' version; the bashy
+  version; and the times of the steps, from which the one headline number
+  comes: from the admin's request to the changed page being live. Also the
+  time to the first working app, and the number of turns and approvals.
+- **Results are append-only and keyed by that description** (R4), so runs of
+  different teams sit side by side and a branch or release of the results
+  repository is a natural place for a series.
+
+Not in this sprint: a leaderboard, a matrix runner over many teams, cost
+accounting, or any ranking. They follow once one team's run is published and
+reproducible.
+
