@@ -1,0 +1,18 @@
+---
+id: b44113aa521e
+kind: feature
+title: Connect the existing xterm.js terminal to the browser Bashy worker
+seq: 3690
+status: todo
+labels:
+    - browser
+    - wasm
+created: 2026-12-05T13:55:59.320454Z
+sprint: 796
+sprint_id: 7f0ecf37-42b7-56fa-ad13-bdbd95459272
+sprint_title: Run Bashy in the browser with Bash, Bash# and yoke
+---
+
+Reuse the vendored xterm.js terminal and fit assets in yoke/pkg/webconsole/artifact/vendor, and reuse the existing terminal UI wiring where it applies. Attach terminal input, output and resize to the browser worker. The runtime endpoint is the local worker. Keep one session alive across commands.
+
+Acceptance: in desktop Chromium, enter Bash and Bash# commands from the existing xterm.js surface, see ordered output, resize the terminal and interrupt a running command with Ctrl-C. Confirm the same session takes another command after interruption. The browser fetches static assets and executes commands locally, with no PTY WebSocket or execution server.
