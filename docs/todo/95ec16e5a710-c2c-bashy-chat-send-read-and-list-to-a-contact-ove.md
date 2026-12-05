@@ -3,27 +3,17 @@ id: 95ec16e5a710
 kind: feature
 title: 'C2c: bashy chat send, read and list to a contact over hub storage'
 seq: 3622
-<<<<<<< HEAD
 status: done
-=======
-status: todo
->>>>>>> origin/main
 priority: p0
 labels:
     - comms
 created: 2026-12-04T23:57:41.462017Z
-<<<<<<< HEAD
 assignee: codex-9b722181
 sprint: 789
 sprint_id: df772eb5-2f82-5608-92a6-4361f87feaaa
 sprint_title: 'bashy chat and meet: one conversation path (room first, one resolver, one inbox)'
 closed: 2026-12-05T00:25:11.792125Z
 closed_by: claude-fable5.2
-=======
-sprint: 789
-sprint_id: df772eb5-2f82-5608-92a6-4361f87feaaa
-sprint_title: 'bashy chat and meet: one conversation path (room first, one resolver, one inbox)'
->>>>>>> origin/main
 ---
 
 This story carries the build of C2 (56bb6df15f23). It exists because `bashy sprint assign` refuses C2 itself: that story file is present in two todo stores the sprint tracks (the shared checkout and the worker clone), and there is no verb to untrack one. Nothing is added to C2's scope. When this story is accepted, C2 is closed with it. Read docs/sprint-789-master-execution-plan.md from 'Owner decisions and rescope' to the end first; the later sections hold.
