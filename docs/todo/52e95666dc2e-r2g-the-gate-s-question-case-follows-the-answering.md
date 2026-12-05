@@ -17,3 +17,17 @@ Fix in the gate only, testing both settings:
 2. harness_question_answering_on: in the contractor seat only, the fixture turns answering on with the shipped director verb ('bashy director --answering' as the seat's person), keeps the owner's delegation to the director identity, and asserts the existing expectations: answered on the controlled model, recorded by the director identity on behalf of the owner via delegate, model_calls 1, harness continues.
 The product default stays OFF; no product change; approval_test.go untouched; native subset still passes; both cases are seated (container target).
 Base: bashy origin/s794-land (894d6445) with yoke origin/s794-land (d3c3531b), umbrella workspace. Commit on top of 894d6445; do not push; do not touch umbrella pins or kb. Go only. The container run is the manager's before acceptance.
+
+## Director, 2026-12-05: details
+
+- Default OFF is the landing condition: forwarded unchanged, zero model calls,
+  nothing recorded as an answer; the harness continues on its own reading or
+  stops as its seat instruction says. Assert the OFF state by READING the
+  director setting (bashy director --json), not by assuming it.
+- Answering ON, contractor test seat only, set with the shipped verb, on the
+  controlled model: keep it (the only end-to-end cover of that path). A failure
+  for a product reason in the answering path is classified and recorded on
+  follow-up f282dd7a and does not block the landing (answering ships off); a
+  fixture reason is fixed.
+- Evidence lists the two cases under separate names, and the gate's summary
+  line states which state the product ships in (answering off).
