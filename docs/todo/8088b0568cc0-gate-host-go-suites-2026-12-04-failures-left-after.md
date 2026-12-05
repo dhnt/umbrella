@@ -3,14 +3,15 @@ id: 8088b0568cc0
 kind: bug
 title: 'Gate-host Go suites, 2026-12-04: failures left after the bashy and ycode cycle removal, classified'
 seq: 3596
-status: assigned
+status: done
 priority: p2
 created: 2026-12-04T20:20:15.809044Z
-weave: 5
 assignee: muse-wonder
 sprint: 790
 sprint_id: 106604b3-d324-531c-b894-93c89303d44b
 sprint_title: 'Green suites after the pin sync: reviewed Go toolchain, two bashy tests, gate-lane leftovers'
+closed: 2026-12-05T01:04:26.291647Z
+closed_by: claude-opus5.5
 ---
 
 Run by the Sprint 785 conductor on the Linux gate lane (the WSL distro, as
