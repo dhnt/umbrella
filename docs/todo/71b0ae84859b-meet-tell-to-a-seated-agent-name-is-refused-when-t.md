@@ -3,7 +3,7 @@ id: 71b0ae84859b
 kind: bug
 title: meet tell --to a seated agent name is refused when that name has live instances elsewhere on the host
 seq: 3728
-status: todo
+status: done
 priority: p0
 labels:
     - meet
