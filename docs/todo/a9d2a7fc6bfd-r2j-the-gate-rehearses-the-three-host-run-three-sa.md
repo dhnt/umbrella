@@ -21,3 +21,14 @@ The rehearsal for the real run (owner decision 2026-12-05: one real run, three h
 - Stop and report by name if the product's cross-account membership path or cross-container dispatch does not work end to end: that is a finding for the owner, not something to work round.
 
 Acceptance: `three-host` green in the container lane on the Linux gate host (manager runs it); existing workflows and `recipe-*` unchanged; launcher tests pass. No product change. Dev box: no agentos e2e tests except with HOME=$(mktemp -d) BASHY_HOME=$(mktemp -d).
+
+## Dropped from Sprint 794, 2026-12-05 (owner decision via the director)
+
+The real runs are dropped; the sandbox end-to-end tests suffice for the price
+change. Not built in this sprint; its cross-host case moves to Sprint 795's
+first story to decide.
+
+## Reopened, 2026-12-05 (owner reversed the skip, via the director)
+
+The real tests go ahead as planned; R2j is needed again as the rehearsal for
+the three-host real test. Assigned after R2i's recipe rows are green.
