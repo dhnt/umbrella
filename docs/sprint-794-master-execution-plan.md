@@ -432,3 +432,52 @@ sprint card, and may revise one later on evidence, recording that too. Still
 the owner's, at R0: the starter's line (what the shop does and does not do)
 and the spec review of R1.
 
+## Review against Sprint 786 (Meta Muse pilot), 2026-12-04
+
+Asked by the owner: does this sprint need anything from Sprint 786 for the
+muse seat? Read from that sprint's card, plan and stories, and from how
+bashy starts muse today (yoke `pkg/fleet/baseline/tools/muse.yaml`).
+
+**Nothing in Sprint 786 blocks this sprint.** The two go in opposite
+directions. Sprint 786 makes Muse the user interface with bashy behind it,
+reached through MCP. Here bashy's director starts Muse as a worker in a
+seat, and the seat's agent uses bashy through its command line and the bashy
+skill, which already works in Muse today.
+
+| Sprint 786 story | Needed here? | Why |
+|---|---|---|
+| M1 catalog split, M2 which MCP doors Muse can use, M3 install with an MCP writer | No | the seats use the command line and the skill, not MCP |
+| M4 Muse's approval profile in the shared suite | No | a harness here runs headless with no approval prompts |
+| M5 inbox and approval hints in an open Muse session | No | the director does the inbox pass and starts the harness; M5 is the other way a message reaches an agent (a person's open session) and the two do not conflict |
+| M6 live pilot with Muse as the interface | No | but this sprint's real run is dated evidence that Muse drives bashy by command line, which M6's catalog results can cite |
+| M7 and todo `2e09ba5b5143` (host Muse over its session protocol, or start its command line) | Decided here | this sprint is the first use that needs the answer: start the command line, as bashy does today |
+
+**What the muse seat does need, none of it in Sprint 786.** Added to R3 and
+R6.
+
+1. **"Owner on muse" means Muse, Meta's terminal coding agent.** The consumer
+   Meta AI app cannot take a custom connection today (blocked on Meta), so
+   the showcase's owner on a web assistant cannot be mirrored with Meta yet.
+2. **Wiring a harness to a seat's own bashy home.** `bashy install-agent`
+   wires Muse's shell and skill today; R3 uses it and wires nothing by hand.
+   The harness keeps its own sign-in while bashy's state is the seat's. If
+   the installer needs a change, it goes through Sprint 787's G0, which owns
+   the shared installer; this sprint edits no installer table.
+3. **Headless means no approval and no sandbox.** bashy starts Muse with its
+   no-approval, no-sandbox, trust-this-workspace switch, without which a
+   headless run stops at a prompt. So what a seat's harness may touch on the
+   run host is set by where the recipe runs it, not by the harness. R3
+   states the containment; the owner seat is the one that approves, so it
+   matters most there.
+4. **A harness that ends its turn with a question.** With no prompts, a
+   blocked harness simply stops and asks in its output. The director has to
+   turn that into a request on the chain and resume the same session with
+   the answer. That needs each harness's resume; Muse has one. R6 covers it
+   for all three harnesses.
+5. **A dry run with the real executable.** Muse has an offline provider that
+   needs no model. R3's dry run can use it for the muse seat in place of a
+   stand-in.
+6. **Systems.** Muse is verified only on macOS so far; Sprint 786 M1
+   verifies Windows and Linux. The real lane on the dev box needs neither.
+   A manager who picks another run host depends on M1.
+

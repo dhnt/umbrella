@@ -24,3 +24,7 @@ The real lane recipe, as the thin agent-bench pack plus a seats file. It reuses 
 - The action record (each seat's bashy commands and the messages exchanged) is written and then scrubbed before it can be published: tokens, credentials, home paths, host names. The scrub fails closed.
 
 Acceptance: a dry run with the agent-bench stand-in agent passes; a binding below the minimum band is refused by name; the scrub step has a test with planted secrets. Depends on R1, R6 and Sprint 791.
+
+## Muse seat, 2026-12-04
+
+From the review against Sprint 786 (plan, last section): (1) wire each seat's harness to the seat's bashy home with `bashy install-agent` and nothing by hand; the harness keeps its own sign-in; do not edit the installer's tables, a needed change goes through Sprint 787 G0. (2) bashy starts a headless harness with no approval and no sandbox, so state in the recipe where each seat runs and what it can touch; the owner seat matters most. (3) For the muse seat the dry run can use Muse's own offline provider with the real executable. (4) Muse is verified on macOS only; another run host depends on Sprint 786 M1.

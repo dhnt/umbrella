@@ -29,3 +29,7 @@ Build the smallest thing that joins them:
 - Every refusal names the cause and the fix an agent can run as written.
 
 Acceptance: unit tests for dispatch, for the tool list being enforced, and for a message from a non-member being ignored and reported; the R2 gate drives this code and not a stand-in for it; existing steward, inbox, chat and meet tests unchanged; Windows native as well as macOS and Linux.
+
+## Muse seat, 2026-12-04
+
+From the review against Sprint 786 (plan, last section): start a harness by its command line, as bashy does today (this settles todo 2e09ba5b5143 for now; hosting a vendor agent over its session protocol is future work). A headless harness has no prompts, so when it is blocked it ends its turn with a question in its output: the director turns that into a request on the seat's chain and resumes the same session with the answer. Use each harness's own resume; say which harnesses have one and what happens for one that does not.
