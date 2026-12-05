@@ -31,3 +31,7 @@ Conditions:
 5. The member's first send before access is granted fails with the cause and the fix and is delivered on retry.
 6. The owner's token scope (repository administration: a classic PAT with repo, or fine-grained Administration: write) is stated in the store setup error and the runbook up front.
 Order: a worker starts only after 102e70fe round 4 is with its reader; a different vendor from that reader; its own independent read before landing.
+
+## Owner, 2026-12-05 (later): parked
+
+The owner set the order of stores: a GitHub store requires every member to have a GitHub account; a Drive store requires a Google account; S3-compatible storage (story S1) serves members with neither. So this per-outpost repository key is not needed for the GitHub store. Parked, not coded; the design note and its six conditions stay here in case it is wanted later.
