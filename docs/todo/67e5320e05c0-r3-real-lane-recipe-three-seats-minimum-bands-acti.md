@@ -49,3 +49,12 @@ v0.2, dhnt/riverside-bikes 651697c (owner GO 2026-12-04); per the director,
 the real lane starts from the reference build `runs/reference` (02038bc) and
 measures the admin's price-import change, request to live page. A spec change
 is a new version: rebuild the reference and rerun the contract first.
+
+## Director, 2026-12-04: the answer key
+
+The gate lane's stand-in patch for the price import lives in bashy
+(`tests/starter-gate-e2e/starters/riverside-bikes/`), never in
+dhnt/riverside-bikes. It is the answer key to the task the real lane
+measures: a seat that fetches or reads it fails the run, and the scrubbed
+action record must show any such access. The recipe gives seats only a clone
+of dhnt/riverside-bikes; nothing from bashy's tests directory.
