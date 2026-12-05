@@ -199,3 +199,13 @@ built there and owed here: `site-support`, a role under the steward on the
 admin's outpost, the designated agent that receives visitors' questions for
 the admin, and later answers them under limits (a model's job). Signed-out
 visitors starting work stay out of scope.
+
+## Owed before any claim that a shaped site takes visitor questions (2026-12-05)
+
+Sprint 794 R2k found two product gaps on the path a site owner takes; both
+must be fixed before anyone is told a shaped site takes visitor questions out
+of the box: `website.bsh serve` does not start or register the site MCP (todo
+176ec492), and `outpost apps add` lacks the `--mcp-port` its MCP tool
+`outpost_add_app` has (todo 8f2f0458). Until then the gate's four-person row
+composes the shipped verbs as named setup steps and reaches the site MCP
+directly; the satellite and outpost route in front of it is not exercised.

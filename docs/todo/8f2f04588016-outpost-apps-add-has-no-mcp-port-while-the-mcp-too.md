@@ -4,7 +4,7 @@ kind: bug
 title: outpost apps add has no --mcp-port while the MCP tool outpost_add_app does
 seq: 3701
 status: todo
-priority: p2
+priority: p1
 labels:
     - outpost
 created: 2026-12-05T15:24:58.029948Z

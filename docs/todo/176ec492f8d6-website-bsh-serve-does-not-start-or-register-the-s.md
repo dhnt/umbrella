@@ -4,7 +4,7 @@ kind: bug
 title: website.bsh serve does not start or register the site MCP
 seq: 3700
 status: todo
-priority: p2
+priority: p1
 labels:
     - site
 created: 2026-12-05T15:24:31.46781Z
