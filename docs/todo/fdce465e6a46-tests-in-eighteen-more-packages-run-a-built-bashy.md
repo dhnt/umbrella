@@ -37,3 +37,8 @@ GOCACHE)`) and is removed in the same command that created it. The packages
 fixed under 4d45f9f5 (internal/agentos, cmd/bashy, yoke pkg/ask) isolate in
 TestMain through yoke pkg/testenv, which keeps the Go caches; this todo's
 packages should reuse it.
+
+## More instances (2026-12-05)
+
+- Windows: bashy internal/agentos TestInstallAgentMCPCodexFileRoundTrip sets only HOME, but on Windows the codex config path comes from USERPROFILE, so a run on the Windows test host (2026-10-27) wrote its seed `[model]\nname = "o3"` into the real %USERPROFILE%\.codex\config.toml, which broke codex there ("invalid type: map, expected a string") until it was repaired (backup kept). The package TestMain isolation from 4d45f9f5 (yoke pkg/testenv IsolateHome also sets USERPROFILE) now covers this test; tests that set HOME alone should also set USERPROFILE.
+- Codex workers cannot remove their throwaway homes: the codex sandbox refuses `rm -rf`, so the "remove it in the same command" rule cannot be followed by those workers and their temp homes accumulate.
