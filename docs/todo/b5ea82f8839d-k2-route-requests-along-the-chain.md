@@ -55,3 +55,31 @@ moves the bashy pin.
   agent below the current link is refused. Run `go test ./pkg/ask/...
   ./pkg/team/...` only.
 - Commit in yoke with the sprint trailers and your `Agent:` trailer; do not push.
+
+## Conductor addendum after K1, 2026-12-04 (director's ruling)
+
+K1 landed differently from the brief above in one place: `pkg/ask` already
+imports `pkg/team` (team.StewardDecisions is bound in ask's `init()`), and
+`pkg/team` imports `pkg/steward`, `pkg/role`, `pkg/bus` only. Keep that
+direction: `pkg/team` must not import `pkg/ask`. Put the routing walk in
+`pkg/team` (a func that takes the request's kind and tags and returns the
+landing link plus the hop log), and call it from `RaiseNeed`. No new seam is
+needed.
+
+**Caller resolution never guesses** (director, 2026-12-04). One agent name can
+hold several roles; on this host one name conducts two sprints from two
+instances. Today `callerRole` (pkg/team/chain.go) picks the first match. Change
+it: resolve the starting role by the calling instance where that is known
+(`heldBy` already compares instance UUIDs); when the caller still holds more
+than one role, the request and `team chain` refuse, list the roles, and name
+the fix (`--from ROLE`, and `bashy approve request --from ROLE`). Add that
+flag to `approve request`. Acceptance adds: one name holding conductor:1 and
+conductor:2 with no instance to tell them apart is refused with both listed;
+with `--from conductor:2` it starts there.
+
+Also add to acceptance (director): a request raised by a process the steward
+started (no role, no sprint, `WEAVE_STORY` unset) lands on the steward link.
+
+The `team` verb is mounted in bashy and served over MCP already; K2 needs no
+bashy change except what `approve request --from` brings, which the conductor
+mounts.
