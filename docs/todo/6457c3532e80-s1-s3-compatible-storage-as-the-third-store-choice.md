@@ -46,3 +46,5 @@ Not started. Design note first; reuse the Sprint 789 store interface and gate; n
 ## Owner, 2026-12-05: the backing store is per circle
 
 Kept simple: one store per circle, as today. The owner considered a store per room and decided against it the same day. A circle picks one of the store kinds (GitHub, Drive, S3-compatible); every member of the circle must be able to reach that kind. The own-outposts store from todo 102e70fe stays as it is. No per-room setting, no list of stores on the card.
+
+Switching a circle's store is kept simple too (owner, same day): the circle's card points at the new store and new messages go there. No migration of messages is supported. What each outpost already took in stays in its local transcript; the old store is left as it is for its owner to keep or delete. To state in the note and test: a message in flight at the switch is retried to the new store and shows once; an outpost that had not yet read the old store's last messages when the switch happened does not get them (say so in the command's output at the switch, with the fix: read before switching); a member who joins later sees only what the current store holds.
