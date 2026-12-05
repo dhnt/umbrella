@@ -1,0 +1,14 @@
+---
+id: d42aa8d52978
+kind: chore
+title: Redo the Riverside Bikes demo video to match the published scenario (the price change)
+seq: 3684
+status: todo
+priority: p1
+labels:
+    - showcase
+    - video
+created: 2026-12-05T12:44:20.247085Z
+---
+
+Owner decision, 2026-12-05: the showcase change is the price change (the admin's new-season price sheet), not the Saturday support the current demo video shows, so the video must be redone. It should match what the public repository dhnt/riverside-bikes actually publishes: v1.0.0 as the base with software shaping enabled, the request in the requester's own words, the workflow taking over, the owner's approval, v1.1.0 live with the new prices; the seats as in Sprint 794 (owner with the Meta agent, admin with the OpenAI agent, contractor with Claude; the current video has owner with Claude and contractor with Meta); and the measured times from the published results (baseline, single owner, three persons). Do it after Sprint 794's real tests have passed, from their recorded runs where possible. Draft first for the owner to see before any paid final.
