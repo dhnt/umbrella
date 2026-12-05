@@ -20,3 +20,19 @@ For an information need (ask.NeedInfo) with no risk tag at the director's stewar
 - An information need carrying any risk tag is forwarded with no model call.
 - The answer reaches the harness the same way a decision does (resume or fresh turn with transcript).
 Tests: a question answered (model_calls +1, record by identity on behalf of the owner); an empty answer forwarded; a question carrying a risk tag forwarded with no model call. Existing tests pass unmodified; pkg/ask and pkg/team untouched. Commit in yoke (and bashy only if needed); do not push; do not touch umbrella pins or kb. Go only.
+
+## Manager, 2026-12-04 (21:35 PST): rebase and the owner's delegation
+
+Base: R6e's delivery, rebased onto yoke main after Sprint 791's next push
+(the manager names the commit when assigning). Rule on that base: an agent
+decides for a person only under that person's active delegation naming the
+agent, of the right kind, for the request's sprint and person; such a
+decision is recorded as by the agent, on behalf of the person, via delegate.
+For the director this means:
+- It decides (decisions and, per this story, information needs) only when the
+  seat owner's active delegation names the director's configured identity and
+  covers the need; the identity and the delegation's name are the same.
+- With no such delegation it does not try and fail: it forwards up, like any
+  need it may not decide, and records why.
+- The director verb's help names the exact command the owner runs to grant the
+  delegation. Tests: decides with the delegation; forwards without it.

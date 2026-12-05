@@ -1,0 +1,20 @@
+---
+id: 11a9604e925d
+kind: task
+title: 'R2c: gate update for the landing (owner''s delegation, question case, decision record)'
+seq: 3650
+status: todo
+priority: p1
+created: 2026-12-05T05:27:30.373827Z
+sprint: 794
+sprint_id: c6c603c6-6f3e-5660-9443-ccf80abfb72e
+sprint_title: 'Riverside Bikes: shaping with three real agents from public specs, and a genie-driven workflow gate'
+---
+
+Update the generic gate (bashy tests/starter-gate-e2e, from R2b, branch s794-r2b-gate 6e8a8234) for the landing. Base: the director branches the manager names at assignment (R6e and R6f rebased onto yoke main after Sprint 791's push).
+1. Owner's delegation: before genie answers for the owner, the fake owner grants a delegation to genie's identity AS A PERSON through the approval path; the director's configured identity is that same name.
+2. New negative case: with no delegation, genie's attempt is refused with the cause, nothing is approved, and the need is forwarded; the gate asserts that.
+3. Record assertion: the approval genie gives for the owner is recorded by genie's agent name, on behalf of the owner, via delegate. A decision with no identity fails the gate.
+4. New case: the stand-in harness asks a question (an information need); the director answers it on the controlled model; the harness continues.
+5. Check the stand-in harness and the approval step for any agent approving its own request, and remove it.
+Starter values stay in starters/riverside-bikes only. Done when the gate passes natively via its dag and the negatives fail at their intended cases. Commit on a bashy branch; do not push; do not touch umbrella pins or kb. Go only.
