@@ -34,3 +34,33 @@ does. Known defect before the Windows lane: `cmd/riverside/server.go`
 support, so `riverside start` cannot see a running server there. Reproduce on
 the Windows host, record the root cause, fix it on `runs/reference` (a TCP dial
 alone is a sufficient liveness check), and rerun the contract.
+
+## Manager, 2026-12-04 (19:55 PST): this run's brief
+
+Where this section differs from the text above, it holds.
+
+- **The director in this build** (director's ruling on R6): the steward
+  dispatches by rule with no model; genie on the controlled model is used only
+  where an agent answers a question: here, answering the owner's approval
+  through the approval path. Assert in the gate that a dispatch-only pass made
+  zero model calls. The chain case ("a blocked harness raises a request answered
+  up the chain") waits for Sprint 791 K2; leave a named, skipped case for it.
+- **Base**: bashy and yoke branches `s794-r6-director` on origin (bashy
+  7744aef9, yoke 9a324f65: R6's first delivery). R6b (run 211) is adding a
+  start cap per room, a wall-time limit per harness turn, and moving the pass
+  off the steward's liveness loop, without changing how a gate calls it. Set
+  the cap and the time limit explicitly in the fixture once they exist (they do
+  not yet on your base; leave the setting step ready). Rebase once at the end.
+- **The app**: dhnt/riverside-bikes `runs/reference` at 02038bc (spec v0.2,
+  38/38, the Windows liveness defect already fixed there). The admin's change
+  is the price import (`spec/features.yaml` `price-import`, tbd); the
+  stand-in harness applies fixed edits that build it and add its assertions.
+- **Negative case**: the start cap is reached and the director stops, loudly
+  (non-zero pass, cause code), or, until the cap exists on your base, a broken
+  workflow step (owner never approves) makes the gate fail.
+- **Where it runs in this run**: natively on macOS in the workspace only, in
+  minutes. Do not use other hosts; the manager runs Windows, Linux and the
+  container targets on the gate hosts afterwards. Go only for new gate code
+  (no new Python); reuse tests/circle-chat-e2e and tests/group-shaping-e2e.
+- Commit on the `s794-r6-director` branch in bashy; do not push; do not touch
+  umbrella pins or kb.
