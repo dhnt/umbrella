@@ -3,7 +3,7 @@ id: 66eaa77bca4e
 kind: bug
 title: After bashy update to a dev build, adapter verbs (jq and others) keep the old source checkout's behaviour
 seq: 3711
-status: todo
+status: done
 priority: p1
 labels:
     - update
