@@ -3,9 +3,11 @@ id: d18aa8c89a36
 kind: feature
 title: 'K5: Templates, the sprint manager''s team, and discovery'
 seq: 3601
-status: todo
+status: assigned
 priority: p1
 created: 2026-12-04T20:34:32.095072Z
+weave: 219
+assignee: muse-wonder
 sprint: 791
 sprint_id: cf52e05a-7f96-5129-b0b6-75ef7318472f
 sprint_title: 'Team: a codified chain of command (bashy team)'

@@ -3,9 +3,11 @@ id: 4d682e725e20
 kind: feature
 title: 'K3: Timed climb and the final stop'
 seq: 3599
-status: todo
+status: assigned
 priority: p1
 created: 2026-12-04T20:34:28.980262Z
+weave: 214
+assignee: codex-9b722181
 sprint: 791
 sprint_id: cf52e05a-7f96-5129-b0b6-75ef7318472f
 sprint_title: 'Team: a codified chain of command (bashy team)'
