@@ -3,9 +3,11 @@ id: 703ea996bde3
 kind: task
 title: 'R2h: the gate proves the genie approval rests on the owner''s delegation (approval negative restored; director-delegation negative isolated)'
 seq: 3674
-status: todo
+status: assigned
 priority: p1
 created: 2026-12-05T09:27:16.789734Z
+weave: 241
+assignee: codex-gpt6-astra
 sprint: 794
 sprint_id: c6c603c6-6f3e-5660-9443-ccf80abfb72e
 sprint_title: 'Riverside Bikes: shaping with three real agents from public specs, and a genie-driven workflow gate'

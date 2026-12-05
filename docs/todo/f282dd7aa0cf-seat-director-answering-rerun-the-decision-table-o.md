@@ -12,3 +12,14 @@ Follow-up from Sprint 794 (director's ruling 2026-12-05). The seat director land
 
 Also in scope (director, 2026-12-05): which identity a child process is given:
 the steward's director pass (R6k) and genie's tool shell.
+
+## Observed 2026-12-05 (Sprint 794 container gate): answering-on fails in its own container
+
+With answering switched on in the contractor's test seat, in its own container
+(its own account scope, approval_by_genie not run), the harness's question is
+never answered: the steward session is fenced off its seat during the
+answering path ('the seat has moved on; standing down'), so the director pass
+is cancelled; 0 model calls. Classified as a product issue in the answering
+path, related to Sprint 791's follow-up on seats recorded by name only. Must be
+resolved before answering is proposed to the owner. Evidence: Sprint 794's
+container gate evidence at bashy 595ca163 / yoke d3c3531b.
