@@ -471,3 +471,67 @@ smoke as its last case.
   contact) has an approval path an agent in the chain can answer, and C6's
   run answers each one that way with fake values. Nothing in C6 waits for a
   human.
+
+## Acceptance evidence, 2026-12-04
+
+One record for the candidate on the default branches: yoke `3a951048`,
+bashy `7d1296a1`, ycode `28c79d1`, outpost `ae0440e`, umbrella pins
+`31a027711`.
+
+**The gate.** `bashy/tests/circle-chat-e2e`, run by the conductor. Two fake
+owners in one circle on a fake control plane, each with its own home, a bare
+Git repository as the circle's storage through the logged test override, no
+real account, nothing waiting for a person.
+
+| System | Target | Heads | Result |
+|---|---|---|---|
+| Windows (the Windows test host, native) | native | bashy `7d1296a1`, yoke `3a951048`, outpost `ae0440e` | 7 of 7 pass |
+| Linux (the gate host lane) | native | same | 7 of 7 pass |
+| Linux (the gate host lane) | containers, each owner on its own network | same | 7 of 7 pass |
+| macOS (the dev box) | native | bashy `f550e8f4`, yoke `5db785ad`, outpost `abe22ca` | 7 of 7 pass |
+
+The macOS run is one fix earlier than the landed heads; both later changes
+are Windows-only (long paths in the store; the provisioned tool cache in the
+gate). It was not rerun.
+
+| Case | Asserts |
+|---|---|
+| missing_storage_repair | a send with no storage exits non-zero with `hub-storage-not-configured` and names `bashy fix-hub-storage`; the question goes through `bashy ask` and is answered by an agent for the owner; the same send then succeeds |
+| direct_chat_once_and_reply | owner A sends, owner B reads it once in `bashy inbox` and in `bashy chat read`, replies, and A reads the reply once |
+| shared_meet_once | a post in a shared `bashy meet` room is seen once on the other host |
+| failed_send_retry_and_repeat | a send that did not reach the store, sent again, is one message; the same text after delivery is a second message |
+| recipient_membership_repair | an unknown recipient and a contact outside the circle each fail with their cause and fix; after the repair the send succeeds |
+| mcp_chat_and_storage | the same through `chat_send`, `chat_read`, `chat_list`, `profile_storage_set`, `profile_storage_verify` |
+| unseated_sender_refused | a file in the store from a sender not seated in the room is refused and reported; no room is created |
+
+**Found by the Windows leg and fixed before acceptance (product defects).**
+The store ran `git` from PATH, which a native Windows host does not have
+(yoke `5db785ad`: it runs the git bashy provisions; a host with none gets
+`git-store-no-git` and the fix). A stored message's path passed the Windows
+path limit for git (yoke `3a951048`: store commands on Windows allow long
+paths).
+
+**Found at review and fixed (product defect).** A retry was recognised by
+the message text, so the same text sent twice was reported sent and never
+stored (yoke `e832553d`).
+
+**Not done, and not claimed.**
+
+- The three-vendor smoke. The target exists and was not run: a real vendor
+  agent has no sign-in inside an isolated home, and putting one there is the
+  owner's decision. Todo `0a4ff80619e2`.
+- A check against a real storage provider with a real credential, by the
+  owner's decision.
+- C4 (wording) and C5 (wiring copies).
+
+**Known limits shipped, each stated to the user where storage is set.**
+Every member of a circle has full access to its messages (todo
+`effe9f2063c2` is the fix: per-group encryption and signing). A message
+arrives on the recipient's next inbox pass. A storage room's members are
+fixed when a host first sees it.
+
+**Venue incidents, none a product failure.** The dev box disk filled and
+killed one worker run; the gate host lane's disk was full before its first
+run (day-old build cache entries removed); the pin-agreement test needs the
+module cache populated. One process defect in the sprint tool is filed as
+todo `53ada12c70f5`.
