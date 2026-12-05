@@ -3,9 +3,11 @@ id: d627fef623d3
 kind: feature
 title: 'K1: Team store, graft rule and the basic team verbs'
 seq: 3597
-status: todo
+status: assigned
 priority: p0
 created: 2026-12-04T20:34:25.957909Z
+weave: 207
+assignee: codex-9b722181
 sprint: 791
 sprint_id: cf52e05a-7f96-5129-b0b6-75ef7318472f
 sprint_title: 'Team: a codified chain of command (bashy team)'
