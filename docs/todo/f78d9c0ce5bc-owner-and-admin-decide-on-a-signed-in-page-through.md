@@ -10,6 +10,9 @@ labels:
     - showcase
     - onboarding
 created: 2026-12-05T17:30:04.297391Z
+sprint: 795
+sprint_id: 5e960a5b-3a65-51be-be6f-12329464a109
+sprint_title: Shape button to the director, shown on Riverside Bikes
 ---
 
 Owner, 2026-12-05: a business owner or an admin must not be expected to run a terminal command. Automate the approval steps with bashy form, through the outpost where needed.
@@ -21,3 +24,18 @@ Asked: one decision page per person, served through the outpost and signed in wi
 Constraints: this is approval and identity code. It depends on the owner's open decision on how a person is recognised (private follow-up on identity), and needs an independent read before any release. Reuse bashy form, the outpost publish path and the approval queue; no new surface.
 
 Related: todo 507ce19c (seat-claim confirmation path), todo d42aa8d5 (the demo video must not show an owner at a terminal; redo only after this lands), Sprint 794 real tests (run with terminal setup, stated as a gap in the evidence), Sprint 795.
+
+## Design agreed with the owner, 2026-12-05
+
+Read at source first: the board's "Needs you" section already lets a signed-in owner answer a request with buttons, on the host and through the outpost (yoke `pkg/webconsole`, `handleNeedAnswer`, `boardAnswerer`). A person is recognised as the host owner's signed-in session or as a caller the outpost signed as owner; a paired device and an unsigned loopback call are refused. The gap is only that the setup steps are terminal commands and never become requests.
+
+Design: a setup step becomes a request. An agent proposes; the person presses Approve or Decline on the board; the server applies exactly the stored proposal.
+
+- Delegation: the proposal shows who answers on whose behalf, for what kinds, what it never covers, and when it ends. Approval applies that record. A "Standing permissions" row shows the active delegation with Revoke.
+- Seat confirmation and the assistant seat: the same; approval mints a single-use, short-lived confirmation bound to one agent, one seat and one action.
+
+Rules: setup requests have their own kind that no delegate can answer and no risk allowance unlocks; nothing but allow or deny is taken from the browser; every decision is recorded as made by the person on the board with what was shown; at most one open proposal per kind; the terminal commands stay as the second way in.
+
+Stories: (1) the non-delegable setup request kind and apply-on-approve for the delegation; (2) the same for the seat confirmation and the assistant seat; (3) the board card, the standing-permissions row, and a sandbox test where a fake signed-in owner approves and an agent with no session is refused.
+
+Not settled: a notice to the person that a request waits; the first sign-in on a new host without a terminal. Needs an independent read before any release.

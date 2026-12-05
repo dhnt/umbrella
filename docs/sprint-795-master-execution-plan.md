@@ -209,3 +209,34 @@ of the box: `website.bsh serve` does not start or register the site MCP (todo
 `outpost_add_app` has (todo 8f2f0458). Until then the gate's four-person row
 composes the shipped verbs as named setup steps and reaches the site MCP
 directly; the satellite and outpost route in front of it is not exercised.
+
+## Owner direction, 2026-12-05 (after Sprint 794): the human live e2e sprint
+
+Sprint 794 closes on its sandbox e2e. Sprint 795 is where the true live
+tests with people happen, including the Shape request button for visitors.
+What a person does in them is press buttons on a page; nobody types a
+terminal command. The earlier "e2e only, no real run" direction is replaced.
+
+Prerequisites, before any live test:
+
+| # | Story | Todo |
+|---|---|---|
+| P1 | The owner and the admin decide on a signed-in page through the outpost: delegation, seat confirmation, approvals. Design on the todo | `f78d9c0c` |
+| P2 | The shipped single-owner shape path works as an owner's agent would run it (verify, preview, approve), and the gate's single-owner row drives the shipped commands in place of a fixture | `35320d70` |
+| P3 | A shaped site starts and registers its site MCP; `outpost apps add` takes the MCP port | `176ec492`, `8f2f0458` |
+
+Carried from Sprint 794, not done there: the real-lane recipe and its runs
+(R3, R5), the three-sandbox two-account rehearsal (R2j), the Linux native
+lane (stopped after four venue failures).
+
+Live tests, after P1 to P3 and a green sandbox lane: (1) single owner on
+one host; (2) owner, admin and contractor on three hosts with a visitor's
+"Can I book on Saturday?"; (3) the same request made with the Shape button
+(H1, H2). One success each, at most three tries each; after three failures
+pause and report to the owner. Each run is stamped from the visitor's
+question to the visitor being able to book.
+
+Open, the owner's: which hub the admin's host is paired to and which second
+account the admin uses. P1 needs an independent read before any release.
+Order: P2 and P3 first (no approval code), P1 beside them, then H1, H2, then
+the live tests. Review and size with the manager before starting.
