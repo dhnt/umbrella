@@ -6,6 +6,7 @@ seq: 3645
 status: todo
 priority: p1
 created: 2026-12-05T04:59:05.681204Z
+assignee: agy-gemini4-carbon
 sprint: 791
 sprint_id: cf52e05a-7f96-5129-b0b6-75ef7318472f
 sprint_title: 'Team: a codified chain of command (bashy team)'
