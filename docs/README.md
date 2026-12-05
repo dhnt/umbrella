@@ -805,3 +805,8 @@ Records served baseline evidence and the browser font-preference defect, with un
 ### [sprint-792-reading-preferences-evidence.md](sprint-792-reading-preferences-evidence.md)
 
 Records keyboard, persistence, browser media and storage-denial checks for client-only reading settings.
+
+## sprint-794-master-execution-plan.md
+
+Plan for a public, reproducible showcase that is also a test. Two lanes run one scenario, Riverside Bikes, from one shapeware spec folder. In the real lane three vendors' terminal agents take the owner, admin and contractor seats and must build and shape the app to a passing conform judge at each seat's minimum band; it gates a release train, and a failure is classified as product, spec, band or venue before anything else. In the gate lane genie on a controlled model plays all three seats, so every change tests chat, meet, circle storage, approvals and the shaping steps on three systems with no account. Lists what already exists (spec format, conform, the agent-bench runner and scoring, the A/O/C gates, genie's controlled model, Sprint 789's conversation path), six stories, non-goals and four decisions for the owner.
+

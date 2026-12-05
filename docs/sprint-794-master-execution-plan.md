@@ -1,0 +1,180 @@
+# Sprint 794 master execution plan — Riverside Bikes: three real agents from public specs, and a genie-driven workflow gate
+
+Filed 2026-12-04 at the owner's direction, after Sprint 789 could not run its
+three-vendor smoke. Plan only; backlog. Not started; review with the owner
+before a manager is assigned. Sprint uuid
+`c6c603c6-6f3e-5660-9443-ccf80abfb72e` (794 is this host's local label). Epic
+`showcase`.
+
+## Goal
+
+Anyone can clone the public Riverside Bikes shapeware specs and watch three
+different vendors' agents, as owner, admin and contractor, build and shape the
+app to a passing judge. The same workflow also runs as a deterministic test,
+with genie on a controlled model in place of the agents.
+
+## Owner direction this plan builds (2026-12-04)
+
+- The showcase is the test. Real codex, claude and muse work the A/O/C case on
+  Riverside Bikes: a real repository, the app really generated and shaped.
+- Seats for this run: owner is muse, admin is the OpenAI agent, contractor is
+  claude. (The showcase video has owner on claude and contractor on muse.) The
+  mapping is data.
+- It is public on purpose: real shapeware specs, real agents, real results,
+  so anyone can clone, reproduce and evaluate.
+- Vendor prompts and tool calls change and cannot be predicted, so they are
+  not replayed. The specs carry the test: an agentic tool at or above a
+  minimum band must succeed from them. A change to the specs is validated
+  this way.
+- For end-to-end tests, genie with controlled or replayed responses stands in
+  for the agents. That lane tests the rest of the workflow, not the agent.
+- The real lane must pass. A band-qualified agent that fails from the specs
+  means there is a problem to find.
+
+## Two lanes
+
+| | Real lane | Gate lane |
+|---|---|---|
+| Agent | three vendors' coding agents, one per seat | genie on a controlled model, all three seats |
+| What it tests | the specs, and that agents at the minimum band succeed from them | chat, meet, circle storage, approvals and the shaping steps |
+| Deterministic | no | yes |
+| Accounts | each agent's own sign-in on the run host; one real repository | none |
+| Runs | once per release train on the frozen candidate; whenever the specs change | every change, on three systems, in minutes |
+| Pass rule | conform judge passes; worst of K runs meets the pass line at each seat's minimum band | every case passes |
+
+**The real lane is a gate, with one rule.** A failure is classified before
+anything else, by the root-cause rule: product defect, spec defect, agent
+below its band, or venue (a vendor outage or an exhausted quota). The first
+three are problems and block. Only a venue failure may be waived, by a named
+person, on the record. One bad run is not a verdict: the existing scoring
+keeps the worst of K runs against a pass line.
+
+## What exists (read from source, 2026-12-04)
+
+Read at yoke `3a951048`, bashy `72b55c45`, and the agent-bench and conform
+checkouts in the workspace.
+
+1. **No Riverside Bikes in any public repository.** The showcase storyboard
+   is not public; todo `1148f0807066` describes its cast. The scenario and
+   its specs are written here, new and public.
+2. **The spec format exists.** A shapeware spec folder is `SKILL.md`,
+   `CONTRACT.md`, `features.yaml` (each feature with an acceptance line and a
+   band), `examples/` and a five-step `dag.md` (source, build, test, install,
+   run, each with effects and a band). Worked example: bashy
+   `examples/desk/form`. Runbooks ship in the bashy kb for writing a spec and
+   for building from one.
+3. **The judge exists.** `conform` runs the app's commands against
+   `CONTRACT.md` and never compares source; `conform spec check` lints a spec
+   folder; `conform mutate` checks that the contract notices a broken app.
+4. **A runner for vendor agents exists.** agent-bench launches a registered
+   agent binding in an isolated home and workspace, scores 0 to 2 per task,
+   keeps the worst of K runs, and passes at 6.0 of 10. Its `spec2src` pack
+   already has agents build an app from a public spec under a private conform
+   check; its `shapeware` pack has the wish, verify, approve path.
+5. **The A/O/C workflow and its gates exist.** `bashy shape wish, verify,
+   preview, approve, undo, scope`. `tests/group-shaping-e2e` runs C wishing
+   and verifying, O approving, and A's wish landing in O's queue, with a
+   stubbed agent; `tests/field-loop-e2e` and `tests/shaping-promotion` cover
+   the field loop and promotion. An opt-in real-agent shaping run exists for
+   one small app.
+6. **Genie on a controlled model exists.** Tests drive the real `bashy genie`
+   against an in-process model server that reads tool results and answers
+   with scripted tool calls. Recording and replaying real model exchanges is
+   designed in bashy `docs/plan-bashy-llm.md` and not built.
+7. **Conversation across owners exists since Sprint 789.** `bashy chat` and
+   shared `bashy meet` rooms over a circle's own Git repository, with the gate
+   `tests/circle-chat-e2e`.
+8. **Bands are on models, and nothing enforces a strict minimum for a task.**
+   `bashy chat --band N` picks an agent at N or above; sprint assignment
+   cascades downward. A seat's minimum band has to be checked by the runner.
+9. **Two documents disagree on A.** The shapeware workflow standard says A is
+   an account member with a login and no machine; the chain-of-command plan
+   and the showcase say admin. This plan says admin, as the owner does, and
+   R0 reconciles the standard.
+
+## Scope
+
+| # | Story | Repository | After | Acceptance |
+|---|---|---|---|---|
+| R0 `de8e97ccf6bb` | Scenario and open points: the Riverside Bikes story as a public scenario (who asks, who builds, who approves, what the app does); A as admin reconciled in the workflow standard; where the specs and the results live; the run host | umbrella, bashy | — | Scenario section added to this plan; the decisions below answered; R1 to R5 confirmed, cut or merged, with reasons |
+| R1 `978b808630b9` | The Riverside Bikes shapeware spec folder, written from the scenario with the shipped runbook: behaviour only, one feature per capability with an acceptance line and a band, contract assertions, examples, the five-step dag | agent-bench | R0 | `conform spec check` clean; `conform mutate` shows the contract notices a broken app; the owner passes the spec review |
+| R2 `ab34c84a34cb` | The gate lane: the scenario end to end with genie on a controlled model in all three seats. The contractor seat builds the app from the specs; the admin asks for a change over `bashy chat`; the contractor shapes it; the owner approves; a shared room carries the discussion. Composes the existing circle-chat and group-shaping gates; adds no second harness | bashy | R1 | Passes on Windows, macOS and Linux in minutes; no account; nothing waits for a person (questions are answered through the approval path by an agent for the owner); one negative case shows the gate fails when a workflow step is broken |
+| R3 `67e5320e05c0` | The real lane recipe, as an agent-bench pack: seats to bindings as data (owner muse, admin the OpenAI agent, contractor claude, and the video's mapping as a second row); each seat's minimum band checked before the run and refused, with the fix, when a binding is below it; isolated home per seat; the action record (each seat's bashy commands and the messages exchanged) written and scrubbed | agent-bench, bashy | R1 | A dry run with the stand-in agent passes; a binding below the minimum band is refused by name; the scrub step removes tokens and personal paths, with a test |
+| R4 `c05d47f29919` | The real run and its publication: one real repository for the app; K runs; the judge; the result row, the scrubbed action record and the generated app published; a README a stranger can follow to reproduce; the classification rule and the release-train entry written down | agent-bench, umbrella | R2, R3 | Worst of K meets the pass line with the three named agents; a second person's agent reproduces from a fresh clone using only the README; every failure met on the way is classified on the story |
+| R5 `fb43940d04bf` | Record and replay for genie's model exchanges, as already designed (`BASHY_LLM_RECORD`, `BASHY_LLM_REPLAY`, a miss fails), so the gate lane's controlled model is produced from a real genie run and not written by hand | bashy, yoke | R2 | The gate lane passes from a recording; a changed prompt fails loudly naming the missing exchange and the command that re-records |
+
+R5 is p2: R2 can ship on the scripted model server that exists. It is here
+because hand-written model scripts drift from what a model really says, and
+the owner asked for replayed responses.
+
+## Non-goals
+
+- Producing the video.
+- Vendor desktop, web and mobile assistants as seats; this sprint uses each
+  vendor's terminal agent. The assistants are the showcase's own work.
+- Replaying vendor agents' prompts, or pointing a vendor agent at a fake model.
+- A fourth seat (the visitor wish), per-group encryption, the codified chain
+  of command (Sprint 791): each is its own work. The gate lane uses the
+  approval path that exists.
+- New harnesses, runners or judges. Each lane composes what exists.
+- A release.
+
+## Compatibility
+
+Nothing existing changes behaviour. The spec folder, the pack and the gate are
+additions. R5 adds two environment switches that do nothing when unset.
+
+## Rules for every story
+
+- Start on current heads; rebase before submitting; `bashy mod drift` clean.
+- Reuse first: the spec runbooks, conform, the agent-bench runner and scoring,
+  the existing gates. A story that finds its mechanism present reduces to
+  composition and says so.
+- New code is Go; skills are Bash# skill-scripts; data is YAML.
+- Windows native first; tools are the ones bashy provisions, never a bare
+  name from PATH (Sprint 789 found two Windows defects that way).
+- Every error names the cause and the fix an agent can run as written.
+- Built to run unattended: no terminal prompt; questions go through the
+  approval path.
+- Public repository rules: hosts by role; no hosted internals; nothing copied
+  from the private storyboard beyond what R0 writes fresh.
+
+## Owners, hosts, budget
+
+Conductor: not assigned. Workers: the Meta and OpenAI coding agents by
+default. The gate lane runs on the gate host and the Windows test host. The
+real lane runs where the three agents are signed in; today that is the dev
+box, which is otherwise kept free of end-to-end runs, so R0 asks. Budget for
+the real lane: K runs of three agents on their subscriptions per train; R0
+proposes K.
+
+## Decisions for the owner (R0)
+
+1. **Where the specs and results live.** Recommended: the specs and the recipe
+   as a pack in agent-bench, which is public and already has the runner and
+   the scoring; one new public repository for the generated app and its
+   shaping history. The alternative is one new repository for everything.
+2. **The run host for the real lane.** Recommended: the dev box for this lane
+   only, since the agents are signed in there and no credential moves.
+3. **Minimum band per seat.** Recommended: L3 for the contractor (it builds),
+   L3 for the owner and admin seats (they converse and decide), raised only if
+   the runs show a lower band cannot follow the specs.
+4. **K.** Recommended: 3.
+
+## Risks and rollback
+
+- **The real lane fails for a reason outside the product.** The classification
+  rule separates venue from product, spec and band; only venue is waivable.
+- **A published action record leaks something private.** The scrub step is a
+  tested gate before publication; R3 fails closed.
+- **The specs encode one vendor's habits.** Running the video's seat mapping
+  as a second row catches it; the specs describe behaviour, never a tool.
+- **The gate lane drifts from the real lane.** Both run the one scenario from
+  the one spec folder, and R5 lets the controlled model come from a real run.
+- **Scope creep toward the video.** Listed as non-goals.
+- Rollback: every story is an addition and is removed on its own.
+
+## Folded in
+
+Todo `0a4ff80619e2` (the Sprint 789 three-vendor smoke) is replaced by R3 and
+R4: the real run is the smoke.

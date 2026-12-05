@@ -228,5 +228,6 @@
 - [niwota-a2-accessibility-evidence.md](niwota-a2-accessibility-evidence.md) — Sprint 792 A2: shared niwota chrome fix for WCAG 2.2 AA, root cause (fixed 16px text), 46-check results by criterion, unverified list
 - [sprint-792-release-gate.md](sprint-792-release-gate.md) — rendered Niwota accessibility checks, fixture results and remaining evaluation.
 - [sprint-792-master-execution-plan.md](sprint-792-master-execution-plan.md) — Defines the Niwota pilot scope, execution order and commit-pinned automated acceptance.
+- [sprint-794-master-execution-plan.md](sprint-794-master-execution-plan.md) — Riverside Bikes: three vendors' agents as owner, admin and contractor build and shape an app from public shapeware specs (a release-train gate), and the same workflow as a deterministic gate with genie on a controlled model
 - [sprint-792-accessibility-baseline.md](sprint-792-accessibility-baseline.md) — Records served baseline evidence and the browser font-preference defect, with unverified WCAG criteria.
 - [sprint-792-reading-preferences-evidence.md](sprint-792-reading-preferences-evidence.md) — Records keyboard, persistence, browser media and storage-denial checks for client-only reading settings.
