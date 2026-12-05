@@ -1,5 +1,6 @@
 # Umbrella docs — index
 
+- [Sprint 795 handoff](handoff-sprint-795.md) — Chat and meet between vendor assistants at the 2026-12-05 reset: heads, the five open stories, what stands between the code and a first live message, findings, and what is left on each host.
 - [Sprint 794 R2k handoff](sprint-794-r2k-handoff.md) — Four-seat Saturday row, anonymous loopback site MCP composition, focused checks and pending container acceptance.
 
 - [dhnt.io renovation pilot](dhnt-site-renovation-pilot.md) — Sprint 707 positioning, owner-led homepage renovation and two-person shaping test.
