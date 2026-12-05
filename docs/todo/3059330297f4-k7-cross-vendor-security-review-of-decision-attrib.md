@@ -3,13 +3,15 @@ id: 3059330297f4
 kind: feature
 title: 'K7: Cross-vendor security review of decision attribution (yoke aa2f2766, af79a6a5)'
 seq: 3645
-status: todo
+status: done
 priority: p1
 created: 2026-12-05T04:59:05.681204Z
 assignee: agy-gemini4-carbon
 sprint: 791
 sprint_id: cf52e05a-7f96-5129-b0b6-75ef7318472f
 sprint_title: 'Team: a codified chain of command (bashy team)'
+closed: 2026-12-05T05:36:04.759075Z
+closed_by: claude-opus5.5
 ---
 
 Director's requirement before close: a different vendor than the authors (Claude wrote both fixes) reviews who a decision is attributed to. Review only; findings go in a doc.

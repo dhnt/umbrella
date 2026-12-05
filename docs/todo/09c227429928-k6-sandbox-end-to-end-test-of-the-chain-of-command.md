@@ -3,10 +3,9 @@ id: 09c227429928
 kind: feature
 title: 'K6: Sandbox end-to-end test of the chain of command with a fake user'
 seq: 3642
-status: assigned
+status: todo
 priority: p1
 created: 2026-12-05T04:48:14.253035Z
-weave: 223
 assignee: codex-9b722181
 sprint: 791
 sprint_id: cf52e05a-7f96-5129-b0b6-75ef7318472f
