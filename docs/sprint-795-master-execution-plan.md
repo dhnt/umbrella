@@ -273,3 +273,27 @@ private repository for the store are within the standing preapproval.
 Open, the owner's: whether two outposts of one owner may be the two ends of
 L2, or a second account is needed (L2's first step reports which the
 product requires).
+
+## Owner direction, 2026-12-05: chat and meet come first
+
+Chat and meet between vendor assistants are more important than the
+Riverside Bikes demo. They serve every bashy user; most users will not care
+about the demo. They must work whether the assistants are signed in with the
+same or different vendor accounts and whether they run on one machine or
+several: every combination.
+
+Design rules from the owner, same day: chat is between agents (a seat,
+agent@outpost), not between two people; one addressing scheme, local and
+remote; reuse the resolver the stack already has for all entities; no new
+machinery (a room is a directory of messages, moved onto Git as it is).
+
+New order of the sprint:
+
+1. Same-owner outposts chat and meet (`102e70fe`), then the coverage matrix
+   in sandbox e2e (M1) with every failing cell fixed.
+2. The live tests L2 and L3 as real-account samples of the matrix.
+3. The local canonical seat form (`d129e0eb`, planned, owner's go) and
+   folding contact chat into the seat model (`9e0ead1e`).
+4. The site wiring bugs and L1 (Shape button to the store).
+5. The decision page, the shipped single-owner path, H0 to H2 and the
+   Riverside Bikes live tests.
