@@ -131,12 +131,15 @@ Holds over the scope table above where they differ.
   opening from the page. This sprint adopts it as its Riverside Bikes case,
   because the customer's entry is the Shape button, which is what this sprint
   builds.
-- The four-person flow: the customer presses Shape on the shop page and asks
-  in their own words; the request lands on the owner's queue (the existing
-  rule for someone without the shape scope); the admin sees and can add to
-  it; the owner approves the request; the contractor seat's director starts
-  the harness; the change is verified and previewed; the owner approves the
-  result; the page shows it.
+- The four-person flow goes through the admin, as in the video (owner,
+  2026-12-05): the customer presses Shape on the shop page and asks in their
+  own words; the request reaches the admin; the admin takes it forward and
+  asks for the change, which from there is Sprint 794's workflow unchanged:
+  the contractor seat's director starts the harness; the change is verified
+  and previewed; the owner approves; the page shows it. The customer never
+  reaches the contractor or the owner directly. H0 settles how a request from
+  the page reaches the admin with what ships today (the owner's queue with
+  the admin as its reader, or a room the admin is in) and what is missing.
 - The change: Saturday opening. The published reference app already opens
   on Saturdays (spec v0.1), so H0 must decide the base: a base version with
   Saturday closed, and a new contract for the change, as a new spec version.
@@ -147,9 +150,10 @@ Holds over the scope table above where they differ.
 - Order of every run: the base without the change, software shaping enabled
   on it first (setup, before the clock), then the workflow takes over.
   Measure request to live page, beside Sprint 794's published rows.
-- End-to-end coverage as data rows of one workflow: single owner; owner and
-  admin; admin, owner and contractor; and the four-person case with the
-  customer.
+- Both workflows are tested (owner, 2026-12-05): the admin asks for a change,
+  and a visitor asks through the admin. End-to-end coverage as data rows of
+  one workflow: single owner; owner and admin; admin, owner and contractor;
+  and the four-person case with the customer.
 - The demo video is redone only as far as needed after this: the story
   stays, the seats follow the published runs.
 
