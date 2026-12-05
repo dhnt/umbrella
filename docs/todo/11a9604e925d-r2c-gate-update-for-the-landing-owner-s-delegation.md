@@ -36,3 +36,9 @@ R2's acceptance includes Linux containers, and the gate's dag has only
 container built from the bashy base image (never alpine), with podman through
 `bashy oci`, the gate's evidence written to a mounted path. Keep `native` the
 default. The manager runs it on the Linux gate host.
+
+## Manager, 2026-12-04 (23:00 PST): from Sprint 791
+
+Do not assert `need.route == "human"` or the `need.delegate` field on needs
+requests: those are the pre-chain shape, under change in Sprint 791. Assert
+the decision record (by, on_behalf_of, via) and the outcomes instead.
