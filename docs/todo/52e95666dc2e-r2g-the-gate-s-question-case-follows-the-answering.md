@@ -3,14 +3,15 @@ id: 52e95666dc2e
 kind: task
 title: 'R2g: the gate''s question case follows the answering switch (off by default: forwarded; on in the test seat: answered)'
 seq: 3673
-status: assigned
+status: done
 priority: p1
 created: 2026-12-05T08:45:07.760419Z
-weave: 240
 assignee: codex-gpt6-astra
 sprint: 794
 sprint_id: c6c603c6-6f3e-5660-9443-ccf80abfb72e
 sprint_title: 'Riverside Bikes: shaping with three real agents from public specs, and a genie-driven workflow gate'
+closed: 2026-12-05T11:20:00.63692Z
+closed_by: claude-opus5.5
 ---
 
 Found on the seated container gate (manager, 2026-12-05) at bashy s794-land 894d6445 / yoke s794-land d3c3531b: build ... steward_live, dispatch_zero_model PASS in the container; harness_question FAILS with model_calls question=0. Root cause: a fixture written before R6i. R6i made the director's answering a separate switch, OFF by default; with it off the director correctly forwards the harness's question up the chain with no model call. The gate (question_test.go) never sets the switch and still expects an answer.

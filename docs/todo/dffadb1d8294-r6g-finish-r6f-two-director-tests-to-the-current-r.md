@@ -3,14 +3,15 @@ id: dffadb1d8294
 kind: task
 title: 'R6g: finish R6f (two director tests to the current rulings) and rebase R6''s bashy half'
 seq: 3655
-status: assigned
+status: done
 priority: p1
 created: 2026-12-05T05:44:41.540312Z
-weave: 226
 assignee: codex-gpt6-astra
 sprint: 794
 sprint_id: c6c603c6-6f3e-5660-9443-ccf80abfb72e
 sprint_title: 'Riverside Bikes: shaping with three real agents from public specs, and a genie-driven workflow gate'
+closed: 2026-12-05T11:18:37.634889Z
+closed_by: claude-opus5.5
 ---
 
 R6f (652ea67f) delivered yoke b6283c47 on branch origin/s794-r6f-info (on R6e a6549b11, R6d a9a87614, yoke ad77776c) but its own verify fails in yoke pkg/meet, introduced by R6f (both pass at a6549b11):

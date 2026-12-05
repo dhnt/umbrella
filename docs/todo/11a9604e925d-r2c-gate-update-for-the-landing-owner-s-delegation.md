@@ -3,12 +3,15 @@ id: 11a9604e925d
 kind: task
 title: 'R2c: gate update for the landing (owner''s delegation, question case, decision record)'
 seq: 3650
-status: todo
+status: done
 priority: p1
 created: 2026-12-05T05:27:30.373827Z
+assignee: codex-gpt6-astra
 sprint: 794
 sprint_id: c6c603c6-6f3e-5660-9443-ccf80abfb72e
 sprint_title: 'Riverside Bikes: shaping with three real agents from public specs, and a genie-driven workflow gate'
+closed: 2026-12-05T11:18:16.977449Z
+closed_by: claude-opus5.5
 ---
 
 Update the generic gate (bashy tests/starter-gate-e2e, from R2b, branch s794-r2b-gate 6e8a8234) for the landing. Base: the director branches the manager names at assignment (R6e and R6f rebased onto yoke main after Sprint 791's push).

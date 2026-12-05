@@ -3,12 +3,15 @@ id: 30ac6aae8a97
 kind: task
 title: 'R2f: the gate''s steward agent names a model the seat''s own catalog holds'
 seq: 3671
-status: todo
+status: done
 priority: p1
 created: 2026-12-05T08:12:27.994455Z
+assignee: codex-gpt6-astra
 sprint: 794
 sprint_id: c6c603c6-6f3e-5660-9443-ccf80abfb72e
 sprint_title: 'Riverside Bikes: shaping with three real agents from public specs, and a genie-driven workflow gate'
+closed: 2026-12-05T11:18:20.373587Z
+closed_by: claude-opus5.5
 ---
 
 Found on the container run of the seated gate (manager, 2026-12-05, Linux gate host) at bashy s794-land 0b6271e9 / yoke s794-land b4a53f3e: build, starter, setup, base_contract, before_change, director_tools, admin_asks_contractor, vacant_steward_refused PASS; steward_live FAILS: 'bashy steward: steward start: fleet: agent "owner-genie" names model "gpt5.6-sol", which is not in the catalog'.

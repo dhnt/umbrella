@@ -3,14 +3,15 @@ id: 703ea996bde3
 kind: task
 title: 'R2h: the gate proves the genie approval rests on the owner''s delegation (approval negative restored; director-delegation negative isolated)'
 seq: 3674
-status: assigned
+status: done
 priority: p1
 created: 2026-12-05T09:27:16.789734Z
-weave: 241
 assignee: codex-gpt6-astra
 sprint: 794
 sprint_id: c6c603c6-6f3e-5660-9443-ccf80abfb72e
 sprint_title: 'Riverside Bikes: shaping with three real agents from public specs, and a genie-driven workflow gate'
+closed: 2026-12-05T11:20:03.293045Z
+closed_by: claude-opus5.5
 ---
 
 Container run at bashy s794-land 6ba551c8 / yoke d3c3531b (manager, 2026-12-05): main workflow PASS (all landing cases incl. approval_by_genie with its record by=owner-genie via=delegate on_behalf_of=owner-c; answering OFF, 0 model calls for the question); start-cap FAIL at dispatch_zero_model; no-approval FAIL at after_change; no-delegation unexpectedly PASSED, so the launcher stopped before no-identity and the answering-on workflow.

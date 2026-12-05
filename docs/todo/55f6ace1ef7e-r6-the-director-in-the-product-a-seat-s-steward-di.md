@@ -3,16 +3,17 @@ id: 55f6ace1ef7e
 kind: feature
 title: 'R6: The director in the product: a seat''s steward dispatches circle messages to its harness'
 seq: 3631
-status: assigned
+status: done
 priority: p1
 labels:
     - showcase
 created: 2026-12-05T02:06:22.204844Z
-weave: 208
 assignee: codex-gpt5.6-sol
 sprint: 794
 sprint_id: c6c603c6-6f3e-5660-9443-ccf80abfb72e
 sprint_title: 'Riverside Bikes: shaping with three real agents from public specs, and a genie-driven workflow gate'
+closed: 2026-12-05T11:18:25.201339Z
+closed_by: claude-opus5.5
 ---
 
 Read docs/sprint-794-master-execution-plan.md first, starting with its last section, 'State and handoff'. Where an older section of the plan differs from this story, this story holds.

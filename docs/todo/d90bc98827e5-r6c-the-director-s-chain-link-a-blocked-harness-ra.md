@@ -3,13 +3,14 @@ id: d90bc98827e5
 kind: task
 title: 'R6c: the director''s chain link (a blocked harness raises a request; the director answers or passes it up)'
 seq: 3640
-status: todo
+status: wontfix
 priority: p1
 created: 2026-12-05T04:08:35.118741Z
 assignee: codex-gpt5.6-sol
 sprint: 794
 sprint_id: c6c603c6-6f3e-5660-9443-ccf80abfb72e
 sprint_title: 'Riverside Bikes: shaping with three real agents from public specs, and a genie-driven workflow gate'
+closed: 2026-12-05T11:18:00.930486Z
 ---
 
 The chain-link half of R6 (55f6ace1ef7e); read that story and its 'Director's rulings' section. Sprint 791 K1 and K2 are on yoke main.

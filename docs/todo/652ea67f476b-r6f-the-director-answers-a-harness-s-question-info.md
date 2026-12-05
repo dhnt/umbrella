@@ -3,12 +3,15 @@ id: 652ea67f476b
 kind: task
 title: 'R6f: the director answers a harness''s question (information need) by the existing convention'
 seq: 3648
-status: todo
+status: done
 priority: p1
 created: 2026-12-05T05:10:43.932761Z
+assignee: codex-gpt6-astra
 sprint: 794
 sprint_id: c6c603c6-6f3e-5660-9443-ccf80abfb72e
 sprint_title: 'Riverside Bikes: shaping with three real agents from public specs, and a genie-driven workflow gate'
+closed: 2026-12-05T11:18:28.445941Z
+closed_by: claude-opus5.5
 ---
 
 Last small piece of the director before the landing; director's revised ruling 2026-12-04. Base: R6e's delivery (story 22f16958; branches named in its result) on yoke main.
