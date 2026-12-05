@@ -580,9 +580,9 @@ What that means for the store, kept to the minimum:
 ## Scenario (R0, 2026-12-04, sprint manager)
 
 Written fresh for the public repository; nothing here comes from the private
-storyboard. On the owner's go for the starter's line, this text moves to
-`scenario/README.md` in `dhnt/riverside-bikes` with the admin's files, and
-this section then points there.
+storyboard. The owner left the starter's line to the manager (2026-12-04);
+it stands as below. Published as `scenario/README.md` with the admin's files
+in `dhnt/riverside-bikes` at `4790469`; that copy is canonical from now on.
 
 **The shop.** Riverside Bikes is a small independent bike shop by a river
 path: it sells bikes, parts and accessories, hires bikes by the day, and

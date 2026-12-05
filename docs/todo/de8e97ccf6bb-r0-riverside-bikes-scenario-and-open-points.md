@@ -3,14 +3,17 @@ id: de8e97ccf6bb
 kind: spike
 title: 'R0: Riverside Bikes scenario and open points'
 seq: 3625
-status: todo
+status: done
 priority: p0
 labels:
     - showcase
 created: 2026-12-05T01:47:49.539822Z
+assignee: claude-opus5.5
 sprint: 794
 sprint_id: c6c603c6-6f3e-5660-9443-ccf80abfb72e
 sprint_title: 'Riverside Bikes: shaping with three real agents from public specs, and a genie-driven workflow gate'
+closed: 2026-12-05T02:51:26.205051Z
+closed_by: claude-opus5.5
 ---
 
 Read docs/sprint-794-master-execution-plan.md first, starting with its last section, 'State and handoff'. Where an older section of the plan differs from this story, this story holds.
