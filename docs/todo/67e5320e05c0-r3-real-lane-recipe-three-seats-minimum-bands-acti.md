@@ -137,3 +137,38 @@ Build R3 as data on the existing agent-bench runner, not a new program:
    `bashy/internal/agentos` e2e tests unless prefixed with
    `HOME=$(mktemp -d) BASHY_HOME=$(mktemp -d)`; never run a test-built bashy
    with the real home.
+
+## Worker handoff, 2026-12-05: partial delivery, workflow NOT_RUN
+
+Agent-bench `663910d` adds `packs/riverside-bikes/`: pinned spec v0.3.0 and
+reference identities, real/video/rehearsal seats data, read-only band preflight,
+fail-closed private-action scrub, negative tests, recipe and callable DAG steps.
+The preflight reads both director and harness bands from the model catalog and
+checks the pinned spec's L3 floors. The scrub preserves answer-key evidence,
+refuses residual secrets or incomplete inventories and creates no output on
+failure. No second runner, installer-table edit or new Python/Go program.
+
+Verified on installed bashy `bb627c8`: pack DAG `check` passes ten named checks,
+including low director and low harness refusals by name with fixes, planted
+secrets, residual secrets, malformed input and evidence-erasure negatives.
+Pack DAG `rehearse` exits 1 with the missing stages named. No candidate binary
+ran against a developer account home. Root bench/dry, three-seat workflow,
+contract judge, measured results and full publication remain **NOT_RUN**.
+
+Manager messages 17349 and 17351 instructed the worker to stop at missing
+shipped verbs, commit these pieces and not build workarounds. Three seams:
+
+- Fake hub/owners are created with `cloudboxfake.New/AddOwner/SeedProfile`
+  inside the starter gate's Go tests; no fixture-service verb was found.
+- The gate injects the verified fake owner through the `seat-host` test
+  executable. Shipped `steward authorize` intentionally has no unattended
+  bypass; its fixed single-account helper is not three independent seats.
+- Benchbot consumes interactive stdin and applies a reference overlay; no
+  director-compatible headless/install-agent stand-in path is shipped.
+
+The root runner also directly starts `chat -i`; it needs a director workflow
+hook while retaining its existing K, isolation and scoring. The manager is
+taking the fixture seams to the director; the likely next venue is a
+starter-gate container workflow consuming these pack steps. `request`, `judge`,
+`scrub` and scrubbed-action `publish-scratch` are individually callable in the
+pack DAG; they do not claim the incomplete end-to-end workflow has passed.
