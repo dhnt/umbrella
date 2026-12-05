@@ -24,3 +24,16 @@ Set a fixture HOME but inherit an exported BASHY_HOME (writes into the real bash
 - examples/onboard, examples/satellite-member, examples/satellite-provision
 
 Eighteen packages is a sweep: it needs its own short plan (the mass-change rule) before code. The likely shape is one TestMain per package calling testenv.IsolateHome, checked by the same gate-host reproduction (throwaway home, watcher on the source checkout, plus a diff of the fake home after the run).
+
+## Same class: throwaway homes left on the dev box (2026-12-05)
+
+Test and verify commands that set HOME to a fresh temp directory without
+keeping the real GOMODCACHE and GOCACHE left one Go module and build cache
+(about 2 GB) per run under the per-user temp directory, and nothing removed
+them; the dev box disk reached 100 percent. Rule for every brief and verify
+command until the isolation here lands everywhere: a throwaway home keeps the
+real GOMODCACHE and GOCACHE (`GOMODCACHE=$(go env GOMODCACHE) GOCACHE=$(go env
+GOCACHE)`) and is removed in the same command that created it. The packages
+fixed under 4d45f9f5 (internal/agentos, cmd/bashy, yoke pkg/ask) isolate in
+TestMain through yoke pkg/testenv, which keeps the Go caches; this todo's
+packages should reuse it.
