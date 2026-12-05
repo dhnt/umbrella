@@ -3,12 +3,15 @@ id: 076c3ff01091
 kind: task
 title: 'R2b: the gate lane, generic, on the real starter (spec, reference build, conform, real negatives)'
 seq: 3641
-status: todo
+status: done
 priority: p1
 created: 2026-12-05T04:15:53.541933Z
+assignee: codex-gpt6-astra
 sprint: 794
 sprint_id: c6c603c6-6f3e-5660-9443-ccf80abfb72e
 sprint_title: 'Riverside Bikes: shaping with three real agents from public specs, and a genie-driven workflow gate'
+closed: 2026-12-05T04:52:27.525554Z
+closed_by: claude-opus5.5
 ---
 
 Follow-up to R2 (ab34c84a34cb); read R2's story, then this. R2's first delivery (bashy branch s794-r2-first-attempt, 72f4d9fc) is NOT acceptable: it invented its own catalogue and contract, never built the app, and its negative case could not fail. Reuse its working parts (owner-to-owner chat over circle storage, meet room, director tool-list case, dispatch_zero_model, approval_by_genie on the in-process model server, the named skipped chain case); replace the rest.

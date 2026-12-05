@@ -6,6 +6,7 @@ seq: 3640
 status: todo
 priority: p1
 created: 2026-12-05T04:08:35.118741Z
+assignee: codex-gpt5.6-sol
 sprint: 794
 sprint_id: c6c603c6-6f3e-5660-9443-ccf80abfb72e
 sprint_title: 'Riverside Bikes: shaping with three real agents from public specs, and a genie-driven workflow gate'
