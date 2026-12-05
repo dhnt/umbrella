@@ -23,3 +23,12 @@ Build:
 5. Errors name cause and fix; the director's tool list stays closed (answer_request, forward_request are already in it).
 
 Tests: a stubbed harness raises a request; within delegation the director answers on a controlled model (in-process model server pattern of bashy internal/agentos/genie_apps_e2e_test.go) and model_calls is 1; outside delegation it is forwarded and the director makes no model call; a non-steward caller is refused by K2's rule. Commit in yoke (on a branch off main) and bashy (on s794-r6-director); do not push; do not touch umbrella pins or kb. Go only.
+
+## Director, 2026-12-04: the default delegation
+
+The seat's director (genie, holding the steward seat) answers only what its
+delegation grants. Default, kept narrow: information requests and plain
+decisions that carry no risk tag. Everything else (any risk tag, credentials,
+money, release, deletion, person-only tags) passes up the chain unchanged.
+State the default in the director verb's help and the kb page; test both
+sides of it.
