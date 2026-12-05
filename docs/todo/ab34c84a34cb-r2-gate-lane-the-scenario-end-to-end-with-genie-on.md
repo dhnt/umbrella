@@ -79,3 +79,19 @@ is reported as not run, never as passed. Landing condition: the container run
 green by case name plus the native subset green on macOS; Windows and Linux
 native subsets follow in the lanes. The seated flow has no native coverage on
 Windows or macOS (follow-up filed).
+
+## Manager, 2026-12-05: native lanes at the landed heads (bashy bb627c8a)
+
+- Windows (Windows test host, umbrella venue): PASS, 9 measured stages; seated
+  stages and the five negatives NOT_RUN by design in native mode.
+- Linux native: NOT RUN, lane stopped under the owner's three-failure rule.
+  Four attempts, all venue/manager errors: (1) no STARTER_GATE_EVIDENCE;
+  (2) GOWORK=off (the gate needs the umbrella workspace); (3) git refused the
+  checkout as dubious ownership (checkout owned by the container user, native
+  run as root; the gate rightly isolates git's config); (4) the allowed retry,
+  spent: the manager's script deleted /dev/null in the distro (restored at
+  once), the gate never started. Linux is covered by the container lane at
+  the landed content (main plus four negatives PASS).
+- macOS native: not run (no tests on the dev box).
+- Gap for closing: the gate's preconditions are spread over five helpers with
+  bare messages; no single place states them with the fix for each.
