@@ -719,3 +719,25 @@ additions:
 
 None cut or merged: each has its own repository, venue or dependency, and
 merging would only lengthen the critical path.
+
+## Owner, 2026-12-04: more than a starter, the validation and the poster child
+
+The owner's words: "riverside bikes is more than demo/starter. it is a
+validation" and "the poster child of software shaping/shapeware".
+
+Riverside Bikes is three things at once: a starter a shop could take; the
+validation that shaping works (the real lane and the gate lane); and the
+example people will be pointed at. The third sets the bar for everything
+public. It adds no scope; it is the standard R4's publication is held to:
+
+- The public repository is the artefact. Its README lets a stranger
+  understand in a minute what shaping is, see the result and reproduce it:
+  plain words, no internal sprint or story names, no claim beyond what the
+  published run shows.
+- Results are honest and complete: runs that failed are published with their
+  classification beside the runs that passed.
+- Nothing public looks unfinished when R4 publishes: no "in preparation", no
+  stale branch names; the spec version and the reference build's commit are
+  stated and match.
+- If meeting this needs more than R4 can do, the manager says what is missing
+  rather than stretching R4.
