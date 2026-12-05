@@ -190,3 +190,12 @@ signed-in customer can do from the page today, and re-cuts H1 and H2.
   against v1.0.0 first.
 - It starts after Sprint 794 is done.
 
+
+## Follow-up from Sprint 794 R8 (2026-12-05)
+
+Sprint 794 R8 posts a visitor's question directly to the admin (one public
+site call, contact chat through the circle's private store, bounded). Not
+built there and owed here: `site-support`, a role under the steward on the
+admin's outpost, the designated agent that receives visitors' questions for
+the admin, and later answers them under limits (a model's job). Signed-out
+visitors starting work stay out of scope.

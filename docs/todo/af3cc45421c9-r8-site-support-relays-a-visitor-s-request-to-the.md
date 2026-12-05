@@ -40,3 +40,26 @@ Tests: unit tests for the relay (one message, correct author, visitor as data), 
   identity is a follow-up tied to the private identity question.
 - Everything else as approved: one public tool, one panel box, refusal when
   the role is not seated or there is no admin, tests, the independent read.
+
+## Owner's simplification, 2026-12-05 (replaces the role design for this cut)
+
+Post the visitor's question directly to the admin. No site-support role, no
+designated agent, no relay code on the admin's outpost in this cut.
+
+- One public site MCP call (`site_request`) with one box in the panel: takes a
+  visitor's question and posts it as ONE message to the admin through the
+  circle's existing contact chat and private store, sent from the seat that
+  serves the site to the admin as its contact (contact chat authors as it does
+  today), the body saying it is a visitor's question, with the visitor's
+  opaque reference, the page, and the visitor's words as quoted data.
+- Bounds (public entry): size cap; rate limits per visitor and overall; text
+  stored as data, never interpreted; safe defaults with no configuration; a
+  plain refusal when the circle has no admin (cause and fix logged for the
+  owner); a limit refusal says when to try again. Not behind the Sprint 788
+  gate (not implemented); move it there when that exists.
+- Tests for the post, the limits and the refusals; the gate's four-person row
+  uses it (manager); the independent read by a different vendor's agent with
+  the one question stays.
+- Follow-up (Sprint 795 plan, not built now): site-support as a role under the
+  steward on the admin's outpost, the designated reader and later answerer of
+  visitors' questions.
