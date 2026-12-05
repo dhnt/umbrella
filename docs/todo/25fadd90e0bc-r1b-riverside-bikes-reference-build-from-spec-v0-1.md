@@ -3,12 +3,15 @@ id: 25fadd90e0bc
 kind: task
 title: 'R1b: Riverside Bikes reference build from spec v0.1'
 seq: 3633
-status: todo
+status: done
 priority: p1
 created: 2026-12-05T02:57:28.61004Z
+assignee: muse-ember
 sprint: 794
 sprint_id: c6c603c6-6f3e-5660-9443-ccf80abfb72e
 sprint_title: 'Riverside Bikes: shaping with three real agents from public specs, and a genie-driven workflow gate'
+closed: 2026-12-05T03:06:24.367972Z
+closed_by: claude-opus5.5
 ---
 
 Build the first Riverside Bikes implementation from the public spec, as a builder that has not seen any app source (there is none). Repository: clone https://github.com/dhnt/riverside-bikes into the workspace (main at 2f69306 or later); read spec/SKILL.md, spec/CONTRACT.md, spec/features.yaml, spec/dag.md and scenario/README.md; follow the bashy kb runbook shapeware-source-from-spec (bashy kb show shapeware-source-from-spec).

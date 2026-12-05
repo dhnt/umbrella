@@ -23,3 +23,14 @@ The gate lane: one deterministic gate in bashy `tests/`, composed from `tests/ci
 - Tools are the ones bashy provisions, never a bare name from PATH; native owners share the host's provisioned tool cache (both learned in Sprint 789).
 
 Acceptance: passes natively on Windows, macOS and Linux and in containers on Linux, in minutes, with no account; nothing waits for a person, each question goes through the approval path and is answered by an agent for the owner; the director is shown to use only its allowed tools; one negative case shows the gate fails when a workflow step is broken; the evidence file names the commits and each case. Add when Sprint 791 lands: a blocked harness raises a request and it is answered up the chain. Depends on R1 and R6.
+
+## Manager, 2026-12-04: the reference build exists
+
+R1b built the app from spec v0.1: dhnt/riverside-bikes branch `runs/reference`
+(92f0b06), 37/37 PASS, conform mutate 191/191. This is the contractor's
+starting app for the gate lane. Run the judge from `spec/` as `dag.md test`
+does. Known defect before the Windows lane: `cmd/riverside/server.go`
+`serverAlive` uses `proc.Signal(syscall.Signal(0))`, which Windows does not
+support, so `riverside start` cannot see a running server there. Reproduce on
+the Windows host, record the root cause, fix it on `runs/reference` (a TCP dial
+alone is a sufficient liveness check), and rerun the contract.
