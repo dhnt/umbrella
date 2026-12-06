@@ -3,7 +3,7 @@ id: 2d29e36ff868
 kind: bug
 title: chat read NAME+N@OUTPOST does not find a contact chat whose roster stores instance/<uuid>@OUTPOST
 seq: 3743
-status: doing
+status: done
 priority: p2
 labels:
     - chat
@@ -12,6 +12,7 @@ assignee: codex-9b722181
 sprint: 795
 sprint_id: 5e960a5b-3a65-51be-be6f-12329464a109
 sprint_title: Chat and meet between vendor assistants
+closed: 2026-12-06T10:46:21Z
 closed_by: claude-opus5.5
 ---
 
@@ -34,3 +35,7 @@ Correction, same morning: the cause above was wrong. eba5accd changed the store-
 required the stored post's `from` to be the label address, while owned-outpost chat stores the stable instance address
 and carries the label in from_party. Classified as a test defect; the gate assertion now requires the instance address
 plus a matching from_party UUID and label (bashy cf70758e). Two attempts so far on this cell.
+
+Closed 2026-12-06 ~02:50 PST: circle-chat gate on the gate host (podman, image s795-circle-chat:1) at bashy cf70758e,
+yoke daf8da6b, outpost df4b512: exit 0, every case PASS including git_chat_P2_A4, git_chat_P3_A4,
+buffer_two_owners and buffer_member_without_outpost.
