@@ -238,3 +238,4 @@
 - [sprint-795-master-execution-plan.md](sprint-795-master-execution-plan.md) — the Shape button hands a wish to the shaping seat's director, on this host or through the satellite, shown and tested on Riverside Bikes (follow-up to Sprint 794)
 - [sprint-792-accessibility-baseline.md](sprint-792-accessibility-baseline.md) — Records served baseline evidence and the browser font-preference defect, with unverified WCAG criteria.
 - [sprint-792-reading-preferences-evidence.md](sprint-792-reading-preferences-evidence.md) — Records keyboard, persistence, browser media and storage-denial checks for client-only reading settings.
+- chat-delivery-buffer-wire.md — public wire contract of the hosted chat delivery buffer, store link and deploy key (Sprint 795)
