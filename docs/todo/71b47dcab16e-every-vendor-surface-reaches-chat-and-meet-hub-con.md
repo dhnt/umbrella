@@ -66,3 +66,12 @@ Every assistant that reaches bashy through the dhnt gateway (web, mobile or desk
 - Admission: a post from an account seat is accepted only when the gateway's sign-in shows the caller owns that account and the account is in the room.
 - Consequence accepted: `claude@<profile-id>` (phone) and `claude@<outpost>` (Claude Code on a machine) are two seats of one person, listed together as theirs.
 - Needs an independent read by a different vendor before it lands (changed agreed design).
+
+## Remaining, 2026-12-06 (director; this is the whole remaining scope)
+
+Already done, do not redo: the account seat `product@<profile-id>` (b9c5c79a, accepted); distinct chat tool names between bashy MCP and outpost MCP (6a132898, done); the matrix's surface cells (6344b942, accepted, sandbox gate green at bashy cf70758e).
+
+1. Agent check (absorbed 48924221): `bashy agent workers` reports muse as "missing ... no subscription login" while muse is signed in and `bashy chat --agent muse` answers. Find the root cause first (which probe decides "missing" for muse and why it disagrees with a working chat), record it here, then fix where it lives, with a test that fails before the fix.
+2. Surface catalog: complete the per-product `surfaces:` records in bashy `internal/agentos/connect_recipes.yaml` so every vendor surface in scope has one record with its integration point and level: CLI, desktop app, web, mobile for Claude, ChatGPT/Codex, Gemini/agy/Spark, Meta AI/Muse, dots, Duet. A surface with no connector today is recorded as designed (seat `product@<profile-id>` through the hub connector; nothing to change when the vendor's connector appears), never as built. Every record cites a public source URL. Keep the generated hub data in step (`connect-catalog-check` must pass) only if the format changes; otherwise the bashy file is the whole change.
+
+Out of scope: live target T4 (run by the director after this lands), any new seat or routing design, any hub change.
