@@ -1,7 +1,8 @@
-# Plan: trove mount gaps (KISS/MVP)
+# Sprint 798: trove mounts as generic folders (KISS/MVP)
 
-Sprint plan, 2026-12-05. **Status: proposed, awaiting owner review.** No card
-exists yet; the card and its stories become authoritative once created.
+Sprint 798 master execution plan, 2026-12-05. **Status: backlog, planning only.** The
+owner approved creating the card and stories; no coding yet and no worker
+assigned. The card and its stories are authoritative.
 Context: `docs/research-creator-production-hub.md` (mount table section), todo
 `68e2668a`.
 
@@ -30,6 +31,8 @@ folder or any rclone remote. Acceptance statement: *an agent can `put`, `ls`,
   `TROVE_GH_BIN`.
 
 ## Stories (three, one per gap, each one worker)
+
+Story ids: M1 `66894012`, M2 `4e2a74f7`, M3 `5284e32e`.
 
 **M1 — write to a paired host's folder.** `trove put` and `trove add` accept a
 `dir:PATH@host` destination and upload with `outpost ssh sftp put`, with the
