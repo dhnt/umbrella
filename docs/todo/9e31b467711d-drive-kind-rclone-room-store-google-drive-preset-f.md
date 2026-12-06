@@ -32,3 +32,12 @@ Story 5 of the revised plan. Source read: the room store calls Git-only helpers 
 ## Owner decision, 2026-12-05 night: two store kinds
 
 Store kinds are two, consistent with each other: git (any Git remote: GitHub, GitLab, self-hosted, a repository on the owner's own outpost) and drive (an rclone remote with a provider preset: Google Drive, OneDrive, Dropbox, the owner's own S3-compatible service, WebDAV). For a user's own service: one repository or one folder PER CIRCLE, no encryption. Only the dhnt default store (dhnt's S3) uses one bucket with a folder per circle and encryption on the machines before upload, always on. This story builds the drive kind: the room-store interface with the rclone implementation, the Google Drive preset first (the shared-folder proof stays the first step), other presets after their own share step is proven.
+
+## Owner decision, 2026-12-05 night: writes go through the hub (option A)
+
+A member with no outpost posts through the hub gateway, and the owner's outpost may be offline; a satellite is ruled out for chat and the hub never stores a message body. Decided (owner, option A): the hub's hosted runner writes the message file straight into the circle owner's Drive folder, whether or not any outpost of the owner is online. The hub stores nothing; it holds only the owner's revocable Google token.
+
+- Scope: `drive.file` only (non-sensitive in Google's classification: no annual restricted-scope security assessment). The token reaches only files the dhnt app created; the owner revokes it from their Google account at any time.
+- Consequence of `drive.file`: the app sees only files written through the dhnt OAuth client. So the room folder is created by the app, and every writer uses that client: the hosted runner, and each outpost's rclone remote (configured with the dhnt client, not rclone's default). A file a member adds by hand in the Drive web UI is invisible to the room. Named sharing by Google account remains the way a member reads the folder directly.
+- Rejected: B, an encrypted outbox on the hub (needs an exception to the no-body rule); C, members writing to Drive themselves (needs a Google account, the GitHub barrier again) stays available to members who have one, through the same client; D, satellite.
+- To prove in the first step, with the shared-folder proof: the hosted runner writes into a folder the app created while every outpost is offline, and an outpost then reads it through its rclone remote on the same client.

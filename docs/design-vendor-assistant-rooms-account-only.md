@@ -95,17 +95,24 @@ against the vendors' help pages before building on them.
      members.
    - Owners keep the home outpost.
 3. **Messages go to the circle's store, never to the hub.**
-   - A post from an account-only member travels through the gateway to the
-     circle owner's outpost: `sync` while it is live, `pull` otherwise (the
-     existing durable task and idempotency key).
-   - The outpost writes the message file into the circle's store. The hub
-     only carries it, size-capped and never stored.
-   - Option, needs the owner's decision: if no outpost of the owner returns
-     in time, a hosted runner writes to the store with a time-limited
-     credential issued by the circle.
-   - The Drive kind (`9e31b467`) shares the folder by named Google account,
-     so a member with only a Google account can be given direct read access
-     to the history.
+   - Owner decision 2026-12-05 (option A, recorded on story `9e31b467`):
+     a post from an account-only member travels through the gateway, and the
+     hub's hosted runner writes the message file straight into the circle
+     owner's Drive folder, whether or not any outpost of the owner is
+     online. The hub stores no message body; it holds only the owner's
+     revocable Google token, limited to the `drive.file` scope.
+   - Why not through the owner's outpost: the outpost may be offline, a
+     satellite is ruled out for chat, and the gateway's existing `pull`
+     route would keep the body on the hub as a durable task.
+   - `drive.file` shows the app only files written through the dhnt OAuth
+     client, so the room folder is created by the app and every writer
+     (hosted runner, each outpost's rclone remote) uses that client.
+   - Rejected: an encrypted outbox on the hub (an exception to the no-body
+     rule), members writing to Drive themselves as the only route (needs a
+     Google account), a satellite mailbox.
+   - Members with a Google account read the folder directly through named
+     sharing; members without one read through the gateway.
+
 4. **Notifications in three layers.**
    - **Pull:** `room_brief` on the next turn (exists).
    - **Card:** the room card polls while open.
@@ -141,8 +148,8 @@ against the vendors' help pages before building on them.
 
 - Account-only members get account seats `product@<profile-id>` while owners
   keep the home outpost: yes or no?
-- May a hosted runner write to the circle store when every outpost of the
-  owner is offline, or does an account-only member's post wait on `pull`?
+- Decided 2026-12-05: the hosted runner writes to the circle's Drive folder
+  (option A, see item 3).
 - Email as the default notification route for account-only members; is
   replying by email in scope?
 
