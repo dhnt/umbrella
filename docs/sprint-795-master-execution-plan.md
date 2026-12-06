@@ -410,3 +410,16 @@ this test only.
 Rules unchanged: three failures at one piece, stop and report; a different
 vendor reads before anything lands; heavy suites on the gate host; hub
 changes ride the release train.
+
+## Owner decision, 2026-12-05 night: store order for members with no account on the store
+
+Holds over the store order above. GitHub first with a hub forwarder, Drive
+second. Each circle's store is one private repository under the owner's
+GitHub account; members without a GitHub account post and read through the
+hub, which writes with a write deploy key on that repository (new story
+178911fd, p0). Only the owner needs a GitHub account. Drive (9e31b467)
+follows, with the hub writing through the owner's own Google Cloud project
+(bring your own project), not a dhnt registration. In both, the hub stores
+no message body. The account seat for members with no outpost
+(`product@<profile-id>`) is still an open owner decision. Research and
+reasoning: `docs/design-vendor-assistant-rooms-account-only.md`.

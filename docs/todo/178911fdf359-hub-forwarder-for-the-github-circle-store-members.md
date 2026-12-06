@@ -1,0 +1,25 @@
+---
+id: 178911fdf359
+kind: feature
+title: 'Hub forwarder for the GitHub circle store: members without a GitHub account post and read through the gateway'
+seq: 3748
+status: todo
+priority: p0
+labels:
+    - chat
+    - comms
+created: 2026-12-06T06:19:30.504253Z
+sprint: 795
+sprint_id: 5e960a5b-3a65-51be-be6f-12329464a109
+sprint_title: Chat and meet between vendor assistants
+---
+
+Owner decision 2026-12-05 night: GitHub first with a hub forwarder, Drive second.
+
+Each circle's store is one private repository under the circle owner's GitHub account. Members with a GitHub account are collaborators and push and pull as built today. Members without one (an email and a cloudbox sign-in only, no outpost) post and read through the hub gateway; the hub commits and pushes the message file for them and reads the repository for them. The hub stores no message body: it writes straight to the owner's repository, whether or not any outpost of the owner is online.
+
+Credential: a write deploy key on that one repository, created by the owner's agent (gh) and held by the hub; no expiry, does not count as a collaborator, revoked by deleting it. No dhnt GitHub App, so no dhnt registration GitHub could suspend.
+
+Work: (1) hub writer, one writer per circle at a time, pull-and-retry on a rejected push; (2) gateway read and post tools for account-only members on the account seat product@<profile-id> (design note item 2, still an open owner decision); (3) the owner-side verb that creates the deploy key and registers it with the hub; errors name the cause and the fix. Same layout as the existing Git room store (yoke pkg/meet/shared_storage.go).
+
+Acceptance: sandbox e2e with a fake hub and a fake Git remote: an account-only member posts while every outpost of the owner is offline; an outpost then pulls and sees it; a collaborator's direct push and a forwarded post race and both land; a revoked deploy key fails loudly with the fix. Design: docs/design-vendor-assistant-rooms-account-only.md. The hub-side part ships with the release train.

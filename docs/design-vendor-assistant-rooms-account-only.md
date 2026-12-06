@@ -95,23 +95,30 @@ against the vendors' help pages before building on them.
      members.
    - Owners keep the home outpost.
 3. **Messages go to the circle's store, never to the hub.**
-   - Owner decision 2026-12-05 (option A, recorded on story `9e31b467`):
-     a post from an account-only member travels through the gateway, and the
-     hub's hosted runner writes the message file straight into the circle
-     owner's Drive folder, whether or not any outpost of the owner is
-     online. The hub stores no message body; it holds only the owner's
-     revocable Google token, limited to the `drive.file` scope.
-   - Why not through the owner's outpost: the outpost may be offline, a
-     satellite is ruled out for chat, and the gateway's existing `pull`
-     route would keep the body on the hub as a durable task.
-   - `drive.file` shows the app only files written through the dhnt OAuth
-     client, so the room folder is created by the app and every writer
-     (hosted runner, each outpost's rclone remote) uses that client.
-   - Rejected: an encrypted outbox on the hub (an exception to the no-body
-     rule), members writing to Drive themselves as the only route (needs a
-     Google account), a satellite mailbox.
-   - Members with a Google account read the folder directly through named
-     sharing; members without one read through the gateway.
+   - Owner decisions 2026-12-05 night: **GitHub first with a hub
+     forwarder, Drive second.**
+   - GitHub (story `178911fd`): one private repository per circle under the
+     owner's account. Members with a GitHub account are collaborators and
+     push and pull directly. For members without one, the hub commits and
+     pushes their posts and reads the repository for them, with a write
+     deploy key on that one repository (no expiry, revoked by deleting it,
+     no dhnt GitHub App). Only the owner needs a GitHub account. The hub
+     sends each circle's writes one at a time and retries a rejected push
+     after pulling.
+   - Drive (story `9e31b467`), for owners without GitHub and circles that
+     share files: the hub writes the message file straight into the owner's
+     Drive folder with the owner's own Google Cloud project (the existing
+     `bashy google` bring-your-own-project command over gws), limited to
+     `drive.file`; every writer uses that one client so all see each
+     other's files.
+   - In both, the hub stores no message body and writes whether or not any
+     outpost of the owner is online. Why not through the owner's outpost:
+     it may be offline, a satellite is ruled out for chat, and the
+     gateway's `pull` route would keep the body on the hub as a task.
+   - Rejected: an encrypted outbox on the hub, members writing to the store
+     themselves as the only route, a satellite mailbox, a dhnt GitHub App or
+     dhnt Google registration (a single registration the vendor could
+     suspend).
 
 4. **Notifications in three layers.**
    - **Pull:** `room_brief` on the next turn (exists).
@@ -138,8 +145,9 @@ against the vendors' help pages before building on them.
 1. The hub accepts cards under the reserved `owner` audience (`91e747d6`).
    It already blocks Sprint 795.
 2. Gateway chat and meet tools for owners (`71b47dca` as agreed).
-3. Account seat plus the gateway route that writes to the circle store,
-   proved in sandbox e2e with a fake connector and a fake account.
+3. Account seat plus the hub forwarder to the GitHub store (`178911fd`),
+   proved in sandbox e2e with a fake connector and a fake account; the
+   Drive store (`9e31b467`) after it.
 4. Email invitation and email notification.
 5. A room card using MCP Apps.
 6. The browser guest door, within Sprint 796.
@@ -148,8 +156,9 @@ against the vendors' help pages before building on them.
 
 - Account-only members get account seats `product@<profile-id>` while owners
   keep the home outpost: yes or no?
-- Decided 2026-12-05: the hosted runner writes to the circle's Drive folder
-  (option A, see item 3).
+- Decided 2026-12-05: the hub writes for members without an account on the
+  store; GitHub first with a deploy key, Drive second with the owner's own
+  Google project (item 3).
 - Email as the default notification route for account-only members; is
   replying by email in scope?
 
