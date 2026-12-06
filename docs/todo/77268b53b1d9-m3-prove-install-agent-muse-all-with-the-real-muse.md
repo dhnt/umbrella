@@ -30,3 +30,7 @@ What is left, and all this story now is:
 Dropped from this story: writing a new writer or skill part (exist), and the approval-user part (it belongs with G0, Sprint 787 story cfe46ce6, and is not needed to connect Muse). The story no longer waits on G0 or on M1; it waits on nothing. Hooks stay out (M5).
 
 Acceptance: the sequence above passes on the gate host with the real Muse executable; `GOWORK=off go test ./internal/agentos/ -run InstallAgent` passes.
+
+## Note, 2026-12-06
+
+The approval-user part named above moved from G0 to Sprint 787 story G4 (2b6a64e24816), with Sprint 786 story M4 using it for Muse. Sprint 787 story G3 (85bfbf8fd13d) runs the same install sequence for agy: write it once, as data per agent.
