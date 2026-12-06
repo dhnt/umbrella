@@ -4,14 +4,11 @@ kind: feature
 title: 'Browser guest door: a signed-in person joins a room from a web page'
 seq: 3757
 status: todo
-priority: p1
+priority: p3
 labels:
     - browser
     - chat
 created: 2026-12-06T07:59:40.419384Z
-sprint: 796
-sprint_id: 7f0ecf37-42b7-56fa-ad13-bdbd95459272
-sprint_title: Run Bashy in the browser with Bash, Bash# and yoke
 ---
 
 A person with no outpost, whose vendor assistant cannot add a connector, takes part in chat and meet from a browser. This is item 5 of docs/design-vendor-assistant-rooms-account-only.md and case (a) of story 71b47dcab16e. It does not depend on the Wasm shell stories of this sprint and can be delivered before them.
@@ -28,3 +25,5 @@ Acceptance, as a sandbox e2e with a fake account and no real mailbox or vendor a
 - every action on the page has the same result through the CLI.
 
 Out of scope: the Wasm shell, email invitation and notification, the room card inside a vendor assistant, and any change to the store.
+
+Unlinked 2026-12-06: Sprint 796 was closed as wontfix (the browser shell adds little to software shaping). This story never depended on that shell. It stays in the backlog as part of the account-only rooms design note, which is itself not authorized for implementation; it needs the owner's go and a sprint before any work.

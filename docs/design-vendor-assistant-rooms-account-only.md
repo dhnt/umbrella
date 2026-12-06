@@ -153,7 +153,7 @@ against the vendors' help pages before building on them.
    - `bashy meet serve` already serves a room over HTTP and WebSocket. Put
      it behind cloudbox sign-in on the hub (a connection, not storage).
    - It serves people whose assistant cannot add a connector.
-   - The planned home is Sprint 796 (bashy in the browser), case (a) of
+   - Backlog story `8fa5d4016b70`, case (a) of
      `71b47dca`.
 6. **The same tool names everywhere.**
    - `chat_send`, `chat_read`, `chat_list`, `meet_open`, `room_post`,
@@ -171,7 +171,7 @@ against the vendors' help pages before building on them.
    Drive store (`9e31b467`) after it.
 4. Email invitation and email notification.
 5. A room card using MCP Apps.
-6. The browser guest door, within Sprint 796.
+6. The browser guest door (backlog story `8fa5d4016b70`; Sprint 796 was closed as wontfix on 2026-12-06).
 
 ## Open decisions for the owner
 
