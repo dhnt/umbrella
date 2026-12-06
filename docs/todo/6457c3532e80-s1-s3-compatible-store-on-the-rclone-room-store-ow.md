@@ -54,3 +54,9 @@ Owner, 2026-12-05 (evening): for chat between the owner's own machines the owner
 ## Triage, 2026-12-05 night (owner's go on the revised plan)
 
 Story 6 of the revised plan, moved back into Sprint 795. Owner's plan names two bucket owners: the owner's own S3-compatible service, or a dhnt-provided default on AWS S3. Open decision before code: a dhnt bucket holds message bodies, which the 2026-12-04 rule ruled out unless encrypted on the machines before upload. Reuses story 5's rclone room store.
+
+## Owner decision, 2026-12-05 night: bucket layout and encryption
+
+- The dhnt default: ONE bucket, a prefix per circle (`circles/<circle-id>/rooms/<room>/<message-id>`), encryption on the machines before upload always on (dhnt stores only ciphertext, the hub never reads a body), members get short-lived credentials scoped to their circle's prefix. No bucket per circle (bucket quotas and global names; creating a bucket is an admin action).
+- The owner's own S3-compatible service: the same default (one bucket the owner names once, a prefix per circle) and the same room layout; a bucket per circle is allowed by naming it in the circle's store address (`s3://bucket/prefix`), with no extra code. Encryption on by default here too; turning it off is an explicit per-circle choice.
+- Background (AWS docs, checked 2026-12-05): S3 bills storage, requests and transfer out, not buckets; default quota 10,000 general purpose buckets per account (raised from 100 in Nov 2024); a fee above 2,000 buckets is reported in a translated announcement and is unverified in English.
