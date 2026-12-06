@@ -8,8 +8,18 @@ priority: p2
 labels:
     - comms
 created: 2026-12-04T22:44:53.668723Z
+sprint: 795
+sprint_id: 5e960a5b-3a65-51be-be6f-12329464a109
+sprint_title: Chat and meet between vendor assistants
 ---
 
 Follow-up to Sprint 789 (owner decision 2026-12-04): a conversation across outposts or owners keeps its messages in hub storage the parties own. Sprint 789 delivers a Git repository as the first choice. Add a folder on the circle owner's online drive as a second listable choice per circle: same room directory, one file per message named by message id, push and pull from each host. Acceptance: the Sprint 789 end-to-end delivery case passes with a fake drive folder as the storage; storage choices are listed, none hardwired. See docs/sprint-789-master-execution-plan.md.
 
 Owner, 2026-12-05 (evening): for chat between the owner's own machines the owner prefers a Drive folder or S3-compatible storage over a GitHub repository, and deferred setting a GitHub owner store. The first same-owner live test therefore waits on one of these two stores. Recorded only; not started.
+
+Design recorded at the owner's word, 2026-12-05 (evening). The Drive folder is the store for a personal circle (family, friends, the owner's own machines).
+
+- Default: the circle owner shares the folder with the members by their Google account email, as editors. Drive's own share list says who may read and write, removing a person removes one name, and the list matches the circle's member list. This is the same model as collaborators on the GitHub store.
+- Option, off by default: "anyone with the link" as editor, for a casual group. The owner turns it on explicitly and is told what it means: the link is the key, anyone it is forwarded to can read and write, one person cannot be removed without turning the link off for everyone, and membership cannot be checked from the store.
+- Prove first, before any other work on this story: that a member's assistant can read and write a folder shared by another account through the Google sign-in bashy already has. Google's narrow per-file permission shows an app only the files it created or the user opened with it, so a folder shared by someone else may not be visible; the broad permission is restricted and reviewed by Google. The result decides whether a member needs an extra step to join. Not yet tested.
+- Any Google account works, not only Gmail addresses.
