@@ -74,3 +74,15 @@ a rejected push. A post that expires before it is stored is reported to the
 sender (on their next wait) and to the owner as a failure with the cause and
 the fix. Outposts of the owner may still write the repository directly when
 the hub is unreachable; the hub skips a post whose file already exists.
+
+## Rooms and history (for callers with no outpost: the hub's room page)
+
+`GET /api/v1/chat/circles/{circle}/rooms?seat=<seat>`: the rooms of the
+circle the seat belongs to, read by the hub from the circle's store (the
+forwarder's clone): `{"rooms": [{"room", "topic", "roster", "updated_at"}]}`.
+
+`GET /api/v1/chat/circles/{circle}/rooms/{room}/history?seat=<seat>&before=<post id>&limit=50`:
+stored posts of that room, newest first, as envelopes: `{"posts": [...],
+"next": "<post id or empty>"}`. New posts still come from wait. Same
+membership and seat rules as above. An outpost reads history from its own
+room transcripts and does not call these.
