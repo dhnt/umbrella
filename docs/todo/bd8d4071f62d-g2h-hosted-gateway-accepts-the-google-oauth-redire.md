@@ -4,7 +4,7 @@ kind: feature
 title: 'G2h: Hosted gateway accepts the Google OAuth redirects (Gemini per-user, Antigravity local and remote)'
 seq: 3591
 status: todo
-priority: p1
+priority: p0
 created: 2026-12-04T18:58:46.956708Z
 sprint: 787
 sprint_id: dd73f5d9-4779-5a23-b8e7-0b8f100871d0

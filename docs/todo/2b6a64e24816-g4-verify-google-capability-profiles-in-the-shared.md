@@ -17,3 +17,7 @@ Backlog; depends on G1-G3, Sprint 783 O2 (merged on bashy main 9fdd9df1), and Sp
 ## Triage, 2026-12-04
 
 Sprint 785 R4 and Sprint 783 O2 are merged, so this is unblocked once G3 lands. Catalog data only; if test code must change, make one change together with M4. The risky-effects rule belongs to Sprint 788 story T7. Run with the Sprint 788 gate switch off.
+
+## Note, 2026-12-06
+
+Not required to set Google's tools up with bashy; kept open because approval-gated app actions through agy are unproven without it. It now also carries the approval-user slot that was G0 part 1 (make `--app-approval-user` a slot any agent's writer can fill, no branch on an agent name); Sprint 786 story M4 (e8e55062a8b3) uses the same slot for Muse.

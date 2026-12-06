@@ -1,7 +1,7 @@
 ---
 id: cfe46ce67b71
 kind: feature
-title: 'G0: Shared installer groundwork before M3 and G3 (approval-user slot, native Windows shell part, real-executable install case)'
+title: 'G0: Native Windows shell part for install-agent (agy, antigravity, muse)'
 seq: 3590
 status: todo
 priority: p0
@@ -36,3 +36,9 @@ touching only their own agent's rows.
 Repository: bashy. Depends on: none. Acceptance: InstallAgent unit tests
 pass; the Genie suite's bashy-only case passes on Windows, macOS and Linux
 with no Windows skip; no Go names a vendor.
+
+## Rescope, 2026-12-06: the native Windows shell part only
+
+Part 2 is all this story now is: on native Windows `--all --check` reports the shell part missing for agy, antigravity and muse after a successful install (reproduction on todo 7cc0a76e0df5; not re-run today). Establish how each agent starts a command on Windows, then write a native launcher or report the part as not applicable, and remove the Windows skip in the suite.
+
+Moved out: part 1, the approval-user slot, goes to G4 (2b6a64e24816) because it is about approvals, not about connecting an agent. Part 3, the real-executable install case, is done per agent by G3 (85bfbf8fd13d) and Sprint 786 story M3 (77268b53b1d9), which no longer wait on this story.

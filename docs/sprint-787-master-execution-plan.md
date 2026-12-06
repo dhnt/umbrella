@@ -151,3 +151,34 @@ switch off.
 **For the owner, go or no-go only.** Sign-ins on the owner's Google account
 for live checks (credentials), optional for closure. Submitting to a vendor
 directory stays out of scope without explicit approval.
+
+## Door check and rescope, 2026-12-06
+
+Holds over every section above. The owner asked what is required to set
+Google's tools up as a person's primary interface to bashy, as for Muse in
+Sprint 786. Evidence is on story `9a47658f9127`.
+
+- agy 1.5.25 takes both local doors with the entries bashy already writes:
+  the stdio entry from `bashy install-agent agy --mcp`, and the catalog's
+  `serverUrl` shape against loopback HTTP. A real turn called a bashy tool
+  through each. No defect found in the installer or the catalog's agy entry.
+- The Gemini web and mobile apps reach bashy only through the hosted
+  gateway, and its sign-in is still refused for Google's redirects. That is
+  the one thing between those apps and bashy.
+
+Required, in order:
+
+| Story | Now |
+|---|---|
+| G2 `9a47658f9127` | the fake-gateway sign-in test for the three redirect shapes; local doors done. |
+| G2h `bd8d4071f62d` | the hosted allowlist change; rides the next release train. Unchanged. |
+| G1 `05c001dd93da` | record the measured doors, remove the superseded Gemini command block, correct the redirect doc, list exclusions. Rows for unmeasured surfaces moved out. |
+| G3 `85bfbf8fd13d` | project skill path fix and the real-executable install sequence. Waits on nothing. |
+| G0 `cfe46ce67b71` | the native Windows shell part only. |
+
+Kept, not required for setup: G4 (`2b6a64e24816`), which now carries the
+approval-user slot. Closed wontfix with no work done: G5 (`02fa5155f046`)
+and G6 (`cee89c4b407c`).
+
+Order: G2 and G1 first, side by side; G2h as soon as G2 names the shapes;
+G3 and G0 alongside; G4 last.

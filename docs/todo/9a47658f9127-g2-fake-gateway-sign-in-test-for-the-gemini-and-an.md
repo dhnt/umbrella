@@ -1,7 +1,7 @@
 ---
 id: 9a47658f9127
-kind: spike
-title: 'G2: Prove Google remote OAuth callbacks and desktop/web MCP doors (Gemini, Spark, Antigravity)'
+kind: test
+title: 'G2: Fake-gateway sign-in test for the Gemini and Antigravity redirects (local doors proven 2026-12-06)'
 seq: 3563
 status: todo
 priority: p0
@@ -17,3 +17,18 @@ Backlog; depends on G1. Time-boxed verification spike (sister to Sprint 786 M2).
 ## Triage, 2026-12-04
 
 Closure is on the fake-gateway test: the three redirect shapes accepted, a look-alike refused. Its result feeds G2h (bd8d4071), the hosted allowlist change, which is now its own story because the live rejection of 2026-12-01 already shows it is needed. Checks that need the owner's Google account are a credentials go or no-go: ask once, do not wait, record as optional live checks.
+
+## Local doors proven, 2026-12-06; this story reduced to the remote sign-in
+
+Run on the dev box (macOS arm64) with the real agy executable, 1.5.25; bashy main 9c8e130e. One real print-mode turn per door, each asked to call the read-only tool `contacts_list` on the server named `bashy`.
+
+| Door | Entry | Result |
+|---|---|---|
+| Local stdio, project level | written by `bashy install-agent agy --mcp --project` into `.agents/mcp_config.json` of a scratch workspace | verified 2026-12-06. agy started the server and sent `server/discover` (protocol 2026-07-28), `subscriptions/listen`, `tools/list`, then `tools/call contacts_list`; the turn reported the tool returned, exit code 0. |
+| Local stdio, user level | written by `bashy install-agent agy --mcp` in a throwaway home | handshake verified 2026-12-06 (`agy mcp list` shows the entry enabled; `server/discover` and `tools/list` answered). No model turn: agy's sign-in does not carry into a throwaway home. |
+| Loopback HTTP | `{"serverUrl":"http://127.0.0.1:PORT/mcp"}`, the shape of the catalog's `agy.cli.entry`, against `bashy mcp serve --transport http` | verified 2026-12-06, same turn, same result. |
+| Remote gateway sign-in (Gemini per-user redirect, Antigravity local and remote callbacks) | not run | unverified; this is what the story still owes. |
+
+No defect found in the installer's entry or in the catalog's agy entry. One note: `agy mcp list` does not show a project-level entry that agy does load.
+
+What remains of this story: the fake-gateway sign-in test for the three redirect shapes, a look-alike refused, feeding G2h (bd8d4071). Moved out, not required to set Google's tools up with bashy: the Gemini desktop app's view of connected apps, the Antigravity remote-agents plugin question, and the account-routing page; each stays "unverified" in the catalog (G1) until someone needs it.

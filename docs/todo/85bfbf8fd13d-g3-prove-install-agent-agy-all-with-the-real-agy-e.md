@@ -1,7 +1,7 @@
 ---
 id: 85bfbf8fd13d
 kind: feature
-title: 'G3: Wire agy to bashy in one minimal install step across macOS, Linux and Windows (install-agent agy --all)'
+title: 'G3: Prove install-agent agy --all with the real agy executable; fix the project skill path'
 seq: 3564
 status: todo
 priority: p1
@@ -17,3 +17,14 @@ Backlog; depends on G1 and Sprint 783 O1 (merged on bashy main 9fdd9df1; coordin
 ## Triage, 2026-12-04
 
 Depends on G1 and G0 (cfe46ce6). G0 does the approval-user slot and the Windows shell part once for every agent; this story keeps the project skill path fix and adds agy's rows. Do not write a .cmd wrapper here: G0 first establishes how agy starts a command on Windows. Acceptance adds the real-executable sequence with agy in a throwaway home.
+
+## Rescope, 2026-12-06 (after the door check on story 9a47658f9127)
+
+The installer already wires agy's shell, skill and MCP parts, and the MCP entry was proven with the real agy executable on 2026-12-06. On the dev box `--all --check` reports "mcp: missing" only because the MCP part was never run there. What is left:
+
+1. The project skill path: `--project` still writes the skill under the user's config, not `.agents/skills` in the workspace (seen in source at bashy 9c8e130e).
+2. The real-executable sequence with agy as a test that needs no account: check, `--all --yes`, check, `agy mcp list` shows the entry enabled, uninstall, check; in a throwaway home, then again with `--project` in a scratch workspace. The same sequence as Sprint 786 story M3 (77268b53b1d9) runs for Muse: write it once, as data per agent.
+
+Dropped: agy's row in the approval-user slot (moved with that slot to G4, 2b6a64e24816; not needed to connect), and any `.cmd` wrapper (G0). Waits on nothing; the Windows leg of the sequence waits on G0.
+
+Acceptance: `GOWORK=off go test ./internal/agentos/ -run InstallAgent` passes; the sequence passes on macOS and the Linux gate host with the real agy executable.
