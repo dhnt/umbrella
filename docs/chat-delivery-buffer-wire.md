@@ -86,3 +86,16 @@ stored posts of that room, newest first, as envelopes: `{"posts": [...],
 "next": "<post id or empty>"}`. New posts still come from wait. Same
 membership and seat rules as above. An outpost reads history from its own
 room transcripts and does not call these.
+
+## Notes from the hub implementation (2026-12-06)
+
+- `{circle}` is one URL-escaped path segment `<owner profile id>/<circle
+  name>`; a bare circle name is accepted only when it is unambiguous for the
+  caller.
+- Seats a credential may use: a paired outpost's credential only
+  `agent@<that outpost>`; a signed-in browser session only
+  `human@<own profile id>`; an assistant's connector (OAuth) credential only
+  `<product>@<own profile id>`. A person posting from the room card inside a
+  vendor assistant therefore posts on that assistant's seat (still no model
+  turn) until hosts offer a trusted app-origin signal; the hub's own room
+  page posts as `human@<profile id>`.
