@@ -43,13 +43,12 @@ generalize what exists so it fits any working style.
     so the T1 recipe writes both the circle and the group into every share
     and scope it creates. "All circles" is then always a choice somebody
     made, never an omission by the recipe.
-  - Open, owner's call, not work: whether "all circles" needs a named
-    constant beside the empty list. Recommendation recorded here: none on
-    the wire. Circle names are lowercase slugs, so `*` is not a legal name,
-    and a reserved word such as `all` could collide with a circle an owner
-    already uses. If omission ever proves a real risk, the smaller step is
-    for listings to print "all circles" for an empty list and for the share
-    verbs to take an explicit flag for it.
+  - No named constant for "all circles" (owner, same day): the empty list
+    is the meaning. Circle names are lowercase slugs, so `*` is not a legal
+    name, and a reserved word such as `all` could collide with a circle an
+    owner already uses. To make the meaning visible, listings will print
+    "all circles" for an empty list and the share verbs will take an
+    explicit flag for it: todo `eef80007f8a1`, outside this sprint.
 - **Default link** (owner): a team space starts initialized at
   `niwota.info/teamspace/…`, the team counterpart of the personal
   `niwota.info/page/…`. It is the default link and is always on. The owner
