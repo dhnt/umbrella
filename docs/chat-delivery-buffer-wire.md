@@ -15,7 +15,15 @@ only sees posts addressed to a seat it speaks for, in circles it belongs to.
 `POST /api/v1/chat/circles/{circle}/posts`
 
 Body: `{"room": "<room id>", "id": "<post id, client generated, unique>",
-"from": "<seat>", "to": ["<seat>", ...], "body": "<text, max 8 KiB>"}`.
+"from": "<seat>", "to": ["<seat>", ...], "body": "<text>", "envelope": {...}}`.
+`envelope` is the sender's full room-store envelope (yoke pkg/meet
+SharedEvent: id, room_id, topic, roster, from, to, kind, body, at, ...),
+opaque to the hub and written to the store verbatim; outposts always send
+it. The whole request is at most 8 KiB. A post created by the hub itself
+(the hub's room page, or an account seat with no outpost) has no envelope;
+the hub then writes a minimal one: `{"id", "room_id", "from", "to",
+"kind": "message", "body", "at"}`, which outposts accept for a room they
+already know.
 `from` must be a seat the caller speaks for (`agent@outpost` of the caller's
 outpost, `product@<profile-id>` for a gateway caller, `human@<profile-id>`
 for the room card). Idempotent on `id`: a repeat returns the original
@@ -37,7 +45,8 @@ poll on a timer.
 `GET /api/v1/chat/circles/{circle}/posts?seat=<seat>&after=<cursor>`
 
 Same result shape as wait, without blocking. A post: `{"room", "id",
-"from", "to", "body", "at", "expires_at", "stored": bool}`.
+"from", "to", "body", "envelope", "at", "expires_at", "stored": bool}`
+(`envelope` present when the sender supplied one).
 
 ## Acknowledge
 
@@ -59,8 +68,8 @@ push and delete a probe file. `DELETE .../store` revokes the hub's key.
 ## Delivery to the store
 
 The hub writes each post once to the circle's repository at
-`rooms/<room>/msg/<post id>.json` (the existing room-store layout, envelope
-as written by yoke pkg/meet), one writer per circle, pulling and retrying on
+`rooms/<room>/msg/<post id>.json` (the existing room-store layout): the
+post's envelope verbatim, or the minimal envelope above, one writer per circle, pulling and retrying on
 a rejected push. A post that expires before it is stored is reported to the
 sender (on their next wait) and to the owner as a failure with the cause and
 the fix. Outposts of the owner may still write the repository directly when
