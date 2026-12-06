@@ -17,3 +17,22 @@ Backlog; time-boxed spike; depends on M1. Run FIRST: its outcome sizes M3-M6. FI
 ## Triage, 2026-12-04
 
 Sprints 783 and 785 are closed, so nothing here waits on them. Closure is on automated evidence (owner rule, 2026-12-04; kb page working-rules-for-agents-who-decides-what): prove each door from inside Muse against the loopback fake gateway that the pairing test already uses, in a throwaway home, with the real Muse executable. A sign-in to the live gateway needs the owner's account, which is a credentials go or no-go: ask once, do not wait on it, and record it as an optional live check.
+
+## Result, 2026-12-06 (local doors proven; remote door still open)
+
+Run on the dev box (macOS arm64) with the real Muse executable, Muse Code 1.4.3, in a throwaway config home; bashy main 9c8e130e. One real headless turn per door (`muse exec`), each asked to call the read-only tool `contacts_list` on the server named `bashy`.
+
+| Door | Entry in Muse's `mcpServers` | Result |
+|---|---|---|
+| Local stdio | written by `bashy install-agent muse --mcp`: `{"type":"stdio","mode":"optional","command":"<bashy>","args":["mcp","serve"]}` | verified 2026-12-06. Muse started the server and sent `initialize`, `notifications/initialized`, `tools/list` (113 tools returned), then `tools/call contacts_list`; the turn reported `mcp__bashy.contacts_list` returned, exit code 0. |
+| Local loopback HTTP | `{"type":"streamable-http","url":"http://127.0.0.1:PORT/mcp"}` against `bashy mcp serve --transport http` | verified 2026-12-06, same turn, same result. The mode already exists in bashy; no core story is needed. |
+| Remote gateway (OAuth through `muse mcp login`) | not run | unverified. The transport is the one proven above; what is unproven is the OAuth sign-in (PKCE and client registration) against the fake gateway. |
+
+Findings:
+
+1. Muse accepts stdio MCP servers although its help names only streamable-HTTP entries. The installer's existing entry works unchanged.
+2. Muse silently ignores an entry whose type is spelled `streamable_http` (underscore): no request reaches the server, no warning is printed, and the turn sees no tool. `streamable-http`, `http` and an entry with no type all connect. The catalog's `muse.cli.entry` uses the underscore spelling.
+3. Muse reads its user settings from `muse/settings.json` under the config home (the path the installer's writer uses). A `.muse/settings.json` in the workspace was not read (trusted workspace, same probe that connects from the config home). The same file under the home directory was not contacted either, in a weaker probe that also replaced the home directory. The catalog's `muse.cli.settings_file` names `.muse/settings.json`, so `bashy connect --gateway muse` writes a file Muse does not read, with a type Muse ignores.
+4. A hand probe of `bashy mcp serve` recorded earlier as "returned nothing" was a probe defect: the real client's handshake succeeds.
+
+What remains of this story: the remote door's sign-in against the fake gateway, after M1 corrects the entry (finding 2 and 3). Findings 2 and 3 go to M1; the install proof goes to M3.

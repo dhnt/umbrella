@@ -235,3 +235,29 @@ test with its gate switch off.
 
 **For the owner, go or no-go only.** One sign-in of Muse to the live gateway
 (credentials), optional for closure.
+
+## M2 result and rescope, 2026-12-06
+
+Holds over every section above. The owner asked what is required to set
+Muse up as a person's primary interface to bashy; the M2 check was run to
+answer it. Evidence is on story `676c08bd0974`.
+
+- Muse 1.4.3 takes both local doors: the stdio entry the installer already
+  writes, and loopback HTTP (`bashy mcp serve --transport http`, which
+  already exists). A real turn called a bashy tool through each.
+- The catalog's Muse entry is wrong in two ways, so `bashy connect --gateway
+  muse` produces an entry Muse never uses: the type spelling
+  (`streamable_http`; Muse ignores it without a warning, `streamable-http`
+  works) and the settings file path.
+- The remote door's sign-in through `muse mcp login` is still unproven.
+
+Required to set Muse up with bashy, in order:
+
+| Story | Now |
+|---|---|
+| M1 `54571d421c1b` | first: fix the catalog entry (type, path), split the two products, record the measured doors. Windows and Linux verification and the session-protocol row moved out. |
+| M2 `676c08bd0974` | only the remote door's sign-in against the fake gateway remains, after M1. |
+| M3 `77268b53b1d9` | the writer and skill part already exist; reduced to the real-executable install sequence as a test. Waits on nothing. |
+
+Not required for setup, unchanged: M4 (before approval-gated app actions are
+claimed through Muse), M5, M6, M7.
