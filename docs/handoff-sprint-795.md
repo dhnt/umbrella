@@ -243,3 +243,42 @@ director's private notes hold them.
 - Not cleaned, on purpose: the Windows test host's pairing backup, the second owner's
   laptop, the unlock, the vault entry and the store repository stay as
   described above, because the first two targets need them.
+
+## Night of 2026-12-05: GitHub store ready for the live test
+
+Owner's target: GitHub as the backing store working before 13:00 PST
+Sunday 2026-12-06 (Sunday pause after). Plan of record: the "Revised plan"
+section of `docs/sprint-795-master-execution-plan.md`. Owner decisions
+tonight: rooms connect to work by option A (`b8e78f0f`); store kinds are
+`git` and `drive` (rclone presets), one repository or folder per circle, no
+encryption for a user's own service; the dhnt default store is one S3 bucket
+with a folder per circle, always encrypted on the machines (`6457c353`).
+
+Heads (umbrella `1480c9784`): yoke `ab3f48d8`, ycode `f37c3967`, outpost
+`d6ff2172`, bashy `89be0d3e`; `bashy mod drift` clean. The dev box runs
+bashy `b48856d` (one commit before the last pin bump; same chat code).
+
+Landed and accepted: `b3f9da0e` (GitHub store: per-call vault credential
+with host git fallback, fix-soon items), `d000d333`, `6a132898` (outpost
+mesh tools renamed), `b8e78f0f` (option A), `2ad7e635` (`bashy member store`
++ `circle_store_*` MCP tools), `41199060`, `e37d8c9b`, `a80b0638`,
+`580691ea`. Merged, story open: `71b47dca` (connector chat with a home
+outpost per product; open for meet_open and live T4), `9e31b467` (drive
+kind over rclone; open for the live Google Drive sharing proof),
+`2d29e36f` (display of a second instance's label).
+
+Circle-chat podman gate on the gate host (gate #5): 39 PASS, 1 FAIL
+(`git_chat_P2_A4`, display only). Every chat and meet cell over the Git
+store passes for two outposts of one owner and for two owners, with
+different vendors, the same vendor, and a vendor email that differs from
+the hub account; the desktop path (stdio MCP) and the two-host relay pass.
+
+Waiting on the owner for live T1: (A) the owner's own two machines on a new
+private GitHub repository under the owner's account, or (B) the second
+owner's laptop with its existing store repository. Then: install main on
+the other machine (and restart its outpost), set the store, a message each
+way. Also waiting: permission to use two Google accounts for the Drive
+proof.
+
+Filed tonight: `fbfe5698` (bashy skill-help goldens fail at 83ae81c4, before
+this sprint; not touched).
