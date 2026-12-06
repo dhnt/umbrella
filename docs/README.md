@@ -837,3 +837,7 @@ Plan for a public, reproducible showcase that is also a test. Two lanes run one 
 
 Plan for the follow-up to Sprint 794. Today the Shape panel on a shaped site already reaches the outpost that serves the page, directly on localhost or through the satellite, but the wish is handed to nobody: the serving host builds the candidate itself or the request waits in the owner's queue. This sprint posts the wish into the app's shaping room for the seat that shapes, so the director built in Sprint 794 starts the work with all its guards, on this host or another. It is shown on Riverside Bikes, served behind the shaping layer with no change to the app: the admin presses Shape on the shop page, the owner approves, the page changes. Three stories, non-goals, rules carried over from Sprints 789 to 794.
 
+
+## chat-delivery-buffer-wire.md
+
+Public wire contract of the hosted chat delivery buffer (post, wait, read, acknowledge), the circle store link with the hub-held write deploy key, and delivery to the circle store; contract of record for Sprint 795 stories 2ef7892d, 178911fd, b9c5c79a and 63edc3dd.
