@@ -1,7 +1,7 @@
 ---
 id: 6457c3532e80
 kind: feature
-title: 'S1: S3-compatible store on the rclone room store (owner''s bucket, or a dhnt default bucket)'
+title: 'dhnt default store: one S3 bucket, a folder per circle, encrypted on the machines'
 seq: 3726
 status: todo
 priority: p1
@@ -60,3 +60,7 @@ Story 6 of the revised plan, moved back into Sprint 795. Owner's plan names two 
 - The dhnt default: ONE bucket, a prefix per circle (`circles/<circle-id>/rooms/<room>/<message-id>`), encryption on the machines before upload always on (dhnt stores only ciphertext, the hub never reads a body), members get short-lived credentials scoped to their circle's prefix. No bucket per circle (bucket quotas and global names; creating a bucket is an admin action).
 - The owner's own S3-compatible service: the same, and only this: one bucket the owner names once, a folder per circle, the same room layout. No bucket per circle (owner, KISS). Encryption on by default; turning it off is an explicit per-circle choice.
 - Background (AWS docs, checked 2026-12-05): S3 bills storage, requests and transfer out, not buckets; default quota 10,000 general purpose buckets per account (raised from 100 in Nov 2024); a fee above 2,000 buckets is reported in a translated announcement and is unverified in English.
+
+## Owner decision, 2026-12-05 night: two store kinds
+
+Store kinds are two, consistent with each other: git (any Git remote: GitHub, GitLab, self-hosted, a repository on the owner's own outpost) and drive (an rclone remote with a provider preset: Google Drive, OneDrive, Dropbox, the owner's own S3-compatible service, WebDAV). For a user's own service: one repository or one folder PER CIRCLE, no encryption. Only the dhnt default store (dhnt's S3) uses one bucket with a folder per circle and encryption on the machines before upload, always on. This story now builds the dhnt default store only (one bucket, a folder per circle, always encrypted, short-lived credentials scoped to the circle's folder). The owner's own S3-compatible service is a drive preset (story 9e31b467), one folder per circle, not encrypted. Supersedes the owner-bucket lines above.

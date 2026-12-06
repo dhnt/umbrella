@@ -3,13 +3,14 @@ id: 2ad7e635c6dc
 kind: enhancement
 title: 'The circle''s store: one bashy verb and MCP tool sets, shows and verifies a store of kind github, drive or s3'
 seq: 3734
-status: todo
+status: assigned
 priority: p0
 labels:
     - chat
     - meet
     - storage
 created: 2026-12-05T22:12:27.524647Z
+assignee: agy-gemini4-carbon
 sprint: 795
 sprint_id: 5e960a5b-3a65-51be-be6f-12329464a109
 sprint_title: Chat and meet between vendor assistants
@@ -32,3 +33,7 @@ Owner, 2026-12-05 (evening): the store follows the circle's members. A team that
 ## Triage, 2026-12-05 night (owner's go on the revised plan)
 
 Story 1 of the revised plan. Scope = step 1 only (bashy side, no hub change): a circle verb and its MCP tool; kind is github | drive | s3 (drive and s3 are refused with the cause and the story that builds them until they land); underneath it still writes the card. Step 2 (the circle as a hub record) is filed as a hosted-store follow-up, not this sprint. Acceptance: unit tests on every error (cause + fix); the matrix (6344b942) sets its stores through this verb.
+
+## Owner decision, 2026-12-05 night: two store kinds
+
+Store kinds are two, consistent with each other: git (any Git remote: GitHub, GitLab, self-hosted, a repository on the owner's own outpost) and drive (an rclone remote with a provider preset: Google Drive, OneDrive, Dropbox, the owner's own S3-compatible service, WebDAV). For a user's own service: one repository or one folder PER CIRCLE, no encryption. Only the dhnt default store (dhnt's S3) uses one bucket with a folder per circle and encryption on the machines before upload, always on. The verb takes --kind git|drive|dhnt (github accepted as an alias of git); run steered 2026-12-05 night.

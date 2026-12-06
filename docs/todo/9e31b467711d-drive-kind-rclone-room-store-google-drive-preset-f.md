@@ -1,7 +1,7 @@
 ---
 id: 9e31b467711d
 kind: feature
-title: 'Drive store: room-store interface with an rclone backend, then a Google Drive folder shared by named account'
+title: 'Drive kind: rclone room store, Google Drive preset first, a folder per circle'
 seq: 3613
 status: todo
 priority: p1
@@ -27,3 +27,7 @@ Design recorded at the owner's word, 2026-12-05 (evening). The Drive folder is t
 ## Triage, 2026-12-05 night (owner's go on the revised plan)
 
 Story 5 of the revised plan. Source read: the room store calls Git-only helpers (yoke pkg/meet/shared_storage.go: feed.PutGitStoreFile, feed.VisitNewGitStoreFiles); yoke pkg/feed already has a Sink interface with an rclone backend (sink_rclone.go) and bashy provisions rclone (external/rclone), which speaks Google Drive and S3. Order: (1) the proof above (a member reads and writes a folder another account shared); (2) a room-store interface with Git and rclone implementations, one layout; (3) Drive sharing by named Google account. S3 (6457c353) reuses step 2.
+
+## Owner decision, 2026-12-05 night: two store kinds
+
+Store kinds are two, consistent with each other: git (any Git remote: GitHub, GitLab, self-hosted, a repository on the owner's own outpost) and drive (an rclone remote with a provider preset: Google Drive, OneDrive, Dropbox, the owner's own S3-compatible service, WebDAV). For a user's own service: one repository or one folder PER CIRCLE, no encryption. Only the dhnt default store (dhnt's S3) uses one bucket with a folder per circle and encryption on the machines before upload, always on. This story builds the drive kind: the room-store interface with the rclone implementation, the Google Drive preset first (the shared-folder proof stays the first step), other presets after their own share step is proven.

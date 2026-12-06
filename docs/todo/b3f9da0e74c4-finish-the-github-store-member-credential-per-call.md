@@ -3,7 +3,7 @@ id: b3f9da0e74c4
 kind: bug
 title: 'Finish the GitHub store: member credential per call, the reader''s fix-soon items, second-outpost echo'
 seq: 3719
-status: assigned
+status: done
 priority: p0
 labels:
     - chat
@@ -12,6 +12,8 @@ assignee: codex-9b722181
 sprint: 795
 sprint_id: 5e960a5b-3a65-51be-be6f-12329464a109
 sprint_title: Shape button to the director, shown on Riverside Bikes
+closed: 2026-12-06T02:37:33.997151Z
+closed_by: claude-opus5.5
 ---
 
 From the independent read of 102e70fe (2026-12-05), deferred: F6 host self-name comes from principal PairedName (agent.json cloudbox.host or legacy agent_name, without a token), the owned-peer list from fleet.PairedMaster (requires a paired token), and profile ownership from social.CircleStorageProfile via ResolveSocialAccount (falls back to env/saved tokens when unpaired); these can disagree on a legacy or half-paired host. F8: a leading @ (@seat@host) skips IsRemoteAddress/LocalSeatAddress in the chat command and meet roster while ResolveRecipient strips it; a transient profile read error at intake reports sender-not-seated instead of the read failure.

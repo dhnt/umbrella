@@ -3,12 +3,13 @@ id: b8e78f0fb373
 kind: bug
 title: A seat in a room can hand off, be heard and start work (the turn prompt forbids every command)
 seq: 3732
-status: todo
+status: assigned
 priority: p0
 labels:
     - chat
     - meet
 created: 2026-12-05T21:22:29.672893Z
+assignee: muse-wonder
 sprint: 795
 sprint_id: 5e960a5b-3a65-51be-be6f-12329464a109
 sprint_title: Shape button to the director, shown on Riverside Bikes
