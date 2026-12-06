@@ -28,6 +28,28 @@ generalize what exists so it fits any working style.
   so one person can be in several teams. The team is a group; the circle
   stays the outer boundary. App share rules already read
   `circles AND (groups OR emails)`.
+- **Circle/group ruling** (owner, 2026-12-06, later the same day). The
+  current design stays; no change to the membership model.
+  - A circle is the hard boundary. It exists to stop information leaking
+    from one circle to another (work, friends, family).
+  - A group is only a label. What it grants is decided where a rule names
+    it: the app's own authorization.
+  - Any app may serve several circles. That is a decision of the app's
+    authorization side, stated in its rule.
+  - A rule that names no circle means all circles. This is the existing wire
+    meaning (`cloudbox-members-attach-wire.md` in yoke: an empty circles list
+    does not restrict circles); it is intended, not a leak.
+  - Consequence for this sprint: a team space is a group inside one circle,
+    so the T1 recipe writes both the circle and the group into every share
+    and scope it creates. "All circles" is then always a choice somebody
+    made, never an omission by the recipe.
+  - Open, owner's call, not work: whether "all circles" needs a named
+    constant beside the empty list. Recommendation recorded here: none on
+    the wire. Circle names are lowercase slugs, so `*` is not a legal name,
+    and a reserved word such as `all` could collide with a circle an owner
+    already uses. If omission ever proves a real risk, the smaller step is
+    for listings to print "all circles" for an empty list and for the share
+    verbs to take an explicit flag for it.
 - **Default link** (owner): a team space starts initialized at
   `niwota.info/teamspace/…`, the team counterpart of the personal
   `niwota.info/page/…`. It is the default link and is always on. The owner
@@ -74,7 +96,9 @@ space grows by invites.
   skill-script composing existing verbs. Leader side: invite emails into a
   circle, add them to a group named for the team, open the room, register a
   starter shaped app, share it with the group, apply the style's scopes and
-  autonomy. Member side: extend `bashy/examples/onboard/onboard.bsh` to
+  autonomy. Every share and scope names the circle and the group together.
+  Before coding, read whether an app behind the hub is told the caller's
+  groups or only that the caller passed the rule. Member side: extend `bashy/examples/onboard/onboard.bsh` to
   accept, then `bashy mcp connect`. Four style files. One kb runbook for any
   vendor's agent, stating which vendor plans can add the connector.
 - **T2 default link.** First read how Sprint 782 serves the personal page and
