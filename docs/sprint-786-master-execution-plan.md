@@ -261,3 +261,11 @@ Required to set Muse up with bashy, in order:
 
 Not required for setup, unchanged: M4 (before approval-gated app actions are
 claimed through Muse), M5, M6, M7.
+
+## Stories closed, 2026-12-06
+
+Holds over the table above. M5 (`49f84ce1380f`), M6 (`0a8bb9d7f27f`) and M7
+(`7fa59ad9d42c`) are closed wontfix with no work done: none is required to
+set Muse up with bashy. M7's dated re-check of the Meta AI consumer door
+stays, as part of M1. Open: M1, M2, M3, and M4 (`e8e55062a8b3`), kept
+because approval-gated app actions through Muse are unproven without it.
