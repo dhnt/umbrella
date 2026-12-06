@@ -68,3 +68,10 @@ Targets revised, one at a time with the owner's go between them: T1 two accounts
 Done: a private store repository created under the owner's GitHub account (only the owner has access); its repository credential stored in the owner's bashy vault under the name the store looks up; dev box on bashy b48856d.
 
 Stopped at the store write: `bashy member store set owner --kind git --address <repo> --owner-secret ...` and `bashy profile storage set owner ...` both fail with HTTP 422 from the live hub. Classified: a minimal card write under the reserved `owner` audience also fails with 422, while the same write under an ordinary circle (`team`) succeeds (written and removed again; profile unchanged). Cause: the live hub does not accept the reserved `owner` card audience that same-owner chat (102e70fe) stores its link under; the sandbox gate passes because the fake hub accepts it. A hub change, not worked around. Failure count on this step: 1.
+
+## T1 after attempt 1, 2026-12-05 ~21:55 PST (owner: hub change now, deploy with the next train)
+
+- Hub: the owner card audience is accepted on hub dev (hosted story, sprint 795); live once the release train deploys.
+- Client: yoke bd29a21d always sends sphere_chat on card agent entries (the hub refuses entries without it; the assistant home entries were affected). Needs a pin bump into bashy before the live test.
+- Windows test host: bashy main (89be0d3e) and outpost d6ff2172 installed (backups beside them, suffix .bak-s795-<stamp>) and the outpost restarted. Its account record points at the main hub under the owner, but its tunnel still goes through the earlier test account's satellite (its peer list shows that account's machines), so the dev box's owner peer list does not show it. First step of the live test after the deploy: move the tunnel to the main hub under the owner, then check that both machines list each other as owned.
+- Order after the deploy: pin bump (yoke bd29a21d) and bashy update on the dev box; move the Windows host's tunnel; bashy member store set owner (the private repository is created, its credential is in the vault); a message each way between an assistant on each machine.
