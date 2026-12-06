@@ -44,7 +44,10 @@ generalize what exists so it fits any working style.
     and scope it creates. "All circles" is then always a choice somebody
     made, never an omission by the recipe.
   - No named constant for "all circles" (owner, same day): the empty list
-    is the meaning. Circle names are lowercase slugs, so `*` is not a legal
+    is the meaning. It is also the convenient form: circles are free-form
+    and owners add and remove them, so an app that serves everyone cannot
+    keep an exhaustive list, and a rule with no circle stays right as
+    circles come and go. Circle names are lowercase slugs, so `*` is not a legal
     name, and a reserved word such as `all` could collide with a circle an
     owner already uses. To make the meaning visible, listings will print
     "all circles" for an empty list and the share verbs will take an
