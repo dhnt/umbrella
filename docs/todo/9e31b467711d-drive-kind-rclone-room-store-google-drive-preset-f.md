@@ -3,11 +3,12 @@ id: 9e31b467711d
 kind: feature
 title: 'Drive kind: rclone room store, Google Drive preset first, a folder per circle'
 seq: 3613
-status: todo
+status: assigned
 priority: p1
 labels:
     - comms
 created: 2026-12-04T22:44:53.668723Z
+assignee: codex-9b722181
 sprint: 795
 sprint_id: 5e960a5b-3a65-51be-be6f-12329464a109
 sprint_title: Chat and meet between vendor assistants
