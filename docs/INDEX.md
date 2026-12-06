@@ -240,3 +240,4 @@
 - [sprint-792-reading-preferences-evidence.md](sprint-792-reading-preferences-evidence.md) — Records keyboard, persistence, browser media and storage-denial checks for client-only reading settings.
 - chat-delivery-buffer-wire.md — public wire contract of the hosted chat delivery buffer, store link and deploy key (Sprint 795)
 - [sprint-801-master-execution-plan.md](sprint-801-master-execution-plan.md) — vendor assistants as the primary interface: Muse and Google setup and owner-only command tools; merged from the open stories of Sprints 786, 787 and 788 (backlog, 13 stories)
+- [sprint-803-master-execution-plan.md](sprint-803-master-execution-plan.md) — team space: the A/O/C model generalized to any team working style (business, family, friends, classmates); a group inside the leader's circle, its room and one shared shapeable app; recipe and styles as data, fixes only where runs fail (backlog, 5 stories)

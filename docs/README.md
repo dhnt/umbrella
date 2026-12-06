@@ -845,3 +845,7 @@ Public wire contract of the hosted chat delivery buffer (post, wait, read, ackno
 ## sprint-801-master-execution-plan.md
 
 Backlog plan filed 2026-12-06 by merging the open stories of Sprints 786 (Meta Muse), 787 (Google) and 788 (inbound gate), which are closed. Records what was proven that day with the real Muse and agy executables (both local doors work), the defects found, and thirteen stories in three lanes: catalog and remote sign-in, the one-step installer, and inbound calls (command-running tools owner-only, risky effects reach the person). Lists what was cut and where its design is kept.
+
+## sprint-803-master-execution-plan.md
+
+Backlog plan filed 2026-12-06 from an inspection of chat, meet and shapeware across outposts. Positions a team space (a group inside the leader's circle, its room, one shared shapeable app and an always-on default link) as the A/O/C model generalized to any working style, with styles as YAML presets over existing scopes and autonomy. Step 1 is a recipe, the default link and proof rows with no engine change; Step 2 lists the six generic gaps the inspection predicts, built only if a run shows them red. Records what ships and what does not for a team of several accounts.
