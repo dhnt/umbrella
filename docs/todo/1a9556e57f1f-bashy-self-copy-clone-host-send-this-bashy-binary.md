@@ -30,3 +30,5 @@ Owner, 2026-12-06 (refinement; this is the preferred design): source first, then
 - Then the target rebuilds itself (`bashy self build`), swaps the binary atomically with a .previous rollback and reports the new version; its source checkout ends at that commit, so adapters built from it match.
 - Binary copy stays as the fallback for a target that cannot build.
 - Transport is LAN-direct (or mesh), never the hub relay.
+
+Owner, 2026-12-06 (clarification): binary mode stays a first-class mode, not only a fallback. For testing and QA a build host builds for a target OS/arch and the binary is copied (e.g. directed from a Mac: build on the Linux/Windows build host, install on the Windows test host), and the same byte-identical artifact can be put on several machines. Shape: `--build-on HOST` (default: the target itself in source mode, this machine in binary mode) and `--binary PATH` for an artifact already built.
