@@ -103,6 +103,21 @@ sent it back unchanged (todo `89680fb4`). Fixed in yoke `b7c9022f4792`;
 with the new bashy a write that changes nothing succeeds on the live hub.
 The four heads above carry that fix. Steps 3 to 5 remain.
 
+Owner's decisions the same evening, which change step 3: the store
+follows the circle's members. A team already on GitHub uses a GitHub
+repository (the only store built today). A personal circle, the owner's
+own machines included, uses a Drive folder or S3-compatible storage, so
+the GitHub owner store was deferred and nothing was created on the
+owner's GitHub account. The Drive story (`9e31b467`) is now in this
+sprint with its design: share by named Google account, an open link only
+as an explicit option, and first prove that a member's assistant can
+reach a folder shared by another account. Not started. Suggested order,
+not yet confirmed by the owner: the two-account test on GitHub first when
+the second owner's laptop is back and updated, the same-owner test after
+the Drive store. Still awaiting the owner: A or B on how a room connects
+to work (`b8e78f0f`), and the go to start the Drive story. Sprint 795 has
+six open stories; its manager seat is stale.
+
 Nothing here is about chat code. In order:
 
 1. Pair the Windows test host under the owner's main account on the main
