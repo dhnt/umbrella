@@ -75,3 +75,7 @@ Stopped at the store write: `bashy member store set owner --kind git --address <
 - Client: yoke bd29a21d always sends sphere_chat on card agent entries (the hub refuses entries without it; the assistant home entries were affected). Needs a pin bump into bashy before the live test.
 - Windows test host: bashy main (89be0d3e) and outpost d6ff2172 installed (backups beside them, suffix .bak-s795-<stamp>) and the outpost restarted. Its account record points at the main hub under the owner, but its tunnel still goes through the earlier test account's satellite (its peer list shows that account's machines), so the dev box's owner peer list does not show it. First step of the live test after the deploy: move the tunnel to the main hub under the owner, then check that both machines list each other as owned.
 - Order after the deploy: pin bump (yoke bd29a21d) and bashy update on the dev box; move the Windows host's tunnel; bashy member store set owner (the private repository is created, its credential is in the vault); a message each way between an assistant on each machine.
+
+## Owner decision, 2026-12-05 late night: GitHub store, managed buffer; Drive and S3 deferred
+
+Targets now: T1 the owner's own machines on GitHub (after the release-train deploy carrying the owner-card change); T2 a member with no outpost through the hub forwarder and buffer; T3 three vendors' assistants in one room; T4 an off-host assistant (account seat) joins a room. The Drive target is deferred with 9e31b467.

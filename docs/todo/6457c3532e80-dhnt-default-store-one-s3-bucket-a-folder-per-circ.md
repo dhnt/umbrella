@@ -10,9 +10,6 @@ labels:
     - meet
     - storage
 created: 2026-12-05T20:49:06.918745Z
-sprint: 795
-sprint_id: 5e960a5b-3a65-51be-be6f-12329464a109
-sprint_title: Chat and meet between vendor assistants
 ---
 
 Owner, 2026-12-05. The store for chat and meet across outposts is a listable choice per circle, supported in this order:
@@ -64,3 +61,7 @@ Story 6 of the revised plan, moved back into Sprint 795. Owner's plan names two 
 ## Owner decision, 2026-12-05 night: two store kinds
 
 Store kinds are two, consistent with each other: git (any Git remote: GitHub, GitLab, self-hosted, a repository on the owner's own outpost) and drive (an rclone remote with a provider preset: Google Drive, OneDrive, Dropbox, the owner's own S3-compatible service, WebDAV). For a user's own service: one repository or one folder PER CIRCLE, no encryption. Only the dhnt default store (dhnt's S3) uses one bucket with a folder per circle and encryption on the machines before upload, always on. This story now builds the dhnt default store only (one bucket, a folder per circle, always encrypted, short-lived credentials scoped to the circle's folder). The owner's own S3-compatible service is a drive preset (story 9e31b467), one folder per circle, not encrypted. Supersedes the owner-bucket lines above.
+
+## Owner decision, 2026-12-05 late night: GitHub store, managed buffer; Drive and S3 deferred
+
+Deferred and unlinked from Sprint 795 by the owner. The layout and encryption decisions above stand for when it is picked up again.

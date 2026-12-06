@@ -23,3 +23,7 @@ Limits: 8 KiB per message, a rate limit per circle, no attachments (attachments 
 Cost estimate (2026-12-05, at 1,000 circles x 5 members x 100 messages a day): about USD 15 a month with signalled reads; polling every 30 s adds about USD 27. Readers must wait for the signal, not poll.
 
 Acceptance: sandbox e2e with a fake buffer, fake hub and fake Git remote: post while every outpost of the owner is offline, delivered to an account-only member and later to the outposts; drained to the store exactly once; expiry before drain fails loudly; acknowledged and stored messages are gone from the buffer. Design: docs/design-vendor-assistant-rooms-account-only.md. The hosted part ships with the release train.
+
+## Owner decision, 2026-12-05 late night: GitHub store, managed buffer; Drive and S3 deferred
+
+The buffer is the owner's chosen managed key-value table with built-in expiry (vendor recorded in the hosted store, not here). It drains to the circle's GitHub repository only; Drive and S3 are deferred.

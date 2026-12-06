@@ -27,3 +27,7 @@ Acceptance: sandbox e2e with a fake hub and a fake Git remote: an account-only m
 ## Owner decision, 2026-12-05 night: a delivery buffer in front of the store
 
 Posts first land in a hosted 24-hour delivery buffer (story 2ef7892d); this forwarder becomes its drain: one drain per circle takes buffered posts and writes them to the repository, which serializes the circle's pushes. Readers get new posts from the buffer; the repository keeps the history.
+
+## Owner decision, 2026-12-05 late night: GitHub store, managed buffer; Drive and S3 deferred
+
+GitHub is the only backing store in this sprint; Drive is deferred (9e31b467 unlinked). The forwarder drains the delivery buffer (2ef7892d) into the circle's GitHub repository only.

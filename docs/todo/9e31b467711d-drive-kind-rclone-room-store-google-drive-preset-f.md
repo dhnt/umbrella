@@ -9,9 +9,6 @@ labels:
     - comms
 created: 2026-12-04T22:44:53.668723Z
 assignee: codex-9b722181
-sprint: 795
-sprint_id: 5e960a5b-3a65-51be-be6f-12329464a109
-sprint_title: Chat and meet between vendor assistants
 ---
 
 Follow-up to Sprint 789 (owner decision 2026-12-04): a conversation across outposts or owners keeps its messages in hub storage the parties own. Sprint 789 delivers a Git repository as the first choice. Add a folder on the circle owner's online drive as a second listable choice per circle: same room directory, one file per message named by message id, push and pull from each host. Acceptance: the Sprint 789 end-to-end delivery case passes with a fake drive folder as the storage; storage choices are listed, none hardwired. See docs/sprint-789-master-execution-plan.md.
@@ -51,3 +48,7 @@ Amends option A above: the hub writes to Drive with the OWNER'S OWN Google Cloud
 ## Owner decision, 2026-12-05 night: a delivery buffer in front of the store
 
 The same hosted 24-hour delivery buffer (story 2ef7892d) sits in front of the Drive store; the hub's Drive writer drains it into the owner's folder.
+
+## Owner decision, 2026-12-05 late night: GitHub store, managed buffer; Drive and S3 deferred
+
+Deferred and unlinked from Sprint 795 by the owner. The rclone room store code that landed (yoke 6f0041f2, drive kind in bashy member store) stays; it is not a supported, live-proven path until this story is picked up again.

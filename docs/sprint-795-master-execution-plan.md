@@ -442,3 +442,33 @@ outpost (an owner on a phone included), has the account seat
 `product@<profile-id>`; agents running on an outpost keep `agent@outpost`.
 Replaces the home-outpost design (c) on 71b47dca, which needs an independent
 read by a different vendor before it lands.
+
+## Owner change of plan, 2026-12-05 late night: GitHub store, managed buffer
+
+Holds over the store order above. GitHub is the only backing store in this
+sprint. The delivery buffer is the owner's chosen managed key-value table
+with built-in expiry (vendor recorded in the hosted store). Drive
+(`9e31b467`) and S3 (`6457c353`) are deferred and unlinked from this sprint;
+code already landed for the drive kind stays but is not a supported path.
+
+Work in this sprint, in order:
+1. `b9c5c79a` account seat `product@<profile-id>` (bashy run in progress);
+   its no-outpost case waits for 2.
+2. `2ef7892d` delivery buffer (hosted): post, signal, read, acknowledge,
+   expire after at most 24 hours; 8 KiB per post; a rate limit per circle;
+   a fake for sandbox tests. Creating the real table is a deploy step.
+3. `178911fd` forwarder (hosted): one drain per circle into the circle's
+   GitHub repository with a write deploy key, pull and retry on a rejected
+   push, a loud failure when a post expires unstored; the owner-side bashy
+   verb that creates the deploy key and registers it.
+4. Client (yoke, bashy): account seats post to the buffer; outposts wait
+   for the signal, read and acknowledge, and keep the direct store path as
+   the fallback when the hub is unreachable.
+5. Sandbox end-to-end with a fake buffer, fake hub and fake Git remote, then
+   the circle-chat gate again.
+
+Hosted parts merge to the hub's dev branch and ship in one release-train
+deploy together with `91e747d6` (owner card audience). Live targets after
+the deploy: T1 the owner's own machines on GitHub; T2 a member with no
+outpost through the forwarder; T3 three vendors in one room; T4 an off-host
+assistant on its account seat.
