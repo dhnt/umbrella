@@ -3,12 +3,13 @@ id: 096eb1839b43
 kind: enhancement
 title: Show an observed script origin note in bashy approval requests
 seq: 3755
-status: todo
+status: wontfix
 priority: p2
 created: 2026-12-06T07:33:17.039279Z
 sprint: 800
 sprint_id: c4fad6e0-9ee0-502f-9669-1b7873a24a60
 sprint_title: OpenWorker adoption trials for bashy
+closed: 2026-12-06T07:46:10.541211Z
 ---
 
 Bashy already binds confirmation to session, arguments and effects (bashy/docs/plan-confirm-approval-bridge.md). An approver, person or agent, sees only argv and effects. OpenWorker adds one fact the approver cannot get from the command text: whether the agent itself downloaded the file the command would run, earlier in the same session. Reference implementation: https://github.com/andrewyng/openworker/blob/83dc779b6e6f36316b4886a7ba460b687d5ae183/coworker/provenance.py (MIT; take the idea, port no code).
@@ -40,3 +41,7 @@ Unit tests next to `confirm_test.go` plus one process-level case beside `TestE2E
 - an allow is still single-use and a deny still persists, with and without the note.
 
 Touches bashy and, if the approval record needs a field, yoke `pkg/ask`: producer pushed first, then the bashy pin.
+
+## Closed without implementation (2026-12-05, owner decision)
+
+Not critical to bashy. A direct run of a downloaded script is an unclassified command and already stops for confirmation inside `@confirm`; the note would only give the approver one more fact, and no failure or incident motivates it. The rescoped design above stays as the starting point if the idea is picked up again. The related question (should running a downloaded file always escalate past an agent approver to a person?) belongs with any later hardening of the chain of command.
