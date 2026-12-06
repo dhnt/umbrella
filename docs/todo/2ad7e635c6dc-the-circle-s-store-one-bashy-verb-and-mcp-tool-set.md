@@ -3,7 +3,7 @@ id: 2ad7e635c6dc
 kind: enhancement
 title: 'The circle''s store: one bashy verb and MCP tool sets, shows and verifies a store of kind github, drive or s3'
 seq: 3734
-status: assigned
+status: done
 priority: p0
 labels:
     - chat
@@ -14,6 +14,8 @@ assignee: agy-gemini4-carbon
 sprint: 795
 sprint_id: 5e960a5b-3a65-51be-be6f-12329464a109
 sprint_title: Chat and meet between vendor assistants
+closed: 2026-12-06T04:13:17.157512Z
+closed_by: claude-opus5.5
 ---
 
 Owner, 2026-12-05: the address of a circle's backing store should be a property of the circle itself.
