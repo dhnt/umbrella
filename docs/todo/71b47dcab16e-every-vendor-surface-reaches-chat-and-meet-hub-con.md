@@ -3,12 +3,13 @@ id: 71b47dcab16e
 kind: feature
 title: 'Every vendor surface reaches chat and meet: hub-connector tools with the home outpost, distinct tool names, honest agent check, surface catalog'
 seq: 3721
-status: todo
+status: assigned
 priority: p0
 labels:
     - chat
     - mcp
 created: 2026-12-05T19:56:26.408312Z
+assignee: codex-gpt6.2-astra
 sprint: 795
 sprint_id: 5e960a5b-3a65-51be-be6f-12329464a109
 sprint_title: Chat and meet between vendor assistants

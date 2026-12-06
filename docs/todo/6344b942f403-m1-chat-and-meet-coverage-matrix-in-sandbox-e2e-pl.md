@@ -3,13 +3,14 @@ id: 6344b942f403
 kind: test
 title: 'M1: chat and meet coverage matrix in sandbox e2e: place x assistants x store x surface'
 seq: 3717
-status: todo
+status: assigned
 priority: p0
 labels:
     - chat
     - meet
     - e2e
 created: 2026-12-05T18:29:43.941411Z
+assignee: codex-85af6304
 sprint: 795
 sprint_id: 5e960a5b-3a65-51be-be6f-12329464a109
 sprint_title: Chat and meet between vendor assistants

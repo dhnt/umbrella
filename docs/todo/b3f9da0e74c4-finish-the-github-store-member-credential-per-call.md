@@ -3,11 +3,12 @@ id: b3f9da0e74c4
 kind: bug
 title: 'Finish the GitHub store: member credential per call, the reader''s fix-soon items, second-outpost echo'
 seq: 3719
-status: todo
+status: assigned
 priority: p0
 labels:
     - chat
 created: 2026-12-05T19:22:05.129446Z
+assignee: codex-9b722181
 sprint: 795
 sprint_id: 5e960a5b-3a65-51be-be6f-12329464a109
 sprint_title: Shape button to the director, shown on Riverside Bikes
