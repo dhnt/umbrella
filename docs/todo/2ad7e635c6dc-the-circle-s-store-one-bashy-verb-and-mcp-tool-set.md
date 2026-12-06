@@ -1,10 +1,10 @@
 ---
 id: 2ad7e635c6dc
 kind: enhancement
-title: The backing store is a property of the circle, not a link on the owner's profile card
+title: 'The circle''s store: one bashy verb and MCP tool sets, shows and verifies a store of kind github, drive or s3'
 seq: 3734
 status: todo
-priority: p1
+priority: p0
 labels:
     - chat
     - meet
@@ -28,3 +28,7 @@ Asked, in two steps, neither started:
 Keep the owner's governing assumption (story b358ef6a): one private GitHub repository per circle, every member has a GitHub account, the owner adds members as collaborators. Design note first; not started.
 
 Owner, 2026-12-05 (evening): the store follows the circle's members. A team that is already on GitHub (a company team, for example) naturally uses a GitHub repository; a personal circle, such as the owner's own machines, uses a Drive folder or S3-compatible storage. All three remain supported choices, picked per circle.
+
+## Triage, 2026-12-05 night (owner's go on the revised plan)
+
+Story 1 of the revised plan. Scope = step 1 only (bashy side, no hub change): a circle verb and its MCP tool; kind is github | drive | s3 (drive and s3 are refused with the cause and the story that builds them until they land); underneath it still writes the card. Step 2 (the circle as a hub record) is filed as a hosted-store follow-up, not this sprint. Acceptance: unit tests on every error (cause + fix); the matrix (6344b942) sets its stores through this verb.

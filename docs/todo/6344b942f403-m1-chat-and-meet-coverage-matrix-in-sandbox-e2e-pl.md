@@ -1,7 +1,7 @@
 ---
 id: 6344b942f403
 kind: test
-title: 'M1: chat and meet between vendor assistants work in every combination of account, host and owner (coverage matrix, sandbox e2e)'
+title: 'M1: chat and meet coverage matrix in sandbox e2e: place x assistants x store x surface'
 seq: 3717
 status: todo
 priority: p0
@@ -10,9 +10,9 @@ labels:
     - meet
     - e2e
 created: 2026-12-05T18:29:43.941411Z
-sprint: 797
-sprint_id: 455dfa19-e0e1-5945-8e7b-2457d28f106d
-sprint_title: Shape button, decision page and Riverside Bikes live tests (moved out of Sprint 795)
+sprint: 795
+sprint_id: 5e960a5b-3a65-51be-be6f-12329464a109
+sprint_title: Chat and meet between vendor assistants
 ---
 
 Owner, 2026-12-05: chat and meet between vendor assistants matter more than the Riverside Bikes demo. They are for every bashy user. A user needs them whether the assistants are signed in with the same or different vendor accounts, and whether they run on one laptop or several. bashy supports all the combinations.
@@ -55,3 +55,7 @@ Order (approved): after 102e70fe, P2 cells in the gate (reuse side c); P1 three 
 A real case to support and to prove: the outpost's owner is registered with the hub under one email, and the vendor assistant on that outpost is signed up with the vendor under a different email (even a different person's). The vendor email is never registered with the hub, never invited to a circle and never appears in an address. The seat is agent@outpost under the outpost's owner; an invite or a chat between owners names the hub account only.
 
 Add as explicit cells, sandbox and in the owner's live case 2: (a) the assistant's vendor identity differs from the outpost owner's hub email on one side; (b) on both sides; (c) two outposts of one hub account whose assistants use two different vendor emails. Pass: chat and meet work with no step that asks for, stores or compares a vendor email; attribution shows the seat and the hub profile. Anything in the product that asks for the vendor email to match is a defect.
+
+## Triage, 2026-12-05 night (owner's go on the revised plan)
+
+Story 3 of the revised plan, moved back into Sprint 795. Adds two columns: store (bare Git now; an rclone local remote once the room-store interface lands) and surface (CLI, desktop app through stdio MCP, off-host through a fake hub connector). Absorbs the remaining check of 48526f24 (mb send name@host and a shared-room post seen on a second paired sandbox host; the commswire fix is already in bashy). A failing cell is fixed in its owning story, most common case first. Runs on the gate host, never the dev box.

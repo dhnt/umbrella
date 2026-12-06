@@ -19,3 +19,7 @@ Cause (yoke pkg/meet engine.go): every round and dispatch turn goes through runT
 ## Consolidated, 2026-12-05 (owner: fewer stories, MVP)
 
 This story absorbs `1f86f329` (an assistant's "@Name, ..." reply in a turn reaches nobody), closed as merged here: it is the same gap seen from the assistant's side. One story, one decision for the owner: how a room connects to work. Candidate directions as recorded in both: the turn prompt permits the room's own commands (hand off, raise an approval) while other work is started through an existing bridge and reported back; a reply that mentions a seat of the room is delivered to that seat. Smallest change that lets three seats hand off by name and one seat start its working step; then the third try of the Riverside Bikes run.
+
+## Triage, 2026-12-05 night (owner's go on the revised plan)
+
+Story 7 of the revised plan. Waits on the owner's choice (A: decide in the room, work in a working session, the turn prompt allows the room's own commands; B: as recorded above). Director recommends A.

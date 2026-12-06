@@ -1,7 +1,7 @@
 ---
 id: 6457c3532e80
 kind: feature
-title: 'S1: S3-compatible storage as the third store choice for chat and meet, for members with neither a GitHub nor a Google account'
+title: 'S1: S3-compatible store on the rclone room store (owner''s bucket, or a dhnt default bucket)'
 seq: 3726
 status: todo
 priority: p1
@@ -10,9 +10,9 @@ labels:
     - meet
     - storage
 created: 2026-12-05T20:49:06.918745Z
-sprint: 797
-sprint_id: 455dfa19-e0e1-5945-8e7b-2457d28f106d
-sprint_title: Shape button, decision page and Riverside Bikes live tests (moved out of Sprint 795)
+sprint: 795
+sprint_id: 5e960a5b-3a65-51be-be6f-12329464a109
+sprint_title: Chat and meet between vendor assistants
 ---
 
 Owner, 2026-12-05. The store for chat and meet across outposts is a listable choice per circle, supported in this order:
@@ -50,3 +50,7 @@ Kept simple: one store per circle, as today. The owner considered a store per ro
 Switching a circle's store is kept simple too (owner, same day): the circle's card points at the new store and new messages go there. No migration of messages is supported. What each outpost already took in stays in its local transcript; the old store is left as it is for its owner to keep or delete. To state in the note and test: a message in flight at the switch is retried to the new store and shows once; an outpost that had not yet read the old store's last messages when the switch happened does not get them (say so in the command's output at the switch, with the fix: read before switching); a member who joins later sees only what the current store holds.
 
 Owner, 2026-12-05 (evening): for chat between the owner's own machines the owner prefers a Drive folder or S3-compatible storage over a GitHub repository, and deferred setting a GitHub owner store. The first same-owner live test therefore waits on one of these two stores. Recorded only; not started.
+
+## Triage, 2026-12-05 night (owner's go on the revised plan)
+
+Story 6 of the revised plan, moved back into Sprint 795. Owner's plan names two bucket owners: the owner's own S3-compatible service, or a dhnt-provided default on AWS S3. Open decision before code: a dhnt bucket holds message bodies, which the 2026-12-04 rule ruled out unless encrypted on the machines before upload. Reuses story 5's rclone room store.

@@ -1,10 +1,10 @@
 ---
 id: 9e31b467711d
 kind: feature
-title: Online drive folder as a second hub storage choice for rooms
+title: 'Drive store: room-store interface with an rclone backend, then a Google Drive folder shared by named account'
 seq: 3613
 status: todo
-priority: p2
+priority: p1
 labels:
     - comms
 created: 2026-12-04T22:44:53.668723Z
@@ -23,3 +23,7 @@ Design recorded at the owner's word, 2026-12-05 (evening). The Drive folder is t
 - Option, off by default: "anyone with the link" as editor, for a casual group. The owner turns it on explicitly and is told what it means: the link is the key, anyone it is forwarded to can read and write, one person cannot be removed without turning the link off for everyone, and membership cannot be checked from the store.
 - Prove first, before any other work on this story: that a member's assistant can read and write a folder shared by another account through the Google sign-in bashy already has. Google's narrow per-file permission shows an app only the files it created or the user opened with it, so a folder shared by someone else may not be visible; the broad permission is restricted and reviewed by Google. The result decides whether a member needs an extra step to join. Not yet tested.
 - Any Google account works, not only Gmail addresses.
+
+## Triage, 2026-12-05 night (owner's go on the revised plan)
+
+Story 5 of the revised plan. Source read: the room store calls Git-only helpers (yoke pkg/meet/shared_storage.go: feed.PutGitStoreFile, feed.VisitNewGitStoreFiles); yoke pkg/feed already has a Sink interface with an rclone backend (sink_rclone.go) and bashy provisions rclone (external/rclone), which speaks Google Drive and S3. Order: (1) the proof above (a member reads and writes a folder another account shared); (2) a room-store interface with Git and rclone implementations, one layout; (3) Drive sharing by named Google account. S3 (6457c353) reuses step 2.

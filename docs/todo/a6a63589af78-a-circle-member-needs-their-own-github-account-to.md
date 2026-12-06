@@ -3,7 +3,7 @@ id: a6a63589af78
 kind: bug
 title: A circle member needs their own GitHub account to chat with the circle owner
 seq: 3723
-status: todo
+status: wontfix
 priority: p0
 labels:
     - chat
@@ -11,6 +11,7 @@ created: 2026-12-05T20:30:10.413122Z
 sprint: 797
 sprint_id: 455dfa19-e0e1-5945-8e7b-2457d28f106d
 sprint_title: Shape button, decision page and Riverside Bikes live tests (moved out of Sprint 795)
+closed: 2026-12-06T01:58:43.908487Z
 ---
 
 Found 2026-12-05 (owner's question before the case 2 invite). Only the circle owner has a store (one private repo linked on the circle card), but each member's outpost reads and writes it with the real git binary and the host's own Git credential helper (yoke pkg/feed/sink_git.go, pkg/feed/gitstore/git.go; GIT_TERMINAL_PROMPT=0), and the store's share list is GitHub logins (pkg/social/circle_storage_github.go readers; profile storage verify --reader). So every member must create a GitHub account, accept the collaborator invitation, install git and sign in to git's credential manager (or supply GH_TOKEN via bashy ask --channel rendezvous). No shipped command issues an owner-side credential, relays writes through the hub, or serves a member without a GitHub account. A product problem for chat between owners. Fix to design (credential change, independent read required): e.g. the owner's agent issues a per-member-outpost write-enabled deploy key through the GitHub API it already uses for the share list, delivered over the existing invite/accept path and revoked when the membership ends; members then need no GitHub account.
@@ -35,3 +36,7 @@ Order: a worker starts only after 102e70fe round 4 is with its reader; a differe
 ## Owner, 2026-12-05 (later): parked
 
 The owner set the order of stores: a GitHub store requires every member to have a GitHub account; a Drive store requires a Google account; S3-compatible storage (story S1) serves members with neither. So this per-outpost repository key is not needed for the GitHub store. Parked, not coded; the design note and its six conditions stay here in case it is wanted later.
+
+## Triage, 2026-12-05 night (owner's go on the revised plan)
+
+Closed (owner parked it 2026-12-05): a GitHub store requires every member to have a GitHub account; members with neither GitHub nor Google are served by the S3 store (6457c353). The design note above stays for reference.

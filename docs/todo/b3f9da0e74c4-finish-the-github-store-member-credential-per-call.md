@@ -1,10 +1,10 @@
 ---
 id: b3f9da0e74c4
 kind: bug
-title: 'Same-owner chat follow-ups: one identity source for host/account; leading-@ seat addresses'
+title: 'Finish the GitHub store: member credential per call, the reader''s fix-soon items, second-outpost echo'
 seq: 3719
 status: todo
-priority: p2
+priority: p0
 labels:
     - chat
 created: 2026-12-05T19:22:05.129446Z
@@ -24,3 +24,7 @@ FIX-SOON:
 NOTE:
 4. validStorageCircle now accepts `owner`, so CircleStorageAddresses polls a contact's card tagged `#bashy-circle-storage=owner` (treated as an ordinary member store; ownsStorage false), while CircleStorage("peer/owner") and contact chat refuse it.
 5. Owner-store refusal hints via VerifyStorageFix suggest `profile storage verify --address URL`, which skips the owner-only collaborator check that `profile storage verify owner` runs; and the unattributed-caller hint (pkg/bus/board.go BoardIdentity) names `--as`, which `chat send` does not accept.
+
+## Triage, 2026-12-05 night (owner's go on the revised plan)
+
+Story 2 of the revised plan. Absorbs ca2cdb38 (a member's outpost pushes with its own credential per git call; no git config change; no terminal step for a person) and 71950d89 (a post from an owner's second outpost shows as the other outpost's own echo). Scope: FIX-SOON 1-3 above, NOTE 4-5, ca2cdb38, 71950d89. F6 (one identity source) only if a test shows a disagreement. Acceptance: a failing unit test per item first, then the fix; the Git cells of the matrix (6344b942) green.

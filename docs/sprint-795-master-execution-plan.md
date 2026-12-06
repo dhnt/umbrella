@@ -345,3 +345,68 @@ Five open stories, in this order:
 | 5 | Same-owner chat follow-ups | `b3f9da0e` | p2; takes the final reader's fix-soon items |
 
 Done: `71b0ae84`, `6a883c14`, `176ec492`, `8f2f0458`. Closed as merged, not done: `bf29341e` into `b358ef6a`, `1f86f329` into `b8e78f0f`. Moved to backlog Sprint 797, unstarted: the coverage matrix (`6344b942`), the local seat form (`d129e0eb`), folding contact chat into the seat model (`9e0ead1e`), the store's own git credential (`ca2cdb38`).
+
+## Revised plan, 2026-12-05 night (owner's go): stores and surfaces
+
+Holds over every section above. Goal: settle chat and meet between
+different vendors' assistants across outposts and owners, with a store the
+circle owns used as a shared remote filesystem (the same machinery as the
+local outpost's room directory). GitHub first, then Drive, then
+S3-compatible (the owner's own service or a dhnt default bucket).
+
+Read at source (yoke b7c9022f, bashy 83ae81c4): inside one outpost chat,
+meet, inbox and mb work among the supported tools. Cross-outpost rooms
+write only to Git (yoke pkg/meet/shared_storage.go calls
+feed.PutGitStoreFile and feed.VisitNewGitStoreFiles). yoke pkg/feed
+already has a Sink interface with an rclone backend, and bashy provisions
+rclone, which speaks Google Drive and S3: so Drive and S3 share one piece of
+work, a room-store interface with an rclone implementation. The adapter
+relay defect 48526f24 is fixed in code (bashy yoke/internal/commswire);
+only its two-host check remains.
+
+Vendor surfaces:
+
+| Surface | Integration point | State |
+|---|---|---|
+| CLI on the host (Claude Code, Codex, agy, muse, opencode) | bashy CLI and bashy MCP | works on one outpost; across outposts through the store |
+| Desktop app on the host (Claude, Codex, Antigravity) | local stdio MCP (`bashy install-agent`) | same path; proven in the matrix |
+| Web and mobile, off the host (Claude, ChatGPT, Gemini, Meta AI/Muse, Spark) | the hub's web MCP connector | gap: no chat or meet tools (71b47dca, home outpost) |
+| No connector yet (dots, Duet, others) | none today | designed: a catalog row; the seat product@home-outpost needs no change |
+
+Stories (8):
+
+| # | Story | Absorbs | Pri |
+|---|---|---|---|
+| 1 | 2ad7e635 circle store verb + MCP tool, kinds github/drive/s3 (bashy side) | | p0 |
+| 2 | b3f9da0e finish the GitHub store | ca2cdb38, 71950d89 | p0 |
+| 3 | 6344b942 coverage matrix: place x assistants x store x surface | rest of 48526f24 | p0 |
+| 4 | 71b47dca every vendor surface reaches chat and meet | 6a132898, 48924221 | p0 |
+| 5 | 9e31b467 Drive store on an rclone room store | | p1 |
+| 6 | 6457c353 S3-compatible store on the same backend | | p1 |
+| 7 | b8e78f0f rooms connect to work (owner's A/B) | | p0 |
+| 8 | d000d333 meet fixes | 08fe9140 | p1 |
+
+Live story b358ef6a, one target at a time, the owner's go between them:
+T1 two accounts on GitHub; T2 the owner's own machines on Drive; T3 three
+vendors' assistants in one room; T4 an off-host assistant joins a room.
+
+Phases: (1) GitHub: stories 1, 2, 3 (Git cells), then T1. (2) Surfaces:
+story 4 and the surface cells, then T4. (3) Drive: story 5 (proof first),
+the rclone cells, then T2. (4) S3: story 6 after the owner's bucket
+decision. Stories 7 and 8 run alongside. T3 once two stores pass.
+
+Out of this sprint: d129e0eb and 9e0ead1e (mass changes, need their own
+plan; pulled in only if a matrix cell needs them); f78d9c0c (approvals
+page; a risk only if a live target needs a seat confirmation); ebb8df02,
+a4b73dbd (release train). Closed: a6a63589 (parked by the owner; the S3
+store serves members with neither GitHub nor Google).
+
+Open owner decisions: (1) the dhnt default S3 bucket against "the hub holds
+no message body": encrypt on the machines before upload, owner buckets
+only, or relax the rule; (2) b8e78f0f A or B; (3) T1 waits for the second
+owner's laptop, or the owner's own two machines on a GitHub repository for
+this test only.
+
+Rules unchanged: three failures at one piece, stop and report; a different
+vendor reads before anything lands; heavy suites on the gate host; hub
+changes ride the release train.

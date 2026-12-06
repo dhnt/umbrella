@@ -58,3 +58,7 @@ b) Different users work the same way: the circle's owner adds the member's GitHu
 Nothing else is needed for a store: no per-member keys, no member-side store, no second kind of store in this sprint. A step in a live target that asks for more than a GitHub account with access to the one repository is a defect or an over-build to report, not something to work around.
 
 Owner, 2026-12-05 (evening): for chat between the owner's own machines the owner prefers a Drive folder or S3-compatible storage over a GitHub repository, and deferred setting a GitHub owner store. The first same-owner live test therefore waits on one of these two stores. Recorded only; not started.
+
+## Triage, 2026-12-05 night (owner's go on the revised plan)
+
+Targets revised, one at a time with the owner's go between them: T1 two accounts on GitHub (dev box and the second owner's laptop; the store repository under the second account exists); T2 the owner's own machines on Drive; T3 three vendors' assistants in one room; T4 an off-host web or mobile assistant joins a room (after 71b47dca).
