@@ -25,3 +25,7 @@ Two ways to post, two seats: (1) the person posts from the card directly: the ca
 Out of scope (owner agreed): attachments, editing, threads, email notifications.
 
 Order: after the buffer (2ef7892d) and the account seat (b9c5c79a); before live T2. Acceptance: sandbox e2e with a fake buffer and fake hub: a person posts from the card and the post appears once in the room as human@<profile-id> with no model call; an assistant's post through the chat tool appears as product@<profile-id>; the card shows a new post after a signal without polling; a non-member is refused with cause and fix.
+
+## Seat finding, 2026-12-06 (conductor review of the hub)
+
+The hub binds seats to credentials: browser session human@<profile>, connector (OAuth) <product>@<profile>, outpost agent@<outpost>. A person posting from the card inside a vendor assistant arrives with the connector credential, so it posts on the assistant's seat (no model turn, still) until hosts offer a trusted app-origin signal; the hub's room page in a browser posts as human@<profile>. Deliberate: anything else would let software post as the person.
