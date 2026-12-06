@@ -1,0 +1,32 @@
+---
+id: 77268b53b1d9
+kind: test
+title: 'M3: Prove install-agent muse --all with the real Muse executable (install, check, uninstall)'
+seq: 3557
+status: todo
+priority: p0
+reporter: muse
+created: 2026-12-04T14:19:20.267838Z
+sprint: 786
+sprint_id: ee0d607f-8a2b-5a7c-bbcf-4c86021eb0da
+sprint_title: 'Meta Muse pilot: bashy gateway behind Muse'
+---
+
+Backlog; depends on M1, M2, and Sprint 783 O1 merging (approval-user mechanism). FINDINGS: 'bashy install-agent muse --mcp' answers 'no MCP config writer for muse' (writers exist for claude via its CLI, codex config.toml, opencode opencode.json). 'bashy install-agent --json' reports muse wired:true, but that is shell wiring only (PATH shim dir, AGENT=muse marker). Sprint 785 R3 delivered '--all' (shell+skill+MCP+hooks, one consent, --dry-run/--check/--uninstall, parts-per-agent data table, state file recording what --all added so uninstall restores the prior state) on bashy main 7b6a7eec; its conductor explicitly deferred the approval user to 783 O1 and a packaged plugin 'only if the composed install proves not enough'. Note the bashy binary installed on the dev box lags bashy main (source-checkout refresh warning) - start on refreshed heads, 'bashy mod drift' clean. SCOPE: add the muse MCP writer to the writers table (settings.json mcpServers entry for the door M2 proved; absolute bashy path for a local door), a skill part that installs the bashy skill via 'muse skills install', and O1's approval-user part for muse once O1 lands. Two-doors line in --check must account for R3b (account-synced remote connector invisible in local config). Parts stay data; no vendor branch in Go beyond the writers table pattern R3 established. ACCEPTANCE: on a fresh home, 'bashy install-agent muse --all --yes' alone makes '--check' green (shell, skill, MCP), the test writes no agent config itself, uninstall restores the exact prior state incl. a pre-wired shell; targeted tests GOWORK=off go test ./internal/agentos/ -run InstallAgent pass.
+
+## Triage, 2026-12-04
+
+Depends on M1, M2 and G0 (Sprint 787 story cfe46ce6), no longer on Sprint 783. G0 lands the approval-user slot and the Windows shell part once; this story then adds only Muse's rows. Acceptance adds the real-executable sequence from G0 run with Muse in a throwaway home: check, install, check from two directories, uninstall, check. R3b is now an unsprinted follow-up (ec029d80); do not regress it, do not build it.
+
+## Rescope, 2026-12-06 (after the M2 result on story 676c08bd0974)
+
+The finding this story was filed on is stale. The Muse MCP writer and the skill part have been on bashy main since 2026-12-03 (235b7d2c); `install-agent muse --all` already has shell, MCP and skill parts, and the entry the writer produces was proven with the real Muse executable on 2026-12-06 (a real turn called a bashy tool through it). The dev box binary that reported "no MCP config writer for muse" lagged main.
+
+What is left, and all this story now is:
+
+1. The real-executable sequence in a throwaway home, as a test that needs no account: check, `--all --yes`, check, then Muse started with the echo provider must start the local server and list its tools, uninstall, check. The uninstall must restore the prior state, a pre-wired shell included.
+2. Fix only what that sequence shows broken. `--check` on the dev box today reports "mcp: missing" because the MCP part was never run there, not because it is unsupported.
+
+Dropped from this story: writing a new writer or skill part (exist), and the approval-user part (it belongs with G0, Sprint 787 story cfe46ce6, and is not needed to connect Muse). The story no longer waits on G0 or on M1; it waits on nothing. Hooks stay out (M5).
+
+Acceptance: the sequence above passes on the gate host with the real Muse executable; `GOWORK=off go test ./internal/agentos/ -run InstallAgent` passes.
