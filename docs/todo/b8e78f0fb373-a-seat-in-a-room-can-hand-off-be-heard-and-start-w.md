@@ -23,3 +23,7 @@ This story absorbs `1f86f329` (an assistant's "@Name, ..." reply in a turn reach
 ## Triage, 2026-12-05 night (owner's go on the revised plan)
 
 Story 7 of the revised plan. Waits on the owner's choice (A: decide in the room, work in a working session, the turn prompt allows the room's own commands; B: as recorded above). Director recommends A.
+
+## Owner decision, 2026-12-05 night: A
+
+A room decides; work happens in a working session. In a turn a seat may run the room's own commands (hand off with bashy meet tell, raise an approval with bashy approve request); a reply that addresses a seat of the room as @Name is delivered to that seat; other work (edit, build, commit) is started through the existing bridges (bashy meet adopt -> sprint stories run by weave, or the one-to-one Start work session) and its result is reported back into the room. Option B (seats work inside their turn) was declined.
