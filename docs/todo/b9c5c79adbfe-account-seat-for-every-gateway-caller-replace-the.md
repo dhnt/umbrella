@@ -3,7 +3,7 @@ id: b9c5c79adbfe
 kind: enhancement
 title: 'Account seat for every gateway caller: replace the merged home-outpost seat with product@<profile-id>'
 seq: 3750
-status: assigned
+status: done
 priority: p0
 labels:
     - chat
@@ -13,6 +13,8 @@ assignee: codex-gpt6.2-astra
 sprint: 795
 sprint_id: 5e960a5b-3a65-51be-be6f-12329464a109
 sprint_title: Chat and meet between vendor assistants
+closed: 2026-12-06T15:27:34.513952Z
+closed_by: claude-opus5.5
 ---
 
 Owner decision 2026-12-05 night (recorded on 71b47dca, umbrella 2894e4017): every assistant reaching bashy through the dhnt gateway, with or without outposts, has the account seat product@<profile-id>; agents on an outpost keep agent@outpost; the home-outpost design (c) is withdrawn.

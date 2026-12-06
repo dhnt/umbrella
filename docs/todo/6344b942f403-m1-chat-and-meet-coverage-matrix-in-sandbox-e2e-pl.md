@@ -3,7 +3,7 @@ id: 6344b942f403
 kind: test
 title: 'M1: chat and meet coverage matrix in sandbox e2e: place x assistants x store x surface'
 seq: 3717
-status: assigned
+status: done
 priority: p0
 labels:
     - chat
@@ -14,6 +14,8 @@ assignee: codex-85af6304
 sprint: 795
 sprint_id: 5e960a5b-3a65-51be-be6f-12329464a109
 sprint_title: Chat and meet between vendor assistants
+closed: 2026-12-06T15:27:40.574489Z
+closed_by: claude-opus5.5
 ---
 
 Owner, 2026-12-05: chat and meet between vendor assistants matter more than the Riverside Bikes demo. They are for every bashy user. A user needs them whether the assistants are signed in with the same or different vendor accounts, and whether they run on one laptop or several. bashy supports all the combinations.

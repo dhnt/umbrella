@@ -3,7 +3,7 @@ id: 2ef7892d92d5
 kind: feature
 title: 'Delivery buffer in front of the circle store: every post lands in a hosted 24-hour buffer, readers take it from there, the forwarder writes it to GitHub or Drive'
 seq: 3749
-status: assigned
+status: done
 priority: p0
 labels:
     - chat
@@ -13,6 +13,8 @@ assignee: muse-wonder
 sprint: 795
 sprint_id: 5e960a5b-3a65-51be-be6f-12329464a109
 sprint_title: Chat and meet between vendor assistants
+closed: 2026-12-06T15:06:31.217004Z
+closed_by: claude-opus5.5
 ---
 
 Owner decision 2026-12-05 night: a hosted delivery buffer sits in front of the circle store (GitHub first, Drive second). Relaxes the 2026-12-04 rule that the hub never holds a message body: the buffer holds a message only until every recipient has acknowledged it AND it is written to the circle's store, and never longer than 24 hours (built-in expiry, no backups of message text). The store keeps the history.
