@@ -210,9 +210,9 @@ director's private notes hold them.
   removed: four had a same-subject commit on its dev branch with nearly
   every line present, the fifth was an early draft of a file that exists
   there in a later form; salvage refs are kept locally.
-- Not cleaned, on purpose: a preserved
-  migration directory on the dev box (about 5 GB) predates this sprint and
-  is covered by the migration preservation policy; it needs the owner's
-  decision. The Windows test host's pairing backup, the second owner's
+- The preserved migration directory on the dev box (about 5 GB, evidence
+  and recovery files of an earlier migration sprint, untouched for four
+  weeks) was removed at the owner's word.
+- Not cleaned, on purpose: the Windows test host's pairing backup, the second owner's
   laptop, the unlock, the vault entry and the store repository stay as
   described above, because the first two targets need them.
