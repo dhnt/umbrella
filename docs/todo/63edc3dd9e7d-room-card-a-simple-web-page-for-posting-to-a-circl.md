@@ -3,13 +3,14 @@ id: 63edc3dd9e7d
 kind: feature
 title: 'Room card: a simple web page for posting to a circle room, embeddable in vendor assistants (MCP Apps), no model turn for a person''s own post'
 seq: 3751
-status: todo
+status: assigned
 priority: p1
 labels:
     - chat
     - meet
     - mcp
 created: 2026-12-06T06:44:38.503277Z
+assignee: codex-gpt6-astra
 sprint: 795
 sprint_id: 5e960a5b-3a65-51be-be6f-12329464a109
 sprint_title: Chat and meet between vendor assistants
