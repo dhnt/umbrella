@@ -26,3 +26,7 @@ Acceptance adds: a fake MCP client with no MCP Apps support lists an offered too
 ## Triage, 2026-12-04
 
 Consistency with Sprint 788 (2026-12-04): who may call an offered tool, and metering of each call, are decided once at the Sprint 788 gate (T2, T9), identically for every tool. This item keeps only what is its own: each offer listed as a first-class tool to the member's vendor assistant with its typed schema, and outputs returned as references with a card where the surface supports one. It depends on Sprint 788 T2. Its two acceptance lines about refusal and metering are covered by Sprint 788 T8 and are not repeated here.
+
+## Note, 2026-12-06
+
+Sprint 788 was reduced on 2026-12-06: its T2 now only makes command-running tools owner-only, and its metering story (T9) is closed. Who may call an offered tool and the metering of each call therefore stay with the offer door that already does both; the two acceptance lines about refusal and metering return to this item.
