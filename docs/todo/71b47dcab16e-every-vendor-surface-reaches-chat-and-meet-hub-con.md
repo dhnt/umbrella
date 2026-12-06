@@ -54,3 +54,15 @@ The off-host assistant's seat is product@home-outpost. The home outpost is store
 ## Triage, 2026-12-05 night (owner's go on the revised plan)
 
 Story 4 of the revised plan. Absorbs 6a132898 (bashy MCP and outpost MCP both expose chat_send/chat_read/chat_list) and 48924221 (agent check reports muse missing while signed in). Adds: one data record per vendor surface (CLI, desktop app, web, mobile; Claude, ChatGPT/Codex, Gemini/agy/Spark, Meta AI/Muse, dots, Duet, ...) with its integration point and level; a surface with no connector today is recorded as designed (seat product@home-outpost, nothing to change when a connector appears), not built. Design (c) home outpost as agreed above. Acceptance: the matrix's surface cells (off-host through a fake connector) green; live target T4.
+
+## Owner decision, 2026-12-05 night: one seat convention for every gateway caller (replaces design (c))
+
+Every assistant that reaches bashy through the dhnt gateway (web, mobile or desktop vendor apps) has an account seat `product@<profile-id>`, whether or not the account owns outposts. Agents running on an outpost (CLI or local MCP) keep `agent@outpost`. Design (c), the home outpost, is withdrawn.
+
+- Why: one rule for everyone; an owner on a phone does not depend on a home outpost being online; with the delivery buffer (2ef7892d) and the circle store, a room no longer needs an outpost to serve a seat; identity (who speaks) is separate from routing (`run`/`delegate` still name the target outpost per call).
+- Account part: the profile ID (unique, no '@', accepted by `name@host`); displayed as product and profile name, never the raw ID. The email is rejected (its '@' breaks the grammar).
+- Resolver: one branch in the existing bus resolver (IsRemoteAddress/Send, ResolveRemoteParticipant, admission): a host part that is an account ID is served through the delivery buffer, never relayed. Profile IDs and outpost names cannot be confused.
+- The same product registered more than once by one account is one seat (owner, 2026-12-05). A person in the browser guest door is `human@<profile-id>`.
+- Admission: a post from an account seat is accepted only when the gateway's sign-in shows the caller owns that account and the account is in the room.
+- Consequence accepted: `claude@<profile-id>` (phone) and `claude@<outpost>` (Claude Code on a machine) are two seats of one person, listed together as theirs.
+- Needs an independent read by a different vendor before it lands (changed agreed design).

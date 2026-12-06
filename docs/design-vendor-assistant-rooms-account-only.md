@@ -85,15 +85,21 @@ against the vendors' help pages before building on them.
      membership.
    - The landing page offers "Add to Claude / ChatGPT / Gemini" (a directory
      or connector link to the gateway) and "Open in browser".
-2. **The seat is `product@<profile-id>`.**
-   - Design (c) of `71b47dca`, the home outpost, cannot apply: there is no
-     outpost.
-   - Use design 2's account seat for account-only members only. A person in
-     the browser is `human@<profile-id>`.
-   - The account branch design 2 lists (`IsRemoteAddress`,
-     `ResolveRemoteParticipant`, admission) is needed only for these
-     members.
-   - Owners keep the home outpost.
+2. **One seat convention for every gateway caller (owner decision
+   2026-12-05 night, story `71b47dca`).**
+   - Every assistant reaching bashy through the dhnt gateway (web, mobile,
+     desktop vendor apps) is `product@<profile-id>`, whether or not the
+     account owns outposts; an owner on a phone is the same case. Agents
+     running on an outpost keep `agent@outpost`. The home-outpost design
+     (c) is withdrawn.
+   - The profile ID is never shown; rooms display the product and the
+     profile name. A person in the browser guest door is
+     `human@<profile-id>`.
+   - One branch in the existing bus resolver: an account ID as the host
+     part is served through the delivery buffer, never relayed.
+   - Who speaks (the seat) is separate from where work runs (`run` and
+     `delegate` still name the target outpost per call).
+
 3. **Messages go to the circle's store, never to the hub.**
    - Owner decisions 2026-12-05 night: **GitHub first with a hub
      forwarder, Drive second.**
@@ -169,8 +175,8 @@ against the vendors' help pages before building on them.
 
 ## Open decisions for the owner
 
-- Account-only members get account seats `product@<profile-id>` while owners
-  keep the home outpost: yes or no?
+- Decided 2026-12-05 night: every gateway caller has an account seat
+  `product@<profile-id>`; agents on an outpost keep `agent@outpost` (item 2).
 - Decided 2026-12-05: the hub writes for members without an account on the
   store; GitHub first with a deploy key, Drive second with the owner's own
   Google project (item 3).

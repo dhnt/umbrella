@@ -434,3 +434,11 @@ buffer; the forwarder (178911fd) drains it into GitHub, or Drive (9e31b467).
 This relaxes the 2026-12-04 rule that the hub never holds a message body,
 at the owner's word. Estimated cost at 1,000 circles of five members and
 100 messages a day: about USD 15 a month with signalled reads.
+
+## Owner decision, 2026-12-05 night: one seat convention for gateway callers
+
+Every assistant reaching bashy through the dhnt gateway, with or without an
+outpost (an owner on a phone included), has the account seat
+`product@<profile-id>`; agents running on an outpost keep `agent@outpost`.
+Replaces the home-outpost design (c) on 71b47dca, which needs an independent
+read by a different vendor before it lands.
