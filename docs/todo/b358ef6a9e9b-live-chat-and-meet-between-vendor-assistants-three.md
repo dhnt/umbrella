@@ -56,3 +56,5 @@ Keep the model this simple; it is what should make the work straightforward. The
 a) The same user, different vendors' assistants, across that user's outposts: every outpost uses the user's own GitHub account, so each can already read and write the user's repository.
 b) Different users work the same way: the circle's owner adds the member's GitHub account to the owner's repository as a collaborator. A member needs no repository of their own.
 Nothing else is needed for a store: no per-member keys, no member-side store, no second kind of store in this sprint. A step in a live target that asks for more than a GitHub account with access to the one repository is a defect or an over-build to report, not something to work around.
+
+Owner, 2026-12-05 (evening): for chat between the owner's own machines the owner prefers a Drive folder or S3-compatible storage over a GitHub repository, and deferred setting a GitHub owner store. The first same-owner live test therefore waits on one of these two stores. Recorded only; not started.
