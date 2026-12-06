@@ -21,15 +21,15 @@ chat manager session.
 
 | Repository | Head on its default branch |
 |---|---|
-| yoke | `3f7a9fdf9336` |
-| ycode | `90653a327587` |
-| outpost | `cba8328f6dfc` |
-| bashy | `d456bf4bc12a` |
+| yoke | `b7c9022f4792` |
+| ycode | `cbb07bc0ff7a` |
+| outpost | `6fec700869b6` |
+| bashy | `83ae81c4d467` |
 | agent-bench | `5502b68f60` |
 | umbrella | `73ebbc8c622c` at the time of writing |
 
 All nineteen umbrella gitlinks equal their remote heads and `bashy mod
-drift` is in sync. The dev box's installed bashy is `d456bf4` and its
+drift` is in sync. The dev box's installed bashy is `83ae81c` and its
 host source checkout matches. The hosted control plane is not in this
 workspace; its two pins of nested yoke modules were older than yoke main and
 were brought to yoke main at the end of the clean-up, on its dev branch
@@ -90,6 +90,18 @@ Everything else is in backlog Sprint 797 (uuid
 `455dfa19-e0e1-5945-8e7b-2457d28f106d`), unstarted and untriaged.
 
 ## Target 1: what stands between the code and a first message
+
+Update, evening of 2026-12-05: steps 1 and 2 are done. The Windows test
+host was paired under the owner's main account with a code generated in
+the hub's console (the fourth attempt; the console lists it; its running
+outpost is an old build and has not been restarted, so the dev box's peer
+board does not show it yet). A profile-write token made in the console is
+in bashy's vault. Proving it exposed a defect: every profile write to the
+live hub was refused with 412, because the front proxy rewrites the
+profile's version tag as a weak tag on compressed responses and the client
+sent it back unchanged (todo `89680fb4`). Fixed in yoke `b7c9022f4792`;
+with the new bashy a write that changes nothing succeeds on the live hub.
+The four heads above carry that fix. Steps 3 to 5 remain.
 
 Nothing here is about chat code. In order:
 

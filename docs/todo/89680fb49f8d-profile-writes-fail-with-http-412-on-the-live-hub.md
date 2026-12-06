@@ -3,11 +3,12 @@ id: 89680fb49f8d
 kind: bug
 title: 'profile writes fail with HTTP 412 on the live hub: the front proxy weakens the ETag on compressed responses and the client echoes it in If-Match'
 seq: 3735
-status: todo
+status: done
 priority: p1
 labels:
     - comms
 created: 2026-12-06T00:27:18.937064Z
+closed: 2026-12-06T00:45:10.120137Z
 ---
 
 Found 2026-12-05 while proving a console-made profile-write token (Sprint 795, first chat target).
