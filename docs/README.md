@@ -698,6 +698,18 @@ there are no uploads.
 
 Part 1 page specification for the niwota profile pages (Sprint 782 T3). The root landing, the default profile page and the not-found page share one chrome in the dhnt.io and tessaro.sh family — the existing dhnt mark with the name niwota beside it, shared tokens, type scale and self-hosted fonts, with niwota's own accent in the shared band. Each page is one self-contained static HTML and CSS document with no scripts and no external requests, AA and axe-clean without JavaScript. The spec fixes which card fields each circle's variant may show and where each comes from, the contract a shaped candidate must meet (circle as a parameter to the existing shaping workflow), the serving rule per viewer with the safety assertions S1–S8 stated as tests, and the hub holding one digest-pinned reference per variant and no content.
 
+## design-vendor-assistant-rooms-account-only.md
+
+Research and proposal, not authorized for implementation: how chat and meet
+work with the person's vendor assistant as the main UI and bashy as the
+bridge, including members with no outpost who have only an email and a
+cloudbox sign-in. Summarizes MCP Apps, the MCP 2026-07-28 revision (Tasks,
+subscriptions, MRTR), CIMD, connector availability per vendor, and why
+ChatGPT retired group chats. Proposes an email invitation, an account seat
+`product@<profile-id>`, posts routed to the circle store (the hub stores no
+message body), layered notifications with email, and the browser guest door
+as fallback, with three open owner decisions.
+
 ## design-sphere-chat.md
 
 The Sprint 777 design for direct messages between two members' outposts over
