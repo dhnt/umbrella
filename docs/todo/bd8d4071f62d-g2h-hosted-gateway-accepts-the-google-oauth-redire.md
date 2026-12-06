@@ -6,9 +6,9 @@ seq: 3591
 status: todo
 priority: p0
 created: 2026-12-04T18:58:46.956708Z
-sprint: 787
-sprint_id: dd73f5d9-4779-5a23-b8e7-0b8f100871d0
-sprint_title: 'Google native pilot: bashy gateway behind Antigravity and Gemini'
+sprint: 801
+sprint_id: 8ab842f0-f529-5477-8a09-399f1f8329d6
+sprint_title: 'Vendor assistants as the primary interface: Muse and Google setup, and owner-only command tools'
 ---
 
 Split out of G2 at the 2026-12-04 triage. G2 planned to queue a hosted

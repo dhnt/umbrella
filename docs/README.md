@@ -841,3 +841,7 @@ Plan for the follow-up to Sprint 794. Today the Shape panel on a shaped site alr
 ## chat-delivery-buffer-wire.md
 
 Public wire contract of the hosted chat delivery buffer (post, wait, read, acknowledge), the circle store link with the hub-held write deploy key, and delivery to the circle store; contract of record for Sprint 795 stories 2ef7892d, 178911fd, b9c5c79a and 63edc3dd.
+
+## sprint-801-master-execution-plan.md
+
+Backlog plan filed 2026-12-06 by merging the open stories of Sprints 786 (Meta Muse), 787 (Google) and 788 (inbound gate), which are closed. Records what was proven that day with the real Muse and agy executables (both local doors work), the defects found, and thirteen stories in three lanes: catalog and remote sign-in, the one-step installer, and inbound calls (command-running tools owner-only, risky effects reach the person). Lists what was cut and where its design is kept.

@@ -182,3 +182,7 @@ and G6 (`cee89c4b407c`).
 
 Order: G2 and G1 first, side by side; G2h as soon as G2 names the shapes;
 G3 and G0 alongside; G4 last.
+
+## Closed, 2026-12-06
+
+Merged into Sprint 801 at the owner's word (`sprint-801-master-execution-plan.md`). The open stories moved there unchanged; this plan stays as their evidence record.

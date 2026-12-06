@@ -6,9 +6,9 @@ seq: 3572
 status: todo
 priority: p0
 created: 2026-12-04T15:05:06.22098Z
-sprint: 788
-sprint_id: cf51fc2b-8a69-58da-9778-b40c49bab622
-sprint_title: 'Tool as a service: one inbound gate (relation, mode, declared arguments)'
+sprint: 801
+sprint_id: 8ab842f0-f529-5477-8a09-399f1f8329d6
+sprint_title: 'Vendor assistants as the primary interface: Muse and Google setup, and owner-only command tools'
 ---
 
 Relation from the stamp, mode against the call's declared effect, arguments against the tool's declaration; refuse by default with one next step. Acceptance: table test over owner, group, world against read, change, act; undeclared or mistyped argument refused. Depends on T1. See docs/sprint-788-master-execution-plan.md and docs/design-agent-identity-chain-taas.md.

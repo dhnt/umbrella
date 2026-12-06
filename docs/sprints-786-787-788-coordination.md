@@ -98,3 +98,7 @@ Kept, with its overlap removed: `0fbc6e9efdf8` (offered tools listed as
 first-class tools to a vendor assistant) keeps listing and output cards;
 who may call and metering are Sprint 788's. `a6bf3dddfb40` stays the one
 place that asserts a rendered card.
+
+## Superseded, 2026-12-06
+
+Sprints 786, 787 and 788 were merged into Sprint 801 (`sprint-801-master-execution-plan.md`), which has one manager and three lanes; the cross-sprint rules above no longer apply.

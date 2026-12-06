@@ -229,3 +229,7 @@ assistant can do. The rulings and the design stay in
 `design-agent-identity-chain-taas.md` and `gating-model.md`; refile from
 them when members calling an owner's tools is taken up as its own goal.
 T6's one open question moved into T0's remainder.
+
+## Closed, 2026-12-06
+
+Merged into Sprint 801 at the owner's word (`sprint-801-master-execution-plan.md`). The open stories moved there unchanged; this plan stays as their evidence record.
