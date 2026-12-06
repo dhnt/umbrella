@@ -73,9 +73,9 @@ longest-prefix match, the way the kernel resolves a mount. A creator's layout
 could be:
 
 ```text
-trove mount add /studio     dir:@laptop:~/Studio        # the outpost's local disk
+trove mount add /studio     dir:Studio@laptop          # the outpost's local disk
 trove mount add /drive      "drive:My Drive/Creator"   # a Google Drive folder
-trove mount add /archive    dir:@desktop:/Volumes/Raw   # another paired host
+trove mount add /archive    dir:/Volumes/Raw@desktop   # another paired host
 trove mount add /site       gh:creator/site            # the site repository
 ```
 
@@ -89,13 +89,13 @@ State of the mount kinds on the shipped example (bashy `examples/trove`):
 | Kind | Read (`ls`, `find`, `stat`, `cat`) | Write (`put`, `add`) |
 |---|---|---|
 | `dir:` local path | yes | yes |
-| `dir:@host` outpost peer path (SFTP) | yes; exit 3 when the host is offline | **no**: refused as read-only |
+| `dir:PATH@host` outpost peer path (SFTP) | yes; exit 3 when the host is offline | **no**: refused as read-only |
 | `drive:` Google Drive folder | yes; Docs/Sheets/Slides need export | new files only; an existing name is refused |
 | `gh:` GitHub repository | yes, default branch and issues | no, read-only |
 | `git:` | yes | no |
 | S3, OneDrive, Dropbox, WebDAV | no | no |
 
-Gaps for the generic mount table: write to `dir:@host`; replace or version an
+Gaps for the generic mount table: write to `dir:PATH@host`; replace or version an
 existing file on `drive:`; and one `rclone:` mount kind (a remote name plus a
 path) for S3, OneDrive, Dropbox and WebDAV. The last should reuse the rclone
 backend Sprint 795 is building for the drive room-store kind (todo
@@ -133,9 +133,9 @@ existing PWA through outpost.
 
 ## Gaps (not filed as stories)
 
-0. Trove mount kinds: write to `dir:@host`, replace/version on `drive:`, an
+0. Trove mount kinds: write to `dir:PATH@host`, replace/version on `drive:`, an
    `rclone:` kind sharing Sprint 795's rclone backend (see the mount table).
-1. Phone upload into a trove mount (camera roll to `dir:@laptop` or Drive).
+1. Phone upload into a trove mount (camera roll to a `dir:PATH@laptop` mount or Drive).
 2. Instagram verbs: publish draft container, insights pull, own-app setup.
 3. TikTok: confirm current posting audit and metrics access first.
 4. YouTube Analytics pull next to the existing upload verb.
