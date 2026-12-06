@@ -1,7 +1,7 @@
 ---
 id: 5938223933fc
 kind: feature
-title: 'T7: Keep the chain of command above the tool mode'
+title: 'T7: Risky effects reach the person: the rule text, then effect names mapped to the non-delegable tags'
 seq: 3577
 status: todo
 priority: p1
@@ -16,3 +16,9 @@ A call with a non-delegable tag, or one the owner's policy says to ask about, be
 ## Triage, 2026-12-04
 
 This story owns the risky-effects rule that Sprints 783 and 785 left open and that M4 (786) and G4 (787) were each going to decide: destroy, spend, deploy and credential actions reach the person on the host's own approval channel, whatever the client or the mode says. M4 and G4 now point here.
+
+## Rescope, 2026-12-06 (after the survey)
+
+No longer waits on T2. Two parts: (1) the rule as text, published first because Sprint 786 M4 and Sprint 787 G4 point to it: destroy, spend, deploy and credential actions reach the person on the host's own approval channel, whatever the client says; (2) one mapping from the effect names the tools already carry to the non-delegable tags the approval path already knows, so an inbound call with such an effect becomes a pending approval bound to the exact request. The survey found the approvals exist on the hosted mode, the pull route and a trusted local client, and that the tags apply to questions only.
+
+Acceptance: a member's call with a destroy, spend or credential effect is not executed without the person's approval on each door that carries a caller's identity; the rule text is linked from M4 and G4.

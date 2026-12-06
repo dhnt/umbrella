@@ -1,0 +1,20 @@
+---
+id: 32f8064df067
+kind: feature
+title: 'T2: Command-running tools are owner-only on every door that carries a caller''s identity'
+seq: 3572
+status: todo
+priority: p0
+created: 2026-12-04T15:05:06.22098Z
+sprint: 788
+sprint_id: cf51fc2b-8a69-58da-9778-b40c49bab622
+sprint_title: 'Tool as a service: one inbound gate (relation, mode, declared arguments)'
+---
+
+Relation from the stamp, mode against the call's declared effect, arguments against the tool's declaration; refuse by default with one next step. Acceptance: table test over owner, group, world against read, change, act; undeclared or mistyped argument refused. Depends on T1. See docs/sprint-788-master-execution-plan.md and docs/design-agent-identity-chain-taas.md.
+
+## Rescope, 2026-12-06 (after the survey)
+
+Reduced to the one gap the survey found that a member can meet today: on the outpost-fronted server the chat, room, contacts and shape tools check the caller, and the tools that run a command or a script do not. Scope: one function, shared by every door that carries a caller's identity (outpost-fronted server, hosted mode), that takes the caller's relation from what the door already verified and refuses a non-owner any tool that runs arbitrary commands; such a tool cannot be widened by a share (ruling 6). Relation comes from the existing grants; nothing new is issued. No mode per tool, no hook in the shell's command path, no switch.
+
+Acceptance: table test of owner, member and non-member against a command-running tool, a typed tool and a read tool on each door; existing shares and the owner's own calls behave as before. Waits on nothing (T1 is closed).

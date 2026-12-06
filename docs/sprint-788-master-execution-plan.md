@@ -176,3 +176,56 @@ it stands on main after G0.
 **For the owner, go or no-go only.** Nothing expected. A change to the shell
 interpreter or core utilities beyond a hook is a stop-and-report to the
 owner under this plan's own rules.
+
+## Survey findings and rescope, 2026-12-06
+
+Holds over every section above. The owner asked which stories are required
+to support chat, meet and software shaping with a vendor's assistant as a
+person's primary interface, as for Sprints 786 and 787. T0's survey was run
+at source for bashy, yoke and outpost (bashy 9c8e130e); the hosted side was
+not read and stays T0's remainder.
+
+**What source already has.**
+
+| Planned | State | What exists |
+|---|---|---|
+| T1 mode by owner, group, world | partly | A share admits a member to an app or does not. Only shaped apps have scopes (view, edit, shape). A share rule with no circle listed matches any circle; a rule with nothing listed admits every active member. |
+| T2 one gate | absent | Each channel checks for itself: the local server trusts the local user; the outpost-fronted server verifies the outpost's signature and the stamped user; the hosted mode verifies a signed identity per call; the app route uses the host's grants; offers verify a signed member relationship; peer-direct chat verifies a signed ticket and membership; room intake checks the seated sender. |
+| T3 every channel through it | absent | Follows from T2. |
+| T4 tool-to-tool with the original caller | absent | The caller is carried into the child only in hosted mode and is not re-checked anywhere. |
+| T5 effect cap on the subshell | absent | The cap is the server's `--allow` set (destroy, spend, credentials, privilege). It ignores who is calling and checks the tool called, not what runs inside it. |
+| T7 non-delegable actions reach the person | partly | Digest-bound approvals exist on the hosted mode, the pull route and a trusted local client. The non-delegable tags and the chain of command apply to questions only, not to inbound calls; the app route and the offer door have neither. |
+| T9 one usage record per allowed call | partly | The offer door writes one per request and reports totals. Other doors write an audit record only. |
+| Arguments against a declaration | partly | Typed where a tool declares arguments; passed through unchecked where it does not. On the dev box 53 of 63 registered commands declare none. |
+
+**Two findings that matter for chat, meet and member calls today.**
+
+1. On the outpost-fronted server, the chat, room, contacts and shape tools
+   check who the caller is; the tools that run a command or a script do not.
+   A member admitted to that app can reach them.
+2. A directed message in a shared room is put into the addressed agent's turn
+   when the host runs `meet dispatch`. The guard recorded on Sprint 789,
+   that another owner's text is filed as data and cannot start a turn, holds
+   for contact chat but not for a dispatched room.
+
+Neither affects a person using their own assistant with their own bashy:
+that caller is the owner on every door.
+
+**Required, and all that stays open.**
+
+| Story | Now |
+|---|---|
+| T0 `189b55f891ad` | bashy, yoke and outpost surveyed (above). Remainder: the hosted side, read in its own repository: what the hub stamps today, whether a stamp sent by the caller is removed, whether a second member row for one owner and email is refused. |
+| T2 `32f8064df067` | reduced to finding 1: on every door that carries a caller's identity, a tool that runs arbitrary commands is owner-only and cannot be widened (ruling 6), decided by one function those doors share, with a table test. No hook in the shell's command path. |
+| T7 `5938223933fc` | the risky-effects rule as text first (Sprint 786 M4 and Sprint 787 G4 point to it), then one mapping from the effect names to the non-delegable tags so an inbound call with such an effect becomes a pending approval. |
+
+Finding 2 is not assigned here: it is a decision on rooms (Sprint 795
+decided on 2026-12-05 that a turn may run the room's own commands) and goes
+to the owner as a question, not as work.
+
+**Closed wontfix with no work done:** T1, T3, T4, T5, T6, T8, T9. None is
+required for chat, meet or shaping, and none changes what a person's own
+assistant can do. The rulings and the design stay in
+`design-agent-identity-chain-taas.md` and `gating-model.md`; refile from
+them when members calling an owner's tools is taken up as its own goal.
+T6's one open question moved into T0's remainder.
