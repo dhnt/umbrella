@@ -26,3 +26,5 @@ Asked, in two steps, neither started:
 2. With a hub release: a circle becomes a record with attributes on the hub, the backing store the first; the store address is then served to exactly the circle's members by the circle; the card link is dropped after a compatibility period. This half is a hub change and is filed in the hosted store when step 1 is planned; public notes refer to the public wire only.
 
 Keep the owner's governing assumption (story b358ef6a): one private GitHub repository per circle, every member has a GitHub account, the owner adds members as collaborators. Design note first; not started.
+
+Owner, 2026-12-05 (evening): the store follows the circle's members. A team that is already on GitHub (a company team, for example) naturally uses a GitHub repository; a personal circle, such as the owner's own machines, uses a Drive folder or S3-compatible storage. All three remain supported choices, picked per circle.
