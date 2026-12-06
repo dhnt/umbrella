@@ -219,6 +219,10 @@ the owner rulings that bind the work, the reminders from Sprint 767, and what st
 
 Sprint 773 paper validation of a recurring solo video podcast release as a reshaped owner copy of the one default workflow. Four cited public creator accounts expose costly handoffs and rework. A sample episode covers intake, asset readiness, review, a captions-and-sponsor-rule candidate, blocked release, owner approval, draft export and undo. It tests transfer to vlog and newsletter releases, states what Sprint 772's two-provider and reviewer-override demos must prove, and defines measures for a later pilot. No implementation or live publishing is claimed.
 
+### research-creator-production-hub.md
+
+Research note (2026-12-05, no sprint): a production hub for Instagram, TikTok and YouTube creators on a laptop paired with cloudbox. Records the owner's framing, creator pain points and platform API limits (Instagram Standard Access fits the creator's own app; 90-day metrics; TikTok posting audit), maps the need onto shipped pieces (trove as the spine, record, media examples, share-docs, site and vlog, sphere, vendor-assistant portal), proposes one per-production record with an AI-use ledger, states boundaries (drafts by default, no engagement automation) and lists six unfiled gaps.
+
 ### usecase-consumer-receipts-warranty.md
 
 Sprint 773 paper validation of a recurring solo receipts and warranty filing workflow as a reshaped owner copy of the one default workflow. Two synthetic batches compare an eligible consumer assistant baseline with local rule preview, owner-approved file actions, a repeat-file check and browser handoff. It separates rule undo from file-move reversal, records vendor read/preview/write access from public documentation, and recommends a measured later pilot. No account or file-action run is claimed.
