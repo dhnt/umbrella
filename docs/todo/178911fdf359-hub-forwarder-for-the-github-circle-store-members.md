@@ -31,3 +31,7 @@ Posts first land in a hosted 24-hour delivery buffer (story 2ef7892d); this forw
 ## Owner decision, 2026-12-05 late night: GitHub store, managed buffer; Drive and S3 deferred
 
 GitHub is the only backing store in this sprint; Drive is deferred (9e31b467 unlinked). The forwarder drains the delivery buffer (2ef7892d) into the circle's GitHub repository only.
+
+## Owner decision, 2026-12-05 late night: only the owner has a store account
+
+Only the circle owner needs a GitHub account: the circle's store is the owner's private repository. Members need no GitHub or other store account; every member, with or without an outpost, posts and reads through the hub (delivery buffer 2ef7892d, forwarder 178911fd into the owner's repository). A member still signs in to the hub with an email (membership and the seat product@<profile-id> rest on it). Collaborator access for members is no longer the model; the owner's own outposts keep their direct repository path as the fallback when the hub is unreachable.

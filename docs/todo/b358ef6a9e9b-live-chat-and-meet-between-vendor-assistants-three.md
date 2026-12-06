@@ -79,3 +79,7 @@ Stopped at the store write: `bashy member store set owner --kind git --address <
 ## Owner decision, 2026-12-05 late night: GitHub store, managed buffer; Drive and S3 deferred
 
 Targets now: T1 the owner's own machines on GitHub (after the release-train deploy carrying the owner-card change); T2 a member with no outpost through the hub forwarder and buffer; T3 three vendors' assistants in one room; T4 an off-host assistant (account seat) joins a room. The Drive target is deferred with 9e31b467.
+
+## Owner decision, 2026-12-05 late night: only the owner has a store account
+
+Only the circle owner needs a GitHub account: the circle's store is the owner's private repository. Members need no GitHub or other store account; every member, with or without an outpost, posts and reads through the hub (delivery buffer 2ef7892d, forwarder 178911fd into the owner's repository). A member still signs in to the hub with an email (membership and the seat product@<profile-id> rest on it). Collaborator access for members is no longer the model; the owner's own outposts keep their direct repository path as the fallback when the hub is unreachable.
