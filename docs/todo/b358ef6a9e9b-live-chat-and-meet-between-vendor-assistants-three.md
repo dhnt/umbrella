@@ -62,3 +62,9 @@ Owner, 2026-12-05 (evening): for chat between the owner's own machines the owner
 ## Triage, 2026-12-05 night (owner's go on the revised plan)
 
 Targets revised, one at a time with the owner's go between them: T1 two accounts on GitHub (dev box and the second owner's laptop; the store repository under the second account exists); T2 the owner's own machines on Drive; T3 three vendors' assistants in one room; T4 an off-host web or mobile assistant joins a room (after 71b47dca).
+
+## T1 attempt 1, 2026-12-05 21:40 PST (owner's go on option A)
+
+Done: a private store repository created under the owner's GitHub account (only the owner has access); its repository credential stored in the owner's bashy vault under the name the store looks up; dev box on bashy b48856d.
+
+Stopped at the store write: `bashy member store set owner --kind git --address <repo> --owner-secret ...` and `bashy profile storage set owner ...` both fail with HTTP 422 from the live hub. Classified: a minimal card write under the reserved `owner` audience also fails with 422, while the same write under an ordinary circle (`team`) succeeds (written and removed again; profile unchanged). Cause: the live hub does not accept the reserved `owner` card audience that same-owner chat (102e70fe) stores its link under; the sandbox gate passes because the fake hub accepts it. A hub change, not worked around. Failure count on this step: 1.
