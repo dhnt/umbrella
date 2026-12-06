@@ -3,7 +3,7 @@ id: 2d29e36ff868
 kind: bug
 title: chat read NAME+N@OUTPOST does not find a contact chat whose roster stores instance/<uuid>@OUTPOST
 seq: 3743
-status: todo
+status: done
 priority: p2
 labels:
     - chat
@@ -12,6 +12,7 @@ assignee: codex-9b722181
 sprint: 795
 sprint_id: 5e960a5b-3a65-51be-be6f-12329464a109
 sprint_title: Chat and meet between vendor assistants
+closed: 2026-12-06T08:55:26.063685Z
 closed_by: claude-opus5.5
 ---
 
