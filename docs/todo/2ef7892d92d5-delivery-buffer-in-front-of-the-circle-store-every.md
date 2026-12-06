@@ -3,12 +3,13 @@ id: 2ef7892d92d5
 kind: feature
 title: 'Delivery buffer in front of the circle store: every post lands in a hosted 24-hour buffer, readers take it from there, the forwarder writes it to GitHub or Drive'
 seq: 3749
-status: todo
+status: assigned
 priority: p0
 labels:
     - chat
     - comms
 created: 2026-12-06T06:29:10.069219Z
+assignee: muse-wonder
 sprint: 795
 sprint_id: 5e960a5b-3a65-51be-be6f-12329464a109
 sprint_title: Chat and meet between vendor assistants
@@ -31,3 +32,7 @@ The buffer is the owner's chosen managed key-value table with built-in expiry (v
 ## Owner decision, 2026-12-05 late night: only the owner has a store account
 
 Only the circle owner needs a GitHub account: the circle's store is the owner's private repository. Members need no GitHub or other store account; every member, with or without an outpost, posts and reads through the hub (delivery buffer 2ef7892d, forwarder 178911fd into the owner's repository). A member still signs in to the hub with an email (membership and the seat product@<profile-id> rest on it). Collaborator access for members is no longer the model; the owner's own outposts keep their direct repository path as the fallback when the hub is unreachable.
+
+## Owner decision, 2026-12-05 late night: 7-day retention
+
+The buffer keeps an unacknowledged or unstored post for at most 7 days, not 24 hours: offline members get a week to catch up. The hub cuts access at 7 days; the managed table's own expiry deletes the item afterwards within its usual window.

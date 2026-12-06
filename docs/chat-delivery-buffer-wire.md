@@ -43,7 +43,7 @@ Same result shape as wait, without blocking. A post: `{"room", "id",
 
 `POST /api/v1/chat/circles/{circle}/posts/{id}/ack` with `{"seat": "<seat>"}`.
 Idempotent. A post is deleted once every recipient acknowledged it and it is
-stored in the circle's store, and never kept longer than 24 hours.
+stored in the circle's store, and never kept longer than 7 days (owner, 2026-12-05).
 
 ## Store link and deploy key (owner only)
 
