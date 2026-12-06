@@ -23,3 +23,10 @@ Wanted: bashy self push HOST [--rev COMMIT|--binary PATH] [--src]
 Existing pieces to reuse: outpost scp --safe, bashy self build, outpost bashy, bashy src upgrade.
 
 Owner, 2026-12-06: a subcommand of bashy self, for example `bashy self copy` or `bashy self clone`; the final verb by the usual cold cross-vendor agent poll.
+
+Owner, 2026-12-06 (refinement; this is the preferred design): source first, then the target rebuilds itself.
+- Default mode copies SOURCE, not a binary: bashy is already installed on the target, and Go and the toolchains are assumed on every bashy install, so the target builds for its own OS/arch (no cross-build host).
+- The source is a flag: the local checkout (the default, including uncommitted work if asked), or a GitHub ref (`--from github:<owner>/<repo>@<branch|commit>`, a different branch included).
+- Then the target rebuilds itself (`bashy self build`), swaps the binary atomically with a .previous rollback and reports the new version; its source checkout ends at that commit, so adapters built from it match.
+- Binary copy stays as the fallback for a target that cannot build.
+- Transport is LAN-direct (or mesh), never the hub relay.
