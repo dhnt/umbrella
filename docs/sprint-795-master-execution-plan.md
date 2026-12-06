@@ -423,3 +423,14 @@ follows, with the hub writing through the owner's own Google Cloud project
 no message body. The account seat for members with no outpost
 (`product@<profile-id>`) is still an open owner decision. Research and
 reasoning: `docs/design-vendor-assistant-rooms-account-only.md`.
+
+## Owner decision, 2026-12-05 night: a delivery buffer in front of the store
+
+Every post lands first in a hosted delivery buffer (new story 2ef7892d,
+p0): a managed key-value table with built-in expiry, holding a message only
+until every recipient has acknowledged it and it is written to the circle's
+store, never longer than 24 hours. Readers are signalled and read from the
+buffer; the forwarder (178911fd) drains it into GitHub, or Drive (9e31b467).
+This relaxes the 2026-12-04 rule that the hub never holds a message body,
+at the owner's word. Estimated cost at 1,000 circles of five members and
+100 messages a day: about USD 15 a month with signalled reads.

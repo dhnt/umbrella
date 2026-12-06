@@ -47,3 +47,7 @@ A member with no outpost posts through the hub gateway, and the owner's outpost 
 Supersedes the ordering above for personal circles. The GitHub store comes first: one private repository per circle under the owner's account; members without a GitHub account post and read through the hub, which writes with a deploy key on that repository (story 178911fd). Only the owner needs a GitHub account. This story becomes the second store, for owners without GitHub and circles that share files.
 
 Amends option A above: the hub writes to Drive with the OWNER'S OWN Google Cloud project (bring your own project, the existing `bashy google` custom command over gws, bashy examples/google), not a dhnt registration, so no dhnt registration Google could suspend and no Google review. Add to the proof step: whether a refresh token from the owner's project outlives Google's 7-day limit for projects in Testing mode (gws personal mode), else the owner's project moves to Production (no review for `drive.file`).
+
+## Owner decision, 2026-12-05 night: a delivery buffer in front of the store
+
+The same hosted 24-hour delivery buffer (story 2ef7892d) sits in front of the Drive store; the hub's Drive writer drains it into the owner's folder.

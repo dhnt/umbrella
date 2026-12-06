@@ -23,3 +23,7 @@ Credential: a write deploy key on that one repository, created by the owner's ag
 Work: (1) hub writer, one writer per circle at a time, pull-and-retry on a rejected push; (2) gateway read and post tools for account-only members on the account seat product@<profile-id> (design note item 2, still an open owner decision); (3) the owner-side verb that creates the deploy key and registers it with the hub; errors name the cause and the fix. Same layout as the existing Git room store (yoke pkg/meet/shared_storage.go).
 
 Acceptance: sandbox e2e with a fake hub and a fake Git remote: an account-only member posts while every outpost of the owner is offline; an outpost then pulls and sees it; a collaborator's direct push and a forwarded post race and both land; a revoked deploy key fails loudly with the fix. Design: docs/design-vendor-assistant-rooms-account-only.md. The hub-side part ships with the release train.
+
+## Owner decision, 2026-12-05 night: a delivery buffer in front of the store
+
+Posts first land in a hosted 24-hour delivery buffer (story 2ef7892d); this forwarder becomes its drain: one drain per circle takes buffered posts and writes them to the repository, which serializes the circle's pushes. Readers get new posts from the buffer; the repository keeps the history.

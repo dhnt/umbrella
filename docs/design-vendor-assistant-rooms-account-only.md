@@ -111,14 +111,29 @@ against the vendors' help pages before building on them.
      `bashy google` bring-your-own-project command over gws), limited to
      `drive.file`; every writer uses that one client so all see each
      other's files.
-   - In both, the hub stores no message body and writes whether or not any
-     outpost of the owner is online. Why not through the owner's outpost:
-     it may be offline, a satellite is ruled out for chat, and the
-     gateway's `pull` route would keep the body on the hub as a task.
-   - Rejected: an encrypted outbox on the hub, members writing to the store
-     themselves as the only route, a satellite mailbox, a dhnt GitHub App or
+   - In both, the hub writes whether or not any outpost of the owner is
+     online; message bodies wait only in the delivery buffer below. Why
+     not through the owner's outpost: it may be offline, and a satellite is
+     ruled out for chat.
+   - The dhnt default store (one S3 bucket, a folder per circle, encrypted,
+     story `6457c353`) stays the third store, for owners with neither GitHub
+     nor Google.
+   - Rejected: members writing to the store themselves as the only route, a satellite mailbox, a dhnt GitHub App or
      dhnt Google registration (a single registration the vendor could
      suspend).
+
+   - **Delivery buffer (owner decision 2026-12-05 night, story
+     `2ef7892d`).** Every post lands first in a hosted delivery buffer, a
+     managed key-value table with built-in expiry. It holds a message only
+     until every recipient has acknowledged it and it is written to the
+     circle's store, and never longer than 24 hours. Readers are signalled
+     and read from the buffer; one drain per circle writes it to GitHub or
+     Drive through the forwarder, which also removes push races. A message
+     that expires before it is stored fails loudly. This relaxes the
+     2026-12-04 rule that the hub never holds a message body; the store
+     still keeps the history. Estimated cost at 1,000 circles of five
+     members and 100 messages a day: about USD 15 a month with signalled
+     reads (polling every 30 seconds would add about USD 27).
 
 4. **Notifications in three layers.**
    - **Pull:** `room_brief` on the next turn (exists).
