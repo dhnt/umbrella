@@ -28,3 +28,9 @@ git_chat_P2_A4: `expected Git chat line "P2_A4 chat hello" from claude+2@circle-
 Root cause (product): fix a0a2738f covered owned-outpost chat only; the store path dropped from_party on send and intake
 and printed the raw from_seat. Fixed in yoke eba5accd with TestContactChatShowsSenderInstanceLabel. Closes when the gate
 cell passes at the pinned head.
+
+Correction, same morning: the cause above was wrong. eba5accd changed the store-path display and broke P3_A4
+(cross-owner cells expect the instance address); reverted in yoke daf8da6b. P2_A4 never failed on display: its check
+required the stored post's `from` to be the label address, while owned-outpost chat stores the stable instance address
+and carries the label in from_party. Classified as a test defect; the gate assertion now requires the instance address
+plus a matching from_party UUID and label (bashy cf70758e). Two attempts so far on this cell.
