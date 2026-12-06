@@ -4,7 +4,7 @@ kind: feature
 title: Reach an authorized satellite from browser Bashy
 seq: 3694
 status: todo
-priority: p2
+priority: p3
 labels:
     - browser
     - satellite
@@ -17,3 +17,5 @@ sprint_title: Run Bashy in the browser with Bash, Bash# and yoke
 Using the Cloudbox connection, discover satellites visible to the signed-in account, select a remote satellite, and call an existing service or app operation through its supported route. Reuse existing identity, membership and satellite routing. Run the command locally and return its remote service result to xterm.js.
 
 Acceptance: a test Cloudbox and satellite prove discovery, selection, and one authorized operation from the shell. An unauthorized satellite is inaccessible and an offline satellite returns a clear error. The browser does not register itself as an Outpost host.
+
+Rescope 2026-12-05: starts only after the four local-shell stories are accepted and the spike is kept. If the spike misses its size budget and is dropped, this story is closed with it or refiled against a plain signed-in page.

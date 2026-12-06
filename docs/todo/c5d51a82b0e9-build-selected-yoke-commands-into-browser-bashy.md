@@ -4,6 +4,7 @@ kind: feature
 title: Build selected yoke commands into browser Bashy
 seq: 3691
 status: todo
+priority: p2
 labels:
     - browser
     - wasm
