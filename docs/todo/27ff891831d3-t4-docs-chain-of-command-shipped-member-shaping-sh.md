@@ -14,3 +14,9 @@ sprint_title: 'Team space: A/O/C for any team style'
 ---
 
 Plan: docs/sprint-803-master-execution-plan.md. design-team-chain-of-command.md still says backlog, no code yet, though bashy team shipped in Sprint 791 (yoke pkg/team, TestTeamChainE2E). access-tiers.md still has a row saying shaping is owner-only though scoped members shape through the site MCP. Correct both status lines and add the team-space rows to the access-tiers coverage table. Verification: the two lines match the code named here.
+
+## Review in the context of Sprint 808, 2026-12-07
+
+Owner 2026-12-07: review this sprint's stories against the community requirements (docs/design-dhnt-agent-community-requirements.md) and Sprint 808.
+
+Added scope, one line: when the chain-of-command status is corrected here, also correct the standing of requirement 5 in docs/design-dhnt-agent-community-requirements.md, which records it as 'designed and partly enabled' from what Sprint 807 saw.

@@ -4,8 +4,15 @@ kind: task
 title: chat read exits 1 for an old held post in another circle's store (minimal-envelope-held for an unknown room); a held post should be reported, not fail the read
 seq: 3788
 status: todo
+priority: p1
 created: 2026-12-07T01:00:47.251474Z
 sprint: 804
 sprint_id: 20e4f0a3-d21f-5dd2-ab26-1d22d213b3dd
 sprint_title: Chat and meet between vendor assistants, part 2
 ---
+
+## Review in the context of Sprint 808, 2026-12-07
+
+Owner 2026-12-07: review this sprint's stories against the community requirements (docs/design-dhnt-agent-community-requirements.md) and Sprint 808.
+
+Reprioritised to p1 and given a body; it had neither. This is live on the dev box: on 2026-12-07 bashy chat read exits 1 with a minimal-envelope-held line for post s795-live-427cb194 in room s795-live-smoke ('the room is not known here or the sender is not on its roster'). bashy chat read is sentence T8 of the official dhnt list, taught to agents of every vendor, and it passes in the test suite only because the throwaway home has no such post. bashy inbox --peek on the same host exits 0 and reports the same held post, so the two verbs disagree. Expected: a held post is reported with its cause and next step and the read still exits 0 when everything readable was read; exit non-zero only when the read itself failed. Acceptance: a test with a store that holds one post for an unknown room: chat read prints the readable posts, reports the held one once with the fix, exits 0. Serves requirement 3 (reach).

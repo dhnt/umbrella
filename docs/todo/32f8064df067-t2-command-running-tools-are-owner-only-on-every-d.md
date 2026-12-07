@@ -18,3 +18,9 @@ Relation from the stamp, mode against the call's declared effect, arguments agai
 Reduced to the one gap the survey found that a member can meet today: on the outpost-fronted server the chat, room, contacts and shape tools check the caller, and the tools that run a command or a script do not. Scope: one function, shared by every door that carries a caller's identity (outpost-fronted server, hosted mode), that takes the caller's relation from what the door already verified and refuses a non-owner any tool that runs arbitrary commands; such a tool cannot be widened by a share (ruling 6). Relation comes from the existing grants; nothing new is issued. No mode per tool, no hook in the shell's command path, no switch.
 
 Acceptance: table test of owner, member and non-member against a command-running tool, a typed tool and a read tool on each door; existing shares and the owner's own calls behave as before. Waits on nothing (T1 is closed).
+
+## Review in the context of Sprint 808, 2026-12-07
+
+Owner 2026-12-07: review this sprint's stories against the community requirements (docs/design-dhnt-agent-community-requirements.md) and Sprint 808.
+
+Serves requirement 5 (rules the system enforces without anyone policing them). Not duplicated in Sprint 808. No scope change. One addition to the refusal text only: the 'one next step' a refused member is given should be a sentence from the official dhnt list where one fits (asking the owner is sentence P1, bashy approve request --kind decision ...), so an agent that learned the list recognises it.

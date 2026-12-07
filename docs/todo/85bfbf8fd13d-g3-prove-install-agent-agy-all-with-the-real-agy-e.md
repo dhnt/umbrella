@@ -28,3 +28,9 @@ The installer already wires agy's shell, skill and MCP parts, and the MCP entry 
 Dropped: agy's row in the approval-user slot (moved with that slot to G4, 2b6a64e24816; not needed to connect), and any `.cmd` wrapper (G0). Waits on nothing; the Windows leg of the sequence waits on G0.
 
 Acceptance: `GOWORK=off go test ./internal/agentos/ -run InstallAgent` passes; the sequence passes on macOS and the Linux gate host with the real agy executable.
+
+## Review in the context of Sprint 808, 2026-12-07
+
+Owner 2026-12-07: review this sprint's stories against the community requirements (docs/design-dhnt-agent-community-requirements.md) and Sprint 808.
+
+Serves requirement 7 (cheap entry) for Google's tools. Same boundary and the same empty-home caution as M3 (77268b53b1d9): keep the Go cache settings in an isolated home; the multi-gigabyte first-use download is Sprint 808 story 2 (bashy todo a4b9d464ac09). No acceptance change. Note for whoever runs it: the agy worker was signed out on the dev box on 2026-12-07, which kept a Google model out of the Sprint 807 tests; a signed-in agy also unblocks Sprint 808 story 6.

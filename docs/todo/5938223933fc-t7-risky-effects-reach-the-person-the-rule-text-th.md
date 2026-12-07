@@ -22,3 +22,9 @@ This story owns the risky-effects rule that Sprints 783 and 785 left open and th
 No longer waits on T2. Two parts: (1) the rule as text, published first because Sprint 786 M4 and Sprint 787 G4 point to it: destroy, spend, deploy and credential actions reach the person on the host's own approval channel, whatever the client says; (2) one mapping from the effect names the tools already carry to the non-delegable tags the approval path already knows, so an inbound call with such an effect becomes a pending approval bound to the exact request. The survey found the approvals exist on the hosted mode, the pull route and a trusted local client, and that the tags apply to questions only.
 
 Acceptance: a member's call with a destroy, spend or credential effect is not executed without the person's approval on each door that carries a caller's identity; the rule text is linked from M4 and G4.
+
+## Review in the context of Sprint 808, 2026-12-07
+
+Owner 2026-12-07: review this sprint's stories against the community requirements (docs/design-dhnt-agent-community-requirements.md) and Sprint 808.
+
+Serves requirement 5 and the principle that people stay the accountable principals. The four kinds of question a person answers (go or no-go, credential, policy, budget) are now fixed forms in the official dhnt sentence list (P1 to P4), and the bashy test suite executes P1, P3 and P4 (bashy approve request --kind decision, with --risk money for a budget question). Rescope of part 1 only: write the rule text in those words and name those forms, so the rule and the list cannot drift. Part 2 and the acceptance are unchanged.

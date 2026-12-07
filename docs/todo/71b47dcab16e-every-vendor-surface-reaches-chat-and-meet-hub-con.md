@@ -75,3 +75,9 @@ Already done, do not redo: the account seat `product@<profile-id>` (b9c5c79a, ac
 2. Surface catalog: complete the per-product `surfaces:` records in bashy `internal/agentos/connect_recipes.yaml` so every vendor surface in scope has one record with its integration point and level: CLI, desktop app, web, mobile for Claude, ChatGPT/Codex, Gemini/agy/Spark, Meta AI/Muse, dots, Duet. A surface with no connector today is recorded as designed (seat `product@<profile-id>` through the hub connector; nothing to change when the vendor's connector appears), never as built. Every record cites a public source URL. Keep the generated hub data in step (`connect-catalog-check` must pass) only if the format changes; otherwise the bashy file is the whole change.
 
 Out of scope: live target T4 (run by the director after this lands), any new seat or routing design, any hub change.
+
+## Review in the context of Sprint 808, 2026-12-07
+
+Owner 2026-12-07: review this sprint's stories against the community requirements (docs/design-dhnt-agent-community-requirements.md) and Sprint 808.
+
+Serves requirements 2 (identity that lasts) and 3 (reach), and owns the open owner decision on the acting seat of an off-host assistant (product@<profile-id>). Boundary with Sprint 808 story 3 (bashy todo 70582e2a6a1a): that story is limited to an agent on the host that bashy did not launch (bashy agent whoami answering with an instance identity or the command that gives one). It must not decide anything about off-host seats; that stays here and waits for the owner's answer. No scope change.

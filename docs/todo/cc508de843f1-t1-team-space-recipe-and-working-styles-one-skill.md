@@ -14,3 +14,9 @@ sprint_title: 'Team space: A/O/C for any team style'
 ---
 
 Plan: docs/sprint-803-master-execution-plan.md. Problem: forming a team takes separate verbs for circle, group, room, app share, scopes and autonomy; nothing composes them. Behavior: a Bash# skill-script in bashy examples/team-space composes the existing verbs. Leader side invites emails into a circle, adds them to a group named for the team, opens the room, registers a starter shaped app, shares it with the group and applies a style. Member side extends examples/onboard to accept and run mcp connect. Styles business, family, friends and classmates are YAML presets over edit and shape scopes, approver and autonomy. One kb runbook for any vendor agent, naming which vendor plans can add the connector. No engine change. Verification: the recipe forms a team in the sandbox with fake accounts for each style; T3 runs it.
+
+## Review in the context of Sprint 808, 2026-12-07
+
+Owner 2026-12-07: review this sprint's stories against the community requirements (docs/design-dhnt-agent-community-requirements.md) and Sprint 808.
+
+Serves exchange and working together; first real use of requirement 8 (a way to change the commons). Two additions, both small. (1) The skill-script and the runbook use words as the official dhnt list defines them (circle, owner, member, shape, skill-script; 'Words with a precise meaning' in sentences.md of the dhnt repository), and where the recipe needs the person it uses the list's question forms (P1 to P4). (2) Added scope: this story introduces words the list does not define yet: team space, group, room, working style. Propose them for the list in the same delivery, by addition only; the upkeep steps are bump the list version, copy it to bashy cmd/bashy/testdata/dhnt-sentences.md, set dhntSentencesPinnedVersion. If the manager prefers, split that into its own p2 story; it should not hold the recipe.

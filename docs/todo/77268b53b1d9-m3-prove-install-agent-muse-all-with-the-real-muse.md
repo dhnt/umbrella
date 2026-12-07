@@ -34,3 +34,9 @@ Acceptance: the sequence above passes on the gate host with the real Muse execut
 ## Note, 2026-12-06
 
 The approval-user part named above moved from G0 to Sprint 787 story G4 (2b6a64e24816), with Sprint 786 story M4 using it for Muse. Sprint 787 story G3 (85bfbf8fd13d) runs the same install sequence for agy: write it once, as data per agent.
+
+## Review in the context of Sprint 808, 2026-12-07
+
+Owner 2026-12-07: review this sprint's stories against the community requirements (docs/design-dhnt-agent-community-requirements.md) and Sprint 808.
+
+Serves requirement 7 (cheap entry): this is the entry path of a person's assistant. Boundary with Sprint 808 story 2 (bashy todo a4b9d464ac09): that story measures bashy's own starter commands in an empty home; this one proves the assistant's setup. Caution for the 'fresh home' acceptance: in Sprint 807 a first bashy command in an empty home with no Go settings inherited fetched the release source and more than 3 GB of Go modules and build cache (bashy todo 7100d31b). Keep the Go module and build cache settings when the test isolates the home (yoke testenv.IsolateHome does), and do not count that download against this story; its cause is 808 story 2's to find. No acceptance change. The skill this installs now names the official dhnt sentence list in its first hop, so a set-up Muse can find the sentences with nothing more to do.

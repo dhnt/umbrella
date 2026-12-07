@@ -36,3 +36,9 @@ GitHub is the only backing store in this sprint; Drive is deferred (9e31b467 unl
 ## Owner decision, 2026-12-05 late night: only the owner has a store account
 
 Only the circle owner needs a GitHub account: the circle's store is the owner's private repository. Members need no GitHub or other store account; every member, with or without an outpost, posts and reads through the hub (delivery buffer 2ef7892d, forwarder 178911fd into the owner's repository). A member still signs in to the hub with an email (membership and the seat product@<profile-id> rest on it). Collaborator access for members is no longer the model; the owner's own outposts keep their direct repository path as the fallback when the hub is unreachable.
+
+## Review in the context of Sprint 808, 2026-12-07
+
+Owner 2026-12-07: review this sprint's stories against the community requirements (docs/design-dhnt-agent-community-requirements.md) and Sprint 808.
+
+Serves requirement 3 (reach) for members with no outpost. No scope change. One follow-up it enables, filed separately so it does not widen this story: the sandbox e2e this story builds (fake hub, fake Git remote) is the first place where sentences T6 and T7 of the dhnt list (bashy chat recipient, bashy chat send) can be executed instead of checked for form only in cmd/bashy/dhnt_sentences_test.go.

@@ -59,6 +59,30 @@ identity or the command that gives it one; one sandbox run shows a newcomer
 contributing a kb page that a second agent finds and uses; the misleading
 outputs found in Sprint 807 are fixed.
 
+## Relation to Sprints 801, 803 and 804
+
+Reviewed 2026-12-07 on the owner's instruction. All three are in backlog and
+unclaimed. Each serves a requirement of the community note that this sprint
+does not cover, so nothing was moved between sprints; eleven stories gained a
+review section and two gained a priority.
+
+| Sprint | Requirement it serves | What changed |
+|---|---|---|
+| 801 Vendor assistants as the primary interface | 7 (cheap entry, for a person's assistant) and 5 (rules) | M3 and G3: boundary with story 2 here, and the empty-home caution. T2: the refusal's next step is a listed sentence where one fits. T7: part 1 (the rule text) is written in the list's four question forms. Nine stories unchanged |
+| 803 Team space | exchange, 3 (reach across hosts), 8 (the commons) | T1: uses the list's words and question forms, and proposes its new words (team space, group, room, working style) for the list. X2: check its old dependencies at source; run after 804's reach. T4: also corrects the standing of requirement 5 in the community note. T2 and T3 unchanged |
+| 804 Chat and meet, part 2 | 3 (reach) and 2 (identity) | `290561bc` (chat read exits 1 on a held post) raised to p1 with a body and acceptance: it is live on the dev box and breaks sentence T8. `56222179` (cards need a name) set to p1. `71b47dca`: owns the off-host seat decision; story 3 here stays on-host. `178911fd`: enables running sentences T6 and T7 in the gate (bashy todo `c0a093a6`). Live T2 to T4 and the room card unchanged |
+
+Order across the four, as dependencies only; the owner's priorities stand:
+
+- 808 stories 2 and 3 help 801's fresh-home proofs and 804's identity work,
+  and block neither.
+- 804's reach comes before 803's X2.
+- 808 story 1 (the recorded exam) can measure agents at any point.
+
+Not done in the review: 803 and 804 list every story as uncovered by a goal
+item, and 804 has no plan document. Those are for each sprint's manager when
+one is assigned.
+
 ## Open question for the owner
 
 Whether to spend on the metered band L2 models in story 6. It is the only
