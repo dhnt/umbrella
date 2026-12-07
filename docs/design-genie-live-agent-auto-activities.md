@@ -27,7 +27,7 @@ themselves, so the figures are leads to check, not established facts.
 | Limits on what runs unattended | The autonomy design ([autonomy-design.md](autonomy-design.md)): a level (observe, approve, auto) and an envelope (effect cap, tree, budget, done-check), ending in a recorded safe stop |
 | Questions to a person | `ask`, `approve`, the chain of command; four kinds only (go or no-go, credential, policy, budget) |
 | Memory | The kb with candidate and validated pages, `kb retro`, `graph learn` |
-| Measured outcomes | `bashy capability record` stores an outcome and latency; almost nothing is recorded |
+| Measured outcomes | `bashy capability record` stores an outcome and latency. A delegation already records one outcome, but only when genie is the caller, from the exit status alone and with no duration (found when Sprint 810 was created) |
 | Repair | `bashy self heal check` and `fix`, `bashy outpost check` |
 
 So the live agent does not need a new daemon. It needs duties, a tick, and
@@ -93,8 +93,9 @@ reach.
 
 ## Plan
 
-Small slices, each usable alone. They would form one new sprint; none is
-started.
+Small slices, each usable alone. Slices A to D are Sprint 810
+([sprint-810-master-execution-plan.md](sprint-810-master-execution-plan.md)),
+created on the owner's instruction and not started.
 
 | Slice | What | Done when |
 |---|---|---|
