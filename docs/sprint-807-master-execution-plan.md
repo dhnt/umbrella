@@ -129,3 +129,16 @@ All six stories are submitted; none is accepted. Acceptance is the owner's.
 - `7100d31b` first use in a fresh home downloads source and Go modules,
   more than 3 GB.
 - `bd595815` two skills tests fail on main, unrelated to this sprint.
+
+## Story 7: practical test (added 2026-12-07 on the owner's word)
+
+`ff0db7b4ed99`, submitted. Seven agents of three vendors in bands L4, L3 and
+L1 wrote commands that a harness ran in per-agent sandboxes, on 18 situations
+written by another model. Five solved all 16 that have an answer, one solved
+15, one stopped early on a broken reply; no agent ran a wrong listed
+sentence. Agents solved one need outside the list by reading the command's
+help, which list 0.5 now recommends. Call time followed the vendor and route,
+not the band. Record: `docs/sentences-practical-test-2026-12-07` in the dhnt
+repository. Still open: a closed-book test, agents using their own shell
+tool, and models from Anthropic, Google and band L2. New bashy defect from
+it: the warning `commands rm` prints after a completed removal.
