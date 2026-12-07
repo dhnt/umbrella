@@ -866,3 +866,11 @@ Plan of 2026-12-06 for Sprint 806, all in bashy, on the owner's direction that a
 
 Plan of 2026-12-07 for Sprint 807, in the dhnt language repository and bashy, on the owner's instruction to adopt the method of the English 900 course: a fixed, numbered set of sentences (a command to run as written and what comes back) grouped by situation, four question forms for a person, and the words with a precise meaning, with the dhnt repository as the official place and a link agents learn from. Records what is taken from the method and what is changed (about fifty sentences, no new language, replies fixed as firmly as commands), the six stories, the additive-only rule, and the state on filing: version 0.1 published as a draft, checked against help only, no gate and no cross-vendor test yet.
 
+## design-dhnt-agent-community-requirements.md
+
+Design note of 2026-12-07 on the owner's question after Sprint 807. Defines an advanced community as one that improves without its founder and lists eight requirements with what was seen of each: a shared language (in place), lasting identity (partial), reach, memory that compounds, rules the system enforces, reputation from measured work (weakest), cheap entry (not yet) and a way to change the commons; plus people as accountable principals and exchange between members. Ranks reputation, entry and identity first, and states the test: an agent of an untried vendor joins with only the link, is productive, and contributes something another agent reuses, with nobody stepping in. A view, not a decision; it authorizes no mechanism.
+
+## sprint-808-master-execution-plan.md
+
+Plan of 2026-12-07 for Sprint 808, created in backlog and not started, the first slice of the community requirements note. Six stories in bashy: the Sprint 807 practical test as a repeatable command that records each agent's result in the capability matrix; time and download of the starter sentences in an empty home, with root cause and a budget; an identity or the command that gives one outside a launched session; a sandbox run where a newcomer's kb page is found and used by a second agent; the two misleading outputs agents hit in Sprint 807; and a closed-book run with the missing models. States non-goals (no leaderboard, no ledger, no new identity scheme) and the one budget question for the owner.
+
