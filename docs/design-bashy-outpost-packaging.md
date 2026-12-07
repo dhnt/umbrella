@@ -9,7 +9,8 @@ do not merge them into one binary. No code changed.
 - **One download: keep.** It is what ships today.
 - **One binary: no.** bashy execs outpost and never links it.
 - **Supervisor: built-in subcommands**, one in each binary. No third binary.
-- **System tray: a separate optional binary, not in the download.**
+- **System tray: a separate optional binary, not in the download, and today
+  not installable by any command in the stack** (gap below).
 
 ## What ships today
 
@@ -96,27 +97,79 @@ compiled in, so they exist as soon as the archive is unpacked. Only the OS
 service entry is created after installation, and only when the person asks for
 the boot service.
 
-## System tray: separate, optional, not shipped
+## How a command reaches a machine
+
+An agent that asks "is X there after install?" needs to know which of five
+layers X is in. Only the first three are certain on every install.
+
+| Layer | Present when | Examples |
+|---|---|---|
+| 1. Binary in the archive | the archive is unpacked | `bashy`, `bash`, `sh`, `outpost` |
+| 2. Compiled-in subcommand | layer 1 | `bashy supervisord`, `outpost supervisord`, `bashy service`, `bashy self install` |
+| 3. Adapted verb | layer 1; the Bash# adapter script is embedded in `bashy` | `jq`, `tar`, `tree`, `podman` (`adaptedVerbs` in `bashy/internal/agentos/adapter_dispatch.go`) |
+| 4. Default registered command | the first `bashy self install` reached the network | `onboard`, `outpost-profile`, `apps`, `bashy-defaults` |
+| 5. Example that is not a default | someone builds or registers it | `tray`, `klatch`, `calendar` |
+
+Notes on the layers:
+
+- **Layer 3.** An adapter backed by its own Go module is built on first use.
+  On a binary-only install bashy first fetches its release-pinned source tree
+  (`resolveAdapterScript`), so the first run of such a verb needs the network.
+- **Layer 4.** On a first install `bashy self install` fetches the source pin
+  and runs `examples/defaults/bashy-defaults.bsh apply`, which registers every
+  name in its `DEFAULT_COMMANDS` list with `bashy commands add`. The step is
+  best effort: offline, or with `--no-defaults`, the install succeeds without
+  them and prints the command to run later. `bashy-defaults status` shows what
+  is registered. An upgrade leaves an existing setup alone; `bashy-defaults
+  merge --upgrade` adds what is new.
+- **Layer 5.** Each has its own `register.sh` or is run by path from the
+  source pin. Nothing registers it for the person.
+
+## System tray: separate, optional, and with no install path
 
 `bashy-tray` is a helper built from its own Go module, `bashy/examples/tray`.
+It is in layer 5.
 
-- It is not linked into `bashy` and is not one of the archive roles.
+- It is not linked into `bashy` and is not in the archive.
 - It needs cgo and the platform's webview, which is why it stays outside the
   pure-Go release build.
-- It is reached in two ways. The adapter `examples/tray/tray.bsh` builds the
-  module into the adapter cache on first use and execs it; this is the
-  registered-command path. Or the binary is built once and placed on `PATH`.
-- `onboard tray` runs `bashy-tray install`, which sets login autostart. When
-  the binary is absent the step says so and is skipped.
+- It is not a default command: `tray` is absent from `DEFAULT_COMMANDS`, and
+  it is not an adapted verb. `bashy tray` answers "command not found" on an
+  install with defaults applied.
 - The tray only watches. It never starts, stops or restarts outpost or a
   service unit; that belongs to the supervisor.
 
-On the dev box inspected, `bashy tray` was not a registered command while a
-`bashy-tray` binary was on `PATH`. Whether a fresh install registers the tray
-adapter by default was not checked.
+### Gap found
+
+No command in the stack puts `bashy-tray` on `PATH`.
+
+- The adapter `examples/tray/tray.bsh` is embedded in `bashy`, but no verb
+  points at it. Run by path, it builds the tray into the adapter cache as
+  `examples/tray`, not as `bashy-tray` on `PATH`.
+- `onboard tray` looks for `bashy-tray` on `PATH` only. On every stock install
+  it prints "bashy-tray is not installed (optional; build examples/tray);
+  skipped". That message names no command an agent can run, which breaks the
+  rule that every error says how to fix it.
+- The tray kb page gives the build as a bare `go build` with a C toolchain.
+
+So the tray works today only where someone built it by hand. Filed as a bashy
+todo `4c70d86ca998` with the smallest repair to weigh; this note changes no
+code.
+
+## Checked on 2026-12-06
+
+- The rc.47 macOS arm64 archive was downloaded, matched against
+  `checksums.txt`, and listed. It holds exactly `bashy`, `bash`, `sh`,
+  `outpost`, `README.md`, `LICENSE` and `LICENSE.outpost`.
+- No tray asset and no OS package (`.deb`, `.rpm`, `.pkg`, `.msi`) is among the
+  rc.47 release assets.
+- The default command list and the adapted verb table were read at source, and
+  `bashy tray` was run on a host with defaults applied.
 
 ## Not verified
 
-- No release archive was downloaded and unpacked. Its contents are as stated by
-  the packaging script and both READMEs.
-- The size saving of a merged binary is an estimate.
+- The size saving of a merged binary is an estimate; no merged build was made.
+- The other OS archives were not unpacked. The packaging script builds every
+  platform from the same role list.
+- The tray adapter was not built on this pass, so the cgo build itself was not
+  re-tested.

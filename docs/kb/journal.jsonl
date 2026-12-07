@@ -63,3 +63,4 @@
 {"op":"add","slug":"squarespace-dns-point-a-domain-at-the-front-door-live-browser","id":"01a23cd2-5cec-77e7-b7ca-1c4fcf9dda75","tool":"claude-c81c0715","at":"2026-12-03T16:52:29.038123Z"}
 {"op":"validate","slug":"squarespace-dns-point-a-domain-at-the-front-door-live-browser","id":"01a23cd2-5cec-77e7-b7ca-1c4fcf9dda75","tool":"claude-c81c0715","at":"2026-12-03T16:52:35.129322Z"}
 {"op":"add","slug":"gate-lane-archive-copies-break-git-tracked-tree-tests","id":"01a243b9-3a9d-7330-ada4-d5a639cbf92d","tool":"muse-wonder-e","episode":"ep-8c079362c3e21860","parent_episode":"ep-5accb9c802235e92","at":"2026-12-05T01:02:22.366476Z"}
+{"op":"add","slug":"what-a-bashy-install-puts-on-a-machine-binaries-subcommands-adap","id":"01a24f2b-317f-7e77-b0ff-74e8d3aa983e","tool":"claude-ebee7905","at":"2026-12-07T06:22:40.513718Z"}
