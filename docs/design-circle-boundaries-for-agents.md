@@ -78,6 +78,14 @@ sessions. Circles not marked hard get layers 1, 2, 4 and 5.
 - **A block says how to fix it.** It names the material, the circle it is
   meant for and the destination, and the next command: remove it, send it to
   the right circle, or ask the owner.
+- **A block is reported up the chain of command as an alert** (owner,
+  2026-12-07). The sender's manager, then the steward, then the person learn
+  of it without the agent having to say so: who tried to send what kind of
+  material to whom, which rule blocked it, and whether a release was asked
+  for. The alert names the material by reference and never repeats its
+  content, so the report cannot itself be a leak. It uses the notification
+  path that exists (`bashy notify`, the chain shown by `bashy team chain`);
+  repeated blocks by one agent are one alert with a count, not a flood.
 - **The owner can release.** A person may decide that something can cross:
   an approval request with the access risk tag, bound to the exact message,
   recorded with who released what to whom. Every guard needs a logged way
