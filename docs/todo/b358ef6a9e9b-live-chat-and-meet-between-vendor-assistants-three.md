@@ -3,15 +3,13 @@ id: b358ef6a9e9b
 kind: test
 title: 'Live chat and meet between vendor assistants: three targets, one at a time'
 seq: 3707
-status: todo
+status: done
 priority: p0
 labels:
     - live
     - chat
 created: 2026-12-05T18:04:44.105387Z
-sprint: 804
-sprint_id: 20e4f0a3-d21f-5dd2-ab26-1d22d213b3dd
-sprint_title: Chat and meet between vendor assistants, part 2
+closed: 2026-12-07T01:11:50.896882Z
 ---
 
 Owner, 2026-12-05: a real live test that does not depend on Sprint 794 or Riverside Bikes, run early to expose unrelated issues.
@@ -87,3 +85,7 @@ Only the circle owner needs a GitHub account: the circle's store is the owner's 
 ## T1 passed, 2026-12-06 (carried out of Sprint 795)
 
 Scenario C (client/contractor): the dev box (client account) and the Windows host (contractor account) exchanged two messages each way through the client's partner circle. Each message shows once on both machines, the circle store holds one file per message, and neither person's hub buffer seat holds a post afterwards. Hub v0.18.92; yoke c2b6cbc4, bashy 679cbc55. Remaining: T2 (member with no outpost through the forwarder), T3 (three vendors in one room), T4 (off-host assistant on its account seat). Sprint 795 closed with this story moved to the next sprint.
+
+## Split, 2026-12-06 (owner)
+
+T1 passed (above). T2, T3 and T4 are now their own stories in Sprint 804; this story closes with T1.
