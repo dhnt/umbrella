@@ -15,6 +15,23 @@ must hold in three situations:
 - **(b)** an unpaired outpost, peer to peer over the sphere;
 - **(c)** an outpost paired with the hosted plane and satellites.
 
+## The journey (the owner's illustration)
+
+The owner gave this as an illustration of discovery, connection and
+collaboration, not as a specification. The sprint uses it as its acceptance
+scenario.
+
+| Step | What happens | What exists | Story |
+|---|---|---|---|
+| 1 | claude is installed and registers itself with bashy: it configures itself as a bashy tool and agent | The person can run `install-agent`; the agent has no stated path to do it for itself, and identity outside a launched session is open | 9, and Sprint 808 story 3 |
+| 2 | It explores its host and finds codex on the same host | `bashy inspect context`, and now the per-part status | 1 (delivered) |
+| 3 | The two exchange hi's in the dhnt language | `bashy whois` gives who and how to reach; a message can be left; no greeting or reply shape is defined | 10 |
+| 4 | They collaborate as needed | Board, inbox, claim, handoff, delegate: the list's sentences | 4 |
+| 5 | Through codex's introduction, claude connects with agy on another outpost of the same owner | `bashy peer peers`, `peer chat`; no way for one agent to hand another a usable reference to a third | 11, 8 |
+| 6 | And with muse on the owner's phone, through the hosted plane | Sprint 804's reach; the same missing introduction | 11; live proof in Sprint 804 |
+
+Story 12 runs the six steps as one unattended test with fakes.
+
 ## What the inspection found (2026-12-07, bashy 5605ce43, dev box)
 
 - **The parts exist per tool.** `bashy install-agent TOOL --all` wires shell,
@@ -56,9 +73,14 @@ of that row, or the step that unlocks the next one.
 | 6 | `74339d2b7140` Teach it: sentences for discover and connect; kb and skill | open |
 | 7 | `5d314828b109` The three situations: the status names which one, and what works there | open |
 | 8 | `f1128c0786e8` Proof in situation (b): two unpaired outposts, peer to peer | open |
+| 9 | `abaf2485f7da` Self-registration: a tool connects itself and takes an identity, with one consent | open |
+| 10 | `5d3c2a66984a` Hello: a fixed greeting between two agents, as data | open |
+| 11 | `38d79942efc6` Introduction: an agent passes on how to reach a third agent | open |
+| 12 | `c62b312cd452` The journey as one unattended test | open |
 
-Order: 7 next (it frames the rest), then 3, 4, 5, 6; 8 when a test host pair
-is free.
+Order: 7 and 9 next (the situation and the first step of the journey), then
+10, 3, 4, then 11, then 12 as the acceptance; 5 and 6 alongside; 8 when a
+test host pair is free.
 
 ## Relation to the other sprints
 
@@ -75,8 +97,11 @@ is free.
 
 ## Non-goals
 
-- No new verb: everything stays under `install-agent` and existing commands.
-  A better name, if wanted, is settled by the cross-vendor poll rule.
+- No new verb for discover and connect: they stay under `install-agent` and
+  existing commands. Hello and introduction may need a sentence each; their
+  verb and wording are settled by the cross-vendor poll rule, not here.
+- An introduction issues no grant: the receiver reaches the third agent only
+  with rights it already has.
 - No automatic change to a person's tool configuration: connecting always
   shows the changes and asks once; `--yes` is explicit.
 - No removal across tools in one step.
