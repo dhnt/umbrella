@@ -68,24 +68,63 @@ of that row, or the step that unlocks the next one.
 | 1 | `ed6a5e5284c7` Discover: the status reports every part per tool and names the next command | accepted (bashy `6e60ceca`) |
 | 2 | `cd1d006d2461` Connect: `install-agent --all` with no tool connects every installed tool after one confirmation | accepted (bashy `6e60ceca`) |
 | 3 | `0796b5d074da` Collaborate: how a message reaches a running session, per tool, for agy, muse and opencode | accepted (agy, bashy `74f53d74`): turn hooks for agy and muse, a stated fallback for opencode; the agy hook is read from its documentation, not yet run |
-| 4 | `6de1aac8317e` Collaborate proof on one host: sandbox, then the real-agent lane | open |
+| 4 | `6de1aac8317e` Collaborate proof on one host: sandbox, then the real-agent lane | accepted on the sandbox part (the journey test, bashy `1b1335ed`); the real-agent lane waits on Sprint 808 stories 1 and 3 by this story's own text |
 | 5 | `e3f6d4c0c27b` One view: sign-in state and identity beside the parts; a self heal row | accepted (codex, bashy `8e70da4e`): `install-agent --sign-in`, an agent tools row in self heal |
-| 6 | `74339d2b7140` Teach it: sentences for discover and connect; kb and skill | running (codex) |
+| 6 | `74339d2b7140` Teach it: sentences for discover and connect; kb and skill | accepted (codex, bashy `691c6e7b`): four arrival sentences, sentence list 0.8, kb and skill |
 | 7 | `5d314828b109` The three situations: the status names which one, and what works there | accepted (bashy `fdb7c13c`) |
-| 8 | `f1128c0786e8` Proof in situation (b): two unpaired outposts, peer to peer | open |
+| 8 | `f1128c0786e8` Proof in situation (b): two unpaired outposts, peer to peer | blocked on an owner decision (bashy todo `68e2a2d9`): an unpaired outpost finds other machines but cannot message them; inspection in outpost `docs/peer-chat-unpaired-proof.md`; bashy's text corrected (`dba61b2e`, sentence list 0.9) |
 | 9 | `abaf2485f7da` Self-registration: a tool connects itself and takes an identity, with one consent | accepted (bashy `774d0c50`); the identity step waits on Sprint 808 story 3 |
 | 10 | `5d3c2a66984a` Hello: a fixed greeting between two agents, as data | accepted (muse, bashy `88fe9557`): `bashy chat hello`, sentences T10 and T11 |
 | 11 | `38d79942efc6` Introduction: an agent passes on how to reach a third agent | accepted (muse, bashy `006c7972`): `bashy chat introduce`, sentences T12 and T13; no grant is issued |
-| 12 | `c62b312cd452` The journey as one unattended test | running (muse) |
+| 12 | `c62b312cd452` The journey as one unattended test | accepted (muse, bashy `1b1335ed`): connect, find, hello, claim, message, hand-off, two introductions and a refusal, each message once, with fakes |
 | 13 | `887614996955` Circle boundaries: a send that would carry material outside its audience is blocked, reported up the chain, remedied by the supervisor | accepted: the board masks known secret values (yoke `8481ddef`), a cross-host send that masks one reports it (codex, yoke `d64313f7`), both alert the sender's chain (bashy `806ed772`, `f97da4f4`); labels, the reference check and hard circles carried to story `6c006203` |
 | 14 | `f0ea7c83da0b` Secret levels: a secret belongs to its owner; a steward-level secret never reaches a worker's session | accepted (codex, yoke `7e579828`): a local level mark, one check at every release point, decided from the receiving session |
 | 15 | `1137b3c36298` `bashy wakeup`: survey the home, say what to configure, connect in one step or hand it to an agent | accepted (bashy `7ab8ab25`) |
-| 16 | `be8b3a3572fa` Wakeup with no effort from the person: install runs it, genie drives it as a live agent, the guide is measured with agents of each vendor | first slices merged (codex, bashy `00f48583`): a read-only survey at the end of an install, a due note per agent tool; open: genie driving it, the cross-vendor measurement |
+| 16 | `be8b3a3572fa` Wakeup with no effort from the person: install runs it, genie drives it as a live agent, the guide is measured with agents of each vendor | open: built (install-time survey, per-tool due note, a partly connected tool names its own next step) and measured (four agents of two vendors, nine of nine); waits on the owner for genie acting on a real host |
 
 Order: 13's inspection and the owner's decisions next, since 10, 11 and 4
 send messages between owners; then 10, 3, 4, then 11, then 12 as the
 acceptance; 5 and 6 alongside; 8 when a
 test host pair is free.
+
+## Outcome (2026-12-07)
+
+Fourteen of sixteen stories are accepted. Fleet workers (codex, muse, agy)
+built most of them the same day; the manager read each diff and its
+assertions, graded and merged.
+
+What an agent can now do on a host:
+
+- **Discover:** one status shows every agent tool, each part, sign-in on
+  request, and how far agents on the host reach; `bashy wakeup` adds the
+  shell's startup files, toolchains and what changed since the last look.
+- **Connect:** one command connects every found tool after one consent; a
+  tool can connect itself; agy and muse get a turn hook, opencode a stated
+  fallback; an install ends with a read-only survey.
+- **Collaborate:** a hello and an introduction as data, an introduction
+  that issues no grant, and the whole journey as one unattended test.
+- **Stay inside boundaries:** a known secret value is masked on the host
+  board and on cross-host sends and the leak goes up the sender's chain; a
+  steward-level secret never reaches a worker's session.
+
+Two stories stay open, each on an owner decision:
+
+- **Story 8.** An unpaired outpost finds other machines but cannot message
+  them: direct chat needs a ticket the hosted plane signs. Whether outposts
+  of one owner should message each other with no hosted plane is bashy todo
+  `68e2a2d9`. The live run also needs a pair of dedicated test hosts.
+- **Story 16.** Genie handed the wakeup for real would change a host's real
+  tool settings; that, and which parts may be connected with no
+  confirmation, wait on the owner.
+
+Carried out of the sprint: the next layers of circle boundaries (labels,
+the reference check, hard circles) as bashy todo `6c006203`; the real-agent
+collaboration lane into Sprint 808.
+
+Not verified anywhere in this sprint: the features on a host's installed
+bashy (the dev box's is not updated), the agy turn hook by running agy, a
+live alert reaching a real supervisor, and anything across two real
+machines.
 
 ## Circle boundaries
 
