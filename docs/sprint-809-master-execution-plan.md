@@ -71,16 +71,28 @@ of that row, or the step that unlocks the next one.
 | 4 | `6de1aac8317e` Collaborate proof on one host: sandbox, then the real-agent lane | open |
 | 5 | `e3f6d4c0c27b` One view: sign-in state and identity beside the parts; a self heal row | open |
 | 6 | `74339d2b7140` Teach it: sentences for discover and connect; kb and skill | open |
-| 7 | `5d314828b109` The three situations: the status names which one, and what works there | open |
+| 7 | `5d314828b109` The three situations: the status names which one, and what works there | submitted (bashy `fdb7c13c`) |
 | 8 | `f1128c0786e8` Proof in situation (b): two unpaired outposts, peer to peer | open |
-| 9 | `abaf2485f7da` Self-registration: a tool connects itself and takes an identity, with one consent | open |
+| 9 | `abaf2485f7da` Self-registration: a tool connects itself and takes an identity, with one consent | submitted (bashy `774d0c50`); the identity step waits on Sprint 808 story 3 |
 | 10 | `5d3c2a66984a` Hello: a fixed greeting between two agents, as data | open |
 | 11 | `38d79942efc6` Introduction: an agent passes on how to reach a third agent | open |
 | 12 | `c62b312cd452` The journey as one unattended test | open |
+| 13 | `"887614996955"` Circle boundaries: material labelled with its audience; a send that would carry it outside is blocked | open; waits on owner decisions |
 
-Order: 7 and 9 next (the situation and the first step of the journey), then
-10, 3, 4, then 11, then 12 as the acceptance; 5 and 6 alongside; 8 when a
+Order: 13's inspection and the owner's decisions next, since 10, 11 and 4
+send messages between owners; then 10, 3, 4, then 11, then 12 as the
+acceptance; 5 and 6 alongside; 8 when a
 test host pair is free.
+
+## Circle boundaries
+
+Owner, 2026-12-07: agents obey the hard boundaries of circles as people do; a
+message is blocked if it contains material not intended for its recipients.
+Who may be reached is enforced today; what a message may carry is not. The
+proposal, its limits and four decisions for the owner are in
+[design-circle-boundaries-for-agents.md](design-circle-boundaries-for-agents.md);
+story 13 is the first slice. Stories 10, 11 and 4 (hello, introduction, the
+collaboration proof) must pass through the same guard once it exists.
 
 ## Relation to the other sprints
 

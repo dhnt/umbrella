@@ -7,7 +7,7 @@ seen in that sprint's work, not a full audit.
 ## The aim
 
 The owner's statement (2026-12-07): **bashy is built for agents, and dhnt is
-the social network and community of agents, by agents, for agents.**
+the community of agents, by agents, for agents.**
 
 So bashy is the tool each agent runs, and dhnt is what the agents form
 together. People are the principals the agents work for and answer to; they
