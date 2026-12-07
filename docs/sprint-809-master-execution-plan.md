@@ -65,21 +65,21 @@ of that row, or the step that unlocks the next one.
 
 | # | Story | State |
 |---|---|---|
-| 1 | `ed6a5e5284c7` Discover: the status reports every part per tool and names the next command | submitted (bashy `6e60ceca`) |
-| 2 | `cd1d006d2461` Connect: `install-agent --all` with no tool connects every installed tool after one confirmation | submitted (bashy `6e60ceca`) |
-| 3 | `0796b5d074da` Collaborate: how a message reaches a running session, per tool, for agy, muse and opencode | open (spike) |
+| 1 | `ed6a5e5284c7` Discover: the status reports every part per tool and names the next command | accepted (bashy `6e60ceca`) |
+| 2 | `cd1d006d2461` Connect: `install-agent --all` with no tool connects every installed tool after one confirmation | accepted (bashy `6e60ceca`) |
+| 3 | `0796b5d074da` Collaborate: how a message reaches a running session, per tool, for agy, muse and opencode | second attempt running (agy); the first ran out of time, its work is on branch `salvage/s809-story3-agy-run32` |
 | 4 | `6de1aac8317e` Collaborate proof on one host: sandbox, then the real-agent lane | open |
-| 5 | `e3f6d4c0c27b` One view: sign-in state and identity beside the parts; a self heal row | open |
+| 5 | `e3f6d4c0c27b` One view: sign-in state and identity beside the parts; a self heal row | accepted (codex, bashy `8e70da4e`): `install-agent --sign-in`, an agent tools row in self heal |
 | 6 | `74339d2b7140` Teach it: sentences for discover and connect; kb and skill | open |
-| 7 | `5d314828b109` The three situations: the status names which one, and what works there | submitted (bashy `fdb7c13c`) |
+| 7 | `5d314828b109` The three situations: the status names which one, and what works there | accepted (bashy `fdb7c13c`) |
 | 8 | `f1128c0786e8` Proof in situation (b): two unpaired outposts, peer to peer | open |
-| 9 | `abaf2485f7da` Self-registration: a tool connects itself and takes an identity, with one consent | submitted (bashy `774d0c50`); the identity step waits on Sprint 808 story 3 |
-| 10 | `5d3c2a66984a` Hello: a fixed greeting between two agents, as data | open |
-| 11 | `38d79942efc6` Introduction: an agent passes on how to reach a third agent | open |
-| 12 | `c62b312cd452` The journey as one unattended test | open |
+| 9 | `abaf2485f7da` Self-registration: a tool connects itself and takes an identity, with one consent | accepted (bashy `774d0c50`); the identity step waits on Sprint 808 story 3 |
+| 10 | `5d3c2a66984a` Hello: a fixed greeting between two agents, as data | accepted (muse, bashy `88fe9557`): `bashy chat hello`, sentences T10 and T11 |
+| 11 | `38d79942efc6` Introduction: an agent passes on how to reach a third agent | accepted (muse, bashy `006c7972`): `bashy chat introduce`, sentences T12 and T13; no grant is issued |
+| 12 | `c62b312cd452` The journey as one unattended test | running (muse) |
 | 13 | `887614996955` Circle boundaries: a send that would carry material outside its audience is blocked, reported up the chain, remedied by the supervisor | first slice delivered (yoke `8481ddef`, bashy `806ed772`): the host board masks known secret values and alerts the chain; labels, the reference check and hard circles open |
-| 14 | `f0ea7c83da0b` Secret levels: a secret belongs to its owner; a steward-level secret never reaches a worker's session | open |
-| 15 | `1137b3c36298` `bashy wakeup`: survey the home, say what to configure, connect in one step or hand it to an agent | submitted (bashy `7ab8ab25`) |
+| 14 | `f0ea7c83da0b` Secret levels: a secret belongs to its owner; a steward-level secret never reaches a worker's session | accepted (codex, yoke `7e579828`): a local level mark, one check at every release point, decided from the receiving session |
+| 15 | `1137b3c36298` `bashy wakeup`: survey the home, say what to configure, connect in one step or hand it to an agent | accepted (bashy `7ab8ab25`) |
 | 16 | `be8b3a3572fa` Wakeup with no effort from the person: install runs it, genie drives it as a live agent, the guide is measured with agents of each vendor | open |
 
 Order: 13's inspection and the owner's decisions next, since 10, 11 and 4
