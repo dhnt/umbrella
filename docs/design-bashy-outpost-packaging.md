@@ -9,8 +9,12 @@ do not merge them into one binary. No code changed.
 - **One download: keep.** It is what ships today.
 - **One binary: no.** bashy execs outpost and never links it.
 - **Supervisor: built-in subcommands**, one in each binary. No third binary.
-- **System tray: a separate optional binary, not in the download, and today
-  not installable by any command in the stack** (gap below).
+- **System tray: a separate optional binary, not in the download.** It is a
+  default registered command, built on first use (`bashy tray install`,
+  Sprint 805).
+- **Updates: bashy updates itself; outpost does not.** `bashy self update`
+  replaces `bashy`, `bash` and `sh` only. Outpost versions are rolled out by
+  the hosted plane for compatibility (owner, 2026-12-06).
 
 ## What ships today
 
@@ -107,8 +111,8 @@ layers X is in. Only the first three are certain on every install.
 | 1. Binary in the archive | the archive is unpacked | `bashy`, `bash`, `sh`, `outpost` |
 | 2. Compiled-in subcommand | layer 1 | `bashy supervisord`, `outpost supervisord`, `bashy service`, `bashy self install` |
 | 3. Adapted verb | layer 1; the Bash# adapter script is embedded in `bashy` | `jq`, `tar`, `tree`, `podman` (`adaptedVerbs` in `bashy/internal/agentos/adapter_dispatch.go`) |
-| 4. Default registered command | the first `bashy self install` reached the network | `onboard`, `outpost-profile`, `apps`, `bashy-defaults` |
-| 5. Example that is not a default | someone builds or registers it | `tray`, `klatch`, `calendar` |
+| 4. Default registered command | the first `bashy self install` reached the network | `onboard`, `outpost-profile`, `apps`, `tray` (since Sprint 805) |
+| 5. Example that is not a default | someone builds or registers it | `klatch`, `calendar` |
 
 Notes on the layers:
 
@@ -125,36 +129,44 @@ Notes on the layers:
 - **Layer 5.** Each has its own `register.sh` or is run by path from the
   source pin. Nothing registers it for the person.
 
-## System tray: separate, optional, and with no install path
+## System tray: separate, optional, built on first use
 
 `bashy-tray` is a helper built from its own Go module, `bashy/examples/tray`.
-It is in layer 5.
 
 - It is not linked into `bashy` and is not in the archive.
 - It needs cgo and the platform's webview, which is why it stays outside the
   pure-Go release build.
-- It is not a default command: `tray` is absent from `DEFAULT_COMMANDS`, and
-  it is not an adapted verb. `bashy tray` answers "command not found" on an
-  install with defaults applied.
 - The tray only watches. It never starts, stops or restarts outpost or a
   service unit; that belongs to the supervisor.
 
-### Gap found
+### Gap found, and its fix
 
-No command in the stack puts `bashy-tray` on `PATH`.
+At the inspection no command in the stack put the tray on a machine: `tray`
+was in no command list, the embedded adapter was reachable only by path, and
+`onboard tray` skipped with a message that named no command (bashy todo
+`4c70d86ca998`).
 
-- The adapter `examples/tray/tray.bsh` is embedded in `bashy`, but no verb
-  points at it. Run by path, it builds the tray into the adapter cache as
-  `examples/tray`, not as `bashy-tray` on `PATH`.
-- `onboard tray` looks for `bashy-tray` on `PATH` only. On every stock install
-  it prints "bashy-tray is not installed (optional; build examples/tray);
-  skipped". That message names no command an agent can run, which breaks the
-  rule that every error says how to fix it.
-- The tray kb page gives the build as a bare `go build` with a C toolchain.
+Sprint 805 (bashy `17e2bf75`) closed it. `tray` is a default registered
+command: registering costs nothing at install, and `bashy tray install`
+builds the tray on first use and starts it at login. A failed build names the
+kb page with the per-OS prerequisites. `onboard` still never builds the tray
+by itself; when it is absent, it names `bashy tray install`. Agents recommend
+the tray once a person runs outpost day to day and do not install it unasked.
 
-So the tray works today only where someone built it by hand. Filed as a bashy
-todo `4c70d86ca998` with the smallest repair to weigh; this note changes no
-code.
+A release that predates Sprint 805 still has the gap.
+
+## Updating: bashy by itself, outpost by rollout
+
+Added by Sprint 805 (bashy `77d8c5e7`); design and the survey of other tools
+are in `sprint-805-master-execution-plan.md`.
+
+- `bashy self update` installs the latest release of `bashy`, `bash` and `sh`
+  from the verified archive. It never installs or restarts outpost.
+- Once a day, on the first front-door bashy command, a detached check asks
+  GitHub for the latest release. A newer one produces one stderr reminder a
+  day. Modes: `off`, `notify` (default), `fetch` (download and verify ahead).
+- `bashy self install` remains the paired install for a new machine.
+- Not built: automatic install (bashy todo `334a8f4c8c9f`).
 
 ## Checked on 2026-12-06
 
