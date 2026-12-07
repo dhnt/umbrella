@@ -3,7 +3,7 @@ id: 63edc3dd9e7d
 kind: feature
 title: 'Room card: a simple web page for posting to a circle room, embeddable in vendor assistants (MCP Apps), no model turn for a person''s own post'
 seq: 3751
-status: assigned
+status: todo
 priority: p1
 labels:
     - chat

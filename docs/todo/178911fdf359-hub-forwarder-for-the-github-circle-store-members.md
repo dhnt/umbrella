@@ -3,7 +3,7 @@ id: 178911fdf359
 kind: feature
 title: 'Hub forwarder for the GitHub circle store: members without a GitHub account post and read through the gateway'
 seq: 3748
-status: assigned
+status: todo
 priority: p0
 labels:
     - chat
