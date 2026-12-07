@@ -24,3 +24,9 @@ Acceptance: table test of owner, member and non-member against a command-running
 Owner 2026-12-07: review this sprint's stories against the community requirements (docs/design-dhnt-agent-community-requirements.md) and Sprint 808.
 
 Serves requirement 5 (rules the system enforces without anyone policing them). Not duplicated in Sprint 808. No scope change. One addition to the refusal text only: the 'one next step' a refused member is given should be a sentence from the official dhnt list where one fits (asking the owner is sentence P1, bashy approve request --kind decision ...), so an agent that learned the list recognises it.
+
+## Built on 2026-12-07
+
+One gate, on both doors that carry a caller's identity (the outpost-fronted server and hosted mode): bashy `9542e0a7`, merged to main (a codex worker; the gate, its call sites and its table test read by the manager). A tool is refused to a non-owner unless it is one of the bounded handlers named in the gate; an unclassified or newly registered tool is treated as command-running; a registered command cannot take a bounded tool's name. The relation comes from the signed stamp the door already verifies. Table test: owner, member, non-member, unstamped and another principal, against a script tool, a typed tool, a read tool, an unclassified tool and `run_tool`, on each door.
+
+**Before the next release train, check this.** On the hosted door the signed v1 identity names the caller but not their relationship, so a hosted call with no relationship stamp is now refused for command-running tools, the owner's own included. An existing test needed that stamp added to keep passing. If today's hosted calls do not carry it, the owner loses command tools through the hosted door until the hosted side sends it. That is the safe failure, and it must be confirmed against real hosted traffic on the gate host before this ships. Not verified here: nothing in this workspace can observe hosted traffic.
