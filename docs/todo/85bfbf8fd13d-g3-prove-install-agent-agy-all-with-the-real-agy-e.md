@@ -34,3 +34,7 @@ Acceptance: `GOWORK=off go test ./internal/agentos/ -run InstallAgent` passes; t
 Owner 2026-12-07: review this sprint's stories against the community requirements (docs/design-dhnt-agent-community-requirements.md) and Sprint 808.
 
 Serves requirement 7 (cheap entry) for Google's tools. Same boundary and the same empty-home caution as M3 (77268b53b1d9): keep the Go cache settings in an isolated home; the multi-gigabyte first-use download is Sprint 808 story 2 (bashy todo a4b9d464ac09). No acceptance change. Note for whoever runs it: the agy worker was signed out on the dev box on 2026-12-07, which kept a Google model out of the Sprint 807 tests; a signed-in agy also unblocks Sprint 808 story 6.
+
+## State on 2026-12-07
+
+bashy `dc4e2f6a` (agy-gemini4-carbon; read and merged by the manager). Fixed: with `--project`, agy's skill was exported to the user-level directory; it now goes to `.agents/skills` in the workspace. Proven with the real agy executable in a throwaway home, with no account and no model turn: check, install --all, check, `agy mcp list`, uninstall, check, for the user form and the project form (`TestInstallAgentRealExecutableSequence`; the manager ran it and it passes). NOT proven: the turn hook reaching a running agy session. The worker wrote that as an opt-in test (`TestAgyTurnHookLive`, `BASHY_TEST_LIVE_AGY_HOOK=1`) that copies the signed-in agy token from the real home into a temp home and spends one real model turn. It has not been run: it reads a credential and uses the owner's account, so it waits on the owner's go.
