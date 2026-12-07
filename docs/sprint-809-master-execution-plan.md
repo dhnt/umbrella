@@ -79,6 +79,8 @@ of that row, or the step that unlocks the next one.
 | 12 | `c62b312cd452` The journey as one unattended test | open |
 | 13 | `887614996955` Circle boundaries: a send that would carry material outside its audience is blocked, reported up the chain, remedied by the supervisor | first slice delivered (yoke `8481ddef`, bashy `806ed772`): the host board masks known secret values and alerts the chain; labels, the reference check and hard circles open |
 | 14 | `f0ea7c83da0b` Secret levels: a secret belongs to its owner; a steward-level secret never reaches a worker's session | open |
+| 15 | `1137b3c36298` `bashy wakeup`: survey the home, say what to configure, connect in one step or hand it to an agent | submitted (bashy `7ab8ab25`) |
+| 16 | `be8b3a3572fa` Wakeup with no effort from the person: install runs it, genie drives it as a live agent, the guide is measured with agents of each vendor | open |
 
 Order: 13's inspection and the owner's decisions next, since 10, 11 and 4
 send messages between owners; then 10, 3, 4, then 11, then 12 as the
@@ -96,6 +98,29 @@ story 13 carries it and story 14 the secret levels. The owner's four decisions
 (2026-12-07) are recorded in the note; the guidance is to keep it simple and
 grow it over time. Stories 10, 11 and 4 (hello, introduction, the
 collaboration proof) must pass through the same guard once it exists.
+
+## Wakeup
+
+Owner, 2026-12-07: a `bashy wakeup`, like the `/init` of the agent tools but
+for a person's home, so that connecting bashy to a person's system and
+outpost is painless, above all for people who are not technical, and useful
+to other agents. Story 15 built it: a built-in Bash# skill-script that
+surveys the shell's startup files, the five agent tools and their agents,
+the toolchains and the outpost; connects every found tool in one step; or
+hands the job to genie, to one tool, or to every found tool in turn, each
+for itself. It is repeatable: a rerun says what changed, and
+`bashy inspect context` says when a look is due (weekly by default), so no
+timer and no person is needed. The shipped kb page
+`wake-up-on-a-host-shell-startup-files-dotfiles-and-agent-tools` holds the
+guide and the reference tables.
+
+The owner's further direction is story 16: no effort and no prompt from the
+person; genie as the live agent that delegates to the installed vendor
+agents; every tool does its own discovery against one kb; and that kb is
+measured with agents of each vendor, as the dhnt sentences were. Two owner
+decisions wait there: which parts may be connected without the one
+confirmation (the codex shell part changes the login shell), and the go for
+the metered measurement runs.
 
 ## Relation to the other sprints
 
