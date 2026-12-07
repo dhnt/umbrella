@@ -25,3 +25,7 @@ No longer waits on nothing: it now carries two defects the M2 run found, and the
 Moved out, not required to set Muse up: the row for Muse embedded behind its session protocol (todo 2e09ba5b5143 owns that question), and the Windows and Linux verification, which becomes a follow-up once the macOS path is green. Until then those systems stay "unverified" in the catalog.
 
 Acceptance: schema test passes; `bashy connect --gateway --list` shows both Meta entries; `bashy connect --gateway muse` against the fake gateway writes an entry that the real Muse executable connects to (a request reaches the gateway); no vendor name in Go.
+
+## Built on 2026-12-07
+
+bashy `159525ba` and the two commits before it (muse-wonder; read and merged by the manager). The rescope's three items: the Muse command-line block now uses the entry type `streamable-http` and the settings file under the config home, with a test that the catalog's file and the installer's file are the same path; the entry is split into Meta AI (consumer assistant, blocked, dated re-check) and Muse (kind cli); the doors are recorded as measured, with terminal and headless surfaces, the remote gateway unverified, and Windows and Linux unverified. No Go code names a vendor. Not done here: a run of Muse on a Windows or Linux host.
