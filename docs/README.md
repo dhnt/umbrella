@@ -861,3 +861,8 @@ Plan of 2026-12-06 for Sprint 805, all in bashy. Records the source inspection (
 ## sprint-806-master-execution-plan.md
 
 Plan of 2026-12-06 for Sprint 806, all in bashy, on the owner's direction that an agent be informed and directed to the right repair. Records what the inspection found (about 30 default commands on a dev box registered to scripts in deleted temporary homes; a registration is a setting, not cache; the release source under the bashy home is the authority for default commands), the one rule of the design (either bashy repairs it or bashy names the command), a table of each situation and what bashy does, why fetching a release stays the default over rebuilding, the three stories, and what was not done: in-shell calls, the untraced registry leak, no automated test for the heal script, and no public verb for the outpost version the hosted plane expects.
+
+## sprint-807-master-execution-plan.md
+
+Plan of 2026-12-07 for Sprint 807, in the dhnt language repository and bashy, on the owner's instruction to adopt the method of the English 900 course: a fixed, numbered set of sentences (a command to run as written and what comes back) grouped by situation, four question forms for a person, and the words with a precise meaning, with the dhnt repository as the official place and a link agents learn from. Records what is taken from the method and what is changed (about fifty sentences, no new language, replies fixed as firmly as commands), the six stories, the additive-only rule, and the state on filing: version 0.1 published as a draft, checked against help only, no gate and no cross-vendor test yet.
+
