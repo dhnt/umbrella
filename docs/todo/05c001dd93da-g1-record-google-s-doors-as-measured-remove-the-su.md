@@ -26,3 +26,7 @@ Reduced to what a person setting Google's tools up with bashy meets:
 Moved out: rows for the two Antigravity app layouts, Antigravity Web, the Gemini desktop app and Spark beyond what the catalog already says. They are added when measured, by whoever measures them.
 
 Acceptance: schema test passes; `bashy connect --gateway --list` shows the Google entries and exclusions; no Go names a vendor.
+
+## State on 2026-12-07
+
+bashy `07c5a862` and `e6413a5a` (a codex worker), merged with a review fix: agy's doors recorded as measured, the superseded Gemini command block removed, exclusions listed. Six exclusion rows were left out because their cited sources are in neither this story nor the earlier catalog and nothing shows they were read: IDE extensions and ACP, Firebase Studio, Jules, Gemini in Chrome, Google Workspace, Project Mariner. Add each when a source is confirmed. Not done: the redirect table in docs/client-setup-gemini.md.

@@ -28,3 +28,7 @@ Acceptance: a member's call with a destroy, spend or credential effect is not ex
 Owner 2026-12-07: review this sprint's stories against the community requirements (docs/design-dhnt-agent-community-requirements.md) and Sprint 808.
 
 Serves requirement 5 and the principle that people stay the accountable principals. The four kinds of question a person answers (go or no-go, credential, policy, budget) are now fixed forms in the official dhnt sentence list (P1 to P4), and the bashy test suite executes P1, P3 and P4 (bashy approve request --kind decision, with --risk money for a budget question). Rescope of part 1 only: write the rule text in those words and name those forms, so the rule and the list cannot drift. Part 2 and the acceptance are unchanged.
+
+## State on 2026-12-07
+
+bashy `0171ff9a`, `f73ff656` (a codex worker), merged: destroy, spend and credential effects are kept out of a server-wide grant on the sync door, so each reaches the request-bound approval; a restricted approval is reviewed on the host, not through a client; the rule text is in bashy docs/inbound-tool-approval.md. Stated as not covered: the app and offer execution doors, deployment as a risk (the atlas has it as a stage), owner-defined ask policies on inbound doors, and anything on the hosted side.
