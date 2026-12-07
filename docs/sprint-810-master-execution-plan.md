@@ -30,12 +30,36 @@ no effort and no prompt from a person.
 
 | # | Story | Depends on | State |
 |---|---|---|---|
-| A | `961b82aa225c` The tick: the supervisor runs duties when due, one at a time, off the heartbeat path | none | open |
-| B | `1d0f8d8387c2` Look around (`bashy wakeup`) and keep healthy on the tick, at the level the owner set | A | open |
-| C | `eed8b09d2746` Every hand-off leaves an outcome record with its duration | none | open |
-| D | `19e77a121bb5` The digest: one message saying what ran, what changed and what needs the person | A | open |
+| A | `961b82aa225c` The tick: the supervisor runs duties when due, one at a time, off the heartbeat path | none | accepted (codex, bashy `cec34be7`) |
+| B | `1d0f8d8387c2` Look around (`bashy wakeup`) and keep healthy on the tick, at the level the owner set | A | accepted (codex, bashy `e414453a`) |
+| C | `eed8b09d2746` Every hand-off leaves an outcome record with its duration | none | accepted (codex, yoke `d2ec8d4d`) |
+| D | `19e77a121bb5` The digest: one message saying what ran, what changed and what needs the person | A | accepted (codex, bashy `d6a087d7`) |
 
 Order: A, then B and D; C alongside.
+
+## Outcome (2026-12-07)
+
+All four stories were built by fleet workers, read and graded by the manager,
+and merged the same day. What is built:
+
+- The steward's supervisor runs duties when due, one at a time, each run
+  journalled, a hung duty stopped, the heartbeat untouched.
+- Two duties: the look around (`bashy wakeup`, when its own record says it
+  is due) and a daily health look. At the report-only level, which is the
+  default, they only report. At the approve level a question goes up the
+  chain and a yes is acted on once. At the act level one tool is connected
+  per tick, inside the owner's tree and effect cap, journalled with its
+  undo. The codex login-shell part always goes to the owner.
+- A delegation by any caller records its outcome and how long the task
+  ran.
+- A digest built from the journal only, in fixed wording, posted once to
+  the person's private chat with the steward; an empty week sends nothing.
+
+Not verified: a live steward running these duties on a real host (the
+tests use fakes and a fake clock), and the dev box's installed bashy is not
+updated. Found on the way and left open: automatic release-source and
+default-command repair has no scoped undo, so those findings are reported
+for review instead of being repaired.
 
 ## Rules for every story
 
