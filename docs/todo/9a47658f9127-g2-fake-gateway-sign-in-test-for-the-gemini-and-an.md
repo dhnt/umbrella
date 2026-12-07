@@ -32,3 +32,9 @@ Run on the dev box (macOS arm64) with the real agy executable, 1.5.25; bashy mai
 No defect found in the installer's entry or in the catalog's agy entry. One note: `agy mcp list` does not show a project-level entry that agy does load.
 
 What remains of this story: the fake-gateway sign-in test for the three redirect shapes, a look-alike refused, feeding G2h (bd8d4071). Moved out, not required to set Google's tools up with bashy: the Gemini desktop app's view of connected apps, the Antigravity remote-agents plugin question, and the account-routing page; each stays "unverified" in the catalog (G1) until someone needs it.
+
+## The fixture test, 2026-12-07
+
+bashy `d7a64c7a`: `examples/vendor-gateway/oauth_test.go` (a codex worker). A loopback stand-in models the public registration request and the authorization redirect; Gemini's per-user redirect and both Antigravity redirects are accepted, and a look-alike host is refused with the redirect named. It passes with `GOWORK=off`.
+
+What it is and is not: the stand-in and its allowlist live in the test itself, so this records the expected wire behaviour. It exercises no bashy code and says nothing about what the hosted gateway accepts today. That remains unverified and is story G2h (`bd8d4071`), where the rejection seen on 2026-12-01 still stands.

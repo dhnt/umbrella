@@ -18,3 +18,9 @@ Owner 12-06: make name required. Found in Sprint 795 T1: the client's partner ca
 Owner 2026-12-07: review this sprint's stories against the community requirements (docs/design-dhnt-agent-community-requirements.md) and Sprint 808.
 
 Reprioritised to p1; it had no priority. Serves requirements 2 (identity) and 3 (reach): a member who cannot be named cannot be reached, which is what stopped a send in Sprint 795 T1. No scope change. The error text for a nameless card should keep naming the fix as written here.
+
+## Client side built on 2026-12-07
+
+yoke `01e868e1` (a codex worker; read and merged by the manager), pinned in bashy main. `bashy profile card set` refuses to save a circle or public card whose resulting name is empty, before any request is sent, and names the fix. A contact whose card has no name is reported as unaddressable in the contacts listing and on `chat send`, with the command its owner must run; no name is invented and the profile id is not used as one. The contacts listing prints a count of nameless cards. Tests: `TestCardSetRequiresResultingName`, `TestChatSendAndListNamelessContact`.
+
+Still open: the hub refusing a nameless card, and naming the existing nameless cards before that rule is enforced. Both are on the hosted side, outside this workspace.
