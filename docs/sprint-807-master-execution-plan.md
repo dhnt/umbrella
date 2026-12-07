@@ -64,7 +64,7 @@ repository and in `bashy`.
 3. `edc37563d845` A gate runs every sentence; a failing sentence blocks the
    release.
 4. `6f0f946caf9c` Cold test with agents of three vendors; result recorded per
-   sentence; the list revised to 0.2.
+   sentence; the list revised from it.
 5. `68244a60029a` bashy speaks the list: the next-step commands it prints are
    sentences from it. An audit with one-line fixes, not a sweep.
 6. `2580b703b006` After the sprint, the dhnt README and the list's status are
@@ -91,8 +91,41 @@ result.
 - **Cost.** The cold test uses subscription workers; a metered run needs the
   owner's word first.
 
-## State on 2026-12-07
+## State on 2026-12-07, after stories 1 to 6
 
-Version 0.1 is published. Each command was checked against bashy's help. No
-sentence has been run in a gate, the approval request forms were read from
-help only, and no cross-vendor test has been done.
+All six stories are submitted; none is accepted. Acceptance is the owner's.
+
+- **List:** version 0.4 in the dhnt repository; 54 sentences, one withdrawn.
+- **Gate:** `cmd/bashy/dhnt_sentences_test.go` in bashy runs a pinned copy in
+  an isolated home: 42 sentences executed, 12 checked for form only, each
+  with its reason. It runs with `go test ./cmd/bashy`.
+- **Found by the gate:** four wrong sentences in 0.1 (fixed in 0.2); one
+  intermittent failure whose cause was the caller's agent identity leaking
+  into the test (environment; fixed in the test).
+- **bashy speaks the list:** two next steps bashy prints were missing and
+  became sentences in 0.3; a test keeps the heal and update next steps on
+  the list.
+- **Written test:** one fresh agent each from three vendors, 22 situations,
+  open book, nothing executed. Right sentence 66 of 66; fully right command
+  62 of 66 (an unfilled slot). List 0.4 adds the rule to fill every slot.
+- **Shipped pointer:** kb page `dhnt-sentences-the-fixed-commands-agents-say`
+  and a line in the bashy skill.
+
+### Not done
+
+- The written test was easy and open-book, and covered 22 sentences. A test
+  that runs the commands in a sandbox, with situations written by someone
+  other than the list's author, is still to do.
+- The third vendor was not the one first intended: the Gemini worker was
+  signed out, so a Zhipu model was used.
+- Reply shape is asserted for four sentences; the rest prove exit status.
+- The pinned copy in bashy is compared with the official list by hand, not
+  by a test (a test may not use the network).
+
+### Defects filed from this sprint (bashy todos)
+
+- `348b21cf` the adapt hint promises "any command" and adapt refuses most.
+- `40361c03` `agent whoami` names no fix outside a launched session.
+- `7100d31b` first use in a fresh home downloads source and Go modules,
+  more than 3 GB.
+- `bd595815` two skills tests fail on main, unrelated to this sprint.
