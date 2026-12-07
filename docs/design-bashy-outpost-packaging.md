@@ -164,9 +164,19 @@ are in `sprint-805-master-execution-plan.md`.
   from the verified archive. It never installs or restarts outpost.
 - Once a day, on the first front-door bashy command, a detached check asks
   GitHub for the latest release. A newer one produces one stderr reminder a
-  day. Modes: `off`, `notify` (default), `fetch` (download and verify ahead).
+  day. Modes: `off`, `notify`, `fetch` (download and verify ahead; the
+  default since Sprint 806).
 - `bashy self install` remains the paired install for a new machine.
 - Not built: automatic install (bashy todo `334a8f4c8c9f`).
+
+## When something is missing or broken
+
+Added by Sprint 806 (`sprint-806-master-execution-plan.md`). A default
+command whose script is gone repairs itself on its next call. For everything
+else `bashy self heal check` gives one row per item with the cause and the
+next command, and `bashy self heal fix` runs the safe repairs. The shipped kb
+page `bashy-as-a-tool-install-update-use-diagnose-go-further` maps install,
+update, use, diagnosis, the four parts of the stack and where to get help.
 
 ## Checked on 2026-12-06
 
