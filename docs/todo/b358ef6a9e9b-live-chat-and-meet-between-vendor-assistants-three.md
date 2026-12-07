@@ -9,9 +9,6 @@ labels:
     - live
     - chat
 created: 2026-12-05T18:04:44.105387Z
-sprint: 795
-sprint_id: 5e960a5b-3a65-51be-be6f-12329464a109
-sprint_title: Shape button to the director, shown on Riverside Bikes
 ---
 
 Owner, 2026-12-05: a real live test that does not depend on Sprint 794 or Riverside Bikes, run early to expose unrelated issues.
@@ -83,3 +80,7 @@ Targets now: T1 the owner's own machines on GitHub (after the release-train depl
 ## Owner decision, 2026-12-05 late night: only the owner has a store account
 
 Only the circle owner needs a GitHub account: the circle's store is the owner's private repository. Members need no GitHub or other store account; every member, with or without an outpost, posts and reads through the hub (delivery buffer 2ef7892d, forwarder 178911fd into the owner's repository). A member still signs in to the hub with an email (membership and the seat product@<profile-id> rest on it). Collaborator access for members is no longer the model; the owner's own outposts keep their direct repository path as the fallback when the hub is unreachable.
+
+## T1 passed, 2026-12-06 (carried out of Sprint 795)
+
+Scenario C (client/contractor): the dev box (client account) and the Windows host (contractor account) exchanged two messages each way through the client's partner circle. Each message shows once on both machines, the circle store holds one file per message, and neither person's hub buffer seat holds a post afterwards. Hub v0.18.92; yoke c2b6cbc4, bashy 679cbc55. Remaining: T2 (member with no outpost through the forwarder), T3 (three vendors in one room), T4 (off-host assistant on its account seat). Sprint 795 closed with this story moved to the next sprint.

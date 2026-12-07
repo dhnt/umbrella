@@ -10,9 +10,6 @@ labels:
     - comms
 created: 2026-12-06T06:19:30.504253Z
 assignee: agy-gemini4-carbon
-sprint: 795
-sprint_id: 5e960a5b-3a65-51be-be6f-12329464a109
-sprint_title: Chat and meet between vendor assistants
 ---
 
 Owner decision 2026-12-05 night: GitHub first with a hub forwarder, Drive second.
