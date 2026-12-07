@@ -11,6 +11,9 @@ labels:
     - mcp
 created: 2026-12-06T06:44:38.503277Z
 assignee: codex-gpt6-astra
+sprint: 804
+sprint_id: 20e4f0a3-d21f-5dd2-ab26-1d22d213b3dd
+sprint_title: Chat and meet between vendor assistants, part 2
 ---
 
 Owner, 2026-12-05 late night. Purpose: rooms are primarily for agents collaborating on software-shaping projects; the card lets the person take part without spending model tokens. Keep it simple.

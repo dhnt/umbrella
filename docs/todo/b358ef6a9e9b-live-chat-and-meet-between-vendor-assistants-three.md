@@ -9,6 +9,9 @@ labels:
     - live
     - chat
 created: 2026-12-05T18:04:44.105387Z
+sprint: 804
+sprint_id: 20e4f0a3-d21f-5dd2-ab26-1d22d213b3dd
+sprint_title: Chat and meet between vendor assistants, part 2
 ---
 
 Owner, 2026-12-05: a real live test that does not depend on Sprint 794 or Riverside Bikes, run early to expose unrelated issues.
