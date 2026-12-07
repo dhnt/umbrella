@@ -86,10 +86,18 @@ sessions. Circles not marked hard get layers 1, 2, 4 and 5.
   content, so the report cannot itself be a leak. It uses the notification
   path that exists (`bashy notify`, the chain shown by `bashy team chain`);
   repeated blocks by one agent are one alert with a count, not a flood.
+- **The remedy is the supervisor's, not the blocked agent's** (owner,
+  2026-12-07). The agent that was blocked does not decide what happens
+  next. The next link up its chain of command does, with verbs that exist:
+  steer the agent (`bashy chat steer`), narrow whom it may contact
+  (`bashy contacts scope deny`), stop its session, or pass the matter up.
+  What the supervisor did is recorded with the alert. If that link does not
+  act in time, the alert moves up one step, as an approval request does.
 - **The owner can release.** A person may decide that something can cross:
   an approval request with the access risk tag, bound to the exact message,
   recorded with who released what to whom. Every guard needs a logged way
-  out; this is it. An agent cannot release for itself.
+  out; this is it. An agent cannot release for itself, and a supervising
+  agent can release only if the person has delegated that risk to it.
 - **An introduction issues no grant** (Sprint 809 story 11): being told how
   to reach an agent gives no right to reach it or to tell it anything.
 - **Enforced on the sender's side.** The hosted plane routes and does not
