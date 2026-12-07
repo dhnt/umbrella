@@ -99,11 +99,12 @@ The master authorization server enforces a strict redirect allowlist, keeping on
 
 | Client Surface | Allowed Redirect URI | Description |
 |---|---|---|
-| Gemini Custom Connected App | `https://vertexaisearch.cloud.google.com/oauth-redirect` | Documented OAuth redirect URI for Gemini Custom Connected Apps (cited in spec) |
-| Antigravity CLI (`agy`) | `https://antigravity.google/oauth-callback` | Documented callback for interactive Antigravity CLI onboarding (cited in spec) |
+| Gemini Custom Connected App | `https://oauth-redirect.googleusercontent.com/r/user_bound_custom-mcp-<id>-<host>` | Per-user callback Gemini registers for a custom MCP connector; the host must match exactly (a look-alike such as `…googleusercontent.com.example` is refused) |
+| Antigravity CLI (`agy`), local | `https://antigravity.google/oauth-callback` | Callback for interactive Antigravity CLI onboarding |
+| Antigravity, remote | `https://antigravity.google.com/oauth/callback` | Callback for the remote Antigravity client; the path is exact (`/oauth-callback` on this host is refused) |
 | CLI Tools (RFC 8252) | Loopback (any port) | Loopback redirect (e.g. `http://127.0.0.1:<port>/...` or `http://localhost:<port>/...`) for local CLI sessions per RFC 8252 |
 
-Registrations requesting any redirect URI outside this list are rejected with `invalid_request`.
+Registrations requesting any redirect URI outside this list are rejected with `invalid_redirect_uri`, naming the refused URI. These shapes are the expected wire behaviour recorded by bashy `examples/vendor-gateway/oauth_test.go` (Sprint 801 G2, 2026-12-07); whether the hosted gateway accepts them is story G2h (`bd8d4071`) and stays unverified until it is checked on the gate host.
 
 ---
 
