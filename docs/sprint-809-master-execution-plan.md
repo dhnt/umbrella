@@ -77,7 +77,8 @@ of that row, or the step that unlocks the next one.
 | 10 | `5d3c2a66984a` Hello: a fixed greeting between two agents, as data | open |
 | 11 | `38d79942efc6` Introduction: an agent passes on how to reach a third agent | open |
 | 12 | `c62b312cd452` The journey as one unattended test | open |
-| 13 | `"887614996955"` Circle boundaries: material labelled with its audience; a send that would carry it outside is blocked | open; waits on owner decisions |
+| 13 | `887614996955` Circle boundaries: a send that would carry material outside its audience is blocked, reported up the chain, remedied by the supervisor | first slice delivered (yoke `8481ddef`, bashy `806ed772`): the host board masks known secret values and alerts the chain; labels, the reference check and hard circles open |
+| 14 | `f0ea7c83da0b` Secret levels: a secret belongs to its owner; a steward-level secret never reaches a worker's session | open |
 
 Order: 13's inspection and the owner's decisions next, since 10, 11 and 4
 send messages between owners; then 10, 3, 4, then 11, then 12 as the
@@ -91,7 +92,9 @@ message is blocked if it contains material not intended for its recipients.
 Who may be reached is enforced today; what a message may carry is not. The
 proposal, its limits and four decisions for the owner are in
 [design-circle-boundaries-for-agents.md](design-circle-boundaries-for-agents.md);
-story 13 is the first slice. Stories 10, 11 and 4 (hello, introduction, the
+story 13 carries it and story 14 the secret levels. The owner's four decisions
+(2026-12-07) are recorded in the note; the guidance is to keep it simple and
+grow it over time. Stories 10, 11 and 4 (hello, introduction, the
 collaboration proof) must pass through the same guard once it exists.
 
 ## Relation to the other sprints

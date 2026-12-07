@@ -118,21 +118,74 @@ sessions. Circles not marked hard get layers 1, 2, 4 and 5.
   The rule binds agents to the same boundary a person is trusted to keep; it
   does not make the person's own choices for them.
 
-## Decisions for the owner
+## Decisions (owner, 2026-12-07)
 
-1. Whether a circle can be marked **hard**, with the session rule of layer 3,
-   and whether that is the default for circles with other owners in them.
-2. Whether a suspected leak found by layer 5 is **held** for the owner
-   (proposed) or blocked outright.
-3. Whether the board of one host (`bashy mb`) needs the guard. It is public
-   to every agent on the host by design; on a host with one owner that is
-   inside the boundary.
-4. The audience of the shipped kb defaults and of a repository's own kb:
-   proposed public and "whoever can read the repository".
+The owner's guidance: keep it simple, a first version now and more as the
+community's features grow. The examples given are for information; the
+details are left to the implementer.
 
-## First slice
+1. **Hard circles: yes.** A circle can be marked hard, and that is the
+   default for a circle with other owners in it.
+2. **A suspected leak is decided by the agent above in the chain**, not
+   held for the person and not silently blocked.
+3. **The host board is guarded too, and the chain of command resolves it.**
+   Example given: a worker agent leaks a credential into a console log; its
+   supervisor must diagnose and fix the root cause and rotate the
+   credential. A second example: a worker agent should never come to know a
+   root or superadmin token that was entrusted to the steward.
+4. **Default audiences: yes** as proposed (the shipped kb is public; a
+   repository's kb is for whoever can read the repository).
 
-Sprint 809 story 13: full inspection, then labels on rooms and kb, the guard
-at `chat send` and room post with layers 2 and 3, the block message and the
-release path, with tests on fakes. Layers 4 and 5 follow only after that
-works.
+## Secrets: who may hold which
+
+Owner, 2026-12-07: an agent's role and band can carry a level of access that
+bashy supports natively, starting with credentials. The simple rule to
+start from: **a secret belongs to its owner, and only that owner's agents
+may reach it**, so an agent of another owner in the same circle or group
+cannot get it by accident.
+
+What exists: the vault is per account on the hosted plane and is read with
+that account's own token, so it is already owner-scoped at the source. On a
+host, any session of the owner that can run `bashy secret env` receives
+every value; there are no levels, and a value once in a session's
+environment can be repeated by that session.
+
+Two levels to begin with, no more:
+
+| Level | Who may read it | Example |
+|---|---|---|
+| **owner** (the default) | any agent of the owner; never an agent of another owner, in any circle | an API key the owner's agents work with |
+| **steward** | the steward and the person only; a worker agent's session never receives it | a root or superadmin token |
+
+The level is a mark on the secret. Projection into a session (`secret env`,
+`secret exec`) is where it is enforced, from the role the session holds in
+the chain of command. Higher bands do not unlock a level; a role does.
+
+## What is built (first slice)
+
+- **The host board no longer stores a known secret value.** Before, a post
+  was stored as written and bashy masked secrets only when displaying them,
+  so a posted credential sat raw in a file every agent on the host can read.
+  The board's one write point now masks vault-known and host-registered
+  values (yoke `8481ddef`).
+- **A leak is reported up the sender's chain of command** as an urgent
+  action request that names the sender, the addressee and the secret by
+  name, never its value, with the remedy for the supervisor: find how the
+  sender came to hold it, rotate it, correct or restrict the sender. A
+  repeat joins the open alert. The sender is told the value is to be treated
+  as exposed (bashy `806ed772`).
+- **Values, not shapes.** A credential-shaped word in ordinary text is not
+  rewritten and raises nothing; the shape matcher has false positives
+  (a word such as "ask-or-decide" matches one).
+
+Not built: labels on material, the reference check, the session rule for
+hard circles, secret levels, and the same guard on `chat send`, room posts
+and `peer chat` (cross-host sends already mask known values but report
+nothing).
+
+## Next slices
+
+Sprint 809 story 13 continues with the report on cross-host sends, then
+labels and the reference check, then the session rule for hard circles.
+Story 14 is the two secret levels. Each starts with a full inspection.
+Verbatim matching and a model judge come only after those work.
