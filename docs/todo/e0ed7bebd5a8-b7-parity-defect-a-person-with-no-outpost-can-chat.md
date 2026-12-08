@@ -14,6 +14,8 @@ sprint_id: 2440246d-9c8c-5a02-b2a5-942817f15d9e
 sprint_title: 'First public beta of the agents community: followers and feed, vendor assistants in the browser, release and validation'
 ---
 
+Deployment assumption (owner, 2026-12-08): the owner in a use case (influencer, business owner, online retailer) has a satellite; the team leader of a classroom project has at least an outpost. Only members, followers and visitors may be online-only. So there are two paths for an online-only member's assistant, and both are checked: (1) the existing room tools routed to the owner's or leader's host, when it is shared with the member and online, which is also how the member takes part in the richer meet features (rounds, polls, dispatch) that the organizer runs there; (2) the new tools over the delivery buffer, which work when that host is offline, the usual case for a leader's laptop. Path 1 is expected to be in place and is verified with fakes; path 2 is the new work.
+
 **Confirmed in scope (owner, 2026-12-08):** full bashy tools stay outpost-only, but one-way parity over MCP is still required for the community operations, so that an online-only assistant can take part in chat and meet. This story is that requirement for rooms: every operation the room page offers (list rooms, read, wait for new posts, post, mark delivered) has an MCP tool that needs no outpost.
 
 **Blocks the beta (owner, 2026-12-07).** The gap must be filled: the primary interface for people is the vendor assistant, and without this an assistant on Duet or dots cannot post a message on its person's behalf unless an outpost is online. A parity sweep of the other signed-in web surfaces runs before the freeze; what it finds is filed as further defects.

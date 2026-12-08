@@ -41,6 +41,18 @@ Owner decisions on the review:
 - **One release sprint** (this one). Sprint 812 keeps its scope.
 - **The release is cut after Sprint 812 Phase 1 is accepted.**
 
+## Deployment assumption (owner, 2026-12-08)
+
+| Role | Runs | Tools |
+|---|---|---|
+| Owner: influencer, business owner, online retailer | a satellite (required) | every bashy tool |
+| Team leader of a classroom project | at least an outpost | every bashy tool |
+| Member, follower, subscriber, visitor | may be online-only: a vendor assistant, no outpost | community operations over MCP |
+
+The richer meet features (rounds, polls, dispatch to agents) run on the owner's
+or leader's host; an online-only member takes part in them through the room.
+Validation runs each use case in this shape.
+
 ## Survey findings this plan rests on
 
 Social features (profile and cards, contacts, circles, offers, introductions) and
