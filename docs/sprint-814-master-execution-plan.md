@@ -65,6 +65,17 @@ Acceptance for T9 and T8:
 3. T8 compares the outputs for fake Claude, Codex, ChatGPT, dots and Duet
    clients and a terminal: the same items, order and wording.
 
+**Surface gaps and their workarounds (owner, 2026-12-08).** Each surface
+lacks something; bashy covers the gap with an alternative technique, and a kb
+page plus a Bash# skill-script tell any agent which one to use. This applies
+to every dhnt view, not only today: today, a chat or meet room, a form.
+Example from the owner: an out-of-band chat window is easy in dots or Duet in
+the browser but hard inside Codex CLI or Claude Code, so there the agent runs
+`bashy meet serve ROOM` and opens a local browser tab with the same chat/meet
+interface. The kb page keeps a register (view x surface -> technique). A gap
+with no known technique is filed as a todo labelled surface-gap and discussed
+with the owner before anything is built for it.
+
 ## Goal
 
 A person asks their vendor assistant for their today and gets one finite page
