@@ -848,7 +848,18 @@ Backlog plan filed 2026-12-06 by merging the open stories of Sprints 786 (Meta M
 
 ## sprint-812-master-execution-plan.md
 
-Plan filed 2026-12-07 at the owner's direction: real-account and human-in-the-loop checks wait for go-live, and the dhnt product reports and shapes its own defects from real use. The plan reads at source what exists: the Sprint 730 field loop already heals and shapes a user's own shapeware apps, but the bashy client and the hosted hub send nothing. It adds client capture of redacted defect records, transport to and aggregation in the hub (fake hub first, hosted on the release train), a maintainer feed into the existing shaping workflow that ends at a verified candidate for the product's own repositories, the hub's own server errors as a source, and one sandbox end-to-end proof with fakes.
+Plan filed 2026-12-07 at the owner's direction. It sets up the `autofix` epic: real-account and human-in-the-loop checks wait for go-live, and the dhnt product fixes and shapes itself from real use. There is one feedback queue with two lanes.
+- **Runtime errors** from the bashy client, the hosted hub or a shapeware app's console are p0 and start shaping at once under the Sprint 730 guard.
+- **Bug and feature requests from any user**, public visitors included (through `site_request`, Genie, `shape_wish` or `bashy feedback request`), are triaged by a designated scheduled manager seat into the epic's sprint or the backlog.
+
+The stories cover:
+- redacted, deduplicated client capture;
+- transport to the hub and aggregation there (fake hub first, hosted on the release train);
+- the maintainer feed, which ends at a verified candidate for the product's own repositories;
+- the hub's own server errors as a source;
+- the queue and the triage manager;
+- requests from every tier;
+- one sandbox end-to-end proof, including a visitor's Saturday-hours request for Riverside Bikes.
 
 ## sprint-804-master-execution-plan.md
 
