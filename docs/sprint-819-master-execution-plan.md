@@ -101,8 +101,28 @@ A, B and S run in parallel now. S is a gate: no advertising, application or list
 - The hosted hub stays private: sign-up only, no build, as in the stack table.
 - ZCode (GLM) joins OpenCode on the list; the other tools stay demoted.
 - The card's acceptance is replaced with the points above.
-- Registry name: one MCP Registry entry, named under the dhnt.io domain and proved by one DNS record on it. The entry's repository field points at the GitHub repository, so the GitHub identity is carried without a second entry. A second entry under the GitHub account would list Bashy twice in every directory that reads the registry, so it is not made. Item B confirms the exact form of the name against the registry's current documentation.
+- Registry name: one MCP Registry entry, named under the dhnt.io domain and proved by one DNS record on it. The entry's repository field points at the GitHub repository, so the GitHub identity is carried without a second entry. A second entry under the GitHub account would list Bashy twice in every directory that reads the registry, so it is not made. The name is `io.dhnt/bashy`: the registry's documentation gives the reverse of the domain as the prefix.
 - Domain roles: dhnt.io is the hub that agents reach and the bare link. tessaro.sh is the app people open to view and access. niwota.info is a person's or a team's page and workspace.
+
+## Registry name setup (started 2026-12-08)
+
+The MCP Registry proves a domain name with a key pair and one TXT record at the domain's apex. Read from the registry's documentation on 2026-12-08; the registry is a preview.
+
+| Step | State |
+|---|---|
+| Ed25519 key pair generated | done |
+| Private key stored in the vault as `mcp-registry-dhnt-io-ed25519-pem`; no local copy kept | done |
+| TXT record at the dhnt.io apex, added beside the existing SPF record, never replacing it | waiting for access to the domain's DNS console |
+| `mcp-publisher login dns --domain dhnt.io` with the key from the vault | after the record resolves |
+| Publish the entry | item C, with the owner's go |
+
+The record to add:
+
+```
+dhnt.io. IN TXT "v=MCPv1; k=ed25519; p=gvvWA3dJQ0i/6LowYWM8DmdRK1hypy8IUi44voDg2z4="
+```
+
+The registry's HTTP alternative (a file at `/.well-known/mcp-registry-auth`) does not work for dhnt.io today, because the apex answers with a redirect and the registry does not follow redirects.
 
 ## Open owner decisions
 
