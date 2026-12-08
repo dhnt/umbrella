@@ -112,6 +112,36 @@ faster, that is a wish worth hearing, not a mistake. File a todo with the
 flag as the agent wrote it, what it expected and the task it was doing.
 Nothing is built on one sighting; the todos show which wishes recur.
 
+## The agent is the screen
+
+Owner theory of the agentic era (2026-12-08), and the guideline for all
+dhnt/bashy work: people use the new generation of AI agentic tools as their
+primary interface. The internet and the web become services to agents,
+delivered as data over MCP and CLI, where they used to be views rendered
+for people in browsers.
+
+- **Agent first.** Every capability is a CLI command with data output, and
+  MCP comes with it. A page for a person is one view of that data, never
+  the only way in.
+- **Views are made differently, not removed.** People still need to see
+  things. The agent draws the view for that person on the fly, and software
+  shaping is how the person changes it. That is why shapeware support is
+  built in. Never describe or plan the work as taking views away.
+- **Integrate with the agent, not its window.** dhnt connects to the
+  vendors' agent tools. An editor or browser the agent runs in gets no
+  integration or listing of its own.
+- **Agents discover first.** A registry entry and a bare link ("see
+  dhnt.io") must be enough for an agent to find, install and connect. A
+  store page for people to browse is a bridge.
+- **Consent stays with the person.** Payment, approval and identity are
+  shown to and confirmed by a person, through the approval chain.
+- **Other sites are not our business.** Whether existing sites become
+  services to agents or resist is theirs to decide. No dhnt work goes into
+  persuading or working around them.
+
+The guideline is for new work; it does not authorize removing existing
+pages or integrations (see mass changes below).
+
 ## Agents do the work; people decide
 
 Owner rule of thumb (2026-12-04): in the agentic era no agent assumes a

@@ -2,6 +2,10 @@
 
 Sprint 819 · Publication plan · 8 December 2026
 
+## Why this plan
+
+People now use AI agentic tools as their primary interface, and the web is becoming a set of services those agents use as data over MCP and CLI. People still need views; the agent makes them for each person, and software shaping is how a person changes theirs. So Bashy is introduced to agents first and to people browsing stores second. The guideline is in the umbrella `CLAUDE.md`, "The agent is the screen".
+
 ## First-time user pitch
 
 **Bashy: your tools, apps and team, the same in every AI assistant.**
@@ -31,8 +35,8 @@ For the app stores' demo video, use one small event plan with dates, costs and o
 
 | Wave | Audience and channel | Work and evidence |
 |---|---|---|
-| 1 | Claude, Codex, agy and Muse users, in the agent tool on their own machine | Inventory existing listings and versions. Test the existing no-service installer, skill export and local MCP server in each of the four. Prepare official MCP Registry metadata. Record the first successful tool call and a working install link for each. |
-| 2 | ChatGPT and Claude users | Reuse Sprint 772’s Tessaro workflow, hosted connector packages and reviewer demos. Explain how Tessaro relates to Bashy in each listing. Complete the real-business-owner beta and production release verification, then obtain owner approval for external submission. |
+| 1 | Claude, Codex, agy and Muse users, in the agent tool on their own machine | Start with what an agent reads: prepare the official MCP Registry metadata, and check that a bare link ("see dhnt.io") is enough for each of the four to install and connect Bashy and to say correctly what it is. Then inventory existing listings and versions, and test the existing no-service installer, skill export and local MCP server in each. Record the first successful tool call and a working install link for each. |
+| 2 | ChatGPT and Claude users | Reuse Sprint 772’s Tessaro workflow, hosted connector packages and reviewer demos. Explain how Tessaro relates to Bashy in each listing. Complete the real-business-owner beta and production release verification, then obtain owner approval for external submission. Store pages are the bridge for people who browse; wave 1 is the front door. |
 | 3 | Gemini and Meta AI users | Apply for Gemini Connected Apps preview access and test the hosted workflow. Track Meta’s connector preview and public discovery availability. Record preview access, submission and searchable publication as separate milestones. |
 
 The plan follows four vendors' agents: Claude, Codex, agy and Muse. Editors (VS Code, JetBrains, Cursor) get no listing and no integration of their own: Bashy connects to the agent, wherever the person runs it. Other tools Bashy already connects (OpenCode, ZCode and the rest of `bashy tools list`) keep working through the connection guide and get no listing work in this sprint.
