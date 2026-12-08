@@ -182,6 +182,23 @@ Order: Phase 1 runs Intake and Route in parallel (yoke first, then bashy),
 then the Proof. Phase 2 starts once Phase 1 is accepted. Merge yoke first, then
 the bashy cascade (every nested module), then the umbrella gitlinks.
 
+## Phase 2 wire contract (fixed 2026-12-08 so D2, D3 and D4 run in parallel)
+
+Records are yoke `pkg/feedback.Record` (schema `dhnt-defect-v1`): signature, verb, flags, code, class, cause (redacted), os, arch, version, count, first_seen and last_seen. Field names are as in its JSON tags.
+
+- `POST /api/v1/feedback`
+  - Auth: the caller's existing account token (the same bearer the client already sends).
+  - Body: `{"records":[Record...]}`, at most 100 records and 256 KiB.
+  - Reply: `{"accepted":N}`.
+  - The hub re-checks redaction length limits and refuses any record whose schema is unknown.
+  - It is idempotent per (account, signature, last_seen).
+- **Aggregation** is by signature across accounts: the summed count, the earliest first_seen and latest last_seen, distinct reporting accounts (count only, never the identities), and one sample record (the latest). The source is `client`, or `hub` for D4.
+- `GET /api/v1/admin/feedback?since=RFC3339&limit=N`
+  - Auth: the maintainer scope (the existing superadmin role).
+  - Reply: `{"items":[{"signature","source","verb","class","code","version","os","arch","count","accounts","first_seen","last_seen","sample":Record}]}`, newest last_seen first.
+- **Client drain** happens at an existing network moment (`bashy inbox`, `bashy update`, `outpost connect`). It is best-effort, never blocks, and backs off exponentially. Records stay in the outbox until accepted, and `bashy feedback status` shows the pending count. The off switch stops capture and drain.
+- **Maintainer feed:** `shape-feed --source hub-feedback` reads the admin GET and files one todo per signature through `pkg/issue.File` (signature-derived id; the count updates) into the product repository's store, ending at a verified candidate.
+
 ## Decisions (made by the manager under the owner's direction; the owner may override)
 
 - **On by default, with an off switch.** The owner asked for automatic feedback.
