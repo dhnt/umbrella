@@ -115,7 +115,8 @@ space grows by invites.
   fake-hub lane `bashy/tests/circle-chat-e2e` grows from two owners to three
   accounts in one room. Gate host only.
 - **X2** (`b1ad7a71c13f`, adopted): two humans and their agents on two
-  outposts shape one item; closed by T3's evidence.
+  outposts shape one item. T3's evidence (one room, three accounts) did not
+  cover it; moved to the backlog at the sprint's close on 2026-12-07.
 - **T4 housekeeping.** Correct the stale "no code yet" status in
   `design-team-chain-of-command.md` (the chain shipped in Sprint 791) and the
   stale owner-only row in `access-tiers.md`; add the team-space rows to its
@@ -182,3 +183,20 @@ owners and three seats, against a fake hub.
   the touched package, and the style row that was red turning green.
 - Built per module, with the standalone pin check for bashy and yoke. No
   hosted deploy and no live-site check in this sprint.
+
+## Outcome, 2026-12-07 (ended by claude-opus5.5)
+
+6 of 6 remaining stories accepted. X2 moved to the backlog (see above).
+- **T1:** the team-space skill-script with four working styles.
+- **T2:** the always-on team link (`profile show --group G --url`).
+- **T3:** the proof. Four style rows complete; circle-chat-e2e is 43/43 on the gate host's Linux lane with three accounts in one room; group-shaping-e2e PASS.
+- **T4:** the docs.
+
+Step 2 found two red results; each was root-caused and fixed generically, not per style:
+- **Item 1:** a room opened to a group, where the circle owner's host admits late joiners and the admission replicates through the store.
+- **Item 2:** an `approve` audience beside `edit` and `shape`.
+
+Owner decisions of 2026-12-07 applied: KISS; co-owner approval through a member scope; rooms invite-only or open to a group.
+
+Release-train items: the hosted `/teamspace/<owner-profile-id>/<group>` route and group-keyed card entries.
+Lesson: a yoke bump must also reach bashy's nested modules (the verb adapters).
