@@ -13,4 +13,4 @@ sprint_id: 4cd813d7-aec9-5347-9241-20ab6163f353
 sprint_title: 'today: the agentic-era starter apps (today, chat, shopping, tasks), shapeable by a person and a team'
 ---
 
-Owner 2026-12-08: first surfaces are browser-based UIs in vendor desktop apps and vendor native mobile apps. The gateway returns the ui://dhnt/today card where the client shows cards, else a link to the signed-in today page; mobile clients get the link until their cards are verified (catalog). The page and card must be responsive and usable on a phone: one column, tap-sized answers, viewport meta.
+Release scope (owner 2026-12-08): today only on assistants that render inline web apps. For T7 that is the hosted gateway's today tool with the ui://dhnt/today card for card-capable clients (ChatGPT, Claude web/desktop connecting to dhnt.io); other clients get the sections as text with the not-supported-yet note. The signed-in dhnt.io/niwota.info home page: decision pending with the owner (kept out of the release unless confirmed).

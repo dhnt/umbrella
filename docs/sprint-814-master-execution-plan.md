@@ -90,6 +90,15 @@ Mobile apps take the link (opened in the phone's browser) until a vendor's
 mobile cards are verified; that is one catalog edit. The dhnt.io page and the
 card are responsive and work on a phone (one column, tap-sized answers).
 
+**Release scope (owner, 2026-12-08, after a survey of the Claude and Codex
+desktop apps).** This release supports today only on vendor assistant surfaces
+that natively render inline web apps: the catalog's `cards: "yes"` (ChatGPT
+and Claude, web and desktop). Every other surface gets the same sections as
+plain text with a note that the inline view is not supported there yet.
+Extending today to other surfaces (Duet and dots, mobile apps, Codex desktop
+once its inline rendering is reliable, terminals) is planned later, as a
+sprint of its own; the kb page's register lists them as later.
+
 ## Goal
 
 A person asks their vendor assistant for their today and gets one finite page
