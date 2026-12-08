@@ -16,7 +16,7 @@ Every listing makes the same promise and gives a first task for its audience. Pu
 
 | Store | First prompt in the listing | What the user sees |
 |---|---|---|
-| Coding agents | "Set up bashy, then show me what my other agents on this machine are doing." | One shell that behaves the same on Windows, macOS and Linux, and agents of different vendors that see and message each other |
+| Claude, Codex, agy and Muse on the person's machine | "Set up bashy, then show me what my other agents on this machine are doing." | One shell that behaves the same on Windows, macOS and Linux, and agents of different vendors that see and message each other |
 | ChatGPT and Claude app stores | "Show me my today." Then: "Put deadlines first." | One page of what needs them, then their own version of it |
 
 For the app stores' demo video, use one small event plan with dates, costs and owners. One planner asks Claude for a timeline and another asks ChatGPT for a budget. One changes the venue cost, and the other sees the revised total. The video shows which facts the team shares and which choices belong to each person's view.
@@ -31,12 +31,13 @@ For the app stores' demo video, use one small event plan with dates, costs and o
 
 | Wave | Audience and channel | Work and evidence |
 |---|---|---|
-| 1 | Codex, Claude Code and OpenCode users | Inventory existing listings and versions. Test the existing no-service installer, skill export and local MCP server in each client. Prepare official MCP Registry metadata and an OpenCode community listing. Record the first successful tool call and a working install link for each. |
-| 2 | Cursor, Gemini CLI and ZCode users | Reuse the same released binary. Supply tested Cursor and Gemini CLI instructions and a ZCode plugin marketplace repository. Check whether a new user can search for Bashy or needs a direct link. VS Code gets no listing of its own: Bashy reaches its users through the agent they run there (Claude Code, Codex). |
-| 3 | ChatGPT and Claude users | Reuse Sprint 772’s Tessaro workflow, hosted connector packages and reviewer demos. Explain how Tessaro relates to Bashy in each listing. Complete the real-business-owner beta and production release verification, then obtain owner approval for external submission. |
-| 4 | Gemini and Meta AI users | Apply for Gemini Connected Apps preview access and test the hosted workflow. Track Meta’s connector preview and public discovery availability. Record preview access, submission and searchable publication as separate milestones. |
+| 1 | Claude, Codex, agy and Muse users, in the agent tool on their own machine | Inventory existing listings and versions. Test the existing no-service installer, skill export and local MCP server in each of the four. Prepare official MCP Registry metadata. Record the first successful tool call and a working install link for each. |
+| 2 | ChatGPT and Claude users | Reuse Sprint 772’s Tessaro workflow, hosted connector packages and reviewer demos. Explain how Tessaro relates to Bashy in each listing. Complete the real-business-owner beta and production release verification, then obtain owner approval for external submission. |
+| 3 | Gemini and Meta AI users | Apply for Gemini Connected Apps preview access and test the hosted workflow. Track Meta’s connector preview and public discovery availability. Record preview access, submission and searchable publication as separate milestones. |
 
-Start with the [Bashy connection guide](https://github.com/qiangli/bashy#connect) and the [Sprint 772 listing plan](plan-tessaro-marketplace-listings.md). Check current submission routes before each wave. [MCP Registry](https://registry.modelcontextprotocol.io/) · [ZCode marketplace](https://zcode.z.ai/en/docs/plugin) · [Google Connected Apps](https://developers.google.com/connected-apps) · [Meta AI Connectors](https://dev.meta.ai/products/connectors)
+The plan follows four vendors' agents: Claude, Codex, agy and Muse. Editors (VS Code, JetBrains, Cursor) get no listing and no integration of their own: Bashy connects to the agent, wherever the person runs it. Other tools Bashy already connects (OpenCode, ZCode and the rest of `bashy tools list`) keep working through the connection guide and get no listing work in this sprint.
+
+Start with the [Bashy connection guide](https://github.com/qiangli/bashy#connect) and the [Sprint 772 listing plan](plan-tessaro-marketplace-listings.md). Check current submission routes before each wave. [MCP Registry](https://registry.modelcontextprotocol.io/) · [Google Connected Apps](https://developers.google.com/connected-apps) · [Meta AI Connectors](https://dev.meta.ai/products/connectors)
 
 ## Thirty-day review
 
