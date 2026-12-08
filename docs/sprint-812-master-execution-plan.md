@@ -116,6 +116,14 @@ everything after it is a workflow bashy already has.
 
 **Every shaped app gets this with no change to the app.** The issue path lives in the shapeware layer bashy already serves in front of every shaped app: the website shaping layer, the site MCP (`site_request`, `shape_wish`), the Genie and Shape panel, and console incidents. It is switched per app with the existing `site.json` and `shaped.json` settings: `visitor_questions` for visitor intake, and the Sprint 730 `shape auto` guard. Riverside Bikes, a starter app, gets all of it with no change to its own code.
 
+**bashy is a tool for building apps, not an app (owner, 2026-12-07).** Sprint 812 delivers primitives an app builder uses, not app features:
+- verbs: `bashy feedback`, `bashy approve request --kind triage`, `bashy team`;
+- MCP tools in the shapeware layer: `site_request`, `shape_wish`;
+- one skill-script the admin seat runs;
+- data formats: the issue todo, and the owner's rules file.
+
+An app turns them on through its settings and gains them with no code of its own. Bashy builds no app pages or app-specific flows.
+
 **Generality (owner, 2026-12-07): the demo is one use case, not the design.** The issue workflow (intake, triage through the chain, shaping, policy-checked approval, reply, learn) must work the same for any shapeable app.
 - **No app-specific code.** Nothing in bashy or yoke names Riverside Bikes, opening hours, prices or any other domain term. The owner's rules are generic. A rule matches on request kind, reporter tier, source and labels, and may bound a numeric field the request declares (a limit with a unit). Riverside's Saturday and 5-percent rules are fixture data only.
 - **The admin's delegation is generic.** It names a role and a shaping target, never a feature.
