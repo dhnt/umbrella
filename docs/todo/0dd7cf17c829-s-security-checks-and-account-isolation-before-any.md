@@ -19,3 +19,28 @@ Sprint 819 item S; plan docs/sprint-819-master-execution-plan.md. Owner, 2026-12
 3. Proof on fakes: several fake accounts, each with its own outposts and one satellite; every surface an agent or person can reach (lists, directories, emails and notifications, pairing, the public wire protocol, CLI and MCP) is checked for zero crossover, including after re-pair, rename, sign-in with a second provider, and an account that reuses another's email alias.
 4. Pre-listing security review of the public front door: sign-up and sign-in, pairing, token scope and expiry, what an unauthenticated caller can read, installer checksums.
 Closes on the recorded causes, the guarantee merged with its test, and the fakes run green. Hosted changes ride the release train; internals of the hosted hub are not quoted in this public repository. Item C may not request the owner's go while this story is open.
+
+## Method and open-source tools (researched 2026-12-08)
+
+The main proof is our own test; scanners support it. Published guidance agrees that scanners do not reliably find logic-level isolation faults.
+
+Method:
+- An authorization matrix: every route and every notification, against owner A, owner B, a member, a public visitor and no sign-in, in both directions, for reads, writes and exports.
+- Canary data: each fake account's outposts, hosts and emails carry a unique marker. Every response and every message sent to another account is searched for it. Any hit fails the run. This catches nested and aggregated leaks that a status-code check misses.
+- Ownership enforced where data is read, never in a page or a client. A record that is not the caller's answers as not found.
+- The matrix runs on every commit of the hosted hub; the scanners run before each release.
+
+Open-source tools to evaluate, each wrapped as a registered bashy tool and run only against the fleet mirror with fake accounts, never against the live service or on the dev box:
+
+| Tool | Use |
+|---|---|
+| Schemathesis | generated requests from the API description, run as two users to find cross-user reads |
+| OWASP ZAP | API scan and baseline scan of the public front door |
+| Nuclei | known misconfigurations and exposures |
+| TenantFence | two-direction tenant isolation checks; a young project, to vet first |
+| Snyk mcp-scan, Cisco mcp-scanner | the MCP surface: tool poisoning and unsafe tool descriptions |
+| govulncheck, gosec, gitleaks | known vulnerable dependencies, unsafe Go patterns, committed secrets |
+
+Not chosen: Burp Suite with Autorize. It is the usual tool for this comparison, but Burp is not open source.
+
+A tool that needs an API description gets one generated from the public wire protocol. Results are recorded here by tool and date, without internals of the hosted hub.
