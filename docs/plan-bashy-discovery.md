@@ -32,7 +32,7 @@ For the app stores' demo video, use one small event plan with dates, costs and o
 | Wave | Audience and channel | Work and evidence |
 |---|---|---|
 | 1 | Codex, Claude Code and OpenCode users | Inventory existing listings and versions. Test the existing no-service installer, skill export and local MCP server in each client. Prepare official MCP Registry metadata and an OpenCode community listing. Record the first successful tool call and a working install link for each. |
-| 2 | VS Code with Copilot, Cursor, Gemini CLI and ZCode users | Reuse the same released binary. Supply a VS Code install link, tested Cursor and Gemini CLI instructions, and a ZCode plugin marketplace repository. Check whether a new user can search for Bashy or needs a direct link. |
+| 2 | Cursor, Gemini CLI and ZCode users | Reuse the same released binary. Supply tested Cursor and Gemini CLI instructions and a ZCode plugin marketplace repository. Check whether a new user can search for Bashy or needs a direct link. VS Code gets no listing of its own: Bashy reaches its users through the agent they run there (Claude Code, Codex). |
 | 3 | ChatGPT and Claude users | Reuse Sprint 772’s Tessaro workflow, hosted connector packages and reviewer demos. Explain how Tessaro relates to Bashy in each listing. Complete the real-business-owner beta and production release verification, then obtain owner approval for external submission. |
 | 4 | Gemini and Meta AI users | Apply for Gemini Connected Apps preview access and test the hosted workflow. Track Meta’s connector preview and public discovery availability. Record preview access, submission and searchable publication as separate milestones. |
 
