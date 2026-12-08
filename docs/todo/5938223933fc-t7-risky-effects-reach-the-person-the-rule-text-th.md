@@ -3,12 +3,15 @@ id: 5938223933fc
 kind: feature
 title: 'T7: Risky effects reach the person: the rule text, then effect names mapped to the non-delegable tags'
 seq: 3577
-status: todo
+status: done
 priority: p1
 created: 2026-12-04T15:05:13.841303Z
+assignee: claude-opus5.5
 sprint: 801
 sprint_id: 8ab842f0-f529-5477-8a09-399f1f8329d6
 sprint_title: 'Vendor assistants as the primary interface: Muse and Google setup, and owner-only command tools'
+closed: 2026-12-08T00:37:15.434514Z
+closed_by: claude-opus5.5
 ---
 
 A call with a non-delegable tag, or one the owner's policy says to ask about, becomes a pending approval bound to the exact request through the existing approval path. Acceptance: a world caller with full mode still cannot deploy, spend, delete or touch credentials without the person. Depends on T2. See docs/sprint-788-master-execution-plan.md and docs/design-agent-identity-chain-taas.md.
