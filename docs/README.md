@@ -861,6 +861,14 @@ The stories cover:
 - requests from every tier;
 - one sandbox end-to-end proof, including a visitor's Saturday-hours request for Riverside Bikes.
 
+## sprint-813-master-execution-plan.md
+
+Backlog plan filed 2026-12-07 after a review with the owner. It scopes the first public release of the agents community: a person uses a vendor assistant to engage family, friends, a team, subscribers or customers through bashy and the dhnt community features. Four use cases define it (classmates, a blogger, a business owner, a small retailer; payment excluded). It records two surveys read at source:
+- **Subscriber scale:** membership breaks at a few thousand members and rooms at about a hundred seats, while public profile, follow and the signed feed already do one-to-many. Subscribers are therefore followers; membership stays for an inner circle.
+- **Vendor assistants per surface:** the browser path was seen live once for the first gateway call only; the later chat and room tools ran on fakes.
+
+Stories cover the blogger recipe and loud limits, web assistant checks including Duet, the freeze after Sprint 812 Phase 1, one release candidate and one hosted release, a use-case validation matrix, and a post-go-live checklist.
+
 ## sprint-804-master-execution-plan.md
 
 Plan filed 2026-12-07 when the sprint was taken. Sprint 804 carries Sprint 795's remaining chat and meet targets: a member with no outpost (T2), three vendors' assistants in one room (T3), an off-host assistant on its account seat (T4), and named profile cards. The triage, read at source, finds most of it already built: the buffer, account seat, forwarder and room page shipped, and Muse's agent check is fixed. What remains is the surface catalog, a sandbox end-to-end (an account-only post that an outpost pulls; an assistant's post on its product seat), the hub half of named cards, and the live runs, which wait for the owner's go.
