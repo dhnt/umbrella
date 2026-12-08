@@ -44,3 +44,14 @@ Open-source tools to evaluate, each wrapped as a registered bashy tool and run o
 Not chosen: Burp Suite with Autorize. It is the usual tool for this comparison, but Burp is not open source.
 
 A tool that needs an API description gets one generated from the public wire protocol. Results are recorded here by tool and date, without internals of the hosted hub.
+
+## Owner direction on ownership rules (2026-12-08)
+
+Stated as behaviour; the hosted hub's internals stay out of this repository.
+
+- **Shared view on a satellite.** A satellite's owner sees a host that another account attached to that satellite only when the two accounts are mutual members. Without mutual membership the host is not listed, counted or named to the satellite's owner.
+- **Ownership never changes by rewrite.** No step moves hosts from one account to another in bulk, and no migration of owners is supported. To change a host's owner, the current owner unpairs it and the new owner pairs it.
+- **Tokens are revoked, never re-owned.** When a host leaves an account, its token stops working. Pairing again issues a new one. A token never starts acting as a different account.
+- **Handing a satellite to another account** moves the satellite only. Hosts attached to it keep their owners. Open detail: the satellite's own outpost is paired again by the new owner as one explicit step of the handover; to confirm when the handover path is read.
+
+The proof on fakes adds these cases: a satellite owner with and without mutual membership; a handover; an unpair followed by a pair under another account, with the old token refused.
