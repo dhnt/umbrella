@@ -3,12 +3,15 @@ id: 290561bce79c
 kind: task
 title: chat read exits 1 for an old held post in another circle's store (minimal-envelope-held for an unknown room); a held post should be reported, not fail the read
 seq: 3788
-status: todo
+status: done
 priority: p1
 created: 2026-12-07T01:00:47.251474Z
+assignee: claude-opus5.5
 sprint: 804
 sprint_id: 20e4f0a3-d21f-5dd2-ab26-1d22d213b3dd
 sprint_title: Chat and meet between vendor assistants, part 2
+closed: 2026-12-08T01:30:28.674146Z
+closed_by: claude-opus5.5
 ---
 
 ## Review in the context of Sprint 808, 2026-12-07
