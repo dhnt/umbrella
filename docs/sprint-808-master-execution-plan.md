@@ -87,3 +87,22 @@ one is assigned.
 
 Whether to spend on the metered band L2 models in story 6. It is the only
 budget question in the sprint.
+
+## Outcome (2026-12-07)
+
+Ended with 8 of 8 stories accepted.
+
+| Story | Result |
+|---|---|
+| 1 Sentence exam as a command | Repeatable command; results recorded per agent in the capability matrix. |
+| 2 Starter sentences in an empty home | The starter operations answer locally with no download and no compile. All ten ran inside their byte and five-second budgets on the Linux test host with a release-stamped build and the network denied. Native Windows not checked. |
+| 3 Identity outside a launched session | An agent gets an identity or the command that gives it one. |
+| 4 First outside contribution | One unattended sandbox run: a newcomer of one vendor contributed a kb page that an agent of another vendor found and used. |
+| 5 Misleading outputs | Both fixed. |
+| 6 Closed-book run | Mode built. One band 2 model: 0 of 18 with no reference, 1 of 18 with the link only. No Google model result: its subscription ran out of quota. |
+| 8 Unpaired outposts | Owner decision: outposts message each other only through the hosted plane. An unpaired attempt now fails naming pairing as the fix. |
+| 16 Wakeup with no effort | Survey at install, per-tool due notes, steward duties, guide measured. A run on a real host connected all five agent tools and produced two fixes. |
+
+Found by running for real and fixed in the sprint: wakeup did nothing when genie had no model; an unattended run stopped at partly connected tools; every delegated call to one vendor's tool ran signed out because its sign-in file was not copied into the worker's home; the exam recorded failures for an agent that never started.
+
+Carried as todos: the wakeup follow-ups (genie on a hosted model, the scheduled duty on a real host, a tool's alternative settings directory, the approval a tool asks for inside itself). Owner decisions of the day: one build of bashy, the regular one; starter commands built in, minimum only; metered runs allowed at minimum.
