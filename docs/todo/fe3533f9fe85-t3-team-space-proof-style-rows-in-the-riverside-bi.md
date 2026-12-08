@@ -39,3 +39,9 @@ The proof runs only on the gate host's Linux lane, with fixture-name evidence; t
 T3 stays open until the Step 2 stories turn these rows green. That is the plan's rule: a red row is a generic gap, fixed where it lives, never per style.
 
 Lane note: one remote command on the gate host's Linux lane is cut at about 10 minutes, and the relay can drop a quiet command's output. A cold build plus the gate exceeded that cap; with a warm build cache, the gate finished in about 5 minutes.
+
+## Accepted, 2026-12-07 (manager-verified)
+
+- **Style rows:** business, family, friends and classmates all complete with the real verbs (agent-bench `0a4801b`) after Step 2 item 2 (`03038fdc`).
+- **circle-chat-e2e:** native on the gate host's Linux lane, **43/43** by name with `late_joiner_three_accounts_one_room` green (evidence-1796708317.json), after Step 2 item 1 (`1047ba9f`).
+- **group-shaping-e2e:** in the locked bashy-base rc.40 image, on bashy `831c3273`, yoke `4cdf61a0` and outpost `5b9a6fa`: **PASS scoped group shaping** (run-1796709459.log), so the existing cases stay green after the approve-scope change.
