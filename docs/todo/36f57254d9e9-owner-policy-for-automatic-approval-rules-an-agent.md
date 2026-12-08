@@ -9,6 +9,9 @@ labels:
     - showcase
     - approval
 created: 2026-12-05T17:16:06.968707Z
+sprint: 812
+sprint_id: a19a788d-766f-5484-a02a-6c3d363a4f5a
+sprint_title: 'Auto defect fixing and shaping from real use: dhnt''s own client and hub feed the field loop'
 ---
 
 Owner idea, 2026-12-05. Price bargaining could be a feature retailers want: a visitor asks for a better price, and the shop answers within a limit the owner set (for example up to 5 percent off) with no person involved. The same mechanism covers other routine requests, such as extra opening hours.
@@ -20,3 +23,7 @@ What is asked: the owner states rules as data (YAML), each with a limit; a reque
 Not started. Review and scope before any work; reuse the approval chain and delegation as they are. Related: Sprint 794 (visitor row), Sprint 795.
 
 Owner, 2026-12-05 (second note): the shape of it is that customers bargain with a pricing agent the owner appoints. The agent talks to the customer and may agree a price; the limit the owner set is what the code checks, so the agent can negotiate freely but cannot agree anything outside it. Each shop names its own agent and limits.
+
+## Folded into Sprint 812, 2026-12-07 (manager)
+
+This is the policy half of Sprint 812 route and triage (plan: docs/sprint-812-master-execution-plan.md, section "Built-in shapeware support, and the Riverside Bikes demo"). One YAML rule file per app, owned by the owner, checked by code at approval time. It covers the demo's Saturday hours, the price within a limit, and the triage defaults. It reuses the approval chain and delegation as they are.

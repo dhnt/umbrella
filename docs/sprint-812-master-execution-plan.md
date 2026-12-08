@@ -112,6 +112,29 @@ everything after it is a workflow bashy already has.
    After go-live, the release train's real-use checks come back in as detector
    input.
 
+## Built-in shapeware support, and the Riverside Bikes demo (owner, 2026-12-07)
+
+**Every shaped app gets this with no change to the app.** The issue path lives in the shapeware layer bashy already serves in front of every shaped app: the website shaping layer, the site MCP (`site_request`, `shape_wish`), the Genie and Shape panel, and console incidents. It is switched per app with the existing `site.json` and `shaped.json` settings: `visitor_questions` for visitor intake, and the Sprint 730 `shape auto` guard. Riverside Bikes, a starter app, gets all of it with no change to its own code.
+
+**The demo video's story** (four people, Saturday opening; todos d42aa8d5 and a1fb1acc; Sprint 794 R2k built it as the `recipe-visitor-aoc` row in bashy `tests/starter-gate-e2e`), mapped to this sprint:
+
+| Demo step | Today | With Sprint 812 |
+|---|---|---|
+| A visitor asks "Can I book on Saturday?" | `site_request` sends a message to the admin's visitor-questions room | The same message, plus Intake files a feature todo in the app owner's store (fenced, tier visitor) |
+| The admin hands it to the contractor (Saturday 09:00–17:00) | The admin reads the room and messages the contractor by hand | A `triage` chain request reaches the admin's seat. The admin, a person or an agent, delegates by role to the contractor with the detail, and that becomes a shaping wish on the todo |
+| The contractor's agent shapes, and the change is verified | Shaping workflow | Unchanged |
+| The owner approves, automatically under delegation | A delegated agent decides; nothing checks its rule | The owner's rules as YAML (folded in from todo 36f57254), checked by code: extra opening hours are allowed by rule; a 5 percent price request is allowed; a 20 percent one goes to the owner. The decision records the rule that allowed it |
+| The visitor can book on Saturday | The visitor is never told | The todo closes with its evidence, and the visitor's request record gets the reply |
+| The time from question to bookable, stated in the video | Measured by hand from step timings | Recorded on the todo from filing to close |
+
+The admin's Shape button (todo a1fb1acc, H2) files through `shape_wish` into the same Intake at member tier.
+
+**Proof uses the demo's own gate.** The Phase 1 proof extends `tests/starter-gate-e2e` `recipe-visitor-aoc` rather than a new harness:
+- the four seats are fake accounts with stand-in agents;
+- it asserts the todo, the triage request, the delegation, the policy-checked approval, the reply to the visitor and the recorded time;
+- `recipe-visitor-aoc-questions-off` must still refuse;
+- a policy negative: a 20 percent price request reaches the owner instead of being approved.
+
 ## Stories
 
 **Phase 1: local, no hosted change.** Owners' own apps and hosts, end to end.
@@ -121,7 +144,8 @@ everything after it is a workflow bashy already has.
 | D1 `3516bac13231` (accepted) | Client capture: `pkg/feedback`, with allowlist redaction, a signature, a count, an off switch and the `feedback` verb. |
 | Intake `9106cf6cbc63` | `pkg/issue.File` and `bashy feedback request`. `site_request` gains a bug or feature kind; Genie and `shape_wish` file the same todo. |
 | Route and triage `41970930b095` | The `triage` request kind; a YAML policy; the admin's `team-triage.bsh` (delegate, park, raise or escalate); p0 runtime errors shape at once; the reporter is told on close. |
-| Proof `9b134b044799` | Sandbox e2e with fakes: a visitor's Saturday-hours request for Riverside Bikes runs from todo through triage and shaping to a closed todo with the reporter told; a client runtime error shapes at once as p0; repeats count; the off switch stops capture. |
+| Owner rules `36f57254d9e9` | Folded in. The owner's automatic-approval rules as YAML, checked by code at approval time (extra opening hours; a price change within a limit), and the decision records the rule. Requests outside the rules go to the owner. It reuses the approval chain and delegation as they are. The same file carries the triage defaults. |
+| Proof `9b134b044799` | It extends `starter-gate-e2e` `recipe-visitor-aoc` (the demo's four-person Saturday story) with the 812 assertions above, plus the questions-off and 20-percent negatives. A shapeware console incident files p0 and shapes at once, and a repeat raises the count. |
 
 **Phase 2: crosses the hub, rides the release train.** dhnt's own defects
 reach its maintainers.
