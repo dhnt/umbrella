@@ -74,49 +74,67 @@ client and the hosted hub.
 3. **Triage.** No one owns the queue. There is no designated manager, no
    priority rule and no path from the queue into an epic's sprints.
 
-## One queue, two lanes
+## Architecture (agreed with the owner, 2026-12-07)
 
-- **The queue's triage point is the chain of command** (`bashy team`, Sprint
-  791). A host role, `admin:autofix`, is grafted under the steward and held by
-  whoever the owner configures, a person or an agent. Every report is raised
-  as a chain request (`bashy approve request`, routed by the chain), so it
-  reaches that admin first.
-- **The admin delegates or escalates.** To delegate, the admin pulls the item
-  into the `autofix` epic's sprint and hands it to its conductor or an agent.
-  To escalate, it passes the item up. An undecided report climbs on the
-  chain's existing deadlines (steward, then assistant, then owner), so nothing
-  waits on a vacant seat. There is no new daemon and no new routing.
-- **Runtime errors: p0, start at once.** A captured runtime error (the
-  client's, the hub's, or a shapeware app's console incident) is filed p0 and
-  starts shaping immediately under the existing guard (bounds, off switch,
-  decision log). The chain request that reaches the admin is a notice, so
-  nothing waits for an answer. It escalates only if the automatic attempt
-  fails or runs out of bounds.
-- **User requests: triaged by the admin.** A bug or feature request from any
-  user, public visitors included, is raised as a chain request carrying the
-  fenced request text, the reporter's tier (visitor, member or owner) and its
-  source. The admin deduplicates it, sets the priority (reproducible bug p1,
-  feature p2, unless the owner sets otherwise), and delegates or escalates. A
-  request pulled into a sprint is shaped through the normal workflow.
+**An issue is a todo with a source.** The only new concept is a detector;
+everything after it is a workflow bashy already has.
+
+1. **Detect.** Every source files the same thing through one helper
+   (`pkg/issue.File`): a todo in the existing store. It carries `--origin`,
+   `--reporter` and `--id` (Sprint 730 F2). The id is derived from a signature
+   or the normalized text, so a repeat raises a count instead of adding an
+   item. Text is fenced. The todo store is the queue: an owner's app files
+   into the owner's store, and the dhnt product into its repository's store
+   (Phase 2, through the hub). The sources are:
+   - client runtime failures (D1);
+   - the hub's server errors (Phase 2);
+   - shapeware console incidents (Sprint 730);
+   - user requests: `site_request` from visitors, Genie and `shape_wish` from
+     members, and `bashy feedback request`.
+2. **Route.** A small YAML policy plus the chain of command (`bashy team`,
+   `approve request`).
+   - A runtime error in something with a known owner shapes at once, as p0,
+     under the `shape auto` guard, and only notifies the chain.
+   - Everything else raises a chain request of kind `triage`. The first seat
+     whose `decides` includes `triage` takes it: `admin:autofix`, held by a
+     person or an agent the owner seats. That seat delegates or escalates, and
+     a request left undecided climbs on the chain's deadlines.
+   - `triage` is a tag a role decides, not a new kind of seat.
+   - An agent in that seat runs one skill-script by the policy and escalates
+     only the exceptions.
+3. **Resolve.** Two existing paths. An app or shapeware issue goes through
+   shaping (wish, candidate, verify, activate or offer, undo). A product code
+   issue becomes a story in the `autofix` sprint (weave, review, merge, release
+   train). The todo closes with its evidence, and the reporter is told through
+   the channel it came in on: the inbox for members and owners, and the site
+   request's reply record for visitors.
+4. **Learn.** A closed issue leaves a known-issue note or a candidate kb page.
+   After go-live, the release train's real-use checks come back in as detector
+   input.
 
 ## Stories
 
-| # | Story | Repo | Size | Reuses |
-|---|---|---|---|---|
-| D1 | **Client capture.** Three things write one defect record each to a local outbox: a failed bashy verb (non-zero exit with its correction envelope), a panic, and a flag wish. The record is redacted: verb path, flag names, error code and class, the cause text after redaction, OS and architecture, and bashy version, with no argument values, paths, hosts, emails or tokens. A signature (verb, code, version) deduplicates repeats and counts them. Verbs: `bashy feedback ls`, `show`, `off`, `on`. Capture never changes the command's exit status or output. | yoke (`pkg/feedback`), bashy (hook where the envelope is printed) | M | `pkg/recommend`, `pkg/flagwish` |
-| D2 | **Transport and hub aggregation.** The outbox drains to the user's hub at an existing network moment (inbox, update or connect), never blocking, with a retry. Wire: `POST /api/v1/feedback` (the caller's token; records only) and `GET /api/v1/admin/feedback` (maintainers: signature, count, first and last seen, sample record). Built in the fake hub (`pkg/fleet/cloudboxfake`) first. The hosted endpoint is merged to dev, verified on the gate host, and rides the release train. | yoke, hosted | M | fake hub, hub token auth |
-| D3 | **Maintainer feed.** `shape-feed` gains a source `hub-feedback`. It reads the aggregated reports with a maintainer token, files one todo per signature (id derived from the signature, so a re-read creates no duplicate, with the count updated), and calls `shape wish` on the product's shapeware under the existing guard. For the product's own source repository, the run ends at a verified candidate offered to the maintainers. Auto-merge into a product branch is not part of this sprint (see decisions). | bashy (`examples/shape-feed`), yoke | S-M | Sprint 730 F2/F3 |
-| D4 | **The hub as a source.** The hub's own unhandled server errors (5xx and panics in its handlers) write records with the same schema, already redacted, into the same store D2 aggregates. Hosted only, release train. | hosted | S | D2 store |
-| D6 | **The queue and its admin in the chain of command.** One queue in the todo store (origin `feedback`, kind bug or feature, reporter tier, source ref, signature or request id). A host role, `admin:autofix`, is grafted under the steward (`bashy team add admin:autofix --reports-to steward --scope host`), held by a configured person or agent, and decides `feedback` requests. Each queued item raises one chain request to it. A runtime error's request is a p0 notice; its shaping has already started. The admin delegates (pulls the item into the `autofix` epic's sprint with `todo edit --sprint` and assigns it) or escalates, and each decision is recorded on the item. An undecided request climbs on the chain's deadlines. In tests a fake agent holds the seat and answers on the owner's behalf. | yoke (team request kind, todo), bashy skill-script | M | `bashy team`, `bashy approve request`, timed climb, the todo store |
-| D7 | **User-initiated requests from every tier, visitors included.** `site_request` keeps its per-site opt-in and rate limit, and gains a kind (question, bug or feature). Today it messages the site's first admin. Instead, a bug or feature becomes a queued item and a chain request to `admin:autofix`, as fenced, untrusted text; a plain question keeps today's message. Members and owners file through `shape_wish` and the Genie button, and on the CLI through `bashy feedback request "..."`, into the same queue. Proof row with fakes: a visitor asks Riverside Bikes for Saturday hours; the request reaches the admin seat; the admin delegates it; shaping produces a verified change (agent-bench `visitor-aoc`). | bashy (mcp_site, feedback verb), agent-bench | M | `site_request`, the Genie wish form, `shape_wish`, `bashy team` |
-| D5 | **Proof.** A sandbox e2e with fakes on the gate host, extending `tests/field-loop-e2e`. Besides the runtime-error path, it covers a visitor's request reaching the queue and being triaged. A fake user's bashy fails a verb, which yields one redacted record (asserted free of the fixture's email, path and host). It reaches the fake hub, and a second failure raises the count, not the record total. The `hub-feedback` feed files one todo and one wish that the fake agent verifies. `bashy feedback off` stops capture. A fake hub 5xx yields a record with the same schema. field-loop-e2e and circle-chat-e2e stay green by name. | bashy tests | M | field-loop-e2e harness |
+**Phase 1: local, no hosted change.** Owners' own apps and hosts, end to end.
 
-Order:
-1. D1 (running), then D2 and D3 in parallel (both against the fake hub).
-2. D6 after D3. D7 can start once D6 defines the queue fields.
-3. D5 last; it also covers D6 and D7.
-4. D4 runs alongside D2 on the hosted side. Merge yoke first, then the bashy cascade
-(every nested module), then the umbrella gitlinks.
+| Story | Scope |
+|---|---|
+| D1 `3516bac13231` (accepted) | Client capture: `pkg/feedback`, with allowlist redaction, a signature, a count, an off switch and the `feedback` verb. |
+| Intake `9106cf6cbc63` | `pkg/issue.File` and `bashy feedback request`. `site_request` gains a bug or feature kind; Genie and `shape_wish` file the same todo. |
+| Route and triage `41970930b095` | The `triage` request kind; a YAML policy; the admin's `team-triage.bsh` (delegate, park, raise or escalate); p0 runtime errors shape at once; the reporter is told on close. |
+| Proof `9b134b044799` | Sandbox e2e with fakes: a visitor's Saturday-hours request for Riverside Bikes runs from todo through triage and shaping to a closed todo with the reporter told; a client runtime error shapes at once as p0; repeats count; the off switch stops capture. |
+
+**Phase 2: crosses the hub, rides the release train.** dhnt's own defects
+reach its maintainers.
+
+| Story | Scope |
+|---|---|
+| D2 `2efcbf60f159` | The outbox drains to the hub; the hub aggregates by signature. Fake hub first, then hosted. |
+| D3 `fb4986ef4ce2` | `shape-feed` source `hub-feedback`, into the product repository's store; ends at a verified candidate. |
+| D4 `c25079be2d18` | The hub's own server errors as a detector, with the same schema. |
+
+Order: Phase 1 runs Intake and Route in parallel (yoke first, then bashy),
+then the Proof. Phase 2 starts once Phase 1 is accepted. Merge yoke first, then
+the bashy cascade (every nested module), then the umbrella gitlinks.
 
 ## Decisions (made by the manager under the owner's direction; the owner may override)
 

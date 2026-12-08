@@ -1,10 +1,10 @@
 ---
 id: fb4986ef4ce2
 kind: feature
-title: 'D3 Maintainer feed: shape-feed source hub-feedback turns aggregated defects into one todo per signature and a shaping wish under the existing guard; product repositories end at a verified candidate'
+title: 'Phase 2 · D3 Maintainer feed: shape-feed source hub-feedback turns aggregated defects into one todo per signature and a shaping wish under the existing guard; product repositories end at a verified candidate'
 seq: 3801
 status: todo
-priority: p1
+priority: p2
 created: 2026-12-08T06:19:09.009502Z
 sprint: 812
 sprint_id: a19a788d-766f-5484-a02a-6c3d363a4f5a
