@@ -3,12 +3,15 @@ id: 189b55f891ad
 kind: spike
 title: 'T0: Survey the hosted side of inbound calls (bashy, yoke and outpost surveyed 2026-12-06)'
 seq: 3570
-status: todo
+status: done
 priority: p0
 created: 2026-12-04T15:05:02.947788Z
+assignee: claude-opus5.5
 sprint: 801
 sprint_id: 8ab842f0-f529-5477-8a09-399f1f8329d6
 sprint_title: 'Vendor assistants as the primary interface: Muse and Google setup, and owner-only command tools'
+closed: 2026-12-08T00:48:54.9514Z
+closed_by: claude-opus5.5
 ---
 
 Where inbound calls enter an outpost on each channel; what the hub stamps today; where the share list is kept; which registered tools have no argument declaration; whether an effect cap can be set on a subshell. Acceptance: findings written into the plan; T1 to T8 confirmed, cut or merged, with reasons. See docs/sprint-788-master-execution-plan.md and docs/design-agent-identity-chain-taas.md.

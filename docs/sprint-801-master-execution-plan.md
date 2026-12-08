@@ -86,3 +86,14 @@ shared room enters the addressed agent's turn on `meet dispatch`, including
 a message from another owner. Sprint 795 decided on 2026-12-05 that a turn
 may run the room's own commands. Whether such a turn needs a tighter limit
 when the sender is another owner is the owner's call.
+
+## Hosted side of inbound calls (T0), 2026-12-07
+
+Read at source in the hosted service's repository (dev branch) and the public outpost repository. The findings describe behaviour on the public wire only.
+
+1. **What the hub stamps on a forwarded call.** The hub forwards a call to a host with its own short-lived host credential and the task and idempotency keys. It sends no relationship (owner, member or world) for the caller. The relationship is stamped on the host by outpost: before proxying to an app, outpost removes every identity and relationship header from the incoming request. It then re-stamps the caller's relationship, the owner as `owner`, and signs it with the app's secret (`X-Outpost-Relationship` and `X-Outpost-Relationship-Sig`). The T2 gate reads that signed stamp, so the owner's calls through the outpost-fronted door keep their command tools.
+2. **A stamp sent by the caller.** The hub passes through headers it does not own. Outpost removes the whole identity set on the host before re-stamping, and the stamp is signed with a secret the caller does not hold. A forged stamp is therefore discarded, or fails verification.
+3. **A second member row for the same owner and email.** Refused. Membership is unique per owner and email, and an invitation to an existing member reuses that member's row.
+4. **The hosted door (`bashy mcp serve --hosted`).** No hosted route calls it yet; the route is an open item in the hosted service's store. Its v1 identity carries no relationship, so T2's refusal on that door affects no live traffic today. Requirement recorded for the route: when it is built, it must send a verified relationship for the caller, or the owner gets no command tools through it. The check T2 asked for before the release train is therefore answered at source: no hosted traffic reaches that door.
+
+T1 to T8 from Sprint 788: nothing here changes the cuts recorded in that plan's survey section.

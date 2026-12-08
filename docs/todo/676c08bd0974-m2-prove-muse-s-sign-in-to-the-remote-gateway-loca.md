@@ -3,10 +3,11 @@ id: 676c08bd0974
 kind: spike
 title: 'M2: Prove Muse''s sign-in to the remote gateway (local stdio and loopback HTTP proven 2026-12-06)'
 seq: 3556
-status: todo
+status: assigned
 priority: p0
 reporter: muse
 created: 2026-12-04T14:19:18.836195Z
+assignee: muse-wonder
 sprint: 801
 sprint_id: 8ab842f0-f529-5477-8a09-399f1f8329d6
 sprint_title: 'Vendor assistants as the primary interface: Muse and Google setup, and owner-only command tools'

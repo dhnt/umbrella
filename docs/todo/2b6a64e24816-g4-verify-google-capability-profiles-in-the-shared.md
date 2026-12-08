@@ -3,10 +3,11 @@ id: 2b6a64e24816
 kind: test
 title: 'G4: Verify Google capability profiles in the shared Genie suite (bashy-only on Windows, macOS and Linux)'
 seq: 3565
-status: todo
+status: assigned
 priority: p1
 reporter: agy
 created: 2026-12-04T14:45:16.64289Z
+assignee: codex-85af6304
 sprint: 801
 sprint_id: 8ab842f0-f529-5477-8a09-399f1f8329d6
 sprint_title: 'Vendor assistants as the primary interface: Muse and Google setup, and owner-only command tools'
