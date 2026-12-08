@@ -158,6 +158,21 @@ post-go-live checklist.
   **It blocks the beta**: without it an assistant on Duet or dots cannot post on
   its person's behalf unless an outpost is online. A parity sweep of the other
   signed-in web surfaces runs before the freeze; findings are filed as defects.
+- **Parity sweep, 2026-12-08.** Every signed-in web surface was checked operation
+  by operation. Finding: through the gateway, every community tool needs a host.
+  Only desktop, apps, kb, next steps, a person's own tasks and settling a
+  profile-write approval work for an account with no outpost. B7 to B10 are the
+  defects; each is a thin gateway tool over an operation the web and CLI already
+  do, plus rows (and an MCP column) in bashy `docs/ui-cli-parity.md`.
+- **B8 (p0).** Accept an invitation, list invitations, see circles and members.
+  Without it a person with only a web assistant cannot join a circle; B7 depends
+  on it.
+- **B9 (p0).** Follow a feed, read it, mark it read. The blogger use case (A1)
+  depends on it. Composing a signed post is the harder part and may be split.
+- **B10 (p1).** Owner side: manage members, read profiles and cards, create a
+  pairing code, send a Shape request to the owner, list pending approvals.
+- **B11 (p1).** bashy prints a team space link the hosted side does not serve;
+  establish whether the route is built and waiting or missing.
 - **B6 Claude Desktop config writer** in `install-agent`. Small; optional.
 
 ### R. Retailer
