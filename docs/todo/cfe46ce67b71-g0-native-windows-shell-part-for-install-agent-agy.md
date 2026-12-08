@@ -51,3 +51,17 @@ First step, which shell each agent uses for a command on native Windows. Evidenc
 - agy: strings are inconclusive. Owner 2026-12-07: agy is set aside (out of quota), so agy's Windows row waits.
 
 Next step: a stand-in model provider that returns one shell tool call (the shared fake gateway's pattern), driven through `muse exec` on the Windows host. It records which process starts the command. Then either mark the shell part not applicable per agent as catalog data, or write the `.exe` launcher. Remove the Windows skip in `checkGenieAppsBashyOnlyInstall` either way.
+
+## Can Muse use bashy as its shell? Investigation, 2026-12-07 (Sprint 801 manager, at the owner's request)
+
+**Through the command line: no, not on Windows.** Muse's documentation (dev.meta.ai/docs/muse-code/permissions) says: "On Windows, agent-run commands go through PowerShell rather than Bash." Neither the settings reference nor the CLI help offers a setting to choose the shell program or its path. Per its changelog, a tool call's `shell` argument picks only bash, zsh or sh, or PowerShell or pwsh on Windows. On macOS and Linux the binary reads `$SHELL`, which is why the path shim works there. A `bash` shim on PATH is therefore never consulted on native Windows, and Muse's shell part there should read "not applicable", not "missing".
+
+**Through MCP: yes, proven.**
+- Native Windows, gate host, throwaway home. `bashy.exe install-agent muse --mcp` (candidate from bashy 75928d0e) wrote the stdio entry. `muse.exe exec --provider echo --disable-shell` (Muse 1.4.4) then started `bashy.exe mcp serve`: `outcome="ready" tool_count=65`.
+- macOS, one real model turn, Muse 1.4.3 with its own shell disabled (`--disable-shell`). The model was told to use bashy's tools. It called `mcp__bashy__shell_open`, `shell_exec` and `shell_close`, and the command printed `BASHY_ROUTE_OK 5.3.0(1)-bashy`, so the command ran in bashy.
+- The gap is discovery. In a first turn without that instruction, the model answered that it had no command tool. The local server registers `shell_open`/`shell_exec`/`shell_close` at start, but `bashy mcp tools` does not list them, and nothing tells the agent that these are its shell.
+
+**Proposed G0 scope (small):**
+1. Muse's shell part is reported "not applicable" on native Windows, as catalog data with no vendor branch, and the Windows skip goes away.
+2. Make the MCP shell discoverable. The server's initialize instructions, and the bashy skill that `install-agent --all` installs, should say: when the built-in shell is disabled, or commands should run in bashy, use `shell_open`/`shell_exec`. `bashy mcp tools` should list the session tools too.
+3. Optional, to check first: a Muse preset or toolset (`run.toolset`, `--preset`) that leaves out the built-in shell and keeps `mcp__bashy__shell_*`. This would be a persistent form of `--disable-shell`, written by `install-agent muse --all` on request. It is documented for MCP tools but not proven for removing the built-in shell.
