@@ -271,9 +271,11 @@ and they make it by shaping their own version after release.
 
 - A person may ask for a shopping list kept and shared in their online
   drive, or for their tasks saved in the task service they already use.
-  Their agent shapes their copy of the app to do so, through the routes
-  `bashy apps` already adds (the person's own sign-in, tokens in
-  `bashy secret`).
+  Their agent shapes their copy of the app to do so with bashy tools only
+  (bashy is all you need): the tools bashy ships, and new custom tools the
+  person registers with bashy (`bashy commands add`, `bashy apps add` or
+  `bashy apps build`), with the person's own sign-in and tokens in
+  `bashy secret`. An app never reaches a store by a path outside bashy.
 - Such a version is that person's (or that team's) improved today, chat,
   shopping or tasks. Nobody else's changes.
 - **The starters need not be concerned.** A starter keeps its data in plain
