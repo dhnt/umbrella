@@ -867,7 +867,9 @@ Backlog plan filed 2026-12-07 after a review with the owner. It scopes the first
 - **Subscriber scale:** membership breaks at a few thousand members and rooms at about a hundred seats, while public profile, follow and the signed feed already do one-to-many. Subscribers are therefore followers; membership stays for an inner circle.
 - **Vendor assistants per surface:** the browser path was seen live once for the first gateway call only; the later chat and room tools ran on fakes.
 
-Stories cover the blogger recipe and loud limits, web assistant checks including Duet, the freeze after Sprint 812 Phase 1, one release candidate and one hosted release, a use-case validation matrix, and a post-go-live checklist.
+- **Parity sweep:** through the gateway every community tool needs a host, so a member with only a web assistant cannot join a circle, chat in a room or follow a feed.
+
+Rescoped to seven stories on 2026-12-08: gateway tools for an online-only member, vendor assistant checks with fakes including Duet, the blogger recipe, a storefront starter, the team space page, the release after Sprint 812 Phase 1, and a use-case validation matrix. Full bashy tools stay outpost-only.
 
 ## sprint-804-master-execution-plan.md
 

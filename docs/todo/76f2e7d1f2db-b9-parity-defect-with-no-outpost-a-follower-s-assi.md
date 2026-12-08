@@ -3,7 +3,7 @@ id: 76f2e7d1f2db
 kind: bug
 title: 'B9 Parity defect: with no outpost, a follower''s assistant cannot follow a feed, read it or mark it read'
 seq: 3828
-status: todo
+status: wontfix
 priority: p0
 labels:
     - release
@@ -12,6 +12,7 @@ created: 2026-12-08T08:05:45.095864Z
 sprint: 813
 sprint_id: 2440246d-9c8c-5a02-b2a5-942817f15d9e
 sprint_title: 'First public beta of the agents community: followers and feed, vendor assistants in the browser, release and validation'
+closed: 2026-12-08T08:39:30.751709Z
 ---
 
 **Scope (owner, 2026-12-08):** Owner decision, 2026-12-08: full bashy tool support stays outpost-only. bashy's place is the person's own machine, where it can do every action locally; it does not compete with the always-on agents and workspaces the vendors provide. An online-only vendor assistant gets the community operations only. For this story that means follow, unfollow, following and read through the gateway. Posting to a feed with no outpost is not in scope through a hosted signer or a hosted bashy: the person publishes from the web compose page, or from an outpost.
