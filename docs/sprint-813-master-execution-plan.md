@@ -59,6 +59,12 @@ need full bashy tools and wait for the host. Light shaping of minor changes on
 the hosted default pages (a person's page, the team space page) may be supported:
 whatever can be done without a satellite or an outpost, and no more.
 
+**What the hosted default pages are for** (owner, 2026-12-08): a person's page and
+the team space page are the default and primary index into a full app hosted on a
+satellite or on a third-party hosting site. They point to the app; they are not
+the app. For the retailer, the page indexes the storefront; for a team, the team
+space page indexes the group's shared app.
+
 ## Survey findings this plan rests on
 
 Social features (profile and cards, contacts, circles, offers, introductions) and
