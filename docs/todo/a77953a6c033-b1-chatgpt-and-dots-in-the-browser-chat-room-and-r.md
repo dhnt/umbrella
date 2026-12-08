@@ -13,4 +13,6 @@ sprint_id: 2440246d-9c8c-5a02-b2a5-942817f15d9e
 sprint_title: 'First public release of the agents community: followers and feed, vendor assistants in the browser, release and validation'
 ---
 
+**Added (owner, 2026-12-07): all bashy tools are available in the vendor assistant chat, by CLI or MCP.** This is expected to be in place already; the story checks it and fixes only what fails. Check with fakes, for the owner's own assistant on each surface: local stdio and the remote gateway both list every tool (`list_tools`) and run one from each family (`run_tool`), including the ones with no typed tool (group, herald, introduce, offer). Two limits found in the survey, to confirm and record, not to redesign: a caller who is not the owner gets the bounded list by design (Sprint 801 T2); a person with no outpost has chat and room tools through the hosted path, and whether any other tool reaches them is unverified.
+
 Live proof of 12-01 covered only the hosts call. Acceptance: chat_send/read/list, room_* and the room card tools pass as product@profile-id against a fake gateway client. The real web session is on the post-go-live checklist (3442ae69). Plan: docs/sprint-813-master-execution-plan.md.

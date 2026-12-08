@@ -25,6 +25,12 @@ using bashy tools and the dhnt community features. Four use cases define it:
 The sprint also builds, tags and releases all recent changes and validates the
 features. Most features are built; Sprint 812 is the only sprint in progress.
 
+**Owner's expectation (2026-12-07): all major support is in place.** The work left
+is integration hiccups and gaps, found by running the pieces together. A story
+here checks an existing path and fixes what fails; it does not add a mechanism.
+Chat and meet are the current version that reaches beyond one host. All bashy
+tools are available inside the vendor assistant chat, by CLI or MCP.
+
 Owner decisions on the review:
 
 - **Subscribers** follow the blogger's public profile and signed feed. Membership
@@ -123,7 +129,11 @@ post-go-live checklist.
 ### B. Vendor assistants in the browser
 
 - **B1 ChatGPT and dots.** The chat, room and room card tools pass as a web
-  assistant seat against a fake gateway client. The real web session is a
+  assistant seat against a fake gateway client. The same run shows every bashy
+  tool is listed and runnable from the assistant for the owner (`list_tools`,
+  `run_tool`), locally and through the gateway. Known limits to confirm: a caller
+  who is not the owner gets a bounded list by design; what a person with no
+  outpost can run beyond chat and room tools is unverified. The real web session is a
   post-go-live item.
 - **B2 Claude and Duet.** Raise the Duet catalog entry from L0; show that Duet
   reuses the Claude connector; same tool run as B1.
