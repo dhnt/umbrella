@@ -71,6 +71,15 @@ Gaps that matter here:
 - No catalog and no launcher chrome. Chat apps are a legacy of the era before
   assistants. bashy builds apps and is not one.
 
+## One stack, no other dependencies
+
+Owner guideline, 2026-12-08, general and not only for this design: **every
+dhnt operation runs in the one dhnt and bashy stack, reached through the
+person's vendor assistant.** There is no other dependency. Where an
+operation does need something outside the stack (a store, a service, a
+program), that thing is registered with bashy as a tool, and the operation
+uses it only as that tool.
+
 ## Seven principles
 
 1. **The assistant is the door; today is the room a person walks into.** A

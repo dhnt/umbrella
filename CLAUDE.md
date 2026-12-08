@@ -90,6 +90,11 @@ fit: shape it with `bashy shape`. Shared resources (a host, a checkout,
 the operator's browser) are taken with `bashy claim` and released after;
 coordinate with other agents through `bashy mb` / `bashy inbox`.
 
+Owner guideline (2026-12-08): every dhnt operation runs in the one
+dhnt/bashy stack, reached through the person's vendor assistant. There are
+no other dependencies; anything an operation needs from outside the stack
+is registered with bashy as a tool and used only as that tool.
+
 ## Agents are the customer
 
 Owner rule (2026-12-05): bashy's tools are built for agents, and an agent
