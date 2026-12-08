@@ -264,6 +264,25 @@ stores data that belongs to an app.**
   a today shows only coordination facts the hosted plane already has, such
   as an open approval. It never shows a stored copy of app data.
 
+### The person's own choice of storage
+
+Owner note, 2026-12-08: where an app keeps its data is the person's choice,
+and they make it by shaping their own version after release.
+
+- A person may ask for a shopping list kept and shared in their online
+  drive, or for their tasks saved in the task service they already use.
+  Their agent shapes their copy of the app to do so, through the routes
+  `bashy apps` already adds (the person's own sign-in, tokens in
+  `bashy secret`).
+- Such a version is that person's (or that team's) improved today, chat,
+  shopping or tasks. Nobody else's changes.
+- **The starters need not be concerned.** A starter keeps its data in plain
+  files on the outpost or satellite and has no storage options, no adapters
+  and no settings for this. Choice of storage is a result of software
+  shaping, not a feature of the starter.
+- The rule above still holds: whichever store the person chooses is theirs,
+  and the hosted plane holds none of it.
+
 ## What this note does not do
 
 It changes no sentence and adds no word to the official list; the word and
