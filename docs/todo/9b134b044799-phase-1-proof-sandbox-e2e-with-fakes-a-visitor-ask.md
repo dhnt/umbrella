@@ -16,3 +16,7 @@ Plan: docs/sprint-812-master-execution-plan.md, Phase 1, Proof. Fake accounts on
 ## Re-scoped 2026-12-07 (owner: cover the Riverside Bikes demo video)
 
 The proof extends bashy tests/starter-gate-e2e recipe-visitor-aoc, the demo's four-person Saturday story (visitor, admin, contractor, owner), instead of field-loop-e2e. It asserts the todo filed from the visitor's site_request, the triage request reaching the admin's seat, the delegation to the contractor, the policy-checked approval (Saturday hours allowed by rule), the reply to the visitor, and the time from question to bookable recorded on the todo. Negatives: questions-off still refuses, and a 20 percent price request goes to the owner. Fake accounts only.
+
+## Generality, 2026-12-07 (owner)
+
+The demo is one use case. The same proof also runs on form, the Sprint 730 field-loop app, with its own fixture rules: a visitor bug, triage, a fix, approval and the reply. No app-specific code is allowed in bashy or yoke; rules and examples are fixture data.

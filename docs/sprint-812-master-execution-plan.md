@@ -116,6 +116,11 @@ everything after it is a workflow bashy already has.
 
 **Every shaped app gets this with no change to the app.** The issue path lives in the shapeware layer bashy already serves in front of every shaped app: the website shaping layer, the site MCP (`site_request`, `shape_wish`), the Genie and Shape panel, and console incidents. It is switched per app with the existing `site.json` and `shaped.json` settings: `visitor_questions` for visitor intake, and the Sprint 730 `shape auto` guard. Riverside Bikes, a starter app, gets all of it with no change to its own code.
 
+**Generality (owner, 2026-12-07): the demo is one use case, not the design.** The issue workflow (intake, triage through the chain, shaping, policy-checked approval, reply, learn) must work the same for any shapeable app.
+- **No app-specific code.** Nothing in bashy or yoke names Riverside Bikes, opening hours, prices or any other domain term. The owner's rules are generic. A rule matches on request kind, reporter tier, source and labels, and may bound a numeric field the request declares (a limit with a unit). Riverside's Saturday and 5-percent rules are fixture data only.
+- **The admin's delegation is generic.** It names a role and a shaping target, never a feature.
+- **Two unrelated apps in the proof.** The workflow is proven on Riverside Bikes, the demo, and on `form`, the Sprint 730 field-loop app, with no change to either app.
+
 **The demo video's story** (four people, Saturday opening; todos d42aa8d5 and a1fb1acc; Sprint 794 R2k built it as the `recipe-visitor-aoc` row in bashy `tests/starter-gate-e2e`), mapped to this sprint:
 
 | Demo step | Today | With Sprint 812 |
@@ -144,8 +149,8 @@ The admin's Shape button (todo a1fb1acc, H2) files through `shape_wish` into the
 | D1 `3516bac13231` (accepted) | Client capture: `pkg/feedback`, with allowlist redaction, a signature, a count, an off switch and the `feedback` verb. |
 | Intake `9106cf6cbc63` | `pkg/issue.File` and `bashy feedback request`. `site_request` gains a bug or feature kind; Genie and `shape_wish` file the same todo. |
 | Route and triage `41970930b095` | The `triage` request kind; a YAML policy; the admin's `team-triage.bsh` (delegate, park, raise or escalate); p0 runtime errors shape at once; the reporter is told on close. |
-| Owner rules `36f57254d9e9` | Folded in. The owner's automatic-approval rules as YAML, checked by code at approval time (extra opening hours; a price change within a limit), and the decision records the rule. Requests outside the rules go to the owner. It reuses the approval chain and delegation as they are. The same file carries the triage defaults. |
-| Proof `9b134b044799` | It extends `starter-gate-e2e` `recipe-visitor-aoc` (the demo's four-person Saturday story) with the 812 assertions above, plus the questions-off and 20-percent negatives. A shapeware console incident files p0 and shapes at once, and a repeat raises the count. |
+| Owner rules `36f57254d9e9` | Folded in. The rules are generic (kind, tier, source, labels, and a bounded numeric field with a unit); app examples are fixture data only. The owner's automatic-approval rules as YAML, checked by code at approval time (extra opening hours; a price change within a limit), and the decision records the rule. Requests outside the rules go to the owner. It reuses the approval chain and delegation as they are. The same file carries the triage defaults. |
+| Proof `9b134b044799` | It extends `starter-gate-e2e` `recipe-visitor-aoc` (the demo's four-person Saturday story) with the 812 assertions above, plus the questions-off and 20-percent negatives. A shapeware console incident files p0 and shapes at once, and a repeat raises the count. The same run then repeats on `form` (field-loop-e2e's app), with its own fixture rules: a visitor bug, triage, a fix, approval and the reply, with no change to bashy or the app between the two. |
 
 **Phase 2: crosses the hub, rides the release train.** dhnt's own defects
 reach its maintainers.

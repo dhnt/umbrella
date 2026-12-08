@@ -27,3 +27,5 @@ Owner, 2026-12-05 (second note): the shape of it is that customers bargain with 
 ## Folded into Sprint 812, 2026-12-07 (manager)
 
 This is the policy half of Sprint 812 route and triage (plan: docs/sprint-812-master-execution-plan.md, section "Built-in shapeware support, and the Riverside Bikes demo"). One YAML rule file per app, owned by the owner, checked by code at approval time. It covers the demo's Saturday hours, the price within a limit, and the triage defaults. It reuses the approval chain and delegation as they are.
+
+Generality (owner, 2026-12-07): the rule language is generic (kind, tier, source, labels, and a bounded numeric field with a unit). Saturday hours and the 5 percent limit are Riverside fixture data, never code.
