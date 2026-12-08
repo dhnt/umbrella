@@ -3,12 +3,15 @@ id: 03038fdc0a96
 kind: task
 title: '803 Step 2 item 2: co-owners can approve a shaped app (an approve audience beside edit and shape); style rows family, friends and classmates are red'
 seq: 3794
-status: todo
+status: done
 priority: p1
 created: 2026-12-08T02:11:21.201456Z
+assignee: claude-opus5.5
 sprint: 803
 sprint_id: 063b166d-6a9a-5f7e-b17d-82aa99782315
 sprint_title: 'Team space: A/O/C for any team style'
+closed: 2026-12-08T05:55:02.625942Z
+closed_by: claude-opus5.5
 ---
 
 Plan: docs/sprint-803-master-execution-plan.md, Step 2 item 2, filed because Step 1 showed it red.

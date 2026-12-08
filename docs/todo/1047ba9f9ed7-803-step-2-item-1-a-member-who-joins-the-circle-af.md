@@ -3,12 +3,15 @@ id: 1047ba9f9ed7
 kind: task
 title: '803 Step 2 item 1: a member who joins the circle after a room opened cannot post until a seated member runs meet invite; rooms opened for a team should admit the team''s members'
 seq: 3795
-status: todo
+status: done
 priority: p1
 created: 2026-12-08T02:30:57.211504Z
+assignee: claude-opus5.5
 sprint: 803
 sprint_id: 063b166d-6a9a-5f7e-b17d-82aa99782315
 sprint_title: 'Team space: A/O/C for any team style'
+closed: 2026-12-08T05:55:04.44055Z
+closed_by: claude-opus5.5
 ---
 
 Plan: docs/sprint-803-master-execution-plan.md, Step 2 item 1. Filed because Step 1 showed it red.
