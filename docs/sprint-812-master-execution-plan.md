@@ -76,17 +76,28 @@ client and the hosted hub.
 
 ## One queue, two lanes
 
-- **Runtime errors: p0, no triage.** A captured runtime error (the client's, the
-  hub's, or a shapeware app's console incident) is filed p0 and starts shaping
-  at once under the existing guard (bounds, off switch, decision log). The
-  triage manager is told about it, but nothing waits for the manager.
-- **User requests: triaged.** A bug or feature request from any user lands in
-  the same queue as untrusted, fenced text, with the reporter's tier (visitor,
-  member or owner).
-  - The designated `autofix` manager deduplicates it, sets a priority, and
-    either pulls it into the epic's current sprint or parks it in the backlog.
-  - A request that becomes a story is shaped through the normal workflow.
-  - The owner can override any decision through the chain of command.
+- **The queue's triage point is the chain of command** (`bashy team`, Sprint
+  791). A host role, `admin:autofix`, is grafted under the steward and held by
+  whoever the owner configures, a person or an agent. Every report is raised
+  as a chain request (`bashy approve request`, routed by the chain), so it
+  reaches that admin first.
+- **The admin delegates or escalates.** To delegate, the admin pulls the item
+  into the `autofix` epic's sprint and hands it to its conductor or an agent.
+  To escalate, it passes the item up. An undecided report climbs on the
+  chain's existing deadlines (steward, then assistant, then owner), so nothing
+  waits on a vacant seat. There is no new daemon and no new routing.
+- **Runtime errors: p0, start at once.** A captured runtime error (the
+  client's, the hub's, or a shapeware app's console incident) is filed p0 and
+  starts shaping immediately under the existing guard (bounds, off switch,
+  decision log). The chain request that reaches the admin is a notice, so
+  nothing waits for an answer. It escalates only if the automatic attempt
+  fails or runs out of bounds.
+- **User requests: triaged by the admin.** A bug or feature request from any
+  user, public visitors included, is raised as a chain request carrying the
+  fenced request text, the reporter's tier (visitor, member or owner) and its
+  source. The admin deduplicates it, sets the priority (reproducible bug p1,
+  feature p2, unless the owner sets otherwise), and delegates or escalates. A
+  request pulled into a sprint is shaped through the normal workflow.
 
 ## Stories
 
@@ -96,8 +107,8 @@ client and the hosted hub.
 | D2 | **Transport and hub aggregation.** The outbox drains to the user's hub at an existing network moment (inbox, update or connect), never blocking, with a retry. Wire: `POST /api/v1/feedback` (the caller's token; records only) and `GET /api/v1/admin/feedback` (maintainers: signature, count, first and last seen, sample record). Built in the fake hub (`pkg/fleet/cloudboxfake`) first. The hosted endpoint is merged to dev, verified on the gate host, and rides the release train. | yoke, hosted | M | fake hub, hub token auth |
 | D3 | **Maintainer feed.** `shape-feed` gains a source `hub-feedback`. It reads the aggregated reports with a maintainer token, files one todo per signature (id derived from the signature, so a re-read creates no duplicate, with the count updated), and calls `shape wish` on the product's shapeware under the existing guard. For the product's own source repository, the run ends at a verified candidate offered to the maintainers. Auto-merge into a product branch is not part of this sprint (see decisions). | bashy (`examples/shape-feed`), yoke | S-M | Sprint 730 F2/F3 |
 | D4 | **The hub as a source.** The hub's own unhandled server errors (5xx and panics in its handlers) write records with the same schema, already redacted, into the same store D2 aggregates. Hosted only, release train. | hosted | S | D2 store |
-| D6 | **Feedback queue and the triage manager.** One queue in the todo store (origin `feedback`, kind bug or feature, reporter tier, source ref, signature or request id), fed by D3 (runtime errors, p0, auto-started) and D7 (user requests). The designated `autofix` manager seat runs on `bashy schedule`: it deduplicates, sets the priority (runtime error p0; reproducible bug p1; feature p2 unless the owner says otherwise), pulls items into the `autofix` epic's current sprint (`todo edit --sprint`) or the backlog, and records each decision on the item. An agent in the chain of command answers on the owner's behalf in tests; the owner can override. | yoke (todo, sprint), bashy skill-script | M | todo store, `bashy schedule`, chain of command |
-| D7 | **User-initiated requests from every tier, visitors included.** `site_request` gains a request kind (bug or feature) and files the request into the owner's queue (D6) as fenced, untrusted text, besides the admin message. It is still rate-limited and still opt-in per site. Members and owners file through `shape_wish` and the Genie button into the same queue, and on the CLI through `bashy feedback request "..."`. Proof row: a visitor asks Riverside Bikes for Saturday hours, it lands in the queue, triage pulls it in, and shaping produces the change (agent-bench `visitor-aoc` with fakes). | bashy (mcp_site, feedback verb), agent-bench | M | `site_request`, the Genie wish form, `shape_wish` |
+| D6 | **The queue and its admin in the chain of command.** One queue in the todo store (origin `feedback`, kind bug or feature, reporter tier, source ref, signature or request id). A host role, `admin:autofix`, is grafted under the steward (`bashy team add admin:autofix --reports-to steward --scope host`), held by a configured person or agent, and decides `feedback` requests. Each queued item raises one chain request to it. A runtime error's request is a p0 notice; its shaping has already started. The admin delegates (pulls the item into the `autofix` epic's sprint with `todo edit --sprint` and assigns it) or escalates, and each decision is recorded on the item. An undecided request climbs on the chain's deadlines. In tests a fake agent holds the seat and answers on the owner's behalf. | yoke (team request kind, todo), bashy skill-script | M | `bashy team`, `bashy approve request`, timed climb, the todo store |
+| D7 | **User-initiated requests from every tier, visitors included.** `site_request` keeps its per-site opt-in and rate limit, and gains a kind (question, bug or feature). Today it messages the site's first admin. Instead, a bug or feature becomes a queued item and a chain request to `admin:autofix`, as fenced, untrusted text; a plain question keeps today's message. Members and owners file through `shape_wish` and the Genie button, and on the CLI through `bashy feedback request "..."`, into the same queue. Proof row with fakes: a visitor asks Riverside Bikes for Saturday hours; the request reaches the admin seat; the admin delegates it; shaping produces a verified change (agent-bench `visitor-aoc`). | bashy (mcp_site, feedback verb), agent-bench | M | `site_request`, the Genie wish form, `shape_wish`, `bashy team` |
 | D5 | **Proof.** A sandbox e2e with fakes on the gate host, extending `tests/field-loop-e2e`. Besides the runtime-error path, it covers a visitor's request reaching the queue and being triaged. A fake user's bashy fails a verb, which yields one redacted record (asserted free of the fixture's email, path and host). It reaches the fake hub, and a second failure raises the count, not the record total. The `hub-feedback` feed files one todo and one wish that the fake agent verifies. `bashy feedback off` stops capture. A fake hub 5xx yields a record with the same schema. field-loop-e2e and circle-chat-e2e stay green by name. | bashy tests | M | field-loop-e2e harness |
 
 Order:
@@ -119,9 +130,13 @@ Order:
   own source, an automatic merge to main is out of scope. The Sprint 730
   auto-activation rule stays as it is for a user's shapeware apps.
 
-- **Priority rule.** Runtime errors are p0 and start at once. User requests
-  are triaged: a reproducible bug is p1 and a feature is p2, unless the owner
-  sets otherwise.
+- **Priority rule.** Runtime errors are p0 and start at once. The admin
+  triages user requests: a reproducible bug is p1 and a feature is p2, unless
+  the owner sets otherwise.
+- **Triage is a chain-of-command seat, not a new service.** The owner chooses
+  who holds `admin:autofix`, a person or an agent. Escalation and delegation
+  are the Sprint 791 chain's own, and an empty seat falls through to the
+  steward and above.
 - **Visitor text is untrusted.** It is fenced (the Sprint 730 fence helper),
   rate-limited, and never runs as an instruction.
 
