@@ -108,9 +108,10 @@ post-go-live checklist.
 - **A1 Blogger recipe.** Audience follows the public profile and feed; members
   are a small inner circle. One recipe, one kb page, one sandbox e2e with one
   publisher and many fake followers.
-- **A2 Follower reply path.** How a follower reaches the blogger. Options: the
-  agent route published on the public card, or a visitor request through the
-  Sprint 812 intake. Owner decision first.
+- **A2 Follower reply path: folded into A1, no new work.** Owner, 2026-12-07: a
+  follower or subscriber uses a vendor assistant; classic methods are not
+  supported. The follower's assistant reaches the blogger through the agent route
+  published on the public card. A1's e2e shows it once.
 - **A3 Loud limits.** A member list past the read cap and a room roster past the
   envelope limit each fail with a non-zero exit and an error that names the fix.
   The two `--json` cut-off cases are fixed.
@@ -131,9 +132,13 @@ post-go-live checklist.
 - **B4 agy, Gemini, Spark.** The redirect allowlist change rides the hosted
   release; the live re-check is a post-go-live item.
 - **B5 Gateway gaps.** A member with no outpost (stub on the outpost door;
-  confirm the hosted path covers it); a person posting from the room card over the
-  hosted gateway (owner decision: required or read-only); a rendered in-chat card
-  check; the stale expected-failure guard in `circle-chat-e2e`.
+  confirm the hosted path covers it); a rendered in-chat card check; the stale
+  expected-failure guard in `circle-chat-e2e`. **No new posting path** (owner,
+  2026-12-07): on every surface (Duet, dots, desktop, terminal) the person uses
+  the same bashy app to chat, post and view, as an out-of-band channel beside the
+  vendor assistant's own chat. Those chat and meet features were built in earlier
+  sprints. The story checks with fakes that each surface leads the person to that
+  app and fixes only what fails; the room card stays a view with a link.
 - **B6 Claude Desktop config writer** in `install-agent`. Small; optional.
 
 ### R. Retailer
@@ -143,7 +148,8 @@ post-go-live checklist.
   The items for sale are data (name, price, stock, condition for used items) and
   nothing is specific to bikes. It is listed with the other starters, and the
   starter gate and the visitor request flow pass on it with fake accounts. No
-  storefront starter exists today. No payment.
+  storefront starter exists today. No payment. It goes in bashy `examples/`, not
+  in bashy core, and is the minimum work based on the demo (KISS / MVP).
 
 ### C. Build, tag, release
 
@@ -186,6 +192,4 @@ follow D1. D2 follows the deploy.
 
 ## Open owner decisions
 
-- A2: the follower reply path.
-- B5: room card posting over the hosted gateway, required or read-only.
-- D3: which red cells block the release.
+- D3: which red cells block the beta.
