@@ -131,6 +131,15 @@ post-go-live checklist.
   check; the stale expected-failure guard in `circle-chat-e2e`.
 - **B6 Claude Desktop config writer** in `install-agent`. Small; optional.
 
+### R. Retailer
+
+- **R1 Storefront starter.** Owner, 2026-12-07: the retailer case is served by a
+  starter storefront, which is Riverside Bikes generalized to a generic catalog.
+  The items for sale are data (name, price, stock, condition for used items) and
+  nothing is specific to bikes. It is listed with the other starters, and the
+  starter gate and the visitor request flow pass on it with fake accounts. No
+  storefront starter exists today. No payment.
+
 ### C. Build, tag, release
 
 - **C1 Freeze.** After Sprint 812 Phase 1 is accepted: every module and umbrella
@@ -144,10 +153,8 @@ post-go-live checklist.
 
 - **D1 Use-case matrix before release.** Each use case maps to a named suite:
   classmates to the team space recipe; business to A/O/C with contractors; blogger
-  to A1; retailer to the Riverside Bikes visitor request gate that Sprint 812
-  extends, run with a generic catalog (owner, 2026-12-07): the items for sale are
-  fixture data, so the same proof holds for any small inventory or used items and
-  nothing in it is specific to bikes. The
+  to A1; retailer to the storefront starter (R1) on the visitor request gate that
+  Sprint 812 extends. The
   existing e2e suites stay green by name.
 - **D2 Post-go-live checklist.** Existing todo `3442ae69`, extended with: an
   installed bashy on real hosts for Sprints 809 and 810; a real three-vendor room;
@@ -159,7 +166,7 @@ post-go-live checklist.
 
 ## Order
 
-A1, A3, B3, B5 (stale guard) and B6 do not wait on the freeze and can start at
+A1, A3, B3, B5 (stale guard), B6 and R1 do not wait on the freeze and can start at
 once. C1 waits for Sprint 812 Phase 1. D1 runs on the frozen commit. C2 and C3
 follow D1. D2 follows the deploy.
 
