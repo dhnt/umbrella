@@ -53,6 +53,12 @@ The richer meet features (rounds, polls, dispatch to agents) run on the owner's
 or leader's host; an online-only member takes part in them through the room.
 Validation runs each use case in this shape.
 
+**With no host online** (owner, 2026-12-08), only limited chat and discussion is
+supported, through the delivery buffer. The full workflow and software shaping
+need full bashy tools and wait for the host. Light shaping of minor changes on
+the hosted default pages (a person's page, the team space page) may be supported:
+whatever can be done without a satellite or an outpost, and no more.
+
 ## Survey findings this plan rests on
 
 Social features (profile and cards, contacts, circles, offers, introductions) and
