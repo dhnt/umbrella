@@ -30,3 +30,12 @@ Plan: docs/sprint-803-master-execution-plan.md. Behavior: add style rows beside 
 - Existing cases stay green by name; the evidence JSON records each case.
 
 The proof runs only on the gate host's Linux lane, with fixture-name evidence; the dev box only compiles. Trailers: Sprint #803, Story-ID fe3533f9fe85.
+
+## Gate result, 2026-12-07 (Sprint 803 manager)
+
+- **Run A** (agent-bench `76f721a`): the style rows are in, and the pack check passes. `business` passes. `family`, `friends` and `classmates` are red at the approval step: Step 2 item 2, story `03038fdc`.
+- **Run B** (bashy `7ee6fdbb` and later): the circle-chat-e2e native gate ran on the gate host's Linux lane at bashy `39610ef8`. 42 of 43 cases pass, every existing case among them. `late_joiner_three_accounts_one_room` is red: Step 2 item 1, filed as its own story with the evidence.
+
+T3 stays open until the Step 2 stories turn these rows green. That is the plan's rule: a red row is a generic gap, fixed where it lives, never per style.
+
+Lane note: one remote command on the gate host's Linux lane is cut at about 10 minutes, and the relay can drop a quiet command's output. A cold build plus the gate exceeded that cap; with a warm build cache, the gate finished in about 5 minutes.
