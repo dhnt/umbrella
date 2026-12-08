@@ -234,3 +234,27 @@ Records are yoke `pkg/feedback.Record` (schema `dhnt-defect-v1`): signature, ver
 As in the umbrella CLAUDE.md: current heads, root cause before any fix, targeted
 tests on the dev box, the e2e on the gate host, hosts by role, and no hosted
 internals in this repository.
+
+## Outcome, 2026-12-08 (ended by claude-opus5.5)
+
+All stories accepted. The issue workflow is built-in shapeware support for any shaped app, built from primitives bashy already had.
+
+- **Detect.** `bashy feedback` capture (allowlist redaction, signature and count, off switch) and `pkg/issue.File` (a deduplicated todo in the app's own issue list, `bashy todo --app APP`).
+- **Route.** A `triage` request kind in the chain of command, the `admin:autofix` seat, and the owner's rules as YAML. The rules are checked by code at triage (`bashy approve rules`), and the decision records the rule id. Runtime errors are p0 and start shaping at once.
+- **Resolve.** Shaping through the existing workflow (`shape wish --todo`), then `todo --app APP resolve`, which replies to the reporter (visitors through `site_request_status`).
+- **Triage scripts.** `bashy team-triage` decides; `bashy triage --from feedback:APP` unifies it with the workflow's triage step.
+- **Phase 2.** The client drains its outbox to the hub. The hub aggregates by signature and records its own errors (`POST /api/v1/feedback`, `GET /api/v1/admin/feedback`; hosted `dev` 99c5c31, rides the release train). The maintainer feed is `shape-feed --source hub-feedback`.
+- **Evidence.**
+  - field-loop-e2e PASS on the gate host: the `form` case end to end, filing to close in 26.6s, plus the Sprint 730 checks.
+  - Hosted tests on the gate host, base against head: no new failures.
+  - Package and unit tests throughout.
+  - The starter-gate container lane (the Riverside demo rows) failed three times on venue reasons; the owner accepted on the field-loop evidence and moved the venue fix to Sprint 813 S7.
+- **Gaps found by the gate runs and fixed generically:**
+  - the shaping request text;
+  - the app issue list;
+  - `shape --todo` resolution in that list;
+  - tracking order;
+  - feedback origins in tracking;
+  - owner-session calls in the harness;
+  - `feedback request` flags for aggregate sources.
+- **Follow-up.** Live checks with real users after go-live (todo 3442ae69).
