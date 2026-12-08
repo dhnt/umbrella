@@ -3,11 +3,12 @@ id: fe3533f9fe85
 kind: test
 title: 'T3 Team space proof: style rows in the Riverside Bikes lane and three accounts in one room'
 seq: 3774
-status: todo
+status: assigned
 priority: p1
 labels:
     - e2e
 created: 2026-12-06T17:48:45.507609Z
+assignee: codex-gpt6-sol
 sprint: 803
 sprint_id: 063b166d-6a9a-5f7e-b17d-82aa99782315
 sprint_title: 'Team space: A/O/C for any team style'

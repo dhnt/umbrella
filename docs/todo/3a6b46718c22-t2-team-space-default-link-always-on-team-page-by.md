@@ -3,11 +3,12 @@ id: 3a6b46718c22
 kind: feature
 title: 'T2 Team space default link: always-on team page by the personal page path, with a redirect to a hosted app'
 seq: 3773
-status: todo
+status: assigned
 priority: p1
 labels:
     - shaping
 created: 2026-12-06T17:48:44.135814Z
+assignee: codex-85af6304
 sprint: 803
 sprint_id: 063b166d-6a9a-5f7e-b17d-82aa99782315
 sprint_title: 'Team space: A/O/C for any team style'
