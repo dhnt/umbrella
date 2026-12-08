@@ -155,6 +155,9 @@ post-go-live checklist.
   a CLI or MCP equivalent. The delivery buffer's public contract already accepts
   the assistant's sign-in, so the fix is a thin tool over existing routes. The
   hosted half ships on the release train.
+  **It blocks the beta**: without it an assistant on Duet or dots cannot post on
+  its person's behalf unless an outpost is online. A parity sweep of the other
+  signed-in web surfaces runs before the freeze; findings are filed as defects.
 - **B6 Claude Desktop config writer** in `install-agent`. Small; optional.
 
 ### R. Retailer
