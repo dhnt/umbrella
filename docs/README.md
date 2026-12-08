@@ -934,4 +934,4 @@ Sprint 819 sequences Bashy distribution across coding agents, MCP directories an
 
 ## sprint-819-master-execution-plan.md
 
-Draft execution plan for Sprint 819. Three work items with no feature stories: a front door check in which Claude, Codex, agy, Muse and OpenCode start from the bare link, a store tracker and listing pack covering each tool's connector, plugin, add-on or MCP store, and a publication checklist on the release train. It lists what "see dhnt.io" must answer for Bashy, outpost, satellite and the hosted hub, with acceptance, risks and open owner decisions.
+Draft execution plan for Sprint 819. Three work items with no feature stories: a front door check in which Claude, Codex, agy, Muse, OpenCode and ZCode start from the bare link, a store tracker and listing pack covering each tool's connector, plugin, add-on or MCP store, and a publication checklist on the release train. It lists what "see dhnt.io" must answer for Bashy, outpost, satellite and the hosted hub, with acceptance, risks and open owner decisions.

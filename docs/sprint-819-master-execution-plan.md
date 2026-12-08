@@ -10,9 +10,10 @@ An agent given only "see dhnt.io" can find, install and connect the dhnt stack a
 
 - No stories for new features. This sprint is checks, copy, tracking and submissions.
 - Pitch: "Bashy: your tools, apps and team, the same in every AI assistant."
-- Five agent tools and their siblings on desktop, mobile and browser: Claude, Codex, agy, Muse and OpenCode. No editors.
+- Six agent tools and their siblings on desktop, mobile and browser: Claude, Codex, agy, Muse, OpenCode and ZCode (GLM). Other tools stay demoted. No editors.
 - Keep track of the connector, plugin, add-on and MCP store of each, and apply or upload so that tool's users install Bashy easily.
-- "See dhnt.io" covers the whole stack: sign-up, install and build for Bashy first, then outpost, satellite and the hosted hub.
+- "See dhnt.io" covers the whole stack: sign-up, install and build for Bashy first, then outpost and satellite, and sign-up for the hosted hub.
+- The hosted hub (cloudbox) stays private. It is the authentication and coordination point for every outpost and Bashy installation. A satellite always has an outpost attached, so it connects the same way.
 - The agent is the screen (umbrella `CLAUDE.md`): agents discover first, store pages are the bridge.
 - Each vendor assistant that installs Bashy adds a point to an invisible matrix, the Bashy ecosystem, in which agents and their owners collaborate through dhnt and outpost. Installing is the first step; connecting through outpost is what joins the matrix.
 
@@ -20,7 +21,7 @@ An agent given only "see dhnt.io" can find, install and connect the dhnt stack a
 
 | # | Item | What it does | Closes on |
 |---|---|---|---|
-| A | Front door check | From a clean profile, give each of the five agent tools only the bare link. It must install and connect Bashy, make a first call, say what Bashy is, and answer how to sign up, install outpost, join or provision a satellite, and build the open-source parts from source. Fix the copy that fails (site text, README, kb, connect recipes). | One transcript per agent tool |
+| A | Front door check | From a clean profile, give each of the six agent tools only the bare link. It must install and connect Bashy, make a first call, say what Bashy is, and answer how to sign up, install outpost, join or provision a satellite, and build the open-source parts from source. Fix the copy that fails (site text, README, kb, connect recipes). | One transcript per agent tool |
 | B | Store tracker and listing pack | Fill the store tracker below from each vendor's current documentation. Write one source for the listing copy (name, subtitle, description, first prompt, beta note). Prepare each store's package or metadata, the MCP Registry entry included. Bring the Sprint 772 hosted packages to the approved pitch. | Every tracker row has a store, a route and a status; each prepared package passes that store's own validation |
 | C | Publication checklist | A release-train item: owner go per store, apply or upload, one real-account run after go-live, the listing URL, version and status written back to the tracker, and a dated todo for the thirty-day review. | Checklist filed and the go asked through the approval chain |
 
@@ -42,6 +43,7 @@ One row per agent tool and surface. Item B replaces every "to inventory" with th
 | Muse | terminal | to inventory | to inventory |
 | Meta AI (Muse sibling) | browser and mobile | connector preview | preview not open |
 | OpenCode | terminal and desktop | community listing | to inventory |
+| ZCode | terminal and desktop | plugin marketplace | to inventory |
 | All | any MCP client | official MCP Registry | to inventory |
 
 ## What "see dhnt.io" must answer
@@ -51,7 +53,7 @@ One row per agent tool and surface. Item B replaces every "to inventory" with th
 | Bashy (first and most important) | none needed | yes | yes |
 | Outpost | pair once | yes | yes |
 | Satellite | invite or provision | yes | yes |
-| Hosted hub | sign up and sign in | nothing to install | not offered; its source is private |
+| Hosted hub | sign up and sign in | nothing to install | not offered; it stays private |
 
 Item A checks each cell with an agent and fixes the text where the agent cannot answer. It adds no page that people must read: the answers are data an agent reads from the site, the README and the kb.
 
@@ -61,7 +63,7 @@ A and B run in parallel now. C waits for the release after Sprints 813, 814 and 
 
 ## Rules for every item
 
-- Existing paths only. `bashy install-agent` already connects all five agent tools; a failure is a defect to file (p0, onboarding), not new scope.
+- Existing paths only. `bashy install-agent` already connects all six agent tools; a failure is a defect to file (p0, onboarding), not new scope.
 - Clean profiles on a test host, never the dev box's real configuration.
 - Nothing is applied for, uploaded or published in A or B. Every submission is in C and needs the owner's go.
 - Hosted page text changes ride the release train.
@@ -70,7 +72,7 @@ A and B run in parallel now. C waits for the release after Sprints 813, 814 and 
 
 ## Acceptance
 
-1. Five transcripts: bare link to first successful call, each within five minutes.
+1. Six transcripts: bare link to first successful call, each within five minutes.
 2. Each agent tool's answer to "what is Bashy?" matches the pitch.
 3. Each agent tool answers every cell of the stack table from the bare link.
 4. The store tracker has no "to inventory" left.
@@ -91,9 +93,14 @@ A and B run in parallel now. C waits for the release after Sprints 813, 814 and 
 - **A clean profile cannot always carry a sign-in.** Where it cannot, the run uses a scratch workspace on a signed-in test host.
 - **The cross-assistant claim is proven on fakes only** until the real-account run in item C.
 
+## Owner decisions (2026-12-08)
+
+- The hosted hub stays private: sign-up only, no build, as in the stack table.
+- ZCode (GLM) joins OpenCode on the list; the other tools stay demoted.
+- The card's acceptance is replaced with the six points above.
+
 ## Open owner decisions
 
-1. Registry namespace: under the GitHub account (one login) or under a dhnt.io domain name (needs a DNS record)?
-2. Listing name: "Bashy" everywhere, or "Tessaro" for the hosted ChatGPT and Claude listings as Sprint 772 prepared them?
-3. Replace the card's acceptance with the six points above?
-4. Hosted hub row: sign-up only and no build, as written?
+1. Registry name: every MCP Registry entry carries an owner prefix that the registry verifies. `io.github.<account>/bashy` is proved by a GitHub login. A name under the dhnt.io domain is proved by one DNS record on that domain. Recommended: the dhnt.io name, because it carries the brand and does not change if the repository moves.
+2. Listing name. Recommended: "Bashy" as the product name in every store, published by dhnt, with the pitch as the subtitle. One name everywhere is what the pitch promises; a second name in the hosted stores would contradict it. The Sprint 772 packages were prepared under the Tessaro name and would be renamed in item B.
+3. Domain roles, as the owner proposed: the niwota domain for a person's or a team's page and workspace, dhnt.io for the hub that agents reach, tessaro.sh for the app people open to view and access. To confirm, with the niwota domain's exact name.
