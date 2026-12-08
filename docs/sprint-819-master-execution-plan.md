@@ -98,9 +98,9 @@ A and B run in parallel now. C waits for the release after Sprints 813, 814 and 
 - The hosted hub stays private: sign-up only, no build, as in the stack table.
 - ZCode (GLM) joins OpenCode on the list; the other tools stay demoted.
 - The card's acceptance is replaced with the six points above.
+- Registry name: one MCP Registry entry, named under the dhnt.io domain and proved by one DNS record on it. The entry's repository field points at the GitHub repository, so the GitHub identity is carried without a second entry. A second entry under the GitHub account would list Bashy twice in every directory that reads the registry, so it is not made. Item B confirms the exact form of the name against the registry's current documentation.
+- Domain roles: dhnt.io is the hub that agents reach and the bare link. tessaro.sh is the app people open to view and access. niwota.info is a person's or a team's page and workspace.
 
 ## Open owner decisions
 
-1. Registry name: every MCP Registry entry carries an owner prefix that the registry verifies. `io.github.<account>/bashy` is proved by a GitHub login. A name under the dhnt.io domain is proved by one DNS record on that domain. Recommended: the dhnt.io name, because it carries the brand and does not change if the repository moves.
-2. Listing name. Recommended: "Bashy" as the product name in every store, published by dhnt, with the pitch as the subtitle. One name everywhere is what the pitch promises; a second name in the hosted stores would contradict it. The Sprint 772 packages were prepared under the Tessaro name and would be renamed in item B.
-3. Domain roles, as the owner proposed: the niwota domain for a person's or a team's page and workspace, dhnt.io for the hub that agents reach, tessaro.sh for the app people open to view and access. To confirm, with the niwota domain's exact name.
+1. Listing name. Recommended: "Bashy" as the product name in every store, published by dhnt, with the pitch as the subtitle. One name everywhere is what the pitch promises. The Sprint 772 packages were prepared under the Tessaro name and would be renamed in item B.
