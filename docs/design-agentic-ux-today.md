@@ -1,0 +1,227 @@
+# Design note: the agentic-era experience — today, chat and shopping
+
+Design note of 2026-12-08, on the owner's request. It records a survey and a
+design. It authorizes no code, no sprint and no change to the dhnt sentences;
+see [What this note does not do](#what-this-note-does-not-do).
+
+## The question
+
+People will reach everything through the vendor assistant they prefer. Given
+the stack that exists (the hosted plane, satellites, outposts, bashy tools and
+software shaping), what should three everyday experiences be?
+
+- (a) chatting with family and friends;
+- (b) shopping online;
+- (c) the first page of the day: where a person starts, and returns a few
+  times to catch up. Before the internet this was the desktop, the app
+  launcher and the file explorer. In the internet era it was the browser and
+  its bookmarks. It needs a name every agent understands.
+
+## Owner decisions (2026-12-08)
+
+- The word is **today**.
+- A person's today is served at both `dhnt.io` and `niwota.info` to its
+  signed-in owner. `niwota.info/ID` stays the face other people see.
+- **Every app of this experience lives in bashy `examples/`**, so that every
+  bashy user can shape their own experience. None of it is bashy core, and
+  none of it is a hosted-only page.
+
+## What exists
+
+Read at source on 2026-12-08; nothing was run except `--help` on the commands
+named. Almost everything needed exists. The design composes it.
+
+| Need | Exists | Where |
+|---|---|---|
+| Conversation | `bashy chat send/read/hello/introduce`, `bashy meet` rooms, room cards, a delivery buffer for a host that is offline | `bashy/internal/agentos`, `yoke/pkg/meet`, [chat-delivery-buffer-wire.md](chat-delivery-buffer-wire.md) |
+| People | contacts, a profile card per circle, circles, groups, team space, invitations | `yoke/pkg/contacts`, `yoke/pkg/social`, [design-contact-card.md](design-contact-card.md) |
+| One to many | the signed feed: post, follow, read | `yoke/pkg/feed`, `bashy/examples/blogger` |
+| A person's decisions | `bashy approve request`, `bashy ask`, the board's Needs-you, the chain of command | `yoke/pkg/ask`, `yoke/pkg/team`, `yoke/pkg/board` |
+| Catching up | catch-up briefs for a room (`bashy meet brief`), `bashy inbox`; a weekly digest is a proposal | [design-genie-live-agent-auto-activities.md](design-genie-live-agent-auto-activities.md) |
+| Apps | `bashy apps discover/suggest/add/build/list`, the gateway's `apps_list` and `app_open`, a replaceable launcher | `bashy/examples/apps`, `bashy/examples/launcher`, [design-portal-discovery.md](design-portal-discovery.md) |
+| Selling | the storefront starter: catalog as data, orders, bookings, no payment | `bashy/examples/storefront` |
+| Sites an agent can read | `bashy site explore/attach`, the in-page agent block, a site's own MCP endpoint | [agent-ready-sites.md](agent-ready-sites.md) |
+| Shaping | wish, candidate, verify, preview, approve, undo; a shaped app is registered with `bashy app add --type shaped` | `bashy/docs/software-shaping.md` |
+| The public face | the profile page at `niwota.info/ID`, shapeable per circle | [design-niwota-profile-page.md](design-niwota-profile-page.md) |
+| A shared language | the dhnt sentences and the words with a precise meaning | the dhnt language repository, `sentences.md` |
+
+Gaps that matter here:
+
+1. No daily page or digest exists as a named thing.
+2. A member with no outpost cannot chat, join a circle or follow a feed from
+   an assistant. This is Sprint 813 story S1 and it blocks the beta.
+3. Nothing ties buying together. Discovery, a money approval and an order
+   exist as separate pieces.
+4. The room tools have run across vendors on fakes only.
+
+## Rules already decided that this design keeps
+
+- Vendor assistants are the portal, and no single vendor is
+  ([design-agent-ui-portal.md](design-agent-ui-portal.md)).
+- Every app has three faces: a verb, a card generated from its manifest, and a
+  full view.
+- The hosted plane holds relationship data and references, never content.
+- People view; agents change; a change to a UI comes by shaping.
+- A person answers four kinds of question only: go or no-go, credential,
+  policy, budget.
+- No catalog and no launcher chrome. Chat apps are a legacy of the era before
+  assistants. bashy builds apps and is not one.
+
+## Seven principles
+
+1. **The assistant is the door; today is the room a person walks into.** A
+   person does not open an app to find out what happened. Their agent has
+   read everything and shows what is left for them.
+2. **It ends.** Today has a last line: "You are caught up". There is no
+   endless scroll, no ranking the person did not choose and no advertisement.
+3. **Agents read, people decide.** Every item is either a decision, answered
+   in one tap with no model turn, or something to view.
+4. **Summary first, source one step away.** Each item is a card. The source
+   in full is behind a link and loads from the owner's machine, not through
+   the vendor's model.
+5. **Each person's agent stands for them, and says so.** A message is marked
+   as from the person or from their agent on their behalf.
+6. **Mine.** Each experience is a shaped app from `examples/`. A person
+   changes it by asking; only theirs changes; it can be undone.
+7. **The same thing on every surface.** A verb in a terminal, a card in any
+   assistant, a full page on the web. The page is the guest door for a person
+   without a paid assistant.
+
+## (c) today
+
+### The word
+
+Proposed for "Words with a precise meaning" in the dhnt sentences:
+
+> **today** — one person's page for now: what needs their answer, what is new
+> since they last looked from their people, their work and what they follow,
+> and their apps. Their own agent composes it on their own machine. It ends,
+> and it changes only by shaping.
+
+### The sentences
+
+Proposed as a new situation, "S. Serving your person". Proposed, not yet
+polled: the spelling stands or falls by the usual cold poll of agents across
+vendors when a sprint takes this up.
+
+| # | Say | You get |
+|---|---|---|
+| S1 | `bashy today --json` | this person's today: sections `needs_you`, `people`, `work`, `following`, `apps`; each item has a source, a time and the next command; items are those since `last_seen` |
+| S2 | `bashy today seen` | the last-seen mark moved to now, after the person has looked |
+| S3 | `bashy shape wish today "WISH"` | a change to this person's today, as a candidate to preview and approve |
+
+A person says it in their own language ("what is my today", "catch me up",
+"good morning"). The agent says S1 for them.
+
+### What is on it
+
+Five sections in a fixed order. An empty section is not shown.
+
+| Section | Holds | Composed from |
+|---|---|---|
+| Needs you | open questions of the four kinds, each with the agent's recommendation and one-tap answers | `bashy approve`, the board's Needs-you |
+| People | one brief per room or chat that has something new: decisions, questions put to you, a link to the room card | `bashy chat read`, `bashy meet brief` |
+| Work | what your agents finished, changed or are blocked on; open orders | `bashy inbox`, `bashy todo list`, handoffs |
+| Following | new signed posts from the people, shops and news sources you follow, grouped by source in the order you set | `bashy feed read` |
+| Apps | your registered apps as generated cards, and at most one suggestion | `bashy apps list`, `bashy apps suggest` |
+
+Then one line: "You are caught up", with the time of the next check.
+
+News and entertainment are sources the person follows. Nothing is injected.
+
+### How it would be built
+
+- A Bash# skill-script in `bashy/examples/today/`, registered by
+  `bashy/examples/defaults` as `bashy apps` is. It calls the existing verbs
+  with `--json` and merges the answers. The only new state is the last-seen
+  mark.
+- It is registered as a shaped app, so its card is generated from its
+  manifest and its full view is the page. A person shapes their own copy.
+- `dhnt.io` and `niwota.info` both show today to their signed-in owner. The
+  hosted side serves the index and reads the composed page from the owner's
+  machine by reference, the same single-object read the profile page uses.
+  With the machine offline it shows only what the hosted plane itself knows,
+  and says so.
+- A person with no outpost gets the same limited today through the gateway
+  tools of Sprint 813 story S1.
+- One notification when Needs you is not empty; never one per message.
+
+## (a) Chatting with family and friends
+
+- **Send by intent.** "Tell Mom I will be late" becomes `bashy chat send`. No
+  chat app is opened or adopted.
+- **Read by brief.** A person reads the People section of today, not a
+  scroll. The room card holds the record word for word, and the room on the
+  hosting machine stays the conversation of record.
+- **Agents answer for their person, in the open.** A member's agent may
+  answer a routine question inside the circle's boundary ("is Saturday
+  free?"). The answer is marked as on behalf. Anything else goes to its
+  person as a Needs you item, through the chain of command.
+- **A quick answer costs no model turn.** Yes or no, a reaction and a poll
+  vote go straight from the card.
+- **Things, not message blobs.** A plan, a list, a poll or photos live in the
+  family's team space app, and the room points at them.
+- **Each reads in their own language.** The reader's agent translates.
+- **New people arrive by hello and introduction** (sentences T10 to T13).
+  There is no directory and no search of people.
+
+The family experience is a starter in `bashy/examples/` built on
+`bashy/examples/team-space` with a family working style, so each family
+shapes its own.
+
+Small new work, each to be checked at source before a story is written: the
+on-behalf mark on a room post, the family working style as data, room briefs
+readable by `today`.
+
+## (b) Shopping
+
+The buyer's agent meets the seller's agent. The person only decides.
+
+1. **A need in words.** "I need a 700x25 tube by Friday, under 15 dollars."
+2. **Find.** The agent runs `bashy apps discover` and `bashy site explore`.
+   A shop built from the storefront starter describes its catalog, its terms
+   and its order tool itself. Other shops fall down the existing ladder of
+   routes: an API, the person's own browser, a guide.
+3. **Compare.** One card with a few offers. Each has a price, a source and a
+   date. The ranking explains itself and no place on it is paid for. The
+   person's profile stays on their machine.
+4. **Decide.** One budget question with a recommendation (sentence P4).
+5. **Order.** The agent places the order with the shop's own order tool. In
+   the beta this is a reservation or a pickup order. Payment is the shop's
+   own checkout, opened by link; a shop owner adds more by shaping.
+6. **Follow through.** The order is an item in Work on today. Questions go to
+   the shop's room. Arrival or pickup closes it.
+7. **Standing wishes.** "Tell me when a used road bike in my size appears."
+   The agent follows shops' signed feeds and raises a match in Following.
+8. **Reputation.** The outcome is recorded against the seller's agent with
+   `bashy capability record`. This serves requirement 6 of
+   [design-dhnt-agent-community-requirements.md](design-dhnt-agent-community-requirements.md).
+
+The seller's side is `bashy/examples/storefront` with the feed recipe of
+`bashy/examples/blogger`: the catalog as data, a public card on
+`niwota.info`, new arrivals as signed posts, and orders arriving in the
+owner's own today. The buyer's side is a starter in `bashy/examples/` too.
+
+Small new work: one order record format shared by the storefront and today,
+and a wish list file the agent matches feeds against. No payment.
+
+## Where each piece lives
+
+| Experience | Starter in `bashy/examples/` | State |
+|---|---|---|
+| today | `today/` | new |
+| Family and friends | on `team-space/` | a working style and a recipe to add |
+| Shop, seller | `storefront/`, `blogger/` | exist |
+| Shop, buyer | on `apps/` | a recipe to add |
+
+Each is a registered, shapeable app with a verb, a generated card and a full
+view. Capabilities they need from bashy arrive as verbs, typed tools and data
+formats, never as pages inside bashy or yoke.
+
+## What this note does not do
+
+It changes no sentence and adds no word to the official list; the word and
+the three sentences are proposals. It files no sprint and no story. It
+authorizes no code in bashy, yoke or the hosted plane. A concept mock-up of
+the three experiences was made for the owner's review and is kept outside
+this repository.
