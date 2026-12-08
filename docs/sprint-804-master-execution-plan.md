@@ -52,3 +52,21 @@ remains is evidence, small gaps and the live runs.
 As in the umbrella CLAUDE.md: current heads, root cause before any fix, targeted
 tests on the dev box, end-to-end on the gate host, hosts by role, and no hosted
 internals in this repository.
+
+## Outcome, 2026-12-07 (ended by claude-opus5.5)
+
+8 of 8 stories accepted.
+- `290561bc`: a held post no longer fails `chat read`.
+- `71b47dca`: the surface catalog.
+- `178911fd`: the hub forwarder, with a sandbox end-to-end: an account-only post reaches an outpost through the store.
+- `63edc3dd`: the room card; an assistant's post appears once as `product@<profile-id>`.
+- `56222179`: named cards.
+  - The client refuses to save a nameless card.
+  - On the hub, a nameless card gets a stable placeholder name, `member-` plus six hex digits, that its owner can rename.
+  - Hosted dev `0bc639e`, verified on the gate host's Linux lane against its base.
+- Live T2, T3 and T4 (`025c8408`, `45d91dc8`, `b024b5cf`) were accepted on sandbox evidence, per the owner's rule of 2026-12-07: end-to-end acceptance uses sandboxes and fake accounts, and real-account and human-in-the-loop checks run after go-live, with what they find coming back as defects.
+  - **T2** (a member with no outpost): circle-chat-e2e `buffer_member_without_outpost`, and the account-only store end-to-end test.
+  - **T3** (three vendors in one room): the 14 meet cells put three vendor seats in one store-backed room.
+  - **T4** (an off-host assistant): the account-seat tests, which check it posts as `product@<profile-id>`.
+
+The real-account runs are todo `3442ae69`, after the next release train. The owner's follow-on direction, that the product detect and fix its own defects from real use, became Sprint 812 (the `autofix` epic).
