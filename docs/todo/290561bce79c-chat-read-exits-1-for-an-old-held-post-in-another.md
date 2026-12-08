@@ -23,3 +23,7 @@ Reprioritised to p1 and given a body; it had neither. This is live on the dev bo
 ## Fixed on 2026-12-07
 
 Root cause: shared storage intake returned the hold as a visitor error to keep an unverified post pending; the store visitor joined that refusal with real read failures, and chat read returned the joined error after rendering, so a successful read exited 1. Inbox renders delivery errors as warnings and keeps its exit status, which is why the two disagreed. Intake now records the refusal as a hold; chat read reports it once with its fix and exits 0 when everything readable was read. yoke `b1dd3c07` (a codex worker, read and merged by the manager); pinned in bashy `main`. Test: `TestChatReadReportsPendingStorePost`. Not checked on the dev box's installed bashy, which is not updated.
+
+## After acceptance, 2026-12-07 (Sprint 804 manager)
+
+The 804 manager accepted this story after running only its new test. The full `pkg/meet` gate later showed `TestGitIntakeAcceptsMinimalEnvelopeForKnownRoomAndHoldsUnknown` red since `b1dd3c07`, found by bisecting (it passes at `b1dd3c07~1`). The behaviour change is intended: a hold is now recorded in `intake.Held`, not returned as an error. That test still required the error. It was updated to assert the hold, with its cause and fix, in yoke `98a1cff0`. Lesson for this manager: run the whole touched package before accepting, not only the story's own test.
