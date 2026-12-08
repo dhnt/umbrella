@@ -927,3 +927,7 @@ Design note of 2026-12-08, a proposal on the owner's request for the experience 
 ## sprint-814-master-execution-plan.md
 
 Sprint 814, created 2026-12-08 on the owner's instruction, in the backlog and not to start before Sprint 813 has ended. Turns `design-agentic-ux-today.md` into an MVP: one new command (`bashy today`), one new data format (the order record) and wiring of what exists. Records the owner's directions (the word today, every app a starter in bashy `examples/` shapeable by a person and a team, both addresses, no app data on the hosted plane, storage choice by shaping after release, one stack), eight stories T1 to T8 with repositories and dependencies, the order, rules for every story, six acceptance checks with fake accounts, non-goals, risks and one open decision (the manager).
+
+## plan-bashy-discovery.md
+
+Sprint 819 sequences Bashy distribution across coding agents, MCP directories and hosted assistants. It gives first-time users an event-planning example with two personal views of shared information, and defines launch evidence and a thirty-day adoption review.
