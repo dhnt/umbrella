@@ -83,6 +83,13 @@ first, the majority of people: assistants that show bashy web apps inline
 the signed-in today at dhnt.io, T7). Terminal support comes later; the
 `bashy today` text render that exists is enough for now.
 
+**First surfaces (owner, 2026-12-08): browser-based UIs in the vendors'
+desktop apps, and the vendors' native mobile apps.** Rule: the inline card
+where the app shows cards; otherwise a link to the signed-in today at dhnt.io.
+Mobile apps take the link (opened in the phone's browser) until a vendor's
+mobile cards are verified; that is one catalog edit. The dhnt.io page and the
+card are responsive and work on a phone (one column, tap-sized answers).
+
 ## Goal
 
 A person asks their vendor assistant for their today and gets one finite page
