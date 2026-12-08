@@ -4,13 +4,28 @@ Sprint 819 · Publication plan · 8 December 2026
 
 ## First-time user pitch
 
-With Bashy, tell your AI assistant how you want to see your team’s work, and change that view whenever you need to. For the same event, you can ask Claude for a timeline while a teammate asks ChatGPT for a budget breakdown, both drawn from the same shared plan.
+**Bashy: your tools, apps and team, the same in every AI assistant.**
+
+Install once and Claude, ChatGPT, Codex, Gemini and the rest all work with the same tools and the same shared work, on computers you own. Switch assistants or use two, and nothing is lost. If something doesn't fit, ask for a change: only your version changes, and undo is one step.
+
+Every vendor's built-in tools stay with that vendor. Bashy is the part that stays the same across them, which is the reason to install it from a listing. Software shaping is the reason to keep it.
 
 ## Demonstrate the promise
 
-Use one small event plan with dates, costs and owners. Ask Claude for a timeline and ChatGPT for a budget. Have one planner change the venue cost. Ask the other to show the revised total, then ask for just the deposits due this week. A first-time user should see which facts the team shares and which choices belong to each person's view. Verify this sequence in both assistants before using the pitch as a public product claim.
+Every listing makes the same promise and gives a first task for its audience. Put the install link, prompt and expected result together. Aim for a first useful result within five minutes from a clean client profile.
 
-For coding-agent listings, show a developer asking where a function is defined and what calls it in a small public repository. Put the install link, prompt and expected result together. Aim for a first useful result within five minutes from a clean client profile.
+| Store | First prompt in the listing | What the user sees |
+|---|---|---|
+| Coding agents | "Set up bashy, then show me what my other agents on this machine are doing." | One shell that behaves the same on Windows, macOS and Linux, and agents of different vendors that see and message each other |
+| ChatGPT and Claude app stores | "Show me my today." Then: "Put deadlines first." | One page of what needs them, then their own version of it |
+
+For the app stores' demo video, use one small event plan with dates, costs and owners. One planner asks Claude for a timeline and another asks ChatGPT for a budget. One changes the venue cost, and the other sees the revised total. The video shows which facts the team shares and which choices belong to each person's view.
+
+## Listing copy rules
+
+- Say "public beta". Make no POSIX certification claim.
+- State the cross-assistant team claim as fact only after one run on real accounts after go-live.
+- Carry the subtitle in every listing. The name alone reads as a shell.
 
 ## Publication order
 

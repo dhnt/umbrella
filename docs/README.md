@@ -930,4 +930,4 @@ Sprint 814, created 2026-12-08 on the owner's instruction, in the backlog and no
 
 ## plan-bashy-discovery.md
 
-Sprint 819 sequences Bashy distribution across coding agents, MCP directories and hosted assistants. It gives first-time users an event-planning example with two personal views of shared information, and defines launch evidence and a thirty-day adoption review.
+Sprint 819 sequences Bashy distribution across coding agents, MCP directories and hosted assistants. Its pitch is the same tools, apps and team in every AI assistant, with a first task per store and listing copy rules. It also defines launch evidence and a thirty-day adoption review.
