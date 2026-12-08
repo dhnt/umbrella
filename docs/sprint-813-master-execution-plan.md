@@ -191,8 +191,10 @@ post-go-live checklist.
   depends on it. Composing a signed post is the harder part and may be split.
 - **B10 (p1).** Owner side: manage members, read profiles and cards, create a
   pairing code, send a Shape request to the owner, list pending approvals.
-- **B11 (p1).** bashy prints a team space link the hosted side does not serve;
-  establish whether the route is built and waiting or missing.
+- **B11 (p1).** bashy prints a team space link the hosted side does not serve.
+  Owner, 2026-12-08: it is a simple single-page app served by dhnt, so the
+  outcome is to serve it. First establish whether a page is already built and
+  waiting on the release.
 - **B12: closed, not built.** Owner decision, 2026-12-08: full bashy tool support
   stays outpost-only. bashy's place is the person's own machine, where it can do
   every action locally; it does not compete with the always-on agents and
