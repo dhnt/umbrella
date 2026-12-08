@@ -81,3 +81,20 @@ Out of scope: live target T4 (run by the director after this lands), any new sea
 Owner 2026-12-07: review this sprint's stories against the community requirements (docs/design-dhnt-agent-community-requirements.md) and Sprint 808.
 
 Serves requirements 2 (identity that lasts) and 3 (reach), and owns the open owner decision on the acting seat of an off-host assistant (product@<profile-id>). Boundary with Sprint 808 story 3 (bashy todo 70582e2a6a1a): that story is limited to an agent on the host that bashy did not launch (bashy agent whoami answering with an instance identity or the command that gives one). It must not decide anything about off-host seats; that stays here and waits for the owner's answer. No scope change.
+
+## Triage, 2026-12-07 (Sprint 804 manager, claude-opus5.5)
+
+- **Item 1 (agent check) is done.** Root cause and fix in yoke `ac5fa842` (2026-12-06, on yoke main and in bashy's yoke pin): the worker probe asked Muse for device authorization and did not read the browser sign-in Muse saves locally, so a signed-in Muse showed as "missing". `bashy agent workers` on the dev box today: `muse ok Muse browser sign-in recorded locally`. Test: `pkg/fleet/workers_test.go` in that commit.
+- **Item 2 (surface catalog) is redone from current main.** Branch `s795-run260-surface-catalog` (commit `6f0fbdac`, +176 lines to `connect_recipes.yaml`) predates nine later changes to the same file, including Sprint 801's measured Muse, Meta AI, agy and Gemini rows. It is a reference only, not a base.
+
+## Manager brief, 2026-12-07: item 2
+
+Repository: bashy, current main. Complete the per-product `surfaces:` records in `internal/agentos/connect_recipes.yaml` for every vendor surface in scope: CLI, desktop app, web and mobile for Claude, ChatGPT/Codex, Gemini/agy/Spark, Meta AI/Muse, dots and Duet.
+
+- Keep every row Sprint 801 recorded as measured (Muse terminal and headless, agy terminal, Gemini web and mobile, Meta AI) as it is. Fill only what is missing.
+- A surface with no connector today is recorded as designed (seat `product@<profile-id>` through the hub connector), never as built. Every record cites a public source URL. Unknown stays `unverified`, never guessed.
+- Use `git show 6f0fbdac` (branch `origin/s795-run260-surface-catalog`) as a reference for sources and wording; do not cherry-pick it.
+- Do not change the schema or format. If a needed field does not exist, record the gap instead of adding one, because the hosted catalog check reads this format.
+- No Go change is expected beyond tests. The schema tests must pass, and `bashy connect --gateway --list` must show each product's surfaces.
+
+Verify: `GOWORK=off go test -count=1 ./internal/agentos/ -run 'TestGatewayConnectCatalog'`. Commit trailers: Sprint #804, Story #3721, Story-ID 71b47dcab16e.
