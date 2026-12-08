@@ -196,3 +196,45 @@ Sandbox e2e with fake accounts on the gate host:
 ## Open owner decisions
 
 - Who manages the sprint.
+
+## Sprint 815 rescope (owner, 2026-12-08)
+
+The owner asked for one release of the hosted plane, outpost and bashy after
+Sprints 813, 814 and 815 are done and tested, with a minimum: **today with
+Duet and dots, for one owner and for two owners**; every other feature
+reachable even with known issues, and shapeable through the feedback loop,
+so dogfooding can start. The owner left the cut to the manager. Sprint 815
+is cut to:
+
+| | Story | Priority |
+|---|---|---|
+| T11 `new` | today on Duet and dots, one owner and two owners, and the feedback loop (acceptance on fakes) | p0 |
+| T10 `5e2b60e9` | tailor to the agent tool, MCP part only: the client's declared capabilities, then clientInfo; the websites' User-Agent comes later | p1 |
+
+T3 (chat by intent), T4 (shopping) and T5 (tasks) move to Sprint 816
+(backlog), unchanged.
+
+T11 acceptance, sandbox e2e with fake accounts on the gate host:
+
+1. One owner: fake clients named `duet` and `dots` connect (the dhnt gateway
+   and the local bashy server) and call `today`; all five sections come back
+   in order, as the view where the catalog says the surface shows it and as
+   text with the note elsewhere. The inline check in the real Duet and dots
+   apps is a live check after go-live.
+2. Two owners: owner A's agent (Duet) and owner B's agent (dots) share a
+   room. A's message shows on B's today; B answers from today (or through
+   the agent where the surface shows text); the answer shows on A's today.
+   A needs-you item from A to B is answered once and leaves both pages.
+3. Feedback loop: from today, an agent files feedback on the today app for
+   its person; it lands in the app's issue list, `bashy triage --from
+   feedback:today` decides it under the owner's rules, and an accepted wish
+   goes through the one shaping workflow (wish, preview, approve, undo).
+4. Duet in release tests: the same flows with the client named `duet` on
+   the seat `duet@<profile>`; after go-live, Duet is connected on the
+   owner's real Claude account as a live check (the owner answers the
+   Claude consent screens).
+
+Release after 815: re-freeze, the gates once (dag test in the official
+image, yoke, outpost, fieldloop, the sealed bash gate, the licensed POSIX
+arm), then bashy tag, outpost at the pinned version, hosted v0.18.93 with
+one deploy and the live checklist. Release notes state where today works.
