@@ -76,6 +76,13 @@ interface. The kb page keeps a register (view x surface -> technique). A gap
 with no known technique is filed as a todo labelled surface-gap and discussed
 with the owner before anything is built for it.
 
+**Browser first, KISS (owner, 2026-12-08).** Spend little on implementation;
+only account for the surfaces' differences. Support browser-based access
+first, the majority of people: assistants that show bashy web apps inline
+(ChatGPT, Claude: the today card) and Duet or dots in the browser (a link to
+the signed-in today at dhnt.io, T7). Terminal support comes later; the
+`bashy today` text render that exists is enough for now.
+
 ## Goal
 
 A person asks their vendor assistant for their today and gets one finite page
