@@ -24,7 +24,11 @@ software shaping), what should three everyday experiences be?
   signed-in owner. `niwota.info/ID` stays the face other people see.
 - **Every app of this experience lives in bashy `examples/`**, so that every
   bashy user can shape their own experience. None of it is bashy core, and
-  none of it is a hosted-only page.
+  none of it is a hosted-only page. This covers today, chat, shopping, tasks
+  and any app added later.
+- **Each app can also be shaped by a group or team.** The team's version is
+  the team space app, at `niwota.info/teamspace/OWNER/GROUP`, the team
+  counterpart of the personal page.
 
 ## What exists
 
@@ -210,13 +214,34 @@ and a wish list file the agent matches feeds against. No payment.
 | Experience | Starter in `bashy/examples/` | State |
 |---|---|---|
 | today | `today/` | new |
-| Family and friends | on `team-space/` | a working style and a recipe to add |
-| Shop, seller | `storefront/`, `blogger/` | exist |
-| Shop, buyer | on `apps/` | a recipe to add |
+| Chat, family and friends | on `team-space/` | a working style and a recipe to add |
+| Shopping, seller | `storefront/`, `blogger/` | exist |
+| Shopping, buyer | on `apps/` | a recipe to add |
+| Tasks | on `board/` and `bashy todo` | a starter to add |
+| Any later addition | its own folder | follows the same rule |
 
 Each is a registered, shapeable app with a verb, a generated card and a full
 view. Capabilities they need from bashy arrive as verbs, typed tools and data
 formats, never as pages inside bashy or yoke.
+
+### One app, two audiences
+
+Every app above is shaped at two levels with the one existing shaping
+workflow, keyed by audience as the profile page already is.
+
+| Audience | Who shapes | Served at | Shows |
+|---|---|---|---|
+| One person | that person | `dhnt.io` and `niwota.info`, signed in | their own today, chats, orders and tasks |
+| A group or team | whoever the team's working style allows | `niwota.info/teamspace/OWNER/GROUP` | the team's today: what needs the team, its room in brief, its tasks, its shared orders and its apps |
+
+- The team's version is the team space app; nothing new is hosted beyond the
+  team space route already planned.
+- A person's own shaping sits on top of the team's and never changes it for
+  the others. A team default only fills what a member never set.
+- A team's today feeds its members' own: an item that needs one member
+  appears in that member's Needs you.
+- The word **today** and sentence S1 cover both: `bashy today --json` is the
+  person's; a team's is the same app opened for the group.
 
 ## What this note does not do
 
