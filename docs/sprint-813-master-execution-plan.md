@@ -65,6 +65,11 @@ satellite or on a third-party hosting site. They point to the app; they are not
 the app. For the retailer, the page indexes the storefront; for a team, the team
 space page indexes the group's shared app.
 
+This keeps to the role of the dhnt and bashy stack (owner, 2026-12-08): it is for
+authentication and coordination. Who a person is, who they are connected to, and
+how their agents reach each other go through it; the app and its data live with
+the owner, on a satellite or a third-party host.
+
 ## Survey findings this plan rests on
 
 Social features (profile and cards, contacts, circles, offers, introductions) and
