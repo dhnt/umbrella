@@ -3,13 +3,16 @@ id: 85bfbf8fd13d
 kind: feature
 title: 'G3: Prove install-agent agy --all with the real agy executable; fix the project skill path'
 seq: 3564
-status: todo
+status: done
 priority: p1
 reporter: agy
 created: 2026-12-04T14:45:14.370773Z
+assignee: claude-opus5.5
 sprint: 801
 sprint_id: 8ab842f0-f529-5477-8a09-399f1f8329d6
 sprint_title: 'Vendor assistants as the primary interface: Muse and Google setup, and owner-only command tools'
+closed: 2026-12-08T00:55:56.711169Z
+closed_by: claude-opus5.5
 ---
 
 Backlog; depends on G1 and Sprint 783 O1 (merged on bashy main 9fdd9df1; coordinate shared writer-table slot with Sprint 786 M3). FINDINGS (verified 2026-12-04 in internal/agentos/installagent.go): (1) Windows shell shim broken: shimInstaller('agy') writes POSIX #!/bin/sh scripts (bash, sh, zsh) with no Windows .cmd wrapper and prints Unix PATH syntax, failing --all --check on native Windows where agy runs cmd /c or PowerShell. (2) Project skill path bug: agentAllSpecs['agy'].SkillRoot ignores project bool and always writes ~/.gemini/config/skills instead of <workspace>/.agents/skills (documented in antigravity.google/docs/cli/gcli-migration). (3) Local approval opt-in (--app-approval-user) from Sprint 783 O1 currently targets codex only; generalizing it into the mcpWriters table lets agy stdio MCP opt in with one consent. (4) Terminal Sandbox discovery (antigravity.google/docs/sandbox): Antigravity App (Default/Auto) and agy CLI (v1.5.7+ auto mode) isolate shell commands inside OS sandboxes (Seatbelt/namespaces/AppContainer) where ~/.config and ~/.bashy are hidden by default, whereas stdio MCP servers (bashy mcp serve) run OUTSIDE the sandbox with full host access. Owner ruling: MCP + CLI preferred with minimal changes - do NOT rewrite sandbox settings; rely on bashy mcp serve as the primary bridge and emit a 1-line note for optional ~/.bashy + ~/.config/bashy rules if unsandboxed raw CLI state access is desired. SCOPE: fix agy SkillRoot(project) -> .agents/skills; write Windows .cmd shims beside POSIX shims when runtime.GOOS=='windows'; wire agy into the shared writer-table --app-approval-user slot; keep sandbox untouched. ACCEPTANCE: GOWORK=off go test ./internal/agentos/ -run 'TestInstallAgent.*' passes; on fresh homes across macOS, the Linux gate host and the Windows host, bashy install-agent agy --all --yes makes --check green and --all --uninstall restores exact prior state.

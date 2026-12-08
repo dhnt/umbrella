@@ -42,3 +42,12 @@ with no Windows skip; no Go names a vendor.
 Part 2 is all this story now is: on native Windows `--all --check` reports the shell part missing for agy, antigravity and muse after a successful install (reproduction on todo 7cc0a76e0df5; not re-run today). Establish how each agent starts a command on Windows, then write a native launcher or report the part as not applicable, and remove the Windows skip in the suite.
 
 Moved out: part 1, the approval-user slot, goes to G4 (2b6a64e24816) because it is about approvals, not about connecting an agent. Part 3, the real-executable install case, is done per agent by G3 (85bfbf8fd13d) and Sprint 786 story M3 (77268b53b1d9), which no longer wait on this story.
+
+## Probe, 2026-12-07 (Sprint 801 manager)
+
+First step, which shell each agent uses for a command on native Windows. Evidence so far:
+
+- Muse 1.4.4 Windows build (vendor URL, checksum matches the fleet manifest), run natively on the Windows test host: `--help` describes command execution as "the managed platform shell", with `--enable-shell-tool` as "the legacy shell tool", and the binary's strings name `powershell.exe`. This points to Muse using its own platform shell on Windows, not a `bash` found on PATH. In that case its shell part should be reported as not applicable rather than missing. Not yet proven: the echo provider does not run a command, so a real turn is needed. That means a signed-in Muse turn on the Windows host, or a provider stand-in that returns a shell tool call.
+- agy: strings are inconclusive. Owner 2026-12-07: agy is set aside (out of quota), so agy's Windows row waits.
+
+Next step: a stand-in model provider that returns one shell tool call (the shared fake gateway's pattern), driven through `muse exec` on the Windows host. It records which process starts the command. Then either mark the shell part not applicable per agent as catalog data, or write the `.exe` launcher. Remove the Windows skip in `checkGenieAppsBashyOnlyInstall` either way.
