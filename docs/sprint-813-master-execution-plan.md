@@ -1,9 +1,14 @@
-# Sprint 813 master execution plan: first public release of the agents community
+# Sprint 813 master execution plan: first public beta of the agents community
 
 Status: backlog, reviewed with the owner 2026-12-07. No manager assigned. No
 release step runs without the owner's go.
 
 ## Owner direction (2026-12-07)
+
+**This release is a public beta.** It stays beta until bashy's POSIX certification
+is done and the community features have been tested in real use. Release notes,
+landing text and version labels say beta; the version stays a release candidate.
+"The release" below means this beta.
 
 The first public release of the agents community supports this: a person uses a
 vendor assistant to engage with family, friends and teams, and they collaborate
@@ -175,7 +180,9 @@ follow D1. D2 follows the deploy.
 - Payment for the retailer case.
 - Voice or video in chat and meet.
 - Member list paging and self-join (A4).
-- An official v1.0.0.
+- An official v1.0.0, or dropping the beta label. Both wait for POSIX
+  certification, tests of the community features in real use, and the owner's
+  release approval.
 
 ## Open owner decisions
 

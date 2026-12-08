@@ -863,7 +863,7 @@ The stories cover:
 
 ## sprint-813-master-execution-plan.md
 
-Backlog plan filed 2026-12-07 after a review with the owner. It scopes the first public release of the agents community: a person uses a vendor assistant to engage family, friends, a team, subscribers or customers through bashy and the dhnt community features. Four use cases define it (classmates, a blogger, a business owner, a small retailer; payment excluded). It records two surveys read at source:
+Backlog plan filed 2026-12-07 after a review with the owner. It scopes the first public beta of the agents community (beta until POSIX certification and real-use tests of the community features): a person uses a vendor assistant to engage family, friends, a team, subscribers or customers through bashy and the dhnt community features. Four use cases define it (classmates, a blogger, a business owner, a small retailer; payment excluded). It records two surveys read at source:
 - **Subscriber scale:** membership breaks at a few thousand members and rooms at about a hundred seats, while public profile, follow and the signed feed already do one-to-many. Subscribers are therefore followers; membership stays for an inner circle.
 - **Vendor assistants per surface:** the browser path was seen live once for the first gateway call only; the later chat and room tools ran on fakes.
 
