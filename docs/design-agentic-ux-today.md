@@ -243,6 +243,27 @@ workflow, keyed by audience as the profile page already is.
 - The word **today** and sentence S1 cover both: `bashy today --json` is the
   person's; a team's is the same app opened for the group.
 
+## Where app data lives
+
+Owner rule, restated 2026-12-08 for this design: **the hosted plane never
+stores data that belongs to an app.**
+
+- The order record, the wish list, the last-seen mark, a composed today, a
+  catalog, tasks and anything else one of these apps keeps live on the
+  person's outpost, or on the owner's satellite for a team or a shop,
+  whichever fits.
+- The hosted plane keeps only what coordination needs: identity and
+  relationships, routing and references, the ledger and telemetry.
+- Why: a person can add or change their own apps at any time with no change
+  on the hosted side, and the hosted plane carries no per-app load as the
+  number of apps and users grows.
+- So a format such as the order record is a contract between two apps (the
+  shop's and the buyer's today), carried between their hosts. It is never a
+  hosted schema or table.
+- This also bounds the offline case above: with the owner's machine offline,
+  a today shows only coordination facts the hosted plane already has, such
+  as an open approval. It never shows a stored copy of app data.
+
 ## What this note does not do
 
 It changes no sentence and adds no word to the official list; the word and
