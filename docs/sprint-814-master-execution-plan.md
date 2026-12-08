@@ -19,16 +19,6 @@ full view in a bashy window on the person's machine, `bashy form` for answers,
 or a terminal render. bashy ships a kb page and a Bash# skill-script that tell
 any agent which to use.
 
-Owner, 2026-12-08, later the same day: **today is the dashboard and home of
-the dhnt user experience: the door, the entry, the home. It is the driver's
-seat: the dashboard, the steering wheel, and the gas pedal and brake.** So
-today is not only read. Beside what needs the person and what is new, it
-carries the gauges (machines online, agents working, waiting on you, from
-`bashy steward dashboard`) and the controls: steer (tell your agents what you
-want, in your own words, to your own steward), go (resume, and the one-tap
-answers) and stop (pause all your agents, with undo). The controls run
-existing verbs with no model turn, the same on every surface.
-
 Wave 1, delivered before the rc.48 tag: T1, T2, T6, T7, T8 and the new T9.
 Wave 2 moves to Sprint 815 (backlog): T3 (chat by intent, on-behalf mark),
 T4 (shopping), T5 (tasks starter). Reason: they extend today's sections but
@@ -38,9 +28,7 @@ to one more day.
 ### The today contract (T1 owns it; T2, T7 and T9 build against it)
 
 `bashy today --json` prints one object: `{"schema":"dhnt.today/v1",
-"owner":ID, "generated_at":TIME, "last_seen":TIME, "status":[{"id","label","value","next"}],
-"controls":{"steer":{"label","hint","command"}, "go":{"label","command"},
-"stop":{"label","command","undo"}}, "sections":[{"id":
+"owner":ID, "generated_at":TIME, "last_seen":TIME, "sections":[{"id":
 "needs_you"|"people"|"work"|"following"|"apps", "title":TEXT, "items":[{"id",
 "source", "time", "title", "summary", "next":COMMAND, "answers":[{"label",
 "command"}]}]}], "caught_up":TEXT, "limited":BOOL, "limited_reason":TEXT}`.
