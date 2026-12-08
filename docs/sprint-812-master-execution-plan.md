@@ -150,6 +150,13 @@ The admin's Shape button (todo a1fb1acc, H2) files through `shape_wish` into the
 
 **The existing workflow's triage step.** The default solo-first workflow already has a `triage` step (`bashy triage --from gh:REPO|room:CHANNEL`, examples/triage). It reads an outside queue, deduplicates, classifies and files stories into the `auto-issue-resolution` epic, and is run by whoever holds the workflow's `triage` role (`bashy workflow link NAME triage AGENT`). Sprint 812's `team-triage` acts on items that are already filed, from the chain's triage seat. The two are one workflow and should read as one: follow-up story "unify triage" (Phase 1 close-out or Phase 2).
 
+**Where the owner's approval is checked (manager, 2026-12-08).** The rules are checked once, at triage, and the same code checks a delegated allow:
+1. The seat's `approve allow` on the triage request passes only if a rule allows it, and the decision records the rule id.
+2. An allowed item is shaped and activated under the app's own autonomy setting and the Sprint 730 guard.
+3. An item outside the rules is escalated to the owner and never shaped.
+
+There is no second rules check at activation, and no numeric-field path on intake: numeric limits stay unit-tested in yoke `pkg/ask`.
+
 ## Stories
 
 **Phase 1: local, no hosted change.** Owners' own apps and hosts, end to end.
