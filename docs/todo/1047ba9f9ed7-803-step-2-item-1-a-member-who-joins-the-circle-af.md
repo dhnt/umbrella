@@ -26,3 +26,18 @@ Plan: docs/sprint-803-master-execution-plan.md, Step 2 item 1. Filed because Ste
 ## Owner decision and build, 2026-12-07
 
 Owner: "invite only and open group". A room stays invite-only by default (per-seat `bashy meet invite ROOM NAME`). It can be opened to a group, and an active member of that group in the room's circle then seats itself on its first post. Built on the existing open-board mechanism (OpenInvite, selfSeat) as yoke run #49. The bashy side follows: the team-space `room` step opens the room to the team's group, and the gate case opens the room that way.
+
+## Gate after the first build, 2026-12-07 (gate host Linux lane, native)
+
+- **Run 1** (bashy ea28aa4c, evidence-1796705327.json): 42/43. The late joiner failed with `unknown flag: --group`. Cause: the bashy root go.mod was bumped, but the nested verb-adapter module `bashy/yoke` (and seven other nested modules) still pinned yoke f5bfbb00. Fixed in bashy 3d59633a (every nested module bumped).
+- **Run 2** (bashy 3d59633a, yoke cc6df5b4, evidence-1796705959.json): 42/43, with `unseated_sender_refused` and every other case green by name. The late joiner is still red. The circle member outside the group was refused with the plain per-seat message, not the group-named one.
+
+**Root cause (product defect in the run #49 design), classified and recorded before any fix:**
+1. The open invite is not replicated. `SetOpenTo` records `open_to` on the organizer's copy of the room only. The Git store carries only message posts (`shared_storage.go` refuses any other kind), so the late joiner's and B's copies have no `open_to`.
+2. Only the circle owner can list the owner's groups (`/api/v1/groups` is the caller's own groups). `IsGroupCircleMember` runs with the local account's credential, so on the joiner's host and on B's host it can never admit anyone. `/api/v1/members/of` tells a member which circles it belongs to, but not its groups.
+
+**Next design (manager, 2026-12-07; owner left design to the manager):** the circle owner's host is the admission authority, since it is the only party that can check the group.
+- **Organizer's posts:** a post from the room's organizer carries the room's open group, and receiving copies record it.
+- **The joiner's own post:** when the room is open to a group, the joiner's post is written as pending admission instead of refused, and the output says so.
+- **The owner's host:** on intake it checks the group with the owner's credential. If the joiner is in the group, it seats them and publishes an admission post, which seats them on every other copy. If not, it holds the post, with a cause and fix that name the group and `bashy meet invite ROOM NAME`.
+- **Other copies (B):** they hold an unseated sender's post until the owner's admission arrives, using the existing held-and-retry path.
