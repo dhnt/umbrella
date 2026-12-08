@@ -21,3 +21,14 @@ Sprint 785 R4 and Sprint 783 O2 are merged, so this is unblocked once G3 lands. 
 ## Note, 2026-12-06
 
 Not required to set Google's tools up with bashy; kept open because approval-gated app actions through agy are unproven without it. It now also carries the approval-user slot that was G0 part 1 (make `--app-approval-user` a slot any agent's writer can fill, no branch on an agent name); Sprint 786 story M4 (e8e55062a8b3) uses the same slot for Muse.
+
+## Manager brief, 2026-12-07 (Sprint 801, claude-opus5.5): G4 and M4 as one change
+
+One worker delivers G4 and Muse's M4 (e8e55062a8b3) together, because both touch the same suite and the same slot.
+
+1. Approval-user slot. `--app-approval-user` works only for codex today (`internal/agentos/installagent_codex_review.go`, the flag in `installagent.go`). Make it a field in the install-agent writers table that any agent's writer can fill, with no branch on an agent name. Codex keeps its behaviour, and its existing tests must stay green. Fill the slot for an agent only when that agent's local server entry can carry the argument; otherwise the agent refuses the flag with an error that names the fix.
+2. Profiles as catalog data. Add the approval profiles for Muse (terminal, headless) and Google (agy terminal; Gemini web and mobile) to the surfaces rows in `connect_recipes.yaml`, in the form the shared Genie profile suite reads (`checkGenieAppApprovalProfiles` in `internal/agentos/genie_apps_profiles_e2e_test.go`, run from `TestGenieAppsE2E`). Write no new test code unless the suite cannot express a profile; if it cannot, make one small change that serves both vendors. Muse has its own approval modes: record which suite profile it is, or record the limit. Record Antigravity's 180 s MCP tool timeout where the catalog keeps timeouts.
+3. Risky effects: do not decide them here. Link the rule text in `docs/inbound-tool-approval.md` (T7) from the rows.
+- No vendor name in Go product code. Unverified claims stay "unverified".
+
+Verify: `GOWORK=off go test -count=1 ./internal/agentos/ -run 'TestInstallAgent|TestGatewayConnectCatalog|TestGenieAppsE2E'`.

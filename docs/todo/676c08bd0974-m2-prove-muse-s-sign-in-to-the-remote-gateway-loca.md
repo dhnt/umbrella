@@ -36,3 +36,14 @@ Findings:
 4. A hand probe of `bashy mcp serve` recorded earlier as "returned nothing" was a probe defect: the real client's handshake succeeds.
 
 What remains of this story: the remote door's sign-in against the fake gateway, after M1 corrects the entry (finding 2 and 3). Findings 2 and 3 go to M1; the install proof goes to M3.
+
+## Manager brief, 2026-12-07 (Sprint 801, claude-opus5.5)
+
+What is left: Muse's sign-in to the remote door, proven against a loopback fake gateway with the real Muse executable, in a throwaway home, with no account and no model (use `muse exec --provider echo`).
+
+- Start from `TestGatewayConnectCatalogMuseFakeGateway` in bashy `internal/agentos/connect_gateway_test.go`. It already shows that the entry written by `bashy connect --gateway muse --cli` reaches a fake `/mcp`. Add a test, or extend that one, so the fake gateway requires a bearer token and serves what an OAuth 2.1 client needs: protected-resource metadata, authorization-server metadata, dynamic client registration, `/authorize` (it approves automatically and redirects to the client's loopback callback) and `/token` with a PKCE check. If a loopback fake gateway already exists elsewhere in the repository, such as the pairing test's, reuse it.
+- Drive `muse mcp login <server>` with no person present. Find out how Muse opens the authorization URL (a browser opener variable, a printed URL, a callback port) and follow it over HTTP from the test. Then a `muse exec` turn must reach `/mcp` with the issued token. Assert on what the fake gateway saw: registration, a PKCE challenge, the token exchange, and an authorised `initialize` and `tools/list`.
+- If Muse cannot complete the sign-in without a person, the story closes by naming that blocker with evidence: the exact command, its output, and Muse's version. In that case write no workaround.
+- Skip with a logged reason when muse is not on PATH. No vendor name in Go product code; test data may name muse.
+
+Verify: `GOWORK=off go test -count=1 ./internal/agentos/ -run 'TestGatewayConnectCatalogMuse'`.
