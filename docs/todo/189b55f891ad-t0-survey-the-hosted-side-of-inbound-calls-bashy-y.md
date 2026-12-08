@@ -19,3 +19,7 @@ Where inbound calls enter an outpost on each channel; what the hub stamps today;
 ## Survey run, 2026-12-06
 
 bashy, yoke and outpost were surveyed at source (bashy 9c8e130e); findings are in the plan, section "Survey findings and rescope, 2026-12-06". What remains of this story is the hosted side, read in the hosted service's own repository: what the hub stamps on a forwarded call today, whether a stamp sent by the caller is removed, and whether a second member row for the same owner and email is refused. Record the answers against the public wire contract only.
+
+## Closed, 2026-12-07 (manager review)
+
+The hosted side was read in the hosted repository. Findings are in docs/sprint-801-master-execution-plan.md, section "Hosted side of inbound calls (T0)" (public wire terms only). Accepted with the sprint at 13/13.
