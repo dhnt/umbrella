@@ -29,13 +29,6 @@ want, in your own words, to your own steward), go (resume, and the one-tap
 answers) and stop (pause all your agents, with undo). The controls run
 existing verbs with no model turn, the same on every surface.
 
-The owner's analogy for the surfaces: driving is the same, if not identical,
-whether you drive a Toyota or a Porsche, a sedan or a van. The vendor
-assistant and its version (desktop, browser, terminal) change only the trim.
-The seat is the same: the gauges, the wheel and the pedals in the same
-places, the same content in the same order, the same one-tap controls. T9
-and T8 test exactly that.
-
 Wave 1, delivered before the rc.48 tag: T1, T2, T6, T7, T8 and the new T9.
 Wave 2 moves to Sprint 815 (backlog): T3 (chat by intent, on-behalf mark),
 T4 (shopping), T5 (tasks starter). Reason: they extend today's sections but
