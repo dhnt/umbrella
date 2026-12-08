@@ -13,7 +13,7 @@ sprint and close the gap for auto defect fixing/shaping").
   support for every shapeware-enabled site or app, and dhnt is one.
 - Automatic defect fixing and shaping moves the work of staging hypothetical use
   cases to later, when real users do real work.
-- **A dedicated epic, `autofix`, with a designated sprint manager** who
+- **A dedicated epic** (the default workflow's existing `auto-issue-resolution` epic, which `bashy triage` already files into; this plan first called it `autofix`), with a designated sprint manager** who
   triages and prioritizes the feedback queue (feature requests and bug fixes).
 - **Automatic runtime-error reports are p0** and are fixed immediately after
   they are reported.
@@ -147,6 +147,8 @@ The admin's Shape button (todo a1fb1acc, H2) files through `shape_wish` into the
 - it asserts the todo, the triage request, the delegation, the policy-checked approval, the reply to the visitor and the recorded time;
 - `recipe-visitor-aoc-questions-off` must still refuse;
 - a policy negative: a 20 percent price request reaches the owner instead of being approved.
+
+**The existing workflow's triage step.** The default solo-first workflow already has a `triage` step (`bashy triage --from gh:REPO|room:CHANNEL`, examples/triage). It reads an outside queue, deduplicates, classifies and files stories into the `auto-issue-resolution` epic, and is run by whoever holds the workflow's `triage` role (`bashy workflow link NAME triage AGENT`). Sprint 812's `team-triage` acts on items that are already filed, from the chain's triage seat. The two are one workflow and should read as one: follow-up story "unify triage" (Phase 1 close-out or Phase 2).
 
 ## Stories
 
