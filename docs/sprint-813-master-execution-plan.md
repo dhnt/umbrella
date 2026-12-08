@@ -65,8 +65,11 @@ satellite or on a third-party hosting site. They point to the app; they are not
 the app. For the retailer, the page indexes the storefront; for a team, the team
 space page indexes the group's shared app.
 
-This keeps to the role of the dhnt and bashy stack (owner, 2026-12-08): it is for
-authentication and coordination. Who a person is, who they are connected to, and
+This keeps to the long-standing role of the dhnt and bashy stack: it is for
+authentication and coordination. The principle predates this sprint: the vision
+line in `CLAUDE.md` ("cloud as a thin, replaceable relay"), `bashy/docs/why-bashy.md`
+and `bashy/docs/overview.md` (the hosted side as the coordination plane), and
+`docs/design-agent-ui-portal.md` ("a thin hub: requests in, references out"). Who a person is, who they are connected to, and
 how their agents reach each other go through it; the app and its data live with
 the owner, on a satellite or a third-party host.
 
