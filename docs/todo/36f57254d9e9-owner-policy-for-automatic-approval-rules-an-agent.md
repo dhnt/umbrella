@@ -3,15 +3,18 @@ id: 36f57254d9e9
 kind: feature
 title: 'Owner policy for automatic approval: rules an agent''s decision is checked against (extra opening hours, price bargaining within a limit)'
 seq: 3702
-status: todo
+status: done
 priority: p2
 labels:
     - showcase
     - approval
 created: 2026-12-05T17:16:06.968707Z
+assignee: claude-opus5.5
 sprint: 812
 sprint_id: a19a788d-766f-5484-a02a-6c3d363a4f5a
 sprint_title: 'Auto defect fixing and shaping from real use: dhnt''s own client and hub feed the field loop'
+closed: 2026-12-08T13:23:40.732614Z
+closed_by: claude-opus5.5
 ---
 
 Owner idea, 2026-12-05. Price bargaining could be a feature retailers want: a visitor asks for a better price, and the shop answers within a limit the owner set (for example up to 5 percent off) with no person involved. The same mechanism covers other routine requests, such as extra opening hours.
