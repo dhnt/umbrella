@@ -3,11 +3,12 @@ id: 27ff891831d3
 kind: doc
 title: 'T4 Docs: chain of command shipped, member shaping shipped, team-space rows in the coverage table'
 seq: 3775
-status: todo
+status: assigned
 priority: p3
 labels:
     - docs
 created: 2026-12-06T17:48:46.951552Z
+assignee: claude-opus5.5
 sprint: 803
 sprint_id: 063b166d-6a9a-5f7e-b17d-82aa99782315
 sprint_title: 'Team space: A/O/C for any team style'

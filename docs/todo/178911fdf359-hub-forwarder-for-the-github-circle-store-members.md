@@ -3,13 +3,13 @@ id: 178911fdf359
 kind: feature
 title: 'Hub forwarder for the GitHub circle store: members without a GitHub account post and read through the gateway'
 seq: 3748
-status: todo
+status: assigned
 priority: p0
 labels:
     - chat
     - comms
 created: 2026-12-06T06:19:30.504253Z
-assignee: agy-gemini4-carbon
+assignee: muse-wonder
 sprint: 804
 sprint_id: 20e4f0a3-d21f-5dd2-ab26-1d22d213b3dd
 sprint_title: Chat and meet between vendor assistants, part 2

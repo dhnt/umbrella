@@ -1,8 +1,10 @@
 # Design note: a codified chain of command (`bashy team`)
 
-Status: design note, 2026-12-04. Backlog sprint, no code yet. The goal and the
-two requirements in "The gap" are the owner's; the mechanism is the author's
-proposal and is open to change.
+Status: design note, 2026-12-04; shipped in Sprint 791 as `bashy team` (yoke
+`pkg/team`, from `958a47dc`; end-to-end `TestTeamChainE2E` in bashy
+`internal/agentos/team_chain_e2e_test.go`). The goal and the two requirements in
+"The gap" are the owner's; where the shipped code differs from the mechanism
+below, the code is the record.
 
 Related: `design-agent-identity-chain-taas.md` records the owner rulings on
 the chain of command and the wider identity and gating design. This note is

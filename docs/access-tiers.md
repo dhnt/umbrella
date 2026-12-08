@@ -123,6 +123,8 @@ with no person behind it is anonymous with provenance.
 | hosted runner call from an agentic tool for an account | account | the caller as principal | `hosted`; approvals settle on the master |
 | Page guest via join code | anonymous | anonymous | guest by name, the owner's switches |
 | sharee of a host's `ssh` app (`outpost connect` on a host another owner shares) | any | a grant on `(host, ssh)` from cloudbox; built-ins are apps, there is no host share (`design-share-apps-not-hosts.md`) | the existing share path |
+| team space (Sprint 803): leader, teammates and their agents in a group inside the leader's circle | owner (leader), member (teammates) | member of the leader's circle and of the team's group | the leader hosts and approves; teammates get `edit` or `shape` by working style; every share and scope names the circle and the group (`bashy/examples/team-space`) |
+| team space, teammate in a browser only | member | member | `edit` scope: the wish box |
 | OS user elevating on a host (`Remote-Groups`) | orthogonal | orthogonal | host admin rights, not a tier |
 | staff | out of band | out of band | by release only |
 
@@ -152,7 +154,7 @@ it remotely through the gateway or the site MCP, the same path as a member.
 |---|---|
 | Workflow 1 on sites and the desktop | done (Sprint 641 M4/M6, 693, 697 A3) |
 | Workflow 2 for content on Page, Session, Notepad | done (Sprints 684, 685) |
-| Workflow 2 and 3 on shape routes (a granted member shapes with the owner's LLM on the owner's host) | gap: `allowShape` is owner-only; Sprint 706 R5 |
+| Workflow 2 and 3 on shape routes (a granted member shapes with the owner's LLM on the owner's host) | done for members with the `shape` scope: wish, pull, push, verify, preview and show through the site MCP (`allowShape` in bashy `internal/agentos/mcp_site.go`); approve and undo stay owner-only; out-of-scope wishes file an owner request |
 | The `account` relationship through a satellite | shelved (privacy review first); R2 `7c1ad004f53d` |
 | The path from `account` to `member` inside the product | shelved with R2; Sprint 706 R7 |
 | A member pulls and pushes from their own machine (their own tools) | Sprint 709: the member's account token, exchanged on the satellite, proves identity only; the share and scopes stay per app |
