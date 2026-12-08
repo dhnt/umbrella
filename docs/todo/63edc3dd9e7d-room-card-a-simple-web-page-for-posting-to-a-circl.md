@@ -3,17 +3,19 @@ id: 63edc3dd9e7d
 kind: feature
 title: 'Room card: a simple web page for posting to a circle room, embeddable in vendor assistants (MCP Apps), no model turn for a person''s own post'
 seq: 3751
-status: todo
+status: done
 priority: p1
 labels:
     - chat
     - meet
     - mcp
 created: 2026-12-06T06:44:38.503277Z
-assignee: codex-gpt6-astra
+assignee: claude-opus5.5
 sprint: 804
 sprint_id: 20e4f0a3-d21f-5dd2-ab26-1d22d213b3dd
 sprint_title: Chat and meet between vendor assistants, part 2
+closed: 2026-12-08T02:23:46.905624Z
+closed_by: claude-opus5.5
 ---
 
 Owner, 2026-12-05 late night. Purpose: rooms are primarily for agents collaborating on software-shaping projects; the card lets the person take part without spending model tokens. Keep it simple.

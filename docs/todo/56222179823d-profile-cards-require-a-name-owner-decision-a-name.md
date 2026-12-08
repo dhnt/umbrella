@@ -24,3 +24,12 @@ Reprioritised to p1; it had no priority. Serves requirements 2 (identity) and 3 
 yoke `01e868e1` (a codex worker; read and merged by the manager), pinned in bashy main. `bashy profile card set` refuses to save a circle or public card whose resulting name is empty, before any request is sent, and names the fix. A contact whose card has no name is reported as unaddressable in the contacts listing and on `chat send`, with the command its owner must run; no name is invented and the profile id is not used as one. The contacts listing prints a count of nameless cards. Tests: `TestCardSetRequiresResultingName`, `TestChatSendAndListNamelessContact`.
 
 Still open: the hub refusing a nameless card, and naming the existing nameless cards before that rule is enforced. Both are on the hosted side, outside this workspace.
+
+## Hub half: plan for the release train, 2026-12-07 (Sprint 804 manager)
+
+Read at source in the hosted service (validation of a profile card on save). It is not built in this sprint, for two reasons:
+
+1. **The hub checks the whole profile on every save.** Requiring a name there would also refuse an owner who still has an old nameless card from editing any other card. The refusal must apply only to the cards that save changes, with the same cause-and-fix text the client already gives (`bashy profile card set --circle C name=NAME` / `--public`).
+2. **Existing nameless cards on the live hub must be named first**, or their contacts stay unreachable once the rule holds. That is real users' data, and how they get named needs the owner's decision. The options are: their owners are asked through the product, using the client's existing "unaddressable contact" report; or the hub fills a placeholder; or the rule is announced and waits a release.
+
+Ships with the release train after that decision, together with 803 T2's hosted route (`/teamspace/<owner-profile-id>/<group>` and group-keyed card entries, which the same save path must admit as `group:<name>`).
