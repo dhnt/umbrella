@@ -42,3 +42,24 @@ Only the circle owner needs a GitHub account: the circle's store is the owner's 
 Owner 2026-12-07: review this sprint's stories against the community requirements (docs/design-dhnt-agent-community-requirements.md) and Sprint 808.
 
 Serves requirement 3 (reach) for members with no outpost. No scope change. One follow-up it enables, filed separately so it does not widen this story: the sandbox e2e this story builds (fake hub, fake Git remote) is the first place where sentences T6 and T7 of the dhnt list (bashy chat recipient, bashy chat send) can be executed instead of checked for form only in cmd/bashy/dhnt_sentences_test.go.
+
+## Triage and manager brief, 2026-12-07 (Sprint 804 manager, claude-opus5.5)
+
+Built, with evidence read at source:
+- The hosted forwarder shipped in hosted v0.18.90. The SSH-over-443 fix shipped in v0.18.91, and the live hub records owner stores linked with push and pull verified.
+- Push retry after a direct push is tested (C).
+- A revoked deploy key fails with code `store_deploy_key_denied` and a fix (D).
+- The owner command `bashy member store set|show|verify|unlink CIRCLE` (yoke `pkg/social/circle_store_cmd.go`) is tested for cause and fix (E).
+
+Missing: the sandbox end-to-end this story names, and any test of an outpost pulling and seeing a forwarded post (A, B). The room card story `63edc3dd` also lacks a test that an assistant's `chat_send` post appears as `product@<profile-id>` (its item G), so it is folded in here.
+
+**Brief (one yoke run).** Build on yoke `pkg/fleet/cloudboxfake`, which already buffers chat posts and forwards them into a local bare Git repository (`chat_store.go`, `forwardChatPost`), and on the existing meet storage tests (`pkg/meet/circle_storage_test.go`). Write one end-to-end test, no network, in a throwaway home:
+1. The circle owner links a bare Git repository as the circle's store on the fake hub (the same route `bashy member store set` uses).
+2. With no outpost of the owner running, an account-only member posts to a room through the fake hub on their account seat. The post lands once in the buffer and is forwarded into the bare repository as one store file.
+3. An outpost of the owner then reads the room through the existing shared-storage intake (the path `bashy chat read` / `bashy inbox` use) and sees that post exactly once, with its seat.
+4. An assistant's post through the chat send path on the connector seat appears once as `product@<profile-id>`.
+5. A member who is not in the circle is refused with cause and fix.
+
+Do not change product code unless the test shows a real defect. If it does, find and record the root cause on this story first, then fix it in its own commit. Name the test so a later run can find it, e.g. `TestAccountOnlyPostReachesOutpostThroughStore`.
+
+Verify: `GOWORK=off go test -count=1 ./pkg/meet/ ./pkg/fleet/cloudboxfake/ ./pkg/social/`. Commit trailers: Sprint #804, Story-ID 178911fdf359 (and 63edc3dd9e7d for the assistant-seat assertion).
