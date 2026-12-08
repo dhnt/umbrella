@@ -41,3 +41,16 @@ Owner: "invite only and open group". A room stays invite-only by default (per-se
 - **The joiner's own post:** when the room is open to a group, the joiner's post is written as pending admission instead of refused, and the output says so.
 - **The owner's host:** on intake it checks the group with the owner's credential. If the joiner is in the group, it seats them and publishes an admission post, which seats them on every other copy. If not, it holds the post, with a cause and fix that name the group and `bashy meet invite ROOM NAME`.
 - **Other copies (B):** they hold an unseated sender's post until the owner's admission arrives, using the existing held-and-retry path.
+
+## Built and gated, 2026-12-07 (manager-verified)
+
+yoke `4cdf61a0` (run #51 plus a manager fix `50d95942`: a group hold is tagged `[group-post-held]` and reported by `bashy inbox`; before that it was silent, gate evidence-1796707672.json), bashy `831c3273`.
+- A room opened with `bashy meet invite ROOM --group G` announces the open group from the organizer's seat, and every copy records it.
+- A circle member's post on such a room is queued, and the command says it is pending admission by the circle owner for group G.
+- The circle owner's host checks the group. A member of G is seated, and an admission post seats them on every other copy. Anyone else is held with a group-named cause and fix (`bashy meet invite ROOM NAME`, or `bashy group add G EMAIL`).
+- Other copies hold the post until the admission arrives.
+- Rooms with no open group are unchanged.
+
+**Gate:** circle-chat-e2e native on the gate host's Linux lane, bashy `4fcd1295` / yoke `50d95942` (the same trees as main's `831c3273` / `4cdf61a0`), outpost `da4fc523`: **43/43**, evidence-1796708317.json. `late_joiner_three_accounts_one_room` is green with no per-seat invite, the outside-group post is held at the owner's host and absent from every transcript, and `unseated_sender_refused` and the 41 other cases are green by name.
+
+**Lesson recorded:** a yoke bump must also reach bashy's nested modules (`bashy/yoke` builds the verb adapters). The first gate run failed on `unknown flag: --group` for that reason; fixed in bashy `3d59633a`.

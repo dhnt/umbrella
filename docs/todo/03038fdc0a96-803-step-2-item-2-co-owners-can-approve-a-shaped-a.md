@@ -26,3 +26,10 @@ Plan: docs/sprint-803-master-execution-plan.md, Step 2 item 2, filed because Ste
 ## Owner decision and build, 2026-12-07
 
 Owner: "chain of command and member role/permission scope … or co-owner, whichever is easier". The scope is the easier route: an `approve` audience beside `edit` and `shape`, with approve including shape and shape including edit. Part 1 is yoke run #48, merged at `f196c642` and reviewed by the manager; pkg/shape and pkg/webconsole pass. Part 2 is run #50: approve-scope members approve, reject and undo through the shape service, which today admits only the activation principal. Then bashy: `shape scope set approve`, the site MCP's approve/undo gate, and team-space `style` filling the approve audience from the preset's approver.
+
+## Built and verified, 2026-12-07 (manager)
+
+- **yoke:** `f196c642` (the approve scope) and `cc6df5b4` (approve-scope members approve, reject and undo through the shape service; activation stays on the owner's line, and the decision log records the actor).
+- **bashy:** `963ec548`. This adds `shape scope set|ls|rm approve` and opens the site MCP's shape_approve and shape_undo to approve-scope members; others are refused, and the refusal names `bashy shape scope set approve`. The team-space style maps approvers: owner → none, parents → TEAM-parents, everyone → the shape audience. The manager's review fix kept the classmates teacher out of approve.
+- **Tests:** pkg/shape (TestApproveScopeDecisionsOnOwnerLine), pkg/webconsole and team-space pass.
+- **Style rows:** the agent-bench style rows were re-run with the real verbs (bashy ea28aa4c, temporary homes). All four complete, and `shape scope ls` shows the expected groups; README updated in agent-bench `0a4801b`.
