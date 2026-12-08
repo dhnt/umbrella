@@ -22,3 +22,7 @@ Plan: docs/sprint-803-master-execution-plan.md, Step 2 item 2, filed because Ste
 **Likely fix, from the plan:** an `approve` audience in the app's `shaped.json` beside `edit` and `shape`. It is read by the same scope check (`Scopes().AdmitsMember`) that gates `shape`, and the owner-only approve and undo path in the site MCP accepts a member admitted by it. The T1 recipe's styles then fill it.
 
 **Acceptance:** the three red style rows turn green in the pack's style target; a non-co-owner member is still refused approve and undo, with cause and fix; existing rows stay green by name. Discuss scope with the owner before building, because it changes who can approve.
+
+## Owner decision and build, 2026-12-07
+
+Owner: "chain of command and member role/permission scope … or co-owner, whichever is easier". The scope is the easier route: an `approve` audience beside `edit` and `shape`, with approve including shape and shape including edit. Part 1 is yoke run #48, merged at `f196c642` and reviewed by the manager; pkg/shape and pkg/webconsole pass. Part 2 is run #50: approve-scope members approve, reject and undo through the shape service, which today admits only the activation principal. Then bashy: `shape scope set approve`, the site MCP's approve/undo gate, and team-space `style` filling the approve audience from the preset's approver.

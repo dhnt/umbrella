@@ -22,3 +22,7 @@ Plan: docs/sprint-803-master-execution-plan.md, Step 2 item 1. Filed because Ste
 **Likely fix, from the plan:** a room opened with `--group` admits active members of that group in its circle. Shared intake already reads the circle, so it would add the group check, plus a member-side `meet join` that does the same thing on demand. Related todo `36e83cb524d5`.
 
 **Acceptance:** `late_joiner_three_accounts_one_room` turns green without a per-seat invite, for a room opened for the team's group. A member outside the group is still refused, with cause and fix. All other gate cases stay green by name.
+
+## Owner decision and build, 2026-12-07
+
+Owner: "invite only and open group". A room stays invite-only by default (per-seat `bashy meet invite ROOM NAME`). It can be opened to a group, and an active member of that group in the room's circle then seats itself on its first post. Built on the existing open-board mechanism (OpenInvite, selfSeat) as yoke run #49. The bashy side follows: the team-space `room` step opens the room to the team's group, and the gate case opens the room that way.
