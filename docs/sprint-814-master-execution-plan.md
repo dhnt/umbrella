@@ -50,6 +50,21 @@ against.
 The content (sections, items, order, answers) is identical on every row.
 Adding a vendor's card support is one catalog edit.
 
+**Same experience whatever the tool (owner, 2026-12-08).** A person who starts
+the day with today in a terminal agent should get a very close experience in
+that vendor's desktop app, and in another vendor's tool (Claude versus Codex).
+Acceptance for T9 and T8:
+
+1. bashy renders today, never the model: the card, the window page and the
+   terminal output all come from bashy, and the tool reply, the kb page and
+   the skill-script tell the agent to show it as-is, not paraphrased.
+2. One layout: the terminal render mirrors the card (title, the same sections
+   in the same order, the same item lines, numbered answers in place of
+   buttons, the caught-up line). The card and the window share one HTML view,
+   and `bashy today --open` opens that view from a terminal.
+3. T8 compares the outputs for fake Claude, Codex, ChatGPT, dots and Duet
+   clients and a terminal: the same items, order and wording.
+
 ## Goal
 
 A person asks their vendor assistant for their today and gets one finite page
