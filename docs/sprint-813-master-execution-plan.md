@@ -149,6 +149,12 @@ post-go-live checklist.
   vendor assistant's own chat. Those chat and meet features were built in earlier
   sprints. The story checks with fakes that each surface leads the person to that
   app and fixes only what fails; the room card stays a view with a link.
+- **B7 Parity defect (p0).** A person with no outpost can list, read and post in
+  a room from the signed-in room page, but their vendor assistant has no MCP tool
+  for it. Owner, 2026-12-07: this breaks the rule that every web UI operation has
+  a CLI or MCP equivalent. The delivery buffer's public contract already accepts
+  the assistant's sign-in, so the fix is a thin tool over existing routes. The
+  hosted half ships on the release train.
 - **B6 Claude Desktop config writer** in `install-agent`. Small; optional.
 
 ### R. Retailer
