@@ -144,7 +144,10 @@ post-go-live checklist.
 
 - **D1 Use-case matrix before release.** Each use case maps to a named suite:
   classmates to the team space recipe; business to A/O/C with contractors; blogger
-  to A1; retailer to the visitor request gate that Sprint 812 extends. The
+  to A1; retailer to the Riverside Bikes visitor request gate that Sprint 812
+  extends, run with a generic catalog (owner, 2026-12-07): the items for sale are
+  fixture data, so the same proof holds for any small inventory or used items and
+  nothing in it is specific to bikes. The
   existing e2e suites stay green by name.
 - **D2 Post-go-live checklist.** Existing todo `3442ae69`, extended with: an
   installed bashy on real hosts for Sprints 809 and 810; a real three-vendor room;
