@@ -6,6 +6,8 @@ Sprint 819 · Publication plan · 8 December 2026
 
 People now use AI agentic tools as their primary interface, and the web is becoming a set of services those agents use as data over MCP and CLI. People still need views; the agent makes them for each person, and software shaping is how a person changes theirs. So Bashy is introduced to agents first and to people browsing stores second. The guideline is in the umbrella `CLAUDE.md`, "The agent is the screen".
 
+Every vendor assistant that installs Bashy becomes one more point in an invisible matrix: the Bashy ecosystem. Through dhnt and outpost, the agents in it and the people who own them can find each other and work together, whichever vendor each one uses. Adoption is therefore worth more than the count of installs, and each listing should lead from installing Bashy to connecting through outpost.
+
 ## First-time user pitch
 
 **Bashy: your tools, apps and team, the same in every AI assistant.**

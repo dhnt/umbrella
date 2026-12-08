@@ -14,6 +14,7 @@ An agent given only "see dhnt.io" can find, install and connect the dhnt stack a
 - Keep track of the connector, plugin, add-on and MCP store of each, and apply or upload so that tool's users install Bashy easily.
 - "See dhnt.io" covers the whole stack: sign-up, install and build for Bashy first, then outpost, satellite and the hosted hub.
 - The agent is the screen (umbrella `CLAUDE.md`): agents discover first, store pages are the bridge.
+- Each vendor assistant that installs Bashy adds a point to an invisible matrix, the Bashy ecosystem, in which agents and their owners collaborate through dhnt and outpost. Installing is the first step; connecting through outpost is what joins the matrix.
 
 ## Work items
 
