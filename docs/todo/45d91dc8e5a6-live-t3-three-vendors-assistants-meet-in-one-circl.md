@@ -12,3 +12,7 @@ sprint_title: Chat and meet between vendor assistants, part 2
 ---
 
 Split from b358ef6a. After T2 and the owner's go. Needs 63edc3dd (room card) and 71b47dca (surface catalog, Muse check). Pass: assistants from three vendors take turns in one room, each post once, history in the circle store.
+
+## Accepted on sandbox evidence, 2026-12-07 (owner rule; manager-verified)
+
+Owner 2026-12-07: e2e and workflow validation use sandboxes and fake accounts; real-account and human-in-the-loop checks run after go-live, and their findings come back as defects. Sandbox evidence for three vendors' assistants in one room: circle-chat-e2e git_meet_P1..P3 cells put Gemini (agy), Claude and Codex seats in one shared board with fake accounts and no provider credential. Each line shows once in every transcript, and the room is backed by the circle's Git store. All 14 meet cells are green in the 43/43 gate run (evidence-1796708317.json). Real vendor CLIs in one room is the gate's vendor-smoke target, a post-go-live item. The real-account run is a post-go-live check in todo 3442ae69.

@@ -846,6 +846,10 @@ Public wire contract of the hosted chat delivery buffer (post, wait, read, ackno
 
 Backlog plan filed 2026-12-06 by merging the open stories of Sprints 786 (Meta Muse), 787 (Google) and 788 (inbound gate), which are closed. Records what was proven that day with the real Muse and agy executables (both local doors work), the defects found, and thirteen stories in three lanes: catalog and remote sign-in, the one-step installer, and inbound calls (command-running tools owner-only, risky effects reach the person). Lists what was cut and where its design is kept.
 
+## sprint-812-master-execution-plan.md
+
+Plan filed 2026-12-07 at the owner's direction: real-account and human-in-the-loop checks wait for go-live, and the dhnt product reports and shapes its own defects from real use. The plan reads at source what exists: the Sprint 730 field loop already heals and shapes a user's own shapeware apps, but the bashy client and the hosted hub send nothing. It adds client capture of redacted defect records, transport to and aggregation in the hub (fake hub first, hosted on the release train), a maintainer feed into the existing shaping workflow that ends at a verified candidate for the product's own repositories, the hub's own server errors as a source, and one sandbox end-to-end proof with fakes.
+
 ## sprint-804-master-execution-plan.md
 
 Plan filed 2026-12-07 when the sprint was taken. Sprint 804 carries Sprint 795's remaining chat and meet targets: a member with no outpost (T2), three vendors' assistants in one room (T3), an off-host assistant on its account seat (T4), and named profile cards. The triage, read at source, finds most of it already built: the buffer, account seat, forwarder and room page shipped, and Muse's agent check is fixed. What remains is the surface catalog, a sandbox end-to-end (an account-only post that an outpost pulls; an assistant's post on its product seat), the hub half of named cards, and the live runs, which wait for the owner's go.

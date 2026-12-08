@@ -1,0 +1,14 @@
+---
+id: 2efcbf60f159
+kind: feature
+title: 'D2 Transport and hub aggregation: the outbox drains to the user''s hub (POST /api/v1/feedback, GET /api/v1/admin/feedback for maintainers); fake hub first, hosted endpoint on the release train'
+seq: 3800
+status: todo
+priority: p1
+created: 2026-12-08T06:19:08.666137Z
+sprint: 812
+sprint_id: a19a788d-766f-5484-a02a-6c3d363a4f5a
+sprint_title: 'Auto defect fixing and shaping from real use: dhnt''s own client and hub feed the field loop'
+---
+
+Plan: docs/sprint-812-master-execution-plan.md, story D2. Drain at an existing network moment (inbox, update or connect), never blocking, with a retry. The hub aggregates by signature: count, first and last seen, one sample. Build in yoke pkg/fleet/cloudboxfake first. The hosted change is merged to dev, verified on the gate host, and rides the train.
