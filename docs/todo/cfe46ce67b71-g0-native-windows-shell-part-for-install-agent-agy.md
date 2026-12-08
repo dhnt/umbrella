@@ -65,3 +65,21 @@ Next step: a stand-in model provider that returns one shell tool call (the share
 1. Muse's shell part is reported "not applicable" on native Windows, as catalog data with no vendor branch, and the Windows skip goes away.
 2. Make the MCP shell discoverable. The server's initialize instructions, and the bashy skill that `install-agent --all` installs, should say: when the built-in shell is disabled, or commands should run in bashy, use `shell_open`/`shell_exec`. `bashy mcp tools` should list the session tools too.
 3. Optional, to check first: a Muse preset or toolset (`run.toolset`, `--preset`) that leaves out the built-in shell and keeps `mcp__bashy__shell_*`. This would be a persistent form of `--disable-shell`, written by `install-agent muse --all` on request. It is documented for MCP tools but not proven for removing the built-in shell.
+
+## Manager brief, 2026-12-07: items 1 and 2 (owner's go)
+
+Repository: bashy (main c9714375 or later). One worker run.
+
+1. **Muse's shell part on native Windows is not applicable.** Muse runs agent commands through its own PowerShell on Windows and never looks up `bash` on PATH (findings above). Record this as data on the agent's install spec (`agentAllSpecs` in `internal/agentos/installagent.go`, or the catalog the spec already reads). An example is a per-OS list of systems where the agent's shell part does not apply. Add no `if name == "muse"` branch. On such an OS:
+   - `install-agent muse --all` does not write the path shim.
+   - `--check` reports the shell part as `not supported` (the existing state), not `missing`, and does not fail because of it.
+   - `--uninstall` leaves shell wiring alone.
+   - Status JSON shows the same.
+   agy and antigravity keep their current behaviour until measured (owner set agy aside). In `checkGenieAppsBashyOnlyInstall`, Muse on Windows must pass with a plain `--check`. Keep `--skip-shell` only for agents still writing a POSIX shim there. Unit tests: table tests with the spec data for an OS where the part applies and one where it does not, run on any OS by injecting the GOOS value. Do not depend on the test host's OS.
+2. **bashy's MCP shell is discoverable.** A real Muse turn with its own shell disabled ran a command in bashy once it was told to use `shell_open`/`shell_exec`, but did not find them by itself.
+   - (a) Set the MCP server's initialize `instructions` (`bashy mcp serve`, stdio and HTTP) so that a short paragraph tells the client: to run a shell command in bashy, open a session with `shell_open`, run scripts with `shell_exec` and close with `shell_close`; use it when the client's built-in shell is disabled or commands should run in bashy. Do not set it for `--hosted`, which has no shell sessions.
+   - (b) `bashy mcp tools` (text and `--json`) lists `shell_open`, `shell_exec`, `shell_close` whenever the profile being served registers them, so the listing matches what a client sees.
+   - (c) The bashy skill (`skills/bashy/SKILL.md`, embedded) gets one short paragraph with the same guidance, in the skill's existing style.
+   - Tests: an in-memory MCP client sees the instructions and the three tools; the listing includes them; the golden or skill tests are updated only where the new text requires it.
+
+No vendor name in Go product code. Gate: `GOWORK=off go build -o /dev/null ./cmd/bashy` plus the verify command. Commit trailers: Sprint #801, Story-ID cfe46ce67b71.
