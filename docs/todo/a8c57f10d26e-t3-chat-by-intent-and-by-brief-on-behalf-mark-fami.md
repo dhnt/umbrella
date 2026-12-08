@@ -8,9 +8,9 @@ priority: p1
 labels:
     - agentic-ux
 created: 2026-12-08T14:14:41.702263Z
-sprint: 814
-sprint_id: 4cd813d7-aec9-5347-9241-20ab6163f353
-sprint_title: 'today: the agentic-era starter apps (today, chat, shopping, tasks), shapeable by a person and a team'
+sprint: 815
+sprint_id: 6184884d-a548-5c8f-9c46-6adae9b18e17
+sprint_title: 'today, wave 2: chat by intent, shopping, tasks on today'
 ---
 
-Inspect at source first and record what already exists. Expected: a room post carries whether it is from the person or from their agent on their behalf; a family working style exists as data in the team-space starter; today's People section shows one brief per room with something new. Smallest change that gives each; anything already present is only wired. Check: sandbox test with fake members: a message sent with bashy chat send appears as a brief on the receiver's today; an agent's answer is marked on behalf.
+Moved from Sprint 814 to 815 on 2026-12-08 (owner rescope: wave 2; today's landing page ships first).

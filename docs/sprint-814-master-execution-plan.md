@@ -1,8 +1,54 @@
 # Sprint 814 master execution plan: today, the agentic-era starter apps
 
-Status: backlog, created 2026-12-08 on the owner's instruction. No manager
-assigned. **It starts only after Sprint 813 has ended.** Design of record:
+Status: active from 2026-12-08, rescoped with the owner (see Rescope). Manager:
+claude-opus5.5 (also Sprint 813). **Wave 1 ships in the Sprint 813 release train
+(bashy rc.48, hosted v0.18.93)**, before the final tag and the full gate runs. Design of record:
 [design-agentic-ux-today.md](design-agentic-ux-today.md).
+
+## Rescope (owner, 2026-12-08)
+
+Owner direction: today is the landing page of the agentic dhnt user
+experience (DUX), the counterpart of a web portal or a desktop app launcher.
+It is **the main entry when a person is signed in at dhnt.io or niwota.info**,
+and **the starter view when a person in a vendor assistant asks it to connect
+to dhnt.io**. The DUX is coherent whatever the vendor assistant or its version
+(desktop, browser, terminal): differences are allowed only where a surface
+lacks support. Where an assistant cannot show an app inline (dots and Duet
+today, and every terminal), the agent uses the alternative bashy provides: the
+full view in a bashy window on the person's machine, `bashy form` for answers,
+or a terminal render. bashy ships a kb page and a Bash# skill-script that tell
+any agent which to use.
+
+Wave 1, delivered before the rc.48 tag: T1, T2, T6, T7, T8 and the new T9.
+Wave 2 moves to Sprint 815 (backlog): T3 (chat by intent, on-behalf mark),
+T4 (shopping), T5 (tasks starter). Reason: they extend today's sections but
+are not needed for the landing page; keeping them out keeps the release train
+to one more day.
+
+### The today contract (T1 owns it; T2, T7 and T9 build against it)
+
+`bashy today --json` prints one object: `{"schema":"dhnt.today/v1",
+"owner":ID, "generated_at":TIME, "last_seen":TIME, "sections":[{"id":
+"needs_you"|"people"|"work"|"following"|"apps", "title":TEXT, "items":[{"id",
+"source", "time", "title", "summary", "next":COMMAND, "answers":[{"label",
+"command"}]}]}], "caught_up":TEXT, "limited":BOOL, "limited_reason":TEXT}`.
+Empty sections are omitted; order is fixed. `answers` exist only on
+needs_you items and run with no model turn. The fixture
+`examples/today/testdata/today.json` is the shared example every story tests
+against.
+
+### Surfaces (T9)
+
+| Surface | Detected from | Shows today as |
+|---|---|---|
+| Assistant that shows MCP App cards (catalog `cards: "yes"`: ChatGPT and Claude, desktop and web) | the client name at initialize, looked up in the vendor catalog | inline card `ui://bashy/today` (local MCP) or `ui://dhnt/today` (gateway) |
+| Assistant without cards (dots, Duet, and others until verified) on a machine with bashy | same | the full view opened in a bashy window on the person's machine (the app console's page), answers by `bashy form` |
+| Assistant without cards and without an outpost | same | the signed-in page at dhnt.io, linked from the reply; the reply also carries the sections as text |
+| Terminal (TUI agents, a person in a shell) | no MCP client, or a terminal surface | `bashy today` text render: the same sections and order, numbered answers |
+| Web, signed in | dhnt.io and niwota.info root | the same page (T7) |
+
+The content (sections, items, order, answers) is identical on every row.
+Adding a vendor's card support is one catalog edit.
 
 ## Goal
 
@@ -38,20 +84,21 @@ only wired and tested.
 |---|---|---|---|---|
 | T1 `6c3145db` | today starter: the poll, the five sections from existing verbs, `today seen` | p0 | bashy | none |
 | T2 `d2c0b17f` | today is a shaped app for a person and for a team | p0 | bashy | T1 |
-| T3 `a8c57f10` | chat by intent and by brief: on-behalf mark, family working style, room briefs | p1 | bashy, yoke | T1 |
-| T4 `f7ab1d9a` | shopping: order record format, buyer recipe, standing wish | p1 | bashy | T1 |
-| T5 `17626ec0` | tasks starter on the board and `bashy todo` | p2 | bashy | T1 |
+| T3 `a8c57f10` | chat by intent and by brief: on-behalf mark, family working style, room briefs | p1 | bashy, yoke | T1 | (moved to Sprint 815)
+| T4 `f7ab1d9a` | shopping: order record format, buyer recipe, standing wish | p1 | bashy | T1 | (moved to Sprint 815)
+| T5 `17626ec0` | tasks starter on the board and `bashy todo` | p2 | bashy | T1 | (moved to Sprint 815)
 | T6 `ac16f918` | dhnt sentences: the word today and S1 to S3 | p1 | dhnt language repository, bashy | T1 |
 | T7 `db94360f` | today served at both addresses by reference; hosted half filed in the hosted store | p1 | yoke, hosted | T2 |
-| T8 `faec0738` | acceptance: three flows end to end with fake accounts | p0 | umbrella | T1 to T7 |
+| T8 `faec0738` | acceptance on fakes: flows 1, 2, 5 and the surface matrix | p0 | umbrella | T1, T2, T6, T7, T9 |
+| T9 (new) | one today on every surface: card, window, form, terminal; kb page and Bash# skill-script | p0 | bashy, hosted gateway | T1 contract |
 
 Eight stories, one per surface. No story is split further without a recorded
 reason.
 
 ## Order
 
-T1 first. Then T2, T3, T4, T5 and T6 can run side by side. T7 follows T2. T8
-runs last on the frozen commit.
+T1 first, its contract fixed in this plan so T2, T6, T7 and T9 start in
+parallel against the fixture. T8 runs last on the re-frozen release candidate.
 
 ## Rules for every story
 
@@ -62,8 +109,8 @@ runs last on the frozen commit.
 - No app-specific page or flow in bashy core or yoke.
 - A test never waits for a person and never needs a real account.
 - Every new error names the cause and the next command.
-- No per-sprint hosted deploy: T7's hosted half is done when merged to dev
-  and verified on the gate host, and ships with the next release train.
+- T7's hosted half is merged to dev, verified on the gate host, and ships in
+  hosted v0.18.93 with this train (the owner's release request).
 
 ## Acceptance
 
