@@ -173,6 +173,15 @@ post-go-live checklist.
   pairing code, send a Shape request to the owner, list pending approvals.
 - **B11 (p1).** bashy prints a team space link the hosted side does not serve;
   establish whether the route is built and waiting or missing.
+- **B12 (p0, owner decision).** The hosted route for an account with no outpost.
+  Sprint 691 built the runner half (`bashy mcp serve --hosted`, the trove, a
+  pilot runner); the master half that routes a call with no live outpost to it
+  is still an open hosted ticket (`eed85934`). That is the root of B7 to B10. It
+  is one mechanism, already designed, that gives such an account every bashy
+  tool. The alternative is a thin gateway tool per operation. The route needs a
+  hosted runner (a resource budget); room posting needs a buffer credential
+  bound to the profile either way. Sprint 796 (a wasm shell in the browser) was
+  closed wontfix with nothing built and does not help here.
 - **B6 Claude Desktop config writer** in `install-agent`. Small; optional.
 
 ### R. Retailer
@@ -227,3 +236,6 @@ follow D1. D2 follows the deploy.
 ## Open owner decisions
 
 - D3: which red cells block the beta.
+- B12: build the hosted route for the beta (B7 to B10 become its acceptance
+  cases), or ship thin gateway tools first. Includes the runner's resource
+  budget.
