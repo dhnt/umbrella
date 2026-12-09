@@ -3,14 +3,17 @@ id: 0dd7cf17c829
 kind: test
 title: 'S: security checks and account isolation before any public listing'
 seq: 3860
-status: todo
+status: done
 priority: p0
 labels:
     - security
 created: 2026-12-08T21:27:35.275882Z
+assignee: claude-opus5.5
 sprint: 820
 sprint_id: 03ccfbb1-dbaf-548e-9067-4334f78982a9
 sprint_title: 'Secure release: the hub is never a way into an outpost'
+closed: 2026-12-09T11:16:30.098378Z
+closed_by: claude-opus5.5
 ---
 
 Sprint 819 item S; plan docs/sprint-819-master-execution-plan.md. Owner, 2026-12-08: before advertising or listing, guarantee that one account's outposts, satellites, hosts, pages, secrets and emails never appear to another account unless the owner shared them. Outposts of one account have shown up under another owner's email in the past; this must be impossible, and code must make it so.
@@ -98,3 +101,23 @@ Sprint 820 is one fix and its proof: one account's outposts never appear under a
 ## Split (owner, 2026-12-08)
 
 Sprint 820 is the normal guard: in everyday operation no account sees or acts as another, a token does only what its scopes say and stops when its host is permanently removed, and every entry on an outpost checks the owner's rules itself. The case where the hub is taken over is a follow-up sprint and is not claimed here. This replaces the "final scope" note above.
+
+## Outcome (2026-12-09, conductor)
+
+Recorded causes of the crossover reports. Every report came from the owner's own sign-ins, and two causes explain them:
+
+1. A satellite restart replayed its host list and moved hosts to whichever account the satellite named, including hosts that belonged to other accounts. Fixed: with no known previous owner nothing is rewritten, and a real handover touches only the departing owner's records.
+2. An outpost re-attaching under a name another account held got a raw server error, and the outpost retried. Fixed: all four pairing paths refuse a taken name with a conflict that names the fix (unpair it in the account that holds it, or choose another name).
+
+What landed for everyday operation, by behaviour (hosted changes are on the hosted hub's integration branch and ship with the next release train; the outpost changes are public):
+
+- **One account never sees another.** Host lists, satellite views, audit trails, member lists and notifications are owner-scoped. A satellite's owner sees another account's attached host only when the two accounts are mutual members.
+- **Tokens do only what their scopes say.** A scoped token is refused as an account session, while the routes that legitimately take scoped tokens keep working. A permanently removed host loses its token at once. A token is bound to the host it was issued for, so a reused host name gets nothing from an old token. New host and access tokens last at most a year and are renewed by the outpost before they expire (outpost c52662e). Signing keys can be rotated with both keys accepted for a window.
+- **A suspended account is refused.** The hub's session check refuses it, and a satellite refuses it as an invalid user.
+- **Every entry on an outpost checks the owner's rules itself.** The gateway, run and delegate, and ssh check the caller against the owner's grants on the machine; members need the owner's approval, settled on the machine, before anything runs code (outpost 37acbf6, yoke a26fa8f4).
+- **The tunnel.** The hub's own cluster and overlay routes are reserved; a machine may register only the port assigned to the host it logs in as; and an upgraded outpost proves its host at tunnel login with its own credential (outpost dc9e888). Older outposts are logged as unverified until the operator turns on the setting that requires the proof, which is planned once every paired machine runs this release.
+- **Dependencies.** govulncheck reports no reachable vulnerability in bashy, yoke or outpost. Standalone coreutils builds carry one, in awk's locale collation; no shipped binary does (todo b24617e5). The hosted hub's nats-server and OpenTelemetry versions with reachable vulnerabilities were upgraded; further hosted dependency findings are tracked privately for before listing.
+
+Test evidence. The hosted hub's account matrix runs on fake accounts (owner A, owner B, an admitted member, a signed-in visitor, no sign-in), each with a unique canary marker, and fails on any foreign marker in any response. It covers host reads and writes in both directions, share, gateway and ssh admission, scoped-token refusal, removed-host and reused-name tokens, suspension, satellite restart replays, audit and member lists, and every feature still working for its owner. It passes in the hub's master build; the satellite build runs every case that exists there. The hub's api, db, handlers, server, tunnel, conf, middleware, util, auth and publicsite packages pass in both builds on the gate host. The only exceptions are two satellite tests that already failed before this sprint (tracked separately, unchanged by name). The outposts' and bashy's checks are in the rc.49 release gate.
+
+Not claimed here (owner split, 2026-12-08): defences for the case where the hub itself is taken over (Sprint 821 and later), and the external penetration test (820 P).
