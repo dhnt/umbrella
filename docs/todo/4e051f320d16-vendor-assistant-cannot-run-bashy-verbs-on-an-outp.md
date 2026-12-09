@@ -3,16 +3,19 @@ id: 4e051f320d16
 kind: bug
 title: 'Vendor assistant cannot run bashy verbs on an outpost: the outpost MCP run_tool refuses sprint (and every bashy verb) on the sync route'
 seq: 3899
-status: todo
+status: done
 priority: p0
 labels:
     - mcp
     - gateway
     - outpost
 created: 2026-12-09T17:56:47.193247Z
+assignee: claude-opus5.5-s822
 sprint: 822
 sprint_id: c9b5c298-aab3-5908-9b31-96f5dabe548f
 sprint_title: Vendor assistants reach outpost tools (TaaS) and today push
+closed: 2026-12-09T19:32:56.113576Z
+closed_by: claude-opus5.5-s822
 ---
 
 Found 2026-12-09 from dots through the dhnt connector, dev box on bashy main cd12913, outpost reached through its satellite (sync route). Outpost MCP audit:
