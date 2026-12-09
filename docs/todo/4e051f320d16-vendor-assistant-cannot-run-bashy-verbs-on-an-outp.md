@@ -22,3 +22,5 @@ Root cause (product defect, bashy): the outpost MCP server's run_tool (internal/
 Second defect: the refusal names `--list`, a flag no MCP caller can run. Over MCP it must name the next tool call (list_tools) per errors-say-how-to-fix.
 
 Proposed fix (bashy only, small, needs owner go because it widens what a hub call can run on an outpost): run_tool runs an atlas front-door verb the same way the pull route does (`bashy VERB ARGS` under the existing effect policy, so writes still gate), list_tools lists those verbs, and the MCP refusal points at list_tools. Test: a gateway-mode MCP test that run_tool sprint board answers 0 and a write subcommand gates.
+
+Fixed 2026-12-09 (owner go): bashy d5147508 (run_tool runs atlas verbs as `bashy VERB ARGS` after the effect policy; list_tools lists them; unknown names point at list_tools) and yoke 596febf2 (policy refusal names list_tools); umbrella pins 335dfa8a4. Tests: TestGatewayRunToolRunsBashyVerb, TestGatewayRunToolPrivilegedVerbStillGates, TestGatewayRunToolUnknownNamesListTools; standalone and Windows builds. Installed on the dev box (bashy-dev d514750, bashy-mcp restarted). Open: the live check from dots and Duet.

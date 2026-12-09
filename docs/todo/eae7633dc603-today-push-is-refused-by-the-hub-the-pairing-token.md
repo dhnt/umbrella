@@ -19,3 +19,5 @@ Root cause (wire level): the hub's content route requires `content:write` and th
 Effect: dhnt.io and MCP today never get a push from this outpost. The intake half still runs: `today push` builds `today --json` first, which runs the inbox and chat read intake each minute.
 
 Also fix the error text: it must name the real cause and the command that fixes it.
+
+Cause found 2026-12-09: the hub catches older outpost tokens up to its canonical outpost scope set (which includes content:write) only through the owner's "Refresh scopes" action on the Hosts page (an account session; an outpost token is refused there by design). This outpost's token dates from 2026-11-14 and holds only `host`. bashy d5147508 makes the push error name that cause and that fix instead of `outpost check`. Open: the owner refreshes scopes once; follow-up for an agent-runnable path (no person click) is a hosted change.
