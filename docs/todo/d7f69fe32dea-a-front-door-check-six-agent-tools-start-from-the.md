@@ -8,7 +8,7 @@ priority: p0
 labels:
     - docs
 created: 2026-12-08T21:18:23.59103Z
-assignee: agy-gemini4-carbon
+assignee: codex-9b722181
 sprint: 819
 sprint_id: bd1058d3-135f-5388-95c4-edbcb2394de8
 sprint_title: Bashy CLI and MCP discovery across agent clients
