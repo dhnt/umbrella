@@ -55,3 +55,5 @@ Stated as behaviour; the hosted hub's internals stay out of this repository.
 - **Handing a satellite to another account** moves the satellite only. Hosts attached to it keep their owners. Open detail: the satellite's own outpost is paired again by the new owner as one explicit step of the handover; to confirm when the handover path is read.
 
 The proof on fakes adds these cases: a satellite owner with and without mutual membership; a handover; an unpair followed by a pair under another account, with the old token refused.
+
+- **One unique key: the host name.** A host name belongs to one account at a time, across all accounts. Pairing under a name another account holds is refused, with an error that says to unpair it there or choose another name. The machine identifier read from the operating system is advisory only: it lets an account's own machine be recognised when it pairs again, and it is never a uniqueness rule across accounts, because cloned virtual machines and copied disk images report the same identifier (owner, 2026-12-08).
