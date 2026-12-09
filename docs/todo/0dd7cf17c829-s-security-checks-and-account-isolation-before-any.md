@@ -94,3 +94,7 @@ Sprint 820 hardens the hub, satellites and outposts for normal everyday operatio
 ## Final scope (owner, 2026-12-08): the minimum
 
 Sprint 820 is one fix and its proof: one account's outposts never appear under another account. A satellite restart no longer moves other accounts' hosts, a host name held by another account is refused with the cause and the fix, and a two-account test shows each account lists only its own hosts. Everything else written above is kept as todos for later and is not claimed by this sprint.
+
+## Split (owner, 2026-12-08)
+
+Sprint 820 is the normal guard: in everyday operation no account sees or acts as another, a token does only what its scopes say and stops when its host is permanently removed, and every entry on an outpost checks the owner's rules itself. The case where the hub is taken over is a follow-up sprint and is not claimed here. This replaces the "final scope" note above.
