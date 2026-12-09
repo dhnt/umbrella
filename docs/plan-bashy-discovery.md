@@ -25,7 +25,19 @@ Every listing makes the same promise and gives a first task for its audience. Pu
 | Claude, Codex, agy, Muse, OpenCode and ZCode on the person's machine | "Set up bashy, then show me what my other agents on this machine are doing." | One shell that behaves the same on Windows, macOS and Linux, and agents of different vendors that see and message each other |
 | ChatGPT and Claude app stores | "Show me my today." Then: "Put deadlines first." | One page of what needs them, then their own version of it |
 
-For the app stores' demo video, use one small event plan with dates, costs and owners. One planner asks Claude for a timeline and another asks ChatGPT for a budget. One changes the venue cost, and the other sees the revised total. The video shows which facts the team shares and which choices belong to each person's view.
+### Cross-assistant event demo
+
+Use one shared event plan with dates, costs and owners. One planner opens
+the timeline in Claude and asks to group tasks by owner. Another opens
+the budget in ChatGPT and asks to put totals first. Each planner can undo
+their own view change. Show both screens so viewers can see that each
+layout follows its own planner's choices.
+
+The Claude planner then changes the venue cost from $200 to $250. The
+ChatGPT budget total rises by $50. Both planners see the same event data
+and keep their own layouts. Use this script with the existing reviewer
+demo. Check it with fake accounts before release and repeat it with real
+accounts after go-live.
 
 ## Listing copy rules
 
@@ -37,9 +49,17 @@ For the app stores' demo video, use one small event plan with dates, costs and o
 
 | Wave | Audience and channel | Work and evidence |
 |---|---|---|
-| 1 | Claude, Codex, agy, Muse, OpenCode and ZCode users, in the agent tool on their own machine | Start with what an agent reads: prepare the official MCP Registry metadata, and check that a bare link ("see dhnt.io") is enough for each of the six to install and connect Bashy, to say correctly what it is, and to answer how to sign up, install and build the rest of the stack (outpost, satellite, the hosted hub). Then inventory existing listings and versions, and test the existing no-service installer, skill export and local MCP server in each. Record the first successful tool call and a working install link for each. |
-| 2 | ChatGPT and Claude users | Reuse Sprint 772’s Tessaro workflow, hosted connector packages and reviewer demos. Explain how Tessaro relates to Bashy in each listing. Complete the real-business-owner beta and production release verification, then obtain owner approval for external submission. Store pages are the bridge for people who browse; wave 1 is the front door. |
-| 3 | Gemini and Meta AI users | Apply for Gemini Connected Apps preview access and test the hosted workflow. Track Meta’s connector preview and public discovery availability. Record preview access, submission and searchable publication as separate milestones. |
+| 1 | Agent discovery through dhnt.io, the MCP Registry and local agent stores | Give each clean profile on a test host only “see dhnt.io”. Check Bashy install, connect and first call. Check outpost pairing, satellite setup, source builds for the open-source parts and hosted hub sign-up. Prepare the registry entry and local store packages in parallel with these checks. Test the existing installer, skill export and local MCP server. |
+| 2 | ChatGPT and Claude hosted stores | Reuse the Sprint 772 Tessaro packages and reviewer workflow. Explain how Tessaro relates to Bashy. Verify the hosted workflow with a business owner during beta and check the production release. |
+| 3 | Gemini and Meta AI previews | Request Gemini preview access and test the hosted workflow. Track Meta preview access as it becomes available. Record access, submission and searchable publication as separate milestones. |
+
+Prepare the listings while the front door checks run. Start advertising,
+applications, uploads and listings after Sprint 820 is accepted and the
+build following Sprints 813, 814 and 815 is released. Get the owner's go
+for each store before submitting. Use the first-call transcript and the
+store's validation result as evidence. If onboarding fails, file a P0
+defect and fix the existing path. Every error must name its cause and give
+the next command or tool call that fixes it.
 
 The plan follows six agent tools and their siblings on desktop, mobile and browser: Claude, Codex, agy, Muse, OpenCode and ZCode. Each one's connector, plugin, add-on or MCP store is tracked, and Bashy is applied for or uploaded there; the tracker is in the [master execution plan](sprint-819-master-execution-plan.md). Editors (VS Code, JetBrains, Cursor) get no listing and no integration of their own: Bashy connects to the agent, wherever the person runs it. Other tools Bashy already connects (the rest of `bashy tools list`) keep working through the connection guide and get no listing work in this sprint.
 
@@ -47,4 +67,13 @@ Start with the [Bashy connection guide](https://github.com/qiangli/bashy#connect
 
 ## Thirty-day review
 
-For every channel, record the listing or install URL, release version, publication status and time to the first successful call. Thirty days after launch, compare referral visits, installs where reported, and repeat use among consenting beta users. Use the results to decide which channels to maintain and which setup steps to simplify.
+At launch, record each channel's listing or install URL, release version
+and publication status. Record the time from a clean profile to the first
+successful call. The target is five minutes.
+
+Date the review for thirty days after launch. Compare referral visits and
+reported installs by channel. Among consenting beta users, count installs
+that lead to an outpost connection, a successful first call and a return
+visit that uses Bashy again. Count shared work across assistants and saved
+personal view changes in the same group. Use the results to guide listing
+maintenance and setup fixes. Keep every existing connection path working.
