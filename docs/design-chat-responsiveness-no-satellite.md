@@ -21,6 +21,21 @@ so that it feels like a general chat app.
   P1, P2, P4, P4b, P4d and P5.
 - R1, serving chat from the buffer when the outpost is silent, is on hold.
 
+## Corrections (2026-12-09, Sprint 822 story `34ae0d75`)
+
+The first survey traced the wrong path. Corrected below in "What exists":
+
+- `meet.DeliverFromBuffer` does have callers: every intake pass runs it,
+  one seat at a time. `inbox --wait` and `--watch` already exist.
+- `inbox`/`mb` serve agents on the same outpost. Requests from another
+  outpost or owner arrive as gateway tool calls (sync through the satellite
+  tunnel, or pull through `weave conduct`), and chat posts are taken in
+  every minute by the `today push` job.
+- Found while checking this live: the outpost's `run_tool` could not run
+  bashy verbs (fixed, bashy `d5147508`, `031f8eac`); and `today push` was
+  refused by the hub for any outpost paired the default way (hub fix on the
+  hosted release train, story `eae7633d`).
+
 ## Question
 
 A person reaches dhnt through a vendor assistant (Claude, ChatGPT, Gemini,
@@ -52,11 +67,29 @@ gateway path refuses an account with no outpost
 (`bashy/internal/agentos/mcp_gateway_chat.go`, `hostedDeliveryBufferSeat`).
 The hosted route for every other bashy tool stays unbuilt by owner decision.
 
-**Case (a), laptop outpost.** Gateway tool calls are relayed to the
-person's outpost. If that call fails, it falls back to the durable pull
-route, which waits for the outpost (`vendor-chat-gateway-mvp.md`, route
-`sync|pull`). Chat posts and reads go through the buffer and need no host,
-yet they still wait on a sleeping laptop.
+**Case (a), laptop outpost: how a request reaches it** (corrected
+2026-12-09, see "Corrections" below). Work for an outpost arrives on two
+paths, and neither is `inbox`/`mb`, which serve agents on the same outpost:
+
+- **Tool calls** from a vendor assistant or another outpost take the gateway
+  task route (`vendor-chat-gateway-mvp.md`, route `sync|pull`):
+  - **sync**, when the outpost is attached to a satellite and live: the call
+    is pushed through the outpost's tunnel to its loopback
+    `bashy mcp serve --outpost` and runs at once (verified live 2026-12-09:
+    `run_tool sprint` from two vendor assistants, exit 0 in about 2 s);
+  - **pull** otherwise: the hub records a task and `bashy weave conduct` on
+    the outpost polls the task feed every 3 s. Its service unit
+    (`weave-conduct`) is disabled by default, so a pull task waits until the
+    unit is enabled.
+- **Chat posts** land in the hub buffer and are filed on the outpost by its
+  intake pass. The one-minute `bashy today push` job (Sprint 816
+  `e78a4e636b18`, registered by `bashy today install`) runs that pass every
+  minute, because rendering today runs `inbox --json` and `chat read --json`.
+  Owner direction, 2026-12-09: one-minute pickup is the intended cadence.
+  A filed post wakes local watchers at once (file notifications).
+
+A sleeping laptop picks up nothing; requests wait in the buffer (posts
+expire) or on the task feed until it wakes.
 
 **Room card** (MCP Apps; `bashy/internal/agentos/room_card.html`,
 `mcp_room_card.go`). While open, the card calls `room_card_wait` in a loop,
@@ -77,12 +110,15 @@ no model turn. Gaps in perceived speed:
 5. No delivered or seen state, although the wire records per-recipient
    acks.
 
-**Agents receiving.** `meet.DeliverFromBuffer`, the long-poll variant in
-`yoke/pkg/meet/chatbuffer.go`, has no callers. `chat read`, `inbox` and
-`today` take messages in through a non-blocking read on each pass. So an
-agent's reply waits for its next pass, even though the hub would wake it at
-once. There is no `chat read --wait`, and `meet read --wait` watches only
-local files.
+**The intake pass.** Every `inbox` and `chat read` runs one pass
+(`meet.DeliverSharedStorage`): it fetches each circle's history store, then
+calls `meet.DeliverFromBuffer` once per local seat, one seat after another,
+each a `wait` of up to 25 s. One `bashy inbox --peek` took 8 to 10 s on the
+dev box with nothing new (three runs, 2026-12-09); the split between store
+fetches, ownership checks and buffer waits is not yet measured.
+`inbox --wait` and `inbox --watch` exist, but they watch local stores; inside
+them, hub posts are filed only by the periodic full rescan (30 s). `chat read`
+and `chat send` have no `--wait`.
 
 **Per-call cost.** Each bashy MCP chat tool runs `bashy <verb>` as a
 subprocess (`bashy/internal/agentos/mcp_verbs.go`, `mcpExecVerb`).
@@ -127,9 +163,11 @@ chat needs polling.
 
 - **P4.** `chat send --wait SECS` lets the assistant show a reply inside the
   same turn when the other side is live. It reuses the buffer `wait`.
-- **P4b.** `chat read --wait[=SECS]` and `inbox --wait` give
-  `DeliverFromBuffer` its callers, so agent seats answer within seconds.
-  The MCP tools come free from the CLI.
+- **P4b.** Make the intake pass cheap: take new posts from the hub first and
+  return; fetch history stores off that path; wait on the seats concurrently
+  instead of one after another. Measure the split first. This shortens every
+  `inbox`, `chat read` and one-minute `today push`; the cadence stays the
+  owner's one minute.
 - **P4c.** Measure the subprocess cost per MCP chat call. Run the chat
   verbs in-process only if the numbers justify it.
 - **P4d.** Retry pending sends automatically with backoff, under the same id.
@@ -207,7 +245,7 @@ These owner rules stand:
 | Proposal | Todo |
 |---|---|
 | P1 + P2 room card | `ff43adeaac36` |
-| P4 + P4b `--wait` flags | `889d8e8d26c0` |
+| P4 `chat send --wait` + P4b cheap intake pass | `889d8e8d26c0` (rescoped 2026-12-09) |
 | P4c measure subprocess cost | `cbda200af4bd` |
 | P4d pending-send retry | `2def445c6684` |
 | P5 stale kb page | `e2101e6de53d` (existing, corrected) |
