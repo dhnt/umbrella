@@ -5,6 +5,22 @@ authorized for build until the owner picks items. Related:
 `design-vendor-assistant-rooms-account-only.md`,
 `chat-delivery-buffer-wire.md`, `vendor-chat-gateway-mvp.md`.
 
+## Owner direction (2026-12-09)
+
+Keep the original design. Chat and meet are not the product. They exist so
+that agents collaborate while working with bashy tools on outposts. Above
+all, they let agents reach resources that only an outpost can reach, through
+its bashy tools: GitHub, Drive, Gmail and so on. The outpost stays the
+gateway.
+
+**Not pursued:** a redesign that serves all cross-outpost chat from the hub
+so that it feels like a general chat app.
+
+**Read the proposals below in that light:**
+- Fixes that make agent collaboration through outposts quicker stand:
+  P1, P2, P4, P4b, P4d and P5.
+- R1, serving chat from the buffer when the outpost is silent, is on hold.
+
 ## Question
 
 A person reaches dhnt through a vendor assistant (Claude, ChatGPT, Gemini,
