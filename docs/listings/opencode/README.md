@@ -3,7 +3,7 @@
 Copy source: `docs/listing-copy-source.md` (name Bashy, publisher dhnt,
 subtitle carried verbatim). Nothing here was submitted, uploaded or
 published. Submission waits for story C, the owner's go per store, and
-acceptance of Sprints 820 and 821.
+acceptance of Sprint 820.
 
 - **Store/directory:** OpenCode ecosystem page (community listing) + npm/GitHub plugin distribution
 - **Submission route:** PR to OpenCode docs ecosystem page; users add via `opencode plugin add` or opencode.json plugins array

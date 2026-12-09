@@ -3,7 +3,7 @@
 Copy source: `docs/listing-copy-source.md` (name Bashy, publisher dhnt,
 subtitle carried verbatim). Nothing here was submitted, uploaded or
 published. Submission waits for story C, the owner's go per store, and
-acceptance of Sprints 820 and 821.
+acceptance of Sprint 820.
 
 - **Store/directory:** Google Connected Apps Platform (Gemini app and Search)
 - **Submission route:** Apply for preview, then Connected Console onboarding (register, review, publish)

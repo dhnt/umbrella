@@ -5,7 +5,7 @@ Story B (`de8633e97b3e`), Sprint 819. One copy source feeds every package:
 "Bashy: your tools, apps and team, the same in every AI assistant.").
 Nothing in this directory was submitted, uploaded or published.
 Submission waits for story C, the owner's go per store, and acceptance
-of Sprints 820 and 821.
+of Sprint 820.
 
 The store tracker that indexes this pack is in
 `docs/sprint-819-master-execution-plan.md`.

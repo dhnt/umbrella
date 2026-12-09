@@ -3,7 +3,7 @@
 Copy source: `docs/listing-copy-source.md` (name Bashy, publisher dhnt,
 subtitle carried verbatim). Nothing here was submitted, uploaded or
 published. Submission waits for story C, the owner's go per store, and
-acceptance of Sprints 820 and 821.
+acceptance of Sprint 820.
 
 - **Store/directory:** ZCode Plugin Marketplace (Public/Community/Personal)
 - **Submission route:** Install from Plugin Marketplace in app or `zcode plugins install bashy@<marketplace>`; Personal catalog can be added today; no public self-serve submission documented

@@ -32,7 +32,7 @@ Story `e6bea593` (record the plan note) closes with the committed note.
 
 One row per agent tool and surface. Item B replaces every "to inventory" with the store's name, its submission route and a status. Status is one of: none exists, not eligible yet, prepared, applied, in review, listed (with URL and version). Item C keeps it current after the sprint.
 
-Filled by story B (`de8633e97b3e`) on 2026-12-09 from each vendor's current documentation; every row cites the page read and the date read. Nothing below was submitted, uploaded or published: preparation only. Submission waits for story C, the owner's go per store, and acceptance of Sprints 820 and 821. Prepared packages and metadata live in `docs/listings/`; the one listing-copy source is `docs/listing-copy-source.md`.
+Filled by story B (`de8633e97b3e`) on 2026-12-09 from each vendor's current documentation; every row cites the page read and the date read. Nothing below was submitted, uploaded or published: preparation only. Submission waits for story C, the owner's go per store, and acceptance of Sprint 820. Prepared packages and metadata live in `docs/listings/`; the one listing-copy source is `docs/listing-copy-source.md`.
 
 | Agent tool | Surface | Store or directory | Submission route | Requirements (from vendor docs) | Status | Source read |
 |---|---|---|---|---|---|---|

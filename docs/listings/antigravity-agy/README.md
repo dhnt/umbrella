@@ -3,7 +3,7 @@
 Copy source: `docs/listing-copy-source.md` (name Bashy, publisher dhnt,
 subtitle carried verbatim). Nothing here was submitted, uploaded or
 published. Submission waits for story C, the owner's go per store, and
-acceptance of Sprints 820 and 821.
+acceptance of Sprint 820.
 
 - **Store/directory:** Antigravity Marketplace (antigravity-plugins-official)
 - **Submission route:** Curated listing; install today via `agy plugin install` (CLI) or Customizations -> Marketplace (app)
