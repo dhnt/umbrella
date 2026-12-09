@@ -1,5 +1,6 @@
 # Umbrella docs — catalog
 
+- [Sprint 819 front-door dry run](evidence/819-front-door/README.md) — Records the bare-link setup attempt for six vendor assistants, grades their pitch and stack answers, and captures evidence for the rc.49 acceptance rerun.
 - [Sprint 795 handoff](handoff-sprint-795.md) — Records the state of Sprint 795 at the owner's reset: same-owner chat landed after a clean independent read, no live message yet, the one target and its five prerequisites (pairing, a console token for profile writes, the owner store, builds, the owner's test), the room defect that stopped the Riverside Bikes run with three vendors' assistants, the owner's rules for the sprint, and what was left in place by host role.
 - [Sprint 794 R2k handoff](sprint-794-r2k-handoff.md) — Records the row-specific v0.4 source, test-only Saturday patch, anonymous public-site question and opt-out negative, manager-authorized shipped serving composition, fake-layer limits and focused validation. Price rows stay on v0.3; container acceptance remains with the manager.
 

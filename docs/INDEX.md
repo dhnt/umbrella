@@ -1,5 +1,6 @@
 # Umbrella docs — index
 
+- [Sprint 819 front-door dry run](evidence/819-front-door/README.md) — Six vendor CLI results, first-call timings and onboarding fixes.
 - [Sprint 795 handoff](handoff-sprint-795.md) — Chat and meet between vendor assistants at the 2026-12-05 reset: heads, the five open stories, what stands between the code and a first live message, findings, and what is left on each host.
 - [Sprint 794 R2k handoff](sprint-794-r2k-handoff.md) — Four-seat Saturday row, anonymous loopback site MCP composition, focused checks and pending container acceptance.
 

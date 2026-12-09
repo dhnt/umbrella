@@ -1,5 +1,8 @@
 # umbrella — the open-source `dhnt` stack, one clone
 
+**Bashy: your tools, apps and team, the same in every AI assistant.**
+Bashy is in public beta. Start at [dhnt.io](https://dhnt.io/).
+
 A thin git superproject that mounts every open-source `dhnt` subproject as a
 flat sibling submodule, so each project's `replace github.com/qiangli/<X> =>
 ../<X>` resolves and every project builds on its own — no `go.work`, no root
@@ -37,10 +40,14 @@ The theme across all of it is software shaping:
 | `readline/` `nadir/` `bonsai/` `gfy/` | forks and deps pinned as siblings |
 | `appstore/` | DKS app catalog — Helm chart pointers |
 
-The hosted control plane (`cloudbox`, the portal at `ai.dhnt.io`) and two
-other proprietary projects are **not** in this repo. Nothing here needs them
-to build. If you have access, clone them beside the others — the directories
-are gitignored and resolve as siblings the same way.
+## Getting started
+
+| Part | Sign up or join | Install | Build from source |
+|---|---|---|---|
+| Bashy | Local use needs no account. | [Install Bashy](https://github.com/qiangli/bashy/blob/main/docs/install.md#install-bashy), then connect your assistant. | [Bashy build instructions](https://github.com/qiangli/bashy/blob/main/docs/install.md#from-source). |
+| Outpost | Pair each host once with an invite code from your own hub account. | [Install and pair Outpost](https://ai.dhnt.io/kb/set-up-outpost-install-pair-publish-apps-and-keep-a-host-private.md). | [Outpost build instructions](https://github.com/qiangli/outpost#build-from-source). |
+| Satellite | Accept a member invitation or provision your own. | [Join a satellite](https://ai.dhnt.io/kb/join-someone-s-satellite-as-a-member-and-share-your-machine-by-c.md) or [provision a satellite with Bashy](https://ai.dhnt.io/kb/provision-a-satellite-on-aws-lightsail.md). | Build the open-source Bashy and Outpost components using the links above. |
+| Hosted hub | [Sign up and sign in](https://ai.dhnt.io/) with Google, GitHub or LinkedIn. | Nothing to install. | The hosted hub is private. A source build is unavailable. |
 
 ## Working here
 
