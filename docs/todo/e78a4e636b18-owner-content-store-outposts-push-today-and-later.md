@@ -3,16 +3,19 @@ id: e78a4e636b18
 kind: feature
 title: 'owner content store: outposts push today (and later page/teamspace) to the hub; dhnt.io serves it instantly; push on change'
 seq: 3866
-status: todo
+status: done
 priority: p1
 labels:
     - cloudbox
     - outpost
     - today
 created: 2026-12-09T04:14:30.087732Z
+assignee: codex-gpt5.6-sol
 sprint: 816
 sprint_id: 6986b26b-dd96-57e0-a10b-58a6609e2f36
 sprint_title: 'today, wave 3: chat by intent, shopping, tasks on today'
+closed: 2026-12-09T09:38:43.537708Z
+closed_by: claude-opus5.5
 ---
 
 Owner decisions 2026-12-08 (while testing today on dhnt.io): today must answer within 3s, must never need a hub deploy to change, and is each person's own content. Push model, push on change.
