@@ -8,7 +8,7 @@ An agent given only "see dhnt.io" can find, install and connect the dhnt stack a
 
 ## Owner direction (2026-12-08)
 
-- Before any advertising or public listing: security checks, and a guarantee in code that one account's outposts can never appear under another account.
+- Before any advertising or public listing: the secure release, Sprint 820. Its plan and findings are kept in the private docs repository.
 - No stories for new features. This sprint is checks, copy, tracking and submissions.
 - Pitch: "Bashy: your tools, apps and team, the same in every AI assistant."
 - Six agent tools and their siblings on desktop, mobile and browser: Claude, Codex, agy, Muse, OpenCode and ZCode (GLM). Other tools stay demoted. No editors.
@@ -24,7 +24,6 @@ An agent given only "see dhnt.io" can find, install and connect the dhnt stack a
 |---|---|---|---|
 | A | Front door check | From a clean profile, give each of the six agent tools only the bare link. It must install and connect Bashy, make a first call, say what Bashy is, and answer how to sign up, install outpost, join or provision a satellite, and build the open-source parts from source. Fix the copy that fails (site text, README, kb, connect recipes). | One transcript per agent tool |
 | B | Store tracker and listing pack | Fill the store tracker below from each vendor's current documentation. Write one source for the listing copy (name, subtitle, description, first prompt, beta note). Prepare each store's package or metadata, the MCP Registry entry included. Bring the Sprint 772 hosted packages to the approved pitch. | Every tracker row has a store, a route and a status; each prepared package passes that store's own validation |
-| S | Security checks and account isolation | Guarantee that one account's outposts, satellites, hosts, pages, secrets and emails never appear to another account unless the owner shared them. Record the root cause of every past crossover, put every such read and notification behind one owner-scoped path with a test that fails the build without it, prove zero crossover on several fake accounts across every surface, and review the public front door (sign-up, sign-in, pairing, tokens, unauthenticated reads, installer checksums). | Causes recorded, the guarantee merged with its test, the fakes run green |
 | C | Publication checklist | A release-train item: owner go per store, apply or upload, one real-account run after go-live, the listing URL, version and status written back to the tracker, and a dated todo for the thirty-day review. | Checklist filed and the go asked through the approval chain |
 
 Story `e6bea593` (record the plan note) closes with the committed note.
@@ -61,7 +60,7 @@ Item A checks each cell with an agent and fixes the text where the agent cannot 
 
 ## Order
 
-A, B and S run in parallel now. S is a gate: no advertising, application or listing happens while it is open. C waits for S and for the release after Sprints 813, 814 and 815, because listings must point at that build.
+A and B run in parallel now. Security work is in the dedicated Sprint 820 (secure release), which is a gate: no advertising, application or listing happens until it is accepted. C waits for Sprint 820 and for the release after Sprints 813, 814 and 815, because listings must point at that build.
 
 ## Rules for every item
 
@@ -79,7 +78,7 @@ A, B and S run in parallel now. S is a gate: no advertising, application or list
 3. Each agent tool answers every cell of the stack table from the bare link.
 4. The store tracker has no "to inventory" left.
 5. Each prepared package passes its store's validation, and one copy source feeds them all.
-6. Item S is closed: no account can see another account's outposts on any surface, by construction and by test.
+6. Sprint 820 (secure release) is accepted.
 7. The publication checklist is on the release train with the go requested.
 
 ## Non-goals

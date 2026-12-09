@@ -8,9 +8,9 @@ priority: p0
 labels:
     - security
 created: 2026-12-08T21:27:35.275882Z
-sprint: 819
-sprint_id: bd1058d3-135f-5388-95c4-edbcb2394de8
-sprint_title: Bashy CLI and MCP discovery across agent clients
+sprint: 820
+sprint_id: 03ccfbb1-dbaf-548e-9067-4334f78982a9
+sprint_title: 'Secure release: the hub is never a way into an outpost'
 ---
 
 Sprint 819 item S; plan docs/sprint-819-master-execution-plan.md. Owner, 2026-12-08: before advertising or listing, guarantee that one account's outposts, satellites, hosts, pages, secrets and emails never appear to another account unless the owner shared them. Outposts of one account have shown up under another owner's email in the past; this must be impossible, and code must make it so.
