@@ -57,3 +57,16 @@ Stated as behaviour; the hosted hub's internals stay out of this repository.
 The proof on fakes adds these cases: a satellite owner with and without mutual membership; a handover; an unpair followed by a pair under another account, with the old token refused.
 
 - **One unique key: the host name.** A host name belongs to one account at a time, across all accounts. Pairing under a name another account holds is refused, with an error that says to unpair it there or choose another name. The machine identifier read from the operating system is advisory only: it lets an account's own machine be recognised when it pairs again, and it is never a uniqueness rule across accounts, because cloned virtual machines and copied disk images report the same identifier (owner, 2026-12-08).
+
+## Verified 2026-12-08: a name held by another account is always refused
+
+Read in the hosted hub's source on its four pairing paths. None of them hands a name, or the host behind it, to a second account. What differs is how the refusal is worded.
+
+| Path | Refused? | Answer the caller gets |
+|---|---|---|
+| Pairing with an invite code | yes, before the code is spent | conflict, with a sentence saying the name is already registered and the code was not used; it does not say what to do next |
+| Pair once | yes | conflict with the stable code `host_exists` and no sentence |
+| Attaching to a satellite | yes; attach never transfers ownership | the same `host_exists` code |
+| An outpost re-attaching with its own token after its record is gone | yes, by the database's unique rule only | a server error carrying the raw database message, which the outpost retries |
+
+Follow-ups inside this story, under the rule that every error says how to fix it: the last row answers with a conflict like the others, and all four name the fix (unpair the host in the account that holds the name, or choose another name). A removed host keeps its name reserved for seven days; the conflict should say so when that is the reason.
