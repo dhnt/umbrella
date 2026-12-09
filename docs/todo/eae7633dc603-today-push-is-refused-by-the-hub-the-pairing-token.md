@@ -10,6 +10,9 @@ labels:
     - outpost
     - hub
 created: 2026-12-09T17:25:43.023218Z
+sprint: 822
+sprint_id: c9b5c298-aab3-5908-9b31-96f5dabe548f
+sprint_title: Vendor assistants reach outpost tools (TaaS) and today push
 ---
 
 Found 2026-12-09 on the dev box after installing bashy main cd12913 (rc.49 candidate) and running `bashy today install`. The one-minute today-push job runs, but every push gets 403 `{"code":"insufficient_scope","granted_scopes":["host"],"required_scope":"content:write"}`. The push sends the outpost pairing token (`examples/today/runner/engine.bsh` `pairedHub`, the pairing's cloudbox token). `bashy outpost check` reports everything ok (paired, online through the satellite), so the error's named fix does not fix it.

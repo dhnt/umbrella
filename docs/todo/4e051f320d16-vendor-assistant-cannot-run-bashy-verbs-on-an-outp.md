@@ -10,6 +10,9 @@ labels:
     - gateway
     - outpost
 created: 2026-12-09T17:56:47.193247Z
+sprint: 822
+sprint_id: c9b5c298-aab3-5908-9b31-96f5dabe548f
+sprint_title: Vendor assistants reach outpost tools (TaaS) and today push
 ---
 
 Found 2026-12-09 from dots through the dhnt connector, dev box on bashy main cd12913, outpost reached through its satellite (sync route). Outpost MCP audit:
