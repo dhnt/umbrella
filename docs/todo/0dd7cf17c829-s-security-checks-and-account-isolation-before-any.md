@@ -86,3 +86,7 @@ KISS and MVP. Sprint 820 is not a rewrite of the hub. Every feature the hub prov
 Rules written above that are outside this scope are deferred, not adopted: ending the owner rewrite at a satellite handover, never re-owning a token, release signatures or builds from source for upgrades, and taking any hub-reached feature away. The rules that stand: the host name is the one unique key and a name held by another account is refused; a satellite restart never moves another account's hosts; a satellite owner sees another account's attached host only with mutual membership; the machine identifier is advisory.
 
 **The rule in one line (owner, 2026-12-08).** The hub is the frontend and the outpost is the backend. As in a web app, the frontend's authorization check decides what is shown and forwarded and grants nothing; the backend checks again before it acts. Every entry on an outpost decides for itself, whatever the hub already decided.
+
+## Rescope (owner, 2026-12-08): everyday operation only
+
+Sprint 820 hardens the hub, satellites and outposts for normal everyday operation and nothing more. Three things: a token does only what its scopes say and stops when its host is permanently removed; no account can see or act as another; every entry on an outpost checks the owner's rules itself before it acts, as apps already do. A takeover of the hub is not the normal mode. Defences against it, including the requirement written above that the hub never be a way into an outpost, are kept as todos for later and are not claimed by this sprint.
