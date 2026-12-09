@@ -18,3 +18,13 @@ On the frozen commit, on the gate host, sandboxes and fake accounts only. Shape:
 ## Carried from Sprint 812, 2026-12-08 (owner decision)
 
 The starter-gate container lane (tests/starter-gate-e2e container, rows recipe-visitor-aoc and negatives plus the existing workflows) failed three times on the gate host for venue reasons, not product code. First, the umbrella clone was under /root, so every row exited 127 because the uid 10001 container user could not read the adapters; the clone was moved to /srv/s794/umb. Second, the evidence directory was under /root (permission denied); it is now /srv/s812-ev, mode 1777. Third, the root-owned clone in a uid-10001 container made the fixture git exit 128, and evidence permissions failed again. The owner accepted Sprint 812 Phase 1 on the field-loop gate and moved this venue fix here. Before running the use-case suites, set the lane up as the 12-05 green run likely was: a non-root user with rootless podman owning a clone under /srv.
+
+## Venue root cause and fix (2026-12-09, conductor)
+
+Classification: **environment** (no product change). The rc.48 S7 attempt failed in the venue, not in bashy:
+
+1. `steps.out` was created by root in a sticky directory; with `protected_regular` the test user could not write it. Fix: the wrapper (`/srv/s7c7.sh`) creates a fresh evidence directory owned by the test user and creates `steps.out` as that user.
+2. `PLAYWRIGHT_MODULE` was never set, and no Playwright install existed for the test user. Fix: Playwright installed under `/srv/s675/pw` (owned by the test user) with its matching Chromium (headless shell 1255) in `/srv/s675/pw/browsers`; the step script exports `PLAYWRIGHT_MODULE` and `PLAYWRIGHT_BROWSERS_PATH`.
+3. The only Node 22 on the gate host lived in root's private cache, so the test user fell back to the system Node 18, which current Playwright refuses. Fix: a world-readable copy at `/opt/node-v22.23.2`, first on the step script's `PATH`.
+
+Smoke check as the test user: Chromium launches and renders a page. Old evidence (`s815-s7c6`) is left in place; the next run writes to `s815-s7c7`. S7 itself is not rerun until all rc.49 changes land.
