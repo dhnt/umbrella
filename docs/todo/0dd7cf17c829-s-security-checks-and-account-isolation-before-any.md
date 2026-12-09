@@ -70,3 +70,9 @@ Read in the hosted hub's source on its four pairing paths. None of them hands a 
 | An outpost re-attaching with its own token after its record is gone | yes, by the database's unique rule only | a server error carrying the raw database message, which the outpost retries |
 
 Follow-ups inside this story, under the rule that every error says how to fix it: the last row answers with a conflict like the others, and all four name the fix (unpair the host in the account that holds the name, or choose another name). A removed host keeps its name reserved for seven days; the conflict should say so when that is the reason.
+
+## Owner requirement (2026-12-08): the hub is never a way into an outpost
+
+Even if the hosted hub is fully compromised, no outpost may be put at risk of compromise. The hub may relay, coordinate and authenticate people to each other; nothing it holds or sends may be enough, by itself, to run a command on a person's machine, change that machine's configuration, install or upgrade software on it, or read its files. Whatever does those things is checked on the machine against something only the machine or its owner holds.
+
+This story adds a fifth part: list every channel through which the hub can cause an effect on an outpost, say for each whether the hub alone can satisfy its check, and close the ones where it can. Token and review findings are kept in the private docs repository; this public story records only the rule, the list of closed channels by name, and the test evidence.
