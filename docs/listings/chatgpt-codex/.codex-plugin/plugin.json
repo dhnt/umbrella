@@ -1,0 +1,10 @@
+{
+  "name": "bashy",
+  "version": "0.1.0",
+  "description": "Bashy: your tools, apps and team, the same in every AI assistant.",
+  "author": {
+    "name": "dhnt"
+  },
+  "homepage": "https://dhnt.io",
+  "license": "BSD-3-Clause"
+}

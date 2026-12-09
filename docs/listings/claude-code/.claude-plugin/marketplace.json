@@ -1,0 +1,14 @@
+{
+  "name": "dhnt",
+  "owner": {
+    "name": "dhnt"
+  },
+  "plugins": [
+    {
+      "name": "bashy",
+      "source": "./",
+      "description": "Bashy: your tools, apps and team, the same in every AI assistant."
+    }
+  ],
+  "description": "Bashy: your tools, apps and team, the same in every AI assistant. (public beta)"
+}

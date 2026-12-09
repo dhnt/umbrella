@@ -1,0 +1,8 @@
+{
+  "name": "Bashy",
+  "publisher": "dhnt",
+  "subtitle": "Bashy: your tools, apps and team, the same in every AI assistant.",
+  "description": "Bashy: your tools, apps and team, the same in every AI assistant.\n\nInstall once and Claude, Codex, agy, Muse, OpenCode, ZCode and the rest all work with the same tools and the same shared work, on computers you own. Switch assistants or use two, and nothing is lost. If something doesn't fit, ask for a change: only your version changes, and undo is one step.\n\nPublic beta. No POSIX certification claim is made.",
+  "protocol": "REST API / MCP via guided UI or MCP onboarding",
+  "metadata_status": "prepared; early-access application not filed (owner's go required)"
+}

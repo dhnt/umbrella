@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.dhnt/bashy",
+  "description": "Bashy: your tools, apps and team, the same in every AI assistant. (public beta)",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/qiangli/bashy",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://ai.dhnt.io/mcp"
+    }
+  ]
+}

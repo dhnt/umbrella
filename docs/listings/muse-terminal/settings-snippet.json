@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "bashy": {
+      "type": "streamable-http",
+      "url": "https://ai.dhnt.io/mcp"
+    }
+  }
+}
