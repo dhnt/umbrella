@@ -1,0 +1,21 @@
+---
+id: eae7633dc603
+kind: bug
+title: 'today push is refused by the hub: the pairing token has scope host, PUT /api/v1/content/today requires content:write'
+seq: 3898
+status: todo
+priority: p0
+labels:
+    - today
+    - outpost
+    - hub
+created: 2026-12-09T17:25:43.023218Z
+---
+
+Found 2026-12-09 on the dev box after installing bashy main cd12913 (rc.49 candidate) and running `bashy today install`. The one-minute today-push job runs, but every push gets 403 `{"code":"insufficient_scope","granted_scopes":["host"],"required_scope":"content:write"}`. The push sends the outpost pairing token (`examples/today/runner/engine.bsh` `pairedHub`, the pairing's cloudbox token). `bashy outpost check` reports everything ok (paired, online through the satellite), so the error's named fix does not fix it.
+
+Root cause (wire level): the hub's content route requires `content:write` and the pairing token carries only `host`. Either the hub admits an owner's host token for that owner's own content, or pairing and credential renewal mint `content:write`. The two halves were built apart (story e78a4e636b18, Sprint 816); its acceptance named a live check on the dev box, and no record of one exists. Sandbox fakes do not check scopes.
+
+Effect: dhnt.io and MCP today never get a push from this outpost. The intake half still runs: `today push` builds `today --json` first, which runs the inbox and chat read intake each minute.
+
+Also fix the error text: it must name the real cause and the command that fixes it.
