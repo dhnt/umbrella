@@ -935,3 +935,15 @@ Sprint 819 starts Bashy discovery with agents, the MCP Registry and local stores
 ## sprint-819-master-execution-plan.md
 
 Draft execution plan for Sprint 819. Three work items with no feature stories: a front door check in which Claude, Codex, agy, Muse, OpenCode and ZCode start from the bare link, a store tracker and listing pack covering each tool's connector, plugin, add-on or MCP store, and a publication checklist on the release train. It lists what "see dhnt.io" must answer for Bashy, outpost, satellite and the hosted hub, with acceptance, risks and open owner decisions.
+
+## design-chat-responsiveness-no-satellite.md
+
+Survey and proposals (2026-12-09) for chat and meet responsiveness without a satellite, through vendor assistants. It covers two cases: a laptop owner whose outpost may be asleep, and a member with no outpost.
+
+Findings:
+- The room card shows no post until the round trip ends, never shows the person's own post live, never acknowledges posts, and does not reconnect by itself.
+- The buffer's long-poll read has no callers, so agents reply only on their next pass.
+- Gateway chat waits on an asleep laptop even though chat needs no host.
+- Chat has no latency budget.
+
+Proposals, ranked by cost: card and CLI fixes first, then routing chat straight to the buffer, then hub budgets and receipts for discussion. A quick research note covers vendor remote-session control (Claude Code, Codex mobile) and scheduled cloud agents: they are optional surfaces, and none is a proxy for an offline machine. Proposal only.
