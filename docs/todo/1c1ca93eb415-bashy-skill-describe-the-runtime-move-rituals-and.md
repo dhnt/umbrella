@@ -3,11 +3,12 @@ id: 1c1ca93eb415
 kind: enhancement
 title: 'bashy skill: describe the runtime, move rituals and long sections to on-demand pages'
 seq: 4024
-status: todo
+status: assigned
 priority: p2
 labels:
     - skill
 created: 2026-12-10T20:25:20.145179Z
+assignee: muse-wonder
 sprint: 835
 sprint_id: 1982f398-c952-5aa0-a90e-45c59bb55f4c
 sprint_title: 'Cut agent-facing overhead: hints, MCP tool list, skill text'
