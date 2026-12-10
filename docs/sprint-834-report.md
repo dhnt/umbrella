@@ -63,5 +63,10 @@ with the model the account has.
 
 - **Model for F4.** Bedrock refuses every Claude and GPT model for this
   account; only the GLM model answers. Owner decision needed.
-- **Linux venue for F1 (Linux), F3 and F4.** The gate host is busy with the
-  release.
+- **Linux venue for F1 (Linux), F3 and F4.** Three routes were tried on
+  2026-12-10 and none is open: the gate host is busy with the release; the
+  cloud account is at its limit of three small Linux instances; the
+  automation credentials may start only GPU instance types elsewhere, which
+  this work does not need. Nothing was left running or created. Owner
+  decision needed: wait for the gate host, raise the instance limit or
+  retire an instance, or allow a plain instance type.
