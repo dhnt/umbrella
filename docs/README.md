@@ -965,6 +965,17 @@ Findings:
 
 Proposals, ranked by cost: card and CLI fixes first, then routing chat straight to the buffer, then hub budgets and receipts for discussion. A quick research note covers vendor remote-session control (Claude Code, Codex mobile) and scheduled cloud agents: they are optional surfaces, and none is a proxy for an offline machine. Proposal only.
 
+## plan-shapeware-facets-surfaces-runtime.md
+
+Owner-approved architecture plan (2026-12-10) for the next step of software shaping, framed as the reason a person installs bashy: a personalized experience on every app and site they use. It records what already ships (the shape button, console facets, shaping scopes, MCP cards, the browser extension and its guard) and six gaps. Recommendations:
+
+- terms stay as recorded, with three additions: facet (shape per role), surface (desktop, mobile, embedded, sub-app) and carrier (source or extension);
+- one document, `dhnt.shape/v1`, gives the state of shaping for a caller (live, request, personal, disabled, unavailable, with a reason and a fix), read by the button and by `bashy shape state --json`;
+- a site that is not shapeware-enabled is shaped at run time as the visitor's personal view, by a packaged content script and CSS in the extension, with no remote code and no bypass of a site's defences;
+- a personal layer adds preferences, visit memory for sites the person turns on, and known form values in a side sheet filled by the person's click.
+
+The work is three backlog sprints: 828 (shape state and surface), 829 (extension carrier) and 830 (personal layer). It reopens the deferral on yoke todo `180ca9a1c37c`.
+
 ## plan-one-app-every-facet.md
 
 Validates the five starters and the kb page `create-a-shapeable-app-from-a-brief` against the owner's 2026-12-09 requirement: every app is shapeable by agents through the CLI (and so MCP), and every app is one facet set (visitor, owner, member such as admin or contractor) of one app that renders and is shaped per person and plugs into Today. Result: not met once a starter runs in the console. Findings:

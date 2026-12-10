@@ -1,0 +1,278 @@
+# Shapeware: facets, surfaces and runtime shaping of any site
+
+Architecture recommendations approved by the owner on 2026-12-10, and the
+three backlog sprints created from them: Sprint 828 (A), Sprint 829 (B) and
+Sprint 830 (C). Each is reviewed with the owner before start.
+
+## Context
+
+Owner framing (2026-12-10): this work is the reason a person signs up with
+dhnt and installs bashy: a personalized app experience in the agentic era,
+on every app and site they use, not only on apps built with shapeware.
+
+The brief has three themes: (1) terms, (2) an app's shape per role (facet)
+and per device or embedding (the brief said "perspective"), shown on the
+shape button for people and as metadata for agents, (3) runtime shaping of
+any website through the browser extension, with preferences, visit memory
+and form enrichment.
+
+Owner decisions taken in this session:
+
+| Question | Decision |
+|---|---|
+| Extension reach inside a third-party page | Packaged content script + CSS, declarative shapes. Agent-written script (`chrome.userScripts`) is a later optional permission |
+| Name of the desktop / mobile / embedded / sub-app axis | **surface**. `perspective` keeps its producer / consumer meaning (Sprint 824) |
+| Known values on a form | Side sheet, the person clicks. Auto-fill is a per-site, per-data-kind grant |
+| Visit memory | Off by default; on for sites the person turns on |
+
+This plan reopens, on the owner's instruction, the deferral recorded on yoke
+todo `180ca9a1c37c` ("consumer-controlled shaping of unrelated websites is
+deferred", superseded by Sprint 669).
+
+## What exists (reuse, do not rebuild)
+
+- **Button**: the Genie button, Flow icon. `yoke/pkg/webconsole/artifact/genie.js`,
+  `yoke/pkg/webconsole/genie.go` (`injectGenie`, `genieTagFor`,
+  `genieConfigOf`). States today: live, protected, preview, draft, hidden.
+- **Facets**: owner / member / account / visitor / anonymous in
+  `yoke/pkg/webconsole/app_facet.go`, stamped as `X-Bashy-Facet`. Each
+  starter's `cmd/server/facets.json`; plan `docs/plan-one-app-every-facet.md`.
+- **Shaping scopes**: `shaped.json` `scopes` edit < shape < approve
+  (`yoke/pkg/shape/appserver/manifest.go`), enforced at submit
+  (`yoke/pkg/webconsole/shaped_candidate.go`, `yoke/pkg/shape/service.go`
+  `AdmitsScope`).
+- **Agent metadata in pieces**: `dhnt-app-meta-v1`
+  (`yoke/pkg/webconsole/appmeta.go`), the agent document `GET /<name>.json`
+  with `you.{facet, perspective, can}`, `/today.json`, `/decisions.json`.
+- **Surfaces in pieces**: MCP Apps cards (`bashy/internal/mcpcard`, a
+  command's `ui:` field as `ui://bashy/<name>`), today's three faces, vendor
+  recipes (`bashy/internal/agentos/connect_recipes.yaml`), the view x surface
+  register (`docs/sprint-814-master-execution-plan.md`).
+- **Visitor personal shaping** on owner-enabled sites: browser-local personal
+  wishes and `visitor_options` (`bashy/examples/shaping/website`).
+- **Extension "bashy live" 0.15.1**: `yoke/pkg/browser/live/extension/`
+  (`background.js`, `page.js`, `guard.js`, popup Shape block), hub
+  `yoke/pkg/browser/live/` (`mux.go`, `server.go`, `shape.go`, `sheets.go`),
+  CLI `yoke/cmds/browser/` (`browser beside`, `copysheet`, `siteskills.go`).
+- **Scope controls for personal data**: `yoke/pkg/contacts/scope_cmd.go`
+  (allow / deny on agent, action, target), profile visibility and cards
+  (`yoke/pkg/social/profile_cmd.go`).
+
+## Gaps
+
+1. The button is the same for everyone; a visitor learns they cannot shape
+   only when submit is refused.
+2. No "not shapeable, with a reason" state and no "disabled, use the root
+   page's button" state.
+3. No single shape-state document read by both the button and agents; a page
+   carries no marker of shapeability other than the injected script tag.
+4. No surface axis.
+5. The extension has no in-page presence, does not detect shapeable pages,
+   and stores no shapes, preferences or visit memory. Profile data is not
+   wired to the browser.
+6. The hub's `/mux`, `/ws` and `/dispatch` are unauthenticated on loopback.
+
+## Recommendations
+
+### R1. Terms: no change, three additions
+
+Keep `bashy/docs/commands-utils-tools.md` as recorded (command = anything
+typed; tool = registered with bashy; app = a tool with a UI). Add:
+
+- **facet**: the shape of an app for a role. Already shipped.
+- **surface**: where a view is shown: `desktop`, `mobile`, `embedded` (a
+  vendor assistant's card), `sub-app` (inside another app's page).
+- **carrier**: how shapeware reaches a page: `source` (built in) or
+  `extension` (added at run time in the person's browser).
+
+### R2. One shape-state document, read by people's button and by agents
+
+One schema, `dhnt.shape/v1`, is the single source for the button's look and
+for an agent's answer to "can I shape this, and how". Sketch:
+
+```json
+{
+  "schema": "dhnt.shape/v1",
+  "app": "club", "carrier": "source",
+  "state": "live | request | personal | disabled | unavailable",
+  "reason": {"code": "sub-app", "fix": "bashy shape state --app today"},
+  "you": {"facet": "member", "surface": "mobile", "can": ["shape"]},
+  "root": "/today/",
+  "operations": ["wish", "preview", "approve", "undo", "prefer"]
+}
+```
+
+- `state` values: `live` (a wish builds), `request` (a wish is filed to the
+  owner: today's "protected" and the member-without-scope case), `personal`
+  (only this person's own view changes: visitors, and every
+  extension-carried site), `disabled` (shapeable, but not here: a sub-app
+  names its `root`), `unavailable` (not shapeable: a runtime error, not
+  allowed, the site opted out; `reason.code` says which).
+- `reason` follows the errors rule: a cause and the next command.
+- CLI first, MCP comes with it: `bashy shape state [--app A | --url U] --json`.
+  Served for source-carried apps beside the existing `/_shape/` assets, and
+  announced in the page by one `<link rel>` added by `injectGenie`.
+- The document is computed from what already decides access (`requestFacet`,
+  `AdmitsScope`, the `genie` config). It adds no new permission; submit-time
+  enforcement stays as it is.
+
+### R3. The button shows the state
+
+Same Flow mark, one variant per `state`, plus a small mark for the
+`extension` carrier. Never by colour alone: shape, label and tooltip carry
+it too. `disabled` points at the root page's button; `unavailable` shows the
+reason. The visual set is one design story using
+`bashy/docs/software-shaping-design/`.
+
+### R4. Surface is declared and reported, not a second app
+
+- The console stamps `X-Bashy-Surface` next to `X-Bashy-Facet`; the agent
+  document reports `you.surface`.
+- An app declares which view serves which surface (`surfaces` in
+  `facets.json`), pointing at what it already has: page, responsive page,
+  card.
+- `sub-app`: the embedding page is the root; the embedded app's button is
+  `disabled` with `root` set. Rendering one app's view inside today is out
+  of scope here (today keeps pulling data rows).
+- Rule kept from 12-08: tailor by surface, never gate.
+
+### R5. Runtime shaping is the visitor's personal shaping, carried by the extension
+
+A site that is not shapeware-enabled gets the same document with
+`carrier: extension`, `you.facet: visitor`, `state: personal`. The person
+shapes their own view; the site and other visitors are untouched. This
+generalizes the personal wishes that already ship for owner-enabled sites.
+
+- **Packaged content script** (fixed code, shadow-root button), `insertCSS`
+  and a **side panel**. No remote code; the store declaration stands.
+- **Declarative site shape** (`dhnt.site-shape/v1`): CSS, hide, reorder,
+  text size, plus companion views (summary, translation, table) through the
+  existing `browser beside` path. Stored on the person's machine by the
+  hub, keyed by origin; reapplied on each visit.
+- **Source wins**: on a page that announces shapeware, the extension draws
+  nothing and reports the page's own document.
+- **Boundaries**, in keeping with "other sites are not our business": no
+  bypass of a site's CSP, sign-in, rate limits or bot checks; nothing on
+  sign-in, consent or payment pages (existing guard); a site can opt out
+  with a marker, shown as `unavailable`; a per-site off switch for the
+  person.
+- **Hub pairing first**: the extension and the hub authenticate before the
+  hub serves any stored shape or personal data.
+
+### R6. The personal layer
+
+- **Preferences**: global and per-site (language, text size, summary or
+  table form, voice), stored locally, applied by R5.
+- **Visit memory**: per site the person turns on; kept on their machine,
+  written to the existing kb / OTel stores, readable by
+  `bashy browser ... --json`.
+- **Form values**: a side sheet (the copysheet path) offers known profile
+  values; the person clicks to fill. Auto-fill is a grant per site and data
+  kind, expressed as a `contacts scope`-style rule. Passwords, one-time
+  codes and payment details are never offered; submit stays the person's
+  click.
+- The extension's privacy policy (`yoke/docs/browser-extension-privacy.md`)
+  and the store disclosures are updated before any of this ships.
+
+### R7. The outpost is the differentiator
+
+Owner note (2026-12-10): a browser vendor's built-in assistant (an "ask the
+assistant" button in the browser) sees the page and the vendor account. It
+cannot replicate an experience that depends on the person's outpost. So the
+extension stays a thin carrier and the value comes from the outpost:
+
+- the person's profile, contacts and scope rules (form values, R6);
+- their kb, memory and OTel history across every tool and machine, not only
+  browser visits;
+- their registered tools and apps (a companion view can call any `bashy`
+  tool), and their other machines through the sphere;
+- the same shape state and the same shapes in every vendor assistant and
+  browser, because they live on the outpost, not in one vendor's account;
+- the approval chain for anything that needs consent.
+
+Design rule for Sprints 829 and 830: a story is weak if a browser's own
+assistant could deliver it alone. Each personal feature names the outpost
+capability it draws on, and its test proves the data came from the outpost.
+
+## Sprints
+
+Three sprints, in order, each small enough to redo: A is Sprint 828, B is
+Sprint 829, C is Sprint 830 (host-local numbers). None starts before rc.50 (Sprint 827) settles;
+each is reviewed with the owner before start. No store upload is part of
+any of them (it waits for real use and the owner's go).
+
+### Sprint A: one shape state for people and agents (yoke, bashy)
+
+| Story | Change | Main files |
+|---|---|---|
+| A1 | `dhnt.shape/v1` schema and computation from facet, scopes and genie config | new file beside `yoke/pkg/webconsole/genie.go`; `app_facet.go`, `yoke/pkg/shape/service.go` |
+| A2 | `bashy shape state --json`; endpoint under `/_shape/`; `<link rel>` from `injectGenie` | `bashy/internal/agentos/shape.go`, `genie.go` |
+| A3 | Button reads the document; variants for live / request / personal / disabled / unavailable with reason and fix | `yoke/pkg/webconsole/artifact/genie.js`, `bashy/docs/software-shaping-design/` |
+| A4 | Surface: `X-Bashy-Surface`, `you.surface`, `surfaces` in `facets.json`, shape-lint check, sub-app `disabled` + `root` | `app_facet.go`, starters under `bashy/examples/`, `shape-lint.bsh` |
+| A5 | Words (facet, surface, carrier) and kb: update `create-a-shapeable-app-from-a-brief`, `commands-utils-tools.md` | `bashy/kb/defaults/pages/`, `bashy/docs/` |
+
+Acceptance: for owner, member, visitor and anonymous on one starter, the
+button variant and `bashy shape state --json` agree, by test; a sub-app
+reports `disabled` with its root; an `unavailable` state names a fix.
+
+### Sprint B: the extension carries shapeware to any site (yoke)
+
+| Story | Change | Main files |
+|---|---|---|
+| B1 | Extension to hub pairing; `/mux` and `/dispatch` require it | `yoke/pkg/browser/live/server.go`, `mux.go`, `gate.go`, `background.js` |
+| B2 | Packaged content script: detect a source-carried page, else draw the extension-carried button; honour the opt-out marker and the guard | `yoke/pkg/browser/live/extension/` (manifest, new content script) |
+| B3 | `dhnt.site-shape/v1`, local store by origin, apply through `insertCSS`; `bashy browser` verbs to list, set, remove; same state document with `carrier: extension` | `yoke/cmds/browser/`, `yoke/pkg/browser/live/` |
+| B4 | Side panel for companion views, reusing `browser beside` | `extension/`, `copysheet.go` |
+| B5 | Wish on a site: the popup / panel Shape note produces a site shape through the existing route | `yoke/cmds/browser/shape.go` |
+| B6 | Privacy policy and store disclosure text; kb page | `yoke/docs/browser-extension-privacy.md`, `yoke/docs/chrome-web-store-listing.md` |
+
+Acceptance: on a fixture third-party site, a wish changes the page, the
+change survives a reload, `bashy shape state --url` reports it, the off
+switch removes it; a shapeware-enabled fixture shows only its own button; a
+sign-in fixture shows nothing. Chrome and Edge, on the gate host.
+
+### Sprint C: the personal layer (yoke)
+
+| Story | Change | Main files |
+|---|---|---|
+| C1 | Preferences, global and per-site, applied by Sprint B's carrier | `yoke/cmds/browser/`, `yoke/pkg/browser/live/` |
+| C2 | Visit memory for turned-on sites; CLI to read and forget | `yoke/pkg/browser/live/`, existing kb / OTel stores |
+| C3 | Form sheet: map fields (existing `guard_field` classification) to profile values; click to fill | `yoke/pkg/browser/guard`, `sheets.go`, `yoke/pkg/social/profile_cmd.go` |
+| C4 | Auto-fill grant per site and data kind | `yoke/pkg/contacts/scope_cmd.go` |
+| C5 | Policy, disclosure and kb updates for stored data | `yoke/docs/` , `bashy/kb/defaults/pages/` |
+
+Acceptance: a fixture form shows the sheet with only in-scope values; a
+secret field is never offered; without a grant nothing is filled on load;
+memory is empty for a site that was not turned on; forget removes it.
+
+## Non-goals
+
+- Agent-written script on pages (`chrome.userScripts`); Safari and Firefox.
+- Rendering one app's view inside another (sub-app views in today).
+- Per-surface wish scoping (a wish that changes only the mobile view).
+- Renaming `perspective`; any change to submit-time authorization.
+- Store upload, hosted-plane changes, anything on the hub side of cloudbox.
+
+## Risks
+
+- **Store review**: a content script on all sites plus stored data changes
+  the review posture; B6 and C5 land before any upload is considered.
+- **Page breakage** from CSS shapes: per-site off switch and reapply-on-load
+  only after the page settles.
+- **Personal data reaching a page**: pairing (B1) precedes all of it; the
+  sheet default keeps the person's click between data and page.
+- **Scope**: each sprint is additive; a starter's `facets.json` gains one
+  optional key, so no migration.
+
+## Verification
+
+- Sprint A: Go unit tests in `yoke/pkg/webconsole` and `yoke/pkg/shape`;
+  the starters' `contract.bsh` and `shape-lint`; `bashy shape state --json`
+  per facet against a running starter.
+- Sprints B and C: `chrome-ext-test` and `browser-regression` (yoke
+  `dag.md`), the opt-in extension e2e (`TestExtensionE2E`) on the gate host
+  across Chrome and Edge, never on the dev box; an agent answers every
+  approval in the tests, so no run waits for a person.
+- All: start on current heads (`bashy mod drift`), provenance trailers on
+  every commit, pins bumped producer first.
+
