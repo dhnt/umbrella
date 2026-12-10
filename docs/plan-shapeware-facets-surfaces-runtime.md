@@ -1,8 +1,8 @@
 # Shapeware: facets, surfaces and runtime shaping of any site
 
 Architecture recommendations approved by the owner on 2026-12-10, and the
-three backlog sprints created from them: Sprint 828 (A), Sprint 829 (B) and
-Sprint 830 (C). Each is reviewed with the owner before start.
+backlog sprints created from them: Sprint 828 (A), Sprint 829 (B),
+Sprint 830 (C) and the companion Sprint 831 (D). Each is reviewed with the owner before start.
 
 ## Context
 
@@ -261,6 +261,36 @@ secret field is never offered; without a grant nothing is filled on load;
 memory is empty for a site that was not turned on; forget removes it; a
 circle's card value reaches a member's sheet with its source shown and
 never a non-member's.
+
+### Sprint D: a catalog of example shapes for well-known sites (bashy, yoke)
+
+Companion sprint (owner request 2026-12-10), Sprint 831. The catalog is
+both the set of examples a person or agent starts from and the e2e test
+corpus for runtime shaping. Depends on Sprint B; can run beside Sprint C.
+
+| Story | Change |
+|---|---|
+| D1 | Catalog format: one YAML entry per site (origin globs, category, example shapes in `dhnt.site-shape/v1`, surfaces, facet, last checked); lint refuses script |
+| D2 | Verbs to list, find, show and apply an entry; the button offers a matching entry, applied on the person's click |
+| D3 | First entries: about ten well-known public sites across categories with the common shapes (reader layout, larger text, summary or table view, translation view, mobile width) |
+| D4 | Worked examples: one page as a visitor shape on each surface, and as shapeware at source with facets, scopes and surfaces, on a fixture we own |
+| D5 | Freshness check: find entries a site's redesign has broken, mark them stale, file a todo |
+| D6 | Propose a person's own shape to the catalog through the feedback loop; kb page |
+| D7 | The catalog is the e2e corpus: a fixture page we own per category, one table-driven walk over every entry and surface; also drives the Sprint B and C checks |
+
+Boundaries: public pages only; nothing on sign-in, consent or payment
+pages; an entry holds an address pattern and selectors, never a site's
+content, logo or brand; a site that opts out is not listed. Open owner
+decision for the sprint review: example shapes do not remove ads, paywalls
+or consent notices (the conservative default).
+
+Two test lanes: the sandbox lane (fixtures only, no network, gating, minutes)
+and the live lane (D5 against the real sites, never gating).
+
+Acceptance: the catalog lints; the catalog walk passes on the gate host in
+Chrome and Edge; an entry is listed, found, shown and applied with `--json`;
+the button offers a matching entry; a broken fixture selector fails the walk
+by entry name.
 
 ## Non-goals
 

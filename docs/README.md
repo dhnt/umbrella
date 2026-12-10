@@ -974,7 +974,7 @@ Owner-approved architecture plan (2026-12-10) for the next step of software shap
 - a site that is not shapeware-enabled is shaped at run time as the visitor's personal view, by a packaged content script and CSS in the extension, with no remote code and no bypass of a site's defences;
 - a personal layer adds preferences, visit memory for sites the person turns on, and known form values in a side sheet filled by the person's click.
 
-The work is three backlog sprints: 828 (shape state and surface), 829 (extension carrier) and 830 (personal layer). It reopens the deferral on yoke todo `180ca9a1c37c`.
+The work is four backlog sprints: 828 (shape state and surface), 829 (extension carrier), 830 (personal layer) and 831 (a catalog of example shapes for well-known sites, which is also the e2e test corpus). It reopens the deferral on yoke todo `180ca9a1c37c`.
 
 ## plan-one-app-every-facet.md
 
