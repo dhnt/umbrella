@@ -3,12 +3,13 @@ id: a9d2a7fc6bfd
 kind: test
 title: 'R2j: the gate rehearses the three-host run: three sandboxes, two accounts, one circle'
 seq: 3682
-status: todo
+status: wontfix
 priority: p1
 created: 2026-12-05T11:54:54.481526Z
 sprint: 797
 sprint_id: 455dfa19-e0e1-5945-8e7b-2457d28f106d
 sprint_title: Shape button, decision page and Riverside Bikes live tests (moved out of Sprint 795)
+closed: 2026-12-10T16:46:38.133677Z
 ---
 
 The rehearsal for the real run (owner decision 2026-12-05: one real run, three hosts, director dispatching, answering off). A starter-gate container workflow `three-host`, built on R2i's `recipe` (rows as data, R3's pack files read in place, same judge/scrub/publish-scratch), with three sandboxes standing for the three hosts.

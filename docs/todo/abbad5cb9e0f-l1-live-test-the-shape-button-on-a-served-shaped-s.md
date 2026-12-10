@@ -3,7 +3,7 @@ id: abbad5cb9e0f
 kind: test
 title: 'L1: live test, the Shape button on a served shaped site sends a visitor''s request to the designated store'
 seq: 3709
-status: todo
+status: wontfix
 priority: p0
 labels:
     - live
@@ -13,6 +13,7 @@ created: 2026-12-05T18:04:44.993103Z
 sprint: 797
 sprint_id: 455dfa19-e0e1-5945-8e7b-2457d28f106d
 sprint_title: Shape button, decision page and Riverside Bikes live tests (moved out of Sprint 795)
+closed: 2026-12-10T16:46:40.897373Z
 ---
 
 Owner, 2026-12-05: independent of Sprint 794's Riverside Bikes flow; any small shaped site will do.

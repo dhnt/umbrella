@@ -3,7 +3,7 @@ id: b91233b6f124
 kind: enhancement
 title: 'H1: The Shape button hands the wish to the shaping seat''s director'
 seq: 3651
-status: todo
+status: wontfix
 priority: p1
 labels:
     - shaping
@@ -12,6 +12,7 @@ created: 2026-12-05T05:33:31.86285Z
 sprint: 797
 sprint_id: 455dfa19-e0e1-5945-8e7b-2457d28f106d
 sprint_title: Shape button, decision page and Riverside Bikes live tests (moved out of Sprint 795)
+closed: 2026-12-10T16:46:43.137298Z
 ---
 
 Owner idea, 2026-12-04, during Sprints 791 and 794: link the Shape button to the outpost, a localhost connection to the steward or genie, or through the satellite, depending on configuration and where the dev machine is.

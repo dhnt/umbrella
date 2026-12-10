@@ -3,7 +3,7 @@ id: 67e5320e05c0
 kind: feature
 title: 'R3: Real lane recipe: three seats, minimum bands, action record'
 seq: 3628
-status: todo
+status: wontfix
 priority: p1
 labels:
     - showcase
@@ -12,6 +12,7 @@ assignee: codex-gpt6-astra
 sprint: 797
 sprint_id: 455dfa19-e0e1-5945-8e7b-2457d28f106d
 sprint_title: Shape button, decision page and Riverside Bikes live tests (moved out of Sprint 795)
+closed: 2026-12-10T16:46:33.167626Z
 ---
 
 Read docs/sprint-794-master-execution-plan.md first, starting with its last section, 'State and handoff'. Where an older section of the plan differs from this story, this story holds.

@@ -3,7 +3,7 @@ id: ab34c84a34cb
 kind: test
 title: 'R2: Gate lane: the scenario end to end with genie on a controlled model'
 seq: 3627
-status: todo
+status: wontfix
 priority: p1
 labels:
     - showcase
@@ -12,6 +12,7 @@ assignee: muse-ember
 sprint: 797
 sprint_id: 455dfa19-e0e1-5945-8e7b-2457d28f106d
 sprint_title: Shape button, decision page and Riverside Bikes live tests (moved out of Sprint 795)
+closed: 2026-12-10T16:46:39.160236Z
 ---
 
 Read docs/sprint-794-master-execution-plan.md first, starting with its last section, 'State and handoff'. Where an older section of the plan differs from this story, this story holds.

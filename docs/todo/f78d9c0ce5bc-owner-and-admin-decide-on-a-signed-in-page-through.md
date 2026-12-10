@@ -3,7 +3,7 @@ id: f78d9c0ce5bc
 kind: feature
 title: 'Owner and admin decide on a signed-in page through the outpost, never at a terminal: delegation, seat confirmation, approvals'
 seq: 3703
-status: todo
+status: wontfix
 priority: p0
 labels:
     - approval
@@ -13,6 +13,7 @@ created: 2026-12-05T17:30:04.297391Z
 sprint: 797
 sprint_id: 455dfa19-e0e1-5945-8e7b-2457d28f106d
 sprint_title: Shape button, decision page and Riverside Bikes live tests (moved out of Sprint 795)
+closed: 2026-12-10T16:46:47.194874Z
 ---
 
 Owner, 2026-12-05: a business owner or an admin must not be expected to run a terminal command. Automate the approval steps with bashy form, through the outpost where needed.
