@@ -948,3 +948,17 @@ Findings:
 - Chat has no latency budget.
 
 Proposals, ranked by cost: card and CLI fixes first, then routing chat straight to the buffer, then hub budgets and receipts for discussion. A quick research note covers vendor remote-session control (Claude Code, Codex mobile) and scheduled cloud agents: they are optional surfaces, and none is a proxy for an offline machine. Proposal only.
+
+## plan-one-app-every-facet.md
+
+Validates the five starters and the kb page `create-a-shapeable-app-from-a-brief` against the owner's 2026-12-09 requirement: every app is shapeable by agents through the CLI (and so MCP), and every app is one facet set (visitor, owner, member such as admin or contractor) of one app that renders and is shaped per person and plugs into Today. Result: not met once a starter runs in the console. Findings:
+
+- data is per person, so a visitor's request never reaches the owner;
+- the console passes who the caller is, not their relationship, and the starters use a shared passcode;
+- the starter CLIs reach a standalone server, not the console-hosted app;
+- typed shape tools are only on the outpost and site MCP routes;
+- Today has no contract for apps;
+- visitors cannot shape;
+- the kb page overclaims.
+
+The plan reuses per-person versions, shaping scopes and relationship stamps. It proposes shared app data as an opt-in `shaped.json` field, a console-set relationship header, a facet blueprint in every app (all facets declared, the unused ones dormant and activated later by one wish), a `today.json` contract and a revised kb page. Seven stories await four owner decisions and a dedicated sprint. Proposal only.
