@@ -3,14 +3,17 @@ id: 598b04270d2f
 kind: bug
 title: 'Hints: once per session for real, only on failure, and drop the ones nobody follows'
 seq: 4025
-status: todo
+status: done
 priority: p1
 labels:
     - hints
 created: 2026-12-10T20:25:21.058192Z
+assignee: claude-fable5.2
 sprint: 835
 sprint_id: 1982f398-c952-5aa0-a90e-45c59bb55f4c
 sprint_title: 'Cut agent-facing overhead: hints, MCP tool list, skill text'
+closed: 2026-12-10T21:45:46.989565Z
+closed_by: claude-fable5.2
 ---
 
 Seen 2026-12-10 in one Claude Code session on the dev box: the cd hint printed on about ten commands, the unread-mail hint repeated, and the "--json is not supported" hint printed for bashy's own "commands --json" and "mcp tools --json", both of which work. In a harness whose only tool is the shell, every such line is paid context.
@@ -30,3 +33,5 @@ Smallest change, in order:
 BASHY_HINTS=off stays the one switch.
 
 Guideline (owner, 2026-12-10): the UNIX philosophy. Self-contained, composable, optional; bashy enforces no form on any project. Background: docs/ref-freehand-2026-12.md.
+
+Owner, 2026-12-10: the "preview with dry run" hint for cp, mkdir and rm stays removed (shown 6,883 times and followed zero times on the dev box). Delivered on bashy main 724fd69f.
