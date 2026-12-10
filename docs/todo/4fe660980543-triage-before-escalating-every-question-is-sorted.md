@@ -21,6 +21,7 @@ The process below is the inner step of that loop. It runs on each story and on e
 
 The process, built into bashy:
 1. Analysis: the agent writes the issues as a list, each item with its question and the agent's answer, if it has one.
+   The analysis is recursive (owner, 2026-12-09): a question that cannot be answered yet is broken into smaller questions, and each goes through the same analysis. Recursion stops on each branch when the question has an answer or can be answered (by a precedent, a measurement, research, a peer, or, after the sort below, one level up). A depth or cost budget scaled to the problem keeps it from running away; hitting the budget is itself a reason to escalate.
 2. Check each item, cheapest source first: owner rules and past decisions (kb, docs, todos) -> measurement or code -> peer agents (mb) -> the web.
    - Answers rest on facts found now, not on an agent's memory: read the code, measure, look up current practice online, and cite the source.
    - Consult other agents or other models when the problem warrants it: a second opinion on a hard or risky call, or a model that is better at the task.
