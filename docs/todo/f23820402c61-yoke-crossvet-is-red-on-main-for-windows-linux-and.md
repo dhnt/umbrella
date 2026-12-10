@@ -9,6 +9,9 @@ labels:
     - crossvet
     - test-red
 created: 2026-12-10T10:47:25.079281Z
+sprint: 826
+sprint_id: a4189ffc-28ba-549a-bfb2-29623b8ee500
+sprint_title: 'Red mains and dev box disk: yoke crossvet, kb token-lean test, stale go-build temp'
 ---
 
 Seen 2026-12-10 while gating Sprint 825 L2. scripts/crossvet.sh (GOWORK=off) on yoke main b5f3656d, before L2, fails the same way as with L2 merged (identical error lines), so L2 is not the cause. darwin passes.

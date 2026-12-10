@@ -9,6 +9,9 @@ labels:
     - kb
     - test-red
 created: 2026-12-10T10:39:23.834001Z
+sprint: 826
+sprint_id: a4189ffc-28ba-549a-bfb2-29623b8ee500
+sprint_title: 'Red mains and dev box disk: yoke crossvet, kb token-lean test, stale go-build temp'
 ---
 
 Seen 2026-12-10 while reviewing Sprint 825 L2 (not caused by it): on yoke main b5f3656d (and with L2 merged on top), `GOWORK=off go test -run TestSearchJSONIsTokenLean ./pkg/kb` fails:

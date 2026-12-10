@@ -941,6 +941,10 @@ Draft execution plan for Sprint 819. Three work items with no feature stories: a
 
 Execution plan for Sprint 825, approved by the owner as option A of `design-autonomous-feedback-loop.md`. Goal: a person is asked only questions that have not been answered before, and a bug that comes back after its fix is raised again. Six stories: L1 (recurrence reopens the todo), L2 (precedent before asking), L3 (decisions written back as rules), L4 (one triage path), L5 (local defect intake), L8 (weekly loop measures). It records the orientation facts read from the code, the order, verification hosts, budget, risks and rollback. No autonomy level changes.
 
+## sprint-826-master-execution-plan.md
+
+Execution plan for Sprint 826, filed after Sprint 825 at the owner's request: three bugs found while gating Sprint 825. yoke's crossvet is red on main for windows, linux and aix (fork and build-tag causes, identical before and after Sprint 825); pkg/kb TestSearchJSONIsTokenLean is red on main; the dev box disk fills with go-build trees left by killed builds. Root cause first, fix where the cause lives, no OS excluded or test skipped; the disk prune must check every file in a tree and open handles, not only its top-level mtime.
+
 ## design-autonomous-feedback-loop.md
 
 Evaluation and plan (2026-12-09) for the autonomous feedback loop that lets bashy tools, all shapeable apps, improve themselves without needless human involvement: request queues, triage, backlog, story, a recursive question/answer analysis grounded in facts, then act or escalate one level.
