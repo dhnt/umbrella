@@ -3,15 +3,18 @@ id: 4a3895610e04
 kind: bug
 title: 'coreutils: write error with SIGPIPE ignored exits 1 in diff/grep/tty (POSIX GA39 needs >1), regression from 818 closed-pipe'
 seq: 3926
-status: todo
+status: done
 priority: p0
 labels:
     - release
     - posix
 created: 2026-12-10T00:57:47.951376Z
+assignee: claude-opus5.5-s832
 sprint: 832
 sprint_id: 4225137f-3c67-57cd-a679-1699688b4076
 sprint_title: Fix all known bugs and cut bashy/outpost rc.50 + cloudbox train (no features)
+closed: 2026-12-10T18:43:10.641362Z
+closed_by: claude-opus5.5-s832
 ---
 
 Found by the rc.49 full Profile D licensed run (bashy cd12913b, coreutils 7b202670): three new FAILs against the s561 baseline (coreutils 211789fa), all assertion GA39 "an error causes a diagnostic on stderr and exit status >1": diff TP 44, grep TP 141, tty TP 11. All other blockers are identical to s561; 4 more TPs were fixed.

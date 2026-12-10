@@ -3,15 +3,18 @@ id: e6d350e20612
 kind: bug
 title: 'yoke pkg/kb TestSearchJSONIsTokenLean is red on main: --json --full is 4500 B for a 2000 B body'
 seq: 3960
-status: todo
+status: done
 priority: p1
 labels:
     - kb
     - test-red
 created: 2026-12-10T10:39:23.834001Z
+assignee: claude-opus5.5-s832
 sprint: 832
 sprint_id: 4225137f-3c67-57cd-a679-1699688b4076
 sprint_title: Fix all known bugs and cut bashy/outpost rc.50 + cloudbox train (no features)
+closed: 2026-12-10T19:00:40.541049Z
+closed_by: claude-opus5.5-s832
 ---
 
 Seen 2026-12-10 while reviewing Sprint 825 L2 (not caused by it): on yoke main b5f3656d (and with L2 merged on top), `GOWORK=off go test -run TestSearchJSONIsTokenLean ./pkg/kb` fails:
