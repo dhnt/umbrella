@@ -254,6 +254,7 @@ member and unseen by a non-member. Chrome and Edge, on the gate host.
 | C4 | Auto-fill grant per site and data kind | `yoke/pkg/contacts/scope_cmd.go` |
 | C5 | Policy, disclosure and kb updates for stored data | `yoke/docs/` , `bashy/kb/defaults/pages/` |
 | C6 | Circle-sourced preferences (offer / adopt) and form values from per-circle profile cards, each value naming its source; the circle is the hard boundary; visit memory is never shared | `yoke/pkg/social/profile_cmd.go`, `yoke/pkg/contacts/scope_cmd.go` |
+| C7 | A circle member with no outpost receives, views and accepts a shared shape or preference set through the dhnt cloud; content stays in the circle's own store; applying it in a browser still needs a carrier (open owner decision) | public wire protocol; `yoke/pkg/shape/` |
 
 Acceptance: a fixture form shows the sheet with only in-scope values; a
 secret field is never offered; without a grant nothing is filled on load;
