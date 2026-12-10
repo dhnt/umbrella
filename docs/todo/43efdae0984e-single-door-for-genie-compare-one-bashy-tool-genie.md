@@ -63,3 +63,32 @@ cases, results as JSON lines with points and seconds):
 
 Runner: agent-bench's own `bashy dag bench AGENT=... PACK=l2 RUNS=...`, which
 already drives any registered bashy agent. No new app is needed for A and B.
+
+## Owner intent behind "X is bashy X", 2026-12-10
+
+The alias is the basis for a client/server mode for tool calls: start one
+bashy server (command line or MCP) and send every tool call to that same
+instance. The same route can then reach beyond the local host: a remote
+outpost through sphere or the hosted relay.
+
+What exists (read from the code and measured on the dev box):
+- `bashy serve [socket]`: a warm session. One started process serves
+  repeated `bashy -c "..."` calls over an owner-only local socket with a
+  peer-uid check; a missing or dead session falls through to a normal run.
+- `bashy mcp serve`: stdio or loopback HTTP, with shell sessions
+  (shell_open, shell_exec, shell_close) and one tool per command.
+- Start-up cost per call: bashy as `bash -lc true` 68 ms against 28 ms for
+  GNU bash; a front-door verb such as `bashy todo --help` about 500 ms.
+
+Gaps for the intent:
+- Only the plain `bashy -c STRING` form is routed to the warm session; a
+  harness that runs `bash -lc`, or a front-door verb, is not.
+- The MCP server and the warm session are separate instances.
+- State rules are undecided: a fresh process per call keeps nothing; one
+  instance can keep working directory, environment and once-per-session
+  memory. Which of these a caller gets must be explicit.
+- No remote target: nothing routes a call to another host's instance yet.
+
+For the benchmark this adds a measure, not an arm of its own: the same
+harness and tasks with and without the server, comparing results (must be
+identical) and time per call.
