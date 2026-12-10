@@ -39,6 +39,13 @@ dhnt experience, and lists the gaps that the alignment sprint closes.
    skill-script wraps it in a Bash# fenced block. That holds on every tier:
    userland, workplace, sandbox, sphere, cluster and cloud.
 
+9. **Go for services; `go.mod` pins everything.** Bash# can run fences in
+   many languages, but an app's server or service is written in Go. Every
+   package, Go or not, that a fence uses is pinned by the app's `go.mod` and
+   `go.sum`. Bash# requires this, and it is how versions are managed. Today
+   every starter server is Go, with a stdlib-only `go.mod` (no `go.sum`
+   needed); a third-party sample (S8) must add its pin there.
+
 ## Matrix
 
 Legend: **ok** means the code meets the principle, with evidence; **gap**

@@ -127,3 +127,8 @@ each tier. Keep it small, with samples rather than features:
   - `conform` covers the sample with a fake tool.
   - The kb recipe (S6) links to the section.
   - No third-party package is called outside a Bash# fence.
+- **Go for services; `go.mod` pins everything** (owner note 2026-12-10). The
+  sample's server stays Go. Any non-Go package the fence uses is pinned by
+  the app's `go.mod`/`go.sum`, the version management Bash# requires. Accept
+  only when `GOWORK=off go mod verify` passes in the app folder and the fence
+  resolves through that `go.mod`.
