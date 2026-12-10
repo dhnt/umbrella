@@ -34,3 +34,32 @@ Steps:
 4. Decide on the larger run from that.
 
 Guideline: the UNIX philosophy; the app is self-contained and optional. Background: docs/ref-freehand-2026-12.md (its ablation changed prompt and tools together, so it does not answer this).
+
+## Step 1 result, 2026-12-10: what arm B is
+
+Read from the code: genie already offers the model exactly one tool, named
+bashy ("Execute a shell script through the governed Bashy harness"; arguments
+script, timeout_ms, digest). The provider sends only that tool, any other
+tool name is a protocol error, and the ycode rules forbid a second tool
+registry (ycode internal/harness/provider/provider.go, internal/harness/bashy/
+executor.go, examples/genie/agent.yaml). There is no separate read, edit,
+search, web or todo tool, and no hook that rewrites a call before it runs.
+
+So genie is arm A by design. The question becomes whether that design costs
+anything, and arm B has to come from a harness that does offer many tools,
+on the same model. That comparison also differs in prompt and loop, not only
+in tools; the report must say so.
+
+Revised arms for the first run (same model, the Bedrock GLM binding; same 20
+tasks, agent-bench pack l2: short terminal tasks, native temp folders, hidden
+cases, results as JSON lines with points and seconds):
+- A. genie (one bashy tool).
+- A2. Freehand on bashy (one bash tool, a different harness): shows how much
+  of any gap is the harness.
+- B. A multi-tool harness on the same model (the opencode binding).
+- C. The multi-tool harness with its tools served by bashy commands (each
+  tool X run as bashy X). Needs a way to switch the harness's own tools off
+  and bashy's MCP tools on; to be verified before it is promised.
+
+Runner: agent-bench's own `bashy dag bench AGENT=... PACK=l2 RUNS=...`, which
+already drives any registered bashy agent. No new app is needed for A and B.
