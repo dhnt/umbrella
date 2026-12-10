@@ -156,3 +156,30 @@ fish). It starts no server and finishes in seconds.
   - a seeded defect is caught for each rule (missing verb, missing route,
     closed objects not declared);
   - the S6 kb recipe runs lint before `conform run`.
+
+### S11: Hosted starters across vendors, end to end (owner request 2026-12-10)
+Design (2026-12-10). New code is Go: `bashy/tests/hosted-starters-e2e`, a Go
+test driver that follows the mechanics of `tests/group-shaping-e2e` and
+`tests/taas-e2e` (Python, kept as references). It runs in one disposable
+container via `bashy oci`, with networking off, on the gate host only.
+- **Owner host.** The real outpost and bashy console host the club and
+  professional starters (`bashy APP install`, data:app). A fake satellite
+  serves the host grant copy for owner O and members M1 and M2
+  (`@example.invalid`). The console decisions bridge is on.
+- **Viewer: a browser-based vendor assistant** (the Duet or Dots shape), as
+  a stub MCP client through the front with O's synthetic identity:
+  - `today` shows the app rows;
+  - `show-app club --view` renders the agent document;
+  - a visitor booking on professional raises an owner decision, which the
+    stub answers through `approve` as O's delegate; the record is confirmed.
+- **Member on a second door** (its own BASHY_HOME, acting as M1's outpost),
+  with another vendor's stub agent (a `codex` stub, while the viewer is a
+  `claude` stub):
+  - M1 sends `shape_wish` for club (add a field);
+  - the owner's chain approves under the owner rule;
+  - the club contract still passes on the promoted revision;
+  - M2, outside the group, is refused.
+- **Feedback.** M1 runs `bashy club report`; it lands in the owner's app
+  issue list; a recurrence after the owner closes it reopens it (L1).
+- **Accept.** Every check passes in minutes, with fakes for accounts and
+  model calls; no live human, no real account.
