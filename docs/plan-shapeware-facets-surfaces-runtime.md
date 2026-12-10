@@ -254,7 +254,7 @@ member and unseen by a non-member. Chrome and Edge, on the gate host.
 | C4 | Auto-fill grant per site and data kind | `yoke/pkg/contacts/scope_cmd.go` |
 | C5 | Policy, disclosure and kb updates for stored data | `yoke/docs/` , `bashy/kb/defaults/pages/` |
 | C6 | Circle-sourced preferences (offer / adopt) and form values from per-circle profile cards, each value naming its source; the circle is the hard boundary; visit memory is never shared | `yoke/pkg/social/profile_cmd.go`, `yoke/pkg/contacts/scope_cmd.go` |
-| C7 | A circle member with no outpost receives, views and accepts a shared shape or preference set through the dhnt cloud; content stays in the circle's own store; applying it in a browser still needs a carrier (open owner decision) | public wire protocol; `yoke/pkg/shape/` |
+| C7 | A circle member with no outpost receives, views and accepts a shared shape or preference set through the dhnt cloud; content stays in the circle's own store; applying it in a browser still needs a carrier | public wire protocol; `yoke/pkg/shape/` |
 
 Acceptance: a fixture form shows the sheet with only in-scope values; a
 secret field is never offered; without a grant nothing is filled on load;
@@ -280,9 +280,9 @@ corpus for runtime shaping. Depends on Sprint B; can run beside Sprint C.
 
 Boundaries: public pages only; nothing on sign-in, consent or payment
 pages; an entry holds an address pattern and selectors, never a site's
-content, logo or brand; a site that opts out is not listed. Open owner
-decision for the sprint review: example shapes do not remove ads, paywalls
-or consent notices (the conservative default).
+content, logo or brand; a site that opts out is not listed. Example shapes
+do not remove ads, paywalls or consent notices. First entries: Wikipedia
+(reference) and arXiv (research).
 
 Two test lanes: the sandbox lane (fixtures only, no network, gating, minutes)
 and the live lane (D5 against the real sites, never gating).
@@ -291,6 +291,19 @@ Acceptance: the catalog lints; the catalog walk passes on the gate host in
 Chrome and Edge; an entry is listed, found, shown and applied with `--json`;
 the button offers a matching entry; a broken fixture selector fails the walk
 by entry name.
+
+## Policy, privacy and governance
+
+The owner delegated these choices for Sprints 828 to 831 to the planning
+agent (2026-12-10). Decided so far, all on the conservative side:
+
+- Example shapes do not remove ads, paywalls or consent notices.
+- The catalog holds address patterns and selectors only, never a site's
+  content, logo or brand; fixtures are written by us.
+- A member with no outpost can receive, view and accept a shared shape; the
+  extension keeps talking only to the local hub.
+- Checks against real sites use a site's public API where it has one and
+  keep to its rate limits and robots rules.
 
 ## Non-goals
 

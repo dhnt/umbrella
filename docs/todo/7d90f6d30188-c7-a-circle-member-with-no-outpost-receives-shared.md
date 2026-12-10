@@ -32,3 +32,5 @@ Open decision for the sprint review (owner): an account-only member has no local
 Verification: sandbox test with two owners and one account-only member, fake accounts, agents answering for each person: A offers a shape to the circle; the account-only member's assistant lists it, shows the companion view and accepts; a non-member's assistant does not list it; the cloud-side record holds no shape content; after the member gains a carrier the accepted shape applies without a second acceptance. Depends on Sprint 829 B7 and C6.
 
 Spec: docs/plan-shapeware-facets-surfaces-runtime.md (R7, differentiator 2: the dhnt circle)
+
+Decided (owner delegated policy, privacy and governance choices for these sprints to the planning agent, 2026-12-10): this story stops at receive, view and accept. The extension keeps talking only to the local hub; fetching accepted shapes without a local bashy is out of scope and would be a separate, later proposal with its own privacy-policy change.
