@@ -40,6 +40,8 @@ Placement (recommendation):
 - A Bash# skill-script, shipped in kb defaults: the research for steps 1 and 2, which produces the issue list the gate takes. A list format for the gate's input is part of the work.
 - Reuse what exists: `bashy ask`, `bashy approve` (the chain and the never-delegate tags: deploy, security, credentials, money, delete, access) and kb. No new verb unless the review shows one is needed.
 
+Evaluation and plan (2026-12-09): docs/design-autonomous-feedback-loop.md. It maps the loop onto the code, names seven disconnects (the top two: a recurring bug on a closed todo stays closed; decisions are recorded but never read back before asking a person) and orders nine small stories, L1 to L9.
+
 This changes how every agent escalates, so it needs a planned sprint with a written plan; it is not an ad hoc build. The plan starts by mapping the loop's stages onto what already exists (feedback intake and auto-reports, OTel stores, `bashy todo` and `bashy sprint`, weave and foreman, `bashy ask` and `bashy approve`, kb) and builds only the missing links.
 
 Acceptance (sandbox e2e, fake agents and a fake owner):

@@ -937,6 +937,14 @@ Sprint 819 starts Bashy discovery with agents, the MCP Registry and local stores
 
 Draft execution plan for Sprint 819. Three work items with no feature stories: a front door check in which Claude, Codex, agy, Muse, OpenCode and ZCode start from the bare link, a store tracker and listing pack covering each tool's connector, plugin, add-on or MCP store, and a publication checklist on the release train. It lists what "see dhnt.io" must answer for Bashy, outpost, satellite and the hosted hub, with acceptance, risks and open owner decisions.
 
+## design-autonomous-feedback-loop.md
+
+Evaluation and plan (2026-12-09) for the autonomous feedback loop that lets bashy tools, all shapeable apps, improve themselves without needless human involvement: request queues, triage, backlog, story, a recursive question/answer analysis grounded in facts, then act or escalate one level.
+
+Findings: every stage has working pieces in yoke and bashy, but the joins are broken. A fixed bug that recurs stays closed; decisions are recorded but never read back, so a person can be asked the same question twice; triage has no automatic consumer outside shaped apps; local defects reach the hub but not the local backlog; two triage paths disagree; telemetry and crashes never reach intake; the loop is not measured.
+
+Plan: nine small stories, smallest first (reopen on recurrence, precedent lookup before escalation, decisions written back as rules, one triage path, local intake, a triage consumer within the host's autonomy level, workaround-first for blocked users, loop measures, telemetry intake). Proposal only; requirement todo `4fe66098`.
+
 ## design-chat-responsiveness-no-satellite.md
 
 Survey and proposals (2026-12-09) for chat and meet responsiveness without a satellite, through vendor assistants. It covers two cases: a laptop owner whose outpost may be asleep, and a member with no outpost.
