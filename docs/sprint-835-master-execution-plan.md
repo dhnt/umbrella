@@ -39,9 +39,21 @@ records the root cause before changing anything.
 
 ## Rules
 
-- Workers run targeted tests and `go build -o /dev/null ./cmd/bashy` only;
-  no full suites, no containers on the dev box.
+- Workers run `go vet` and `go build -o /dev/null ./cmd/bashy` only. No
+  tests on the dev box (owner rule, 2026-12-10); the conductor runs them on
+  the gate host.
 - Changes land on bashy main, after the rc.50 branch; the release is not
   touched. Umbrella pin bumps wait for the release manager.
 - A change under examples/ regenerates the embedded mirror in the same
   commit; a change to a command's help regenerates the skill-help goldens.
+
+## Record, 2026-12-10
+
+- H delivered, bashy `724fd69f`. Owner keeps the dry-run preview hint
+  removed.
+- M delivered, bashy `bbaaf05d`. Measured from a built binary on the gate
+  host: 11 tools in 8,147 bytes with `--tools lean`; 70 in 83 KB by default
+  there; 334 in 422 KB with `all`. Not yet verified: a view-bearing command
+  showing its card on a vendor surface with the lean list.
+- K finished by the worker (SKILL.md 23,976 to 8,006 bytes; description
+  1,115 to 252 bytes) and held for the comparison.

@@ -3,14 +3,17 @@ id: c87b0bf76458
 kind: enhancement
 title: 'MCP: a lean default tool list (shell plus discovery); the full list stays one option away'
 seq: 4023
-status: todo
+status: done
 priority: p1
 labels:
     - mcp
 created: 2026-12-10T20:25:19.616549Z
+assignee: claude-fable5.2
 sprint: 835
 sprint_id: 1982f398-c952-5aa0-a90e-45c59bb55f4c
 sprint_title: 'Cut agent-facing overhead: hints, MCP tool list, skill text'
+closed: 2026-12-10T22:55:03.794951Z
+closed_by: claude-fable5.2
 ---
 
 Measured 2026-12-10 on the dev box: bashy mcp serve advertises 165 tools, about 183 KB of definitions (roughly 45,000 tokens). The six core tools (list_tools, run_tool, shell_open, shell_exec, shell_close, server_info) take about 4.5 KB, and shell_exec alone already reaches every command.

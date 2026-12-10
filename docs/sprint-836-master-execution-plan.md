@@ -57,3 +57,16 @@ bashy drops its workaround in a follow-up commit by the conductor.
   kept as reference only and is not merged. The story was redone from the
   current head of `bash`, because the patch does not apply there.
 - **`bashy serve --help`:** delivered on bashy main `288fc7eb`.
+- **Fence story delivered** on the engine's main branch, `bash` `4c21dd2`.
+  Verified on the gate host: the same 7 failing tests by name on main and on
+  the candidate; the four new tests and the import-layering test pass; a
+  bashy built against the candidate runs the real script in all four
+  shapes; a classic script gives identical output on base and candidate.
+  bashy's pin to the engine is not bumped yet.
+- **New defect found by that check:** `bashy uv` loses the tool's exit
+  status (todo `6f55ce87`), so a failing tool still reports 1 through the
+  fence.
+- **Second conductor error.** Worker briefs told workers to run targeted
+  tests on the dev box, against the owner's rule of 2026-12-10 (no tests
+  there; a watchdog kills them). Corrected: briefs now allow vet and build
+  only, and the conductor runs tests on the gate host.
