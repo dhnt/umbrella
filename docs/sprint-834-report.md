@@ -67,6 +67,9 @@ with the model the account has.
   2026-12-10 and none is open: the gate host is busy with the release; the
   cloud account is at its limit of three small Linux instances; the
   automation credentials may start only GPU instance types elsewhere, which
-  this work does not need. Nothing was left running or created. Owner
+  this work does not need. No instance was started. One unused key pair
+  named for this sprint was created in the cloud account and could not be
+  removed with the automation credentials (no delete permission); its
+  private half was deleted, so it cannot be used. It costs nothing. Owner
   decision needed: wait for the gate host, raise the instance limit or
   retire an instance, or allow a plain instance type.
