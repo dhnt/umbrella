@@ -271,3 +271,5 @@
 - [ref-freehand-2026-12.md](ref-freehand-2026-12.md) — reference record (2026-12-10) of Microsoft Freehand, a one-tool (bash) agent harness: how it uses the shell, the evidence and its limits, and its bearing on bashy; one story filed (todo e7e1a497)
 - [sprint-834-master-execution-plan.md](sprint-834-master-execution-plan.md) — Sprint 834 plan: Freehand on bashy, stories F1 to F5, budget, preflight findings
 - [sprint-834-report.md](sprint-834-report.md) — Sprint 834 running report: the Freehand Bash# app, offline and smoke results under GNU bash and bashy, open decisions
+- [sprint-835-master-execution-plan.md](sprint-835-master-execution-plan.md) — Sprint 835 plan: cut agent-facing overhead (hints, MCP tool list, skill text), three stories in bashy
+- [sprint-836-master-execution-plan.md](sprint-836-master-execution-plan.md) — Sprint 836 plan: Bash# manifest fence calls behave like commands (arguments, statement calls, streamed output, status), one story in sh

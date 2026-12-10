@@ -1013,3 +1013,11 @@ Plan for Sprint 834 (owner go 2026-12-10): run the Freehand one-tool agent harne
 ## sprint-834-report.md
 
 Running report for Sprint 834: the benchmark delivered as the Bash# app examples/freehand in bashy, identical offline results under GNU bash 5.3 and bashy on the macOS test host (2247 passed), six of six smoke tasks passing, the gaps found in the Bash# manifest fence, and the two open decisions (model, Linux venue).
+
+## sprint-835-master-execution-plan.md
+
+Plan for Sprint 835 (owner go 2026-12-10): three stories in bashy that reduce the context bashy costs every agent, with nothing removed: hints that print once per session and only after a failure, a lean default MCP tool list with the full list one option away, and a skill that describes the runtime with long sections loaded on request. Acceptance per story, worker per story, dev box rules.
+
+## sprint-836-master-execution-plan.md
+
+Plan for Sprint 836 (owner go 2026-12-10): one story in the sh engine so a Bash# manifest fence call behaves like a command: statement calls, one argument per array element, output passed through when not captured, and a status for a failing tool. Found while building examples/freehand; to land before the next licensed POSIX run; Bash# paths only.

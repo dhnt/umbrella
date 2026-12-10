@@ -8,6 +8,9 @@ priority: p1
 labels:
     - mcp
 created: 2026-12-10T20:25:19.616549Z
+sprint: 835
+sprint_id: 1982f398-c952-5aa0-a90e-45c59bb55f4c
+sprint_title: 'Cut agent-facing overhead: hints, MCP tool list, skill text'
 ---
 
 Measured 2026-12-10 on the dev box: bashy mcp serve advertises 165 tools, about 183 KB of definitions (roughly 45,000 tokens). The six core tools (list_tools, run_tool, shell_open, shell_exec, shell_close, server_info) take about 4.5 KB, and shell_exec alone already reaches every command.
