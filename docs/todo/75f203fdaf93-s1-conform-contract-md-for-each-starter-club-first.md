@@ -3,8 +3,9 @@ id: 75f203fdaf93
 kind: task
 title: S1 conform CONTRACT.md for each starter (club first)
 seq: 3934
-status: todo
+status: assigned
 created: 2026-12-10T08:49:52.043056Z
+assignee: claude-opus5.5
 sprint: 824
 sprint_id: e0b567b5-d34e-520a-b642-1977fc50ad6a
 sprint_title: Starter apps aligned with the dhnt UX model (contracts, verbs, perspective, on-the-fly view, chain of command)

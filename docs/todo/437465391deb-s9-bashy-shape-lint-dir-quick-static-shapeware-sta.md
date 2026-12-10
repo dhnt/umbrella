@@ -3,8 +3,9 @@ id: 437465391deb
 kind: task
 title: 'S9 bashy shape lint DIR: quick static shapeware/starter-bar conformance check (Bash# skill-script)'
 seq: 3944
-status: todo
+status: assigned
 created: 2026-12-10T09:24:01.58486Z
+assignee: claude-opus5.5
 sprint: 824
 sprint_id: e0b567b5-d34e-520a-b642-1977fc50ad6a
 sprint_title: Starter apps aligned with the dhnt UX model (contracts, verbs, perspective, on-the-fly view, chain of command)
