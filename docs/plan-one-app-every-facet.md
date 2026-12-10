@@ -73,6 +73,14 @@ audience, the receipt schema `dhnt.order/v1`, and Today's `apps orders` row.
 - **Today is the frame**: every installed app contributes rows to each
   person's Today for that person's facet (owner: new requests; member:
   assigned work; visitor: their receipts), through one contract.
+- **Data access is first-class CRUD per facet** (owner, 2026-12-09): the
+  consumers are agents acting for their owners. Every record kind an app
+  keeps has create, read, update and delete operations, each allowed or
+  refused by the caller's facet and the owner's permissions, and each is a
+  verb of the app's command (so an MCP tool too). Pages are views over the
+  same operations. Y1 gives the app the facet on every request (headers
+  `X-Bashy-Facet`, `X-Bashy-Principal`, `X-Bashy-Circle`, `X-Bashy-Groups`,
+  set only by the console).
 - **Agents first**: every facet's actions are CLI verbs of the app's command,
   reaching the console-hosted app as the calling person, so MCP comes with it.
 
