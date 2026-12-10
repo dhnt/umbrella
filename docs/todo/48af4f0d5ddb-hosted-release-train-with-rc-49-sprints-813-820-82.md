@@ -9,6 +9,9 @@ labels:
     - release
 created: 2026-12-10T04:36:52.705876Z
 assignee: claude-opus5.5-s813
+sprint: 832
+sprint_id: 4225137f-3c67-57cd-a679-1699688b4076
+sprint_title: Fix all known bugs and cut bashy/outpost rc.50 + cloudbox train (no features)
 ---
 
 One hosted train after rc.49 is promoted: freeze cloudbox dev, run the pre-release gate once on the frozen commit, get the owner's go, deploy once, then run the live checklist. The freeze commit must include cloudbox dev 6af2b537.

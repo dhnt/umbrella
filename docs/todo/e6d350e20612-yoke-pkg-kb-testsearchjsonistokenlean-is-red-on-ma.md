@@ -9,9 +9,9 @@ labels:
     - kb
     - test-red
 created: 2026-12-10T10:39:23.834001Z
-sprint: 826
-sprint_id: a4189ffc-28ba-549a-bfb2-29623b8ee500
-sprint_title: 'Red mains and dev box disk: yoke crossvet, kb token-lean test, stale go-build temp'
+sprint: 832
+sprint_id: 4225137f-3c67-57cd-a679-1699688b4076
+sprint_title: Fix all known bugs and cut bashy/outpost rc.50 + cloudbox train (no features)
 ---
 
 Seen 2026-12-10 while reviewing Sprint 825 L2 (not caused by it): on yoke main b5f3656d (and with L2 merged on top), `GOWORK=off go test -run TestSearchJSONIsTokenLean ./pkg/kb` fails:
