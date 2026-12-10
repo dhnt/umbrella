@@ -174,25 +174,36 @@ generalizes the personal wishes that already ship for owner-enabled sites.
 - The extension's privacy policy (`yoke/docs/browser-extension-privacy.md`)
   and the store disclosures are updated before any of this ships.
 
-### R7. The outpost is the differentiator
+### R7. Three differentiators
 
-Owner note (2026-12-10): a browser vendor's built-in assistant (an "ask the
+Owner notes (2026-12-10): a browser vendor's built-in assistant (an "ask the
 assistant" button in the browser) sees the page and the vendor account. It
-cannot replicate an experience that depends on the person's outpost. So the
-extension stays a thin carrier and the value comes from the outpost:
+cannot replicate the following, so the extension stays a thin carrier and
+the value comes from behind it.
 
-- the person's profile, contacts and scope rules (form values, R6);
-- their kb, memory and OTel history across every tool and machine, not only
-  browser visits;
-- their registered tools and apps (a companion view can call any `bashy`
-  tool), and their other machines through the sphere;
-- the same shape state and the same shapes in every vendor assistant and
-  browser, because they live on the outpost, not in one vendor's account;
-- the approval chain for anything that needs consent.
+1. **The outpost.** The person's own machine supplies what the page and the
+   vendor account do not have:
+   - profile, contacts and scope rules (form values, R6);
+   - kb, memory and OTel history across every tool, not only browser visits;
+   - registered tools and apps (a companion view can call any `bashy` tool);
+   - the approval chain for anything that needs consent.
+2. **The dhnt circle.** Integration reaches beyond the browser and beyond
+   one machine: the person's other outposts and the dhnt cloud, and the
+   people and agents in their circles. A shape, a preference or a known
+   value can come from, or be shared with, a circle under its scope rules
+   (a household address, a team's summary form, a member's shaped view
+   offered to the others).
+3. **Every vendor's agent tool.** The shape state, the shapes and the
+   personal layer live in the dhnt/bashy stack, not in one vendor's
+   account. The same experience follows the person across vendor assistants
+   and browsers, and any of those assistants can read and change it through
+   the same CLI and MCP.
 
 Design rule for Sprints 829 and 830: a story is weak if a browser's own
-assistant could deliver it alone. Each personal feature names the outpost
-capability it draws on, and its test proves the data came from the outpost.
+assistant could deliver it alone. Each feature names which of the three it
+draws on, and its test proves it: the data came from the outpost, a value or
+shape crossed a circle under a scope rule, or a second vendor's assistant
+read the same state.
 
 ## Sprints
 
