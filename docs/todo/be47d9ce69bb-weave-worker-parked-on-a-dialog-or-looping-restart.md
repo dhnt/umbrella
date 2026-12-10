@@ -18,4 +18,6 @@ Why here: worker deaths and sessions parked on dialogs recur in sprint conductin
 
 First step: verify the gap before any build. Inspect yoke pkg/weave/weave_autopilot.go and weave_throttle.go: what detects a parked or looping worker now, and what the runner does about it.
 
-Smallest change: restart-then-escalate for a parked session; the repeated-call signal as one more safe-stop cause.
+Smallest change: report the two signals (parked on a dialog, repeated call) as data on the run record, readable by any conductor. The response (restart once, then escalate) ships as a default skill-script a project can shape or switch off; the thresholds are data, not code.
+
+Guideline (owner, 2026-12-10): rod, not fish. bashy offers this as small verbs and plain data a project may use, extend or ignore. It enforces no form, schema or workflow on any project.

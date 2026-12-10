@@ -18,4 +18,6 @@ Why here: docs/design-autonomous-feedback-loop.md says every stage exists and th
 
 First step: verify the gap before any build. Inspect yoke pkg/feedback/feedback.go (Capture) and pkg/issue/intake.go: what leaves the machine today, whether redaction can be replaced by closed fields, and whether a fix class already exists.
 
-Smallest change: the fix-class table with its coverage test; closed fields in the outgoing record. A release canary is a release-train item, not part of this story. Whether reporting is on by default is the owner's decision.
+Smallest change: a verb that turns a captured failure into a closed-field record, and a fix-class lookup kept as plain data that a project can extend or replace. bashy applies both to its own errors; no project has to adopt the fields or the classes. A release canary is a release-train item, not part of this story. Whether reporting is on by default is the owner's decision.
+
+Guideline (owner, 2026-12-10): rod, not fish. bashy offers this as small verbs and plain data a project may use, extend or ignore. It enforces no form, schema or workflow on any project.

@@ -18,4 +18,6 @@ Why here: bashy ask and today are the person's only queue. docs/autonomy-design.
 
 First step: verify the gap before any build. Inspect yoke pkg/ask/approval.go (Raise, Decide, DecisionRetention, DenyUnanswered) and the today example in bashy: what happens to an answered ask whose asker never acted, and to an ask nobody answered.
 
-Smallest change: an answered ask stays visible until its asker records what was done; an unanswered ask needs a recorded disposition before it leaves the queue.
+Smallest change: one query that lists asks answered but not acted on and asks nobody answered, as data, so nothing leaves the queue unseen. What to do with each (drop, settle, ask again) is the project's or the person's policy; bashy requires no disposition and no fixed lifecycle.
+
+Guideline (owner, 2026-12-10): rod, not fish. bashy offers this as small verbs and plain data a project may use, extend or ignore. It enforces no form, schema or workflow on any project.
