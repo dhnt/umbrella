@@ -3,14 +3,17 @@ id: 7e546afb7256
 kind: bug
 title: 'L1: a fixed bug that comes back reopens its todo and is routed again'
 seq: 3950
-status: todo
+status: done
 priority: p1
 labels:
     - feedback-loop
 created: 2026-12-10T10:04:59.754493Z
+assignee: claude-opus5.5-s825
 sprint: 825
 sprint_id: db8acbb8-acb0-53fe-9987-9e5bcd1f71c0
 sprint_title: 'Feedback loop links: recurrence reopens, precedent before asking, one intake path, loop measures'
+closed: 2026-12-10T11:12:45.055763Z
+closed_by: claude-opus5.5-s825
 ---
 
 Plan: docs/sprint-825-master-execution-plan.md (L1). Design: docs/design-autonomous-feedback-loop.md, disconnect 1.

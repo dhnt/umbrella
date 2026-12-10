@@ -3,14 +3,17 @@ id: 93bbbb52f6c0
 kind: feature
 title: 'L5: defects captured on this host are filed locally, not only sent to the hub'
 seq: 3954
-status: todo
+status: done
 priority: p2
 labels:
     - feedback-loop
 created: 2026-12-10T10:05:06.255498Z
+assignee: claude-opus5.5-s825
 sprint: 825
 sprint_id: db8acbb8-acb0-53fe-9987-9e5bcd1f71c0
 sprint_title: 'Feedback loop links: recurrence reopens, precedent before asking, one intake path, loop measures'
+closed: 2026-12-10T11:01:44.338496Z
+closed_by: claude-opus5.5-s825
 ---
 
 Plan: docs/sprint-825-master-execution-plan.md (L5). Design: disconnect 4.

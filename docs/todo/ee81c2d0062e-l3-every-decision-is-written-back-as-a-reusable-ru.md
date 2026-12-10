@@ -3,14 +3,17 @@ id: ee81c2d0062e
 kind: feature
 title: 'L3: every decision is written back as a reusable rule candidate; repeats are promoted'
 seq: 3952
-status: todo
+status: done
 priority: p1
 labels:
     - feedback-loop
 created: 2026-12-10T10:05:04.049582Z
+assignee: claude-opus5.5-s825
 sprint: 825
 sprint_id: db8acbb8-acb0-53fe-9987-9e5bcd1f71c0
 sprint_title: 'Feedback loop links: recurrence reopens, precedent before asking, one intake path, loop measures'
+closed: 2026-12-10T11:01:42.392168Z
+closed_by: claude-opus5.5-s825
 ---
 
 Plan: docs/sprint-825-master-execution-plan.md (L3). Design: disconnect 2.
