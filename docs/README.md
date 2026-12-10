@@ -1001,3 +1001,7 @@ Evaluation (Sprint 824 S10, 2026-12-10) of the dhnt/bashy positioning against th
 ## ref-a2ui-adaptive-cards-2026-12.md
 
 Reference record of a discussion on 2026-12-10: whether bashy shapeware should adopt Google A2UI 1.0 or Microsoft Adaptive Cards as a view format. Describes both formats (messages, catalogs, hosts, state), gives the reasons neither is adopted (no new formats, no page script, static HTML checked by conform, the existing card, form and viewer data), and lists what could be taken later: an optional A2UI output for Gemini surfaces, the basic catalog component names, two card payload details. Not a plan; no todo was filed.
+
+## ref-freehand-2026-12.md
+
+Reference record of a study on 2026-12-10 of Microsoft Freehand, an agent harness that gives a frontier model one bash tool, a short descriptive prompt, a context file it manages itself and a meter. Covers exactly how the harness runs its shell, what the paper shows and where its evidence is thin, and the bearing on bashy: support for the one-shell thesis, the native Windows opening, the points that cut against a large MCP tool list and prescriptive guidance, and what Freehand lacks. One story was filed (todo e7e1a497, run Freehand with bashy as its bash); the benchmark sprint is proposed separately.

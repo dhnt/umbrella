@@ -1,0 +1,23 @@
+---
+id: e7e1a49744cf
+kind: feature
+title: 'Run Freehand with bashy as its bash: compatibility first, then a paired benchmark against GNU bash'
+seq: 4022
+status: todo
+priority: p1
+labels:
+    - agents
+created: 2026-12-10T20:18:01.536091Z
+---
+
+Source: study of github.com/microsoft/FreeHand, 2026-12-10; record in docs/ref-freehand-2026-12.md.
+
+Freehand is an agent harness that gives the model one bash tool and nothing else. In such a harness the shell is the whole tool surface, so it is the most direct outside test of bashy's fitness for agents. Freehand finds its shell by looking up bash on PATH and runs each command as bash -lc with output to a file, no terminal, stdin closed; detached jobs use nohup CMD > LOG 2>&1 &; a timeout kills the process group.
+
+Steps, smallest first:
+1. Compatibility, no model cost: put bashy first on PATH as bash and run Freehand's own offline test suite (it uses scripted fake model APIs) on macOS and on Linux. Every failure that passes with GNU bash is a bashy defect, filed by name.
+2. Live smoke: a handful of small real tasks with bashy as the shell.
+3. Paired benchmark: the same tasks, model and settings with GNU bash and with bashy inside the task containers (Freehand's Harbor adapter). For each task that passes with GNU bash and fails with bashy, read the log and classify the cause (bashy defect, missing applet or flag, noise).
+4. Later, separate story: native Windows, where Freehand refuses to start today because it requires a POSIX bash.
+
+The outcome is a list of bashy defects found by a real agent workload and one parity figure, not a leaderboard entry. Benchmark runs go on the test hosts, never the dev box. Guideline: self-contained and optional; nothing in bashy changes to accommodate the harness beyond fixing real defects.
