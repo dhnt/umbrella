@@ -28,10 +28,15 @@ showed 11 failures in provider and sign-in tests. Cause: environment, the
 dev box has model credentials set, which those tests read. Not a shell
 result; the paired run on a clean host is the valid one.
 
-### F1, Linux: not run yet
+### F1, offline compatibility, the gate host's Linux distro: done
 
-The gate host's Linux distro was running the rc.50 release gate and an e2e
-when checked, so the claim was released without running anything there.
+Run after rc.50 was published and the host was idle (2026-12-10), with the
+rc.50 release binary:
+
+| Shell | Passed | Failed | Skipped |
+|---|---|---|---|
+| GNU bash 5.2.21 | 2245 | 0 | 7 |
+| bashy 1.0.0-rc.50 | 2245 | 0 | 7 |
 
 ### F2, live smoke, macOS test host: done
 
