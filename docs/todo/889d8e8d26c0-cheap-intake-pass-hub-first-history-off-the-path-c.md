@@ -22,12 +22,16 @@ Measured 2026-12-09 (dev box, idle `inbox --peek`, three circle stores, warm, tr
 - hub buffer: no room seat pairs on this host, so no 25 s long poll ran; contact buffer read 0.3-0.4 s
 - pass total 5.7-5.9 s of a 7.0-7.2 s run; the rest (about 1.4 s) is outside the pass (process start, session relay), not split yet
 
-Done (yoke branch intake-concurrent-stores, 2b1c4717, not merged): the stores fetch at the same time, posts still file one at a time, failures in store order. Idle `inbox --peek` 7.1 s -> 3.9 s. Tests: TestSharedStoresFetchTogether (fails on sequential fetches), TestSharedStoreFilingIsSerial; pkg/meet and pkg/feed green, -race on the new tests.
+Done (yoke branch intake-concurrent-stores, 0cd6d220, handed to the release manager for merge):
+- 2b1c4717: stores fetch at the same time (5 s -> about 2 s).
+- 75673944: a store refreshed within 50 s is read from its local copy; held or failed posts are still visited and reported every pass; the one-minute job still refreshes each minute.
+- 0cd6d220: the one-shot pass read each local room seat with a 25 s long poll, one after another (any host seated in a circle room waited past inbox's 20 s limit). Now a plain read.
+- Idle `inbox --peek` on the dev box: 7.0-7.2 s -> 2.3 s inside the window, about 5 s on the call that refreshes. Suites green: pkg/meet, pkg/weave, pkg/feed.
+
+Where the remaining 2.3 s goes (traced, inside the window): profile read 0.22 s, contact buffer read 0.30 s, session relay 0.22 s (these three are independent network calls; run together about 0.3 s); message board, role topics and room list 0.34 s; reading every seated meet room (bashy inbox, local) 0.73 s; render about 0.25 s. The dev box also re-runs a failing ownership check for one store's posts on every pass (todo 6bbaaf5c).
 
 Left:
-1. Under 1 s needs the history fetch off the path (fetch only every N minutes, or in the background). Owner question: a post that reaches only the store (a sender without hub credentials) would then wait up to N minutes.
-2. The ~1.4 s outside the pass: measure (session relay, process start).
-3. Code reading: on a host with local room seats each seat pair does a 25 s long poll in a one-shot pass (inbox caps the pass at 20 s). Not seen here; measure on a host with room seats before changing.
-4. P4: `chat send --wait SECS`.
+1. Under 1 s: run the three network calls together; cut the 0.73 s room read in bashy's inbox snapshot.
+2. P4: `chat send --wait SECS` (DeliverFromBuffer's long poll is the piece to reuse).
 
 Acceptance: an idle `inbox` and `chat read` under 1 s on a host with shared rooms; two fake seats, a reply to `chat send --wait 10` returns in the same call; GNU-style flag tests.
