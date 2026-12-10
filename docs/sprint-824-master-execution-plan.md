@@ -132,3 +132,27 @@ each tier. Keep it small, with samples rather than features:
   the app's `go.mod`/`go.sum`, the version management Bash# requires. Accept
   only when `GOWORK=off go mod verify` passes in the app folder and the fence
   resolves through that `go.mod`.
+
+### S9: `bashy shape lint DIR`, a quick static conformance check (owner question 2026-12-10)
+No lint exists today. `bashy conform spec check` covers only the spec folder,
+and `bashy shape verify` judges a candidate after a wish. Add a Bash#
+skill-script, registered as the `shape lint` verb (new skill = Bash#; rod not
+fish). It starts no server and finishes in seconds.
+- **Spec.** Runs `bashy conform spec check DIR/spec`.
+- **Starter-bar files are present and valid:** `facets.json` (owner, member
+  and visitor facets; the perspective map once S4 lands), `shaped.json`
+  (`data: app`), `starter.yaml` (`base_contract`), and `go.mod` with
+  `go.sum` when it has requirements.
+- **Every REST kind has its verbs:** each kind in `facets.json` has a `list`
+  verb and the update and remove verbs that its owner rights allow, read from
+  the skill-script's usage line.
+- **Routes:** the Go source serves `/<app>.json` and `/today.json`.
+- **Third parties:** no third-party runtime is called outside a Bash# fence.
+- **Every finding says how to fix it,** as the next command, per the
+  errors-say-how-to-fix rule.
+- **Output:** text, or `--json` for agents.
+- **Accept:**
+  - the five starters lint clean;
+  - a seeded defect is caught for each rule (missing verb, missing route,
+    closed objects not declared);
+  - the S6 kb recipe runs lint before `conform run`.
