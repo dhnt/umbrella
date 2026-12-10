@@ -1,8 +1,16 @@
 # Plan: every app is a facet of one app that renders and shapes per person
 
-Status: proposal for owner review (2026-12-09). Nothing here is implemented.
-It needs a dedicated sprint (cross-repository: yoke, bashy) and owner
-decisions D1 to D4 before any story starts.
+Status: approved by the owner 2026-12-09 with decisions D1 to D4 below;
+a dedicated sprint runs it now (cross-repository: yoke, bashy).
+
+Owner decisions (2026-12-09):
+- **D1** shared app data is opt-in (`"data": "app"` in `shaped.json`).
+- **D2** visitor shaping is curated personalization only: options the owner
+  offers, chosen by the visitor, stored with the visitor, no model call (the
+  website starter's model).
+- **D3** member sub-roles are any group the owner defines; `admin` and
+  `contractor` are the starters' examples.
+- **D4** a dedicated sprint, now.
 
 ## Requirement (owner, 2026-12-09)
 
@@ -83,21 +91,27 @@ audience, the receipt schema `dhnt.order/v1`, and Today's `apps orders` row.
    the caller's relationship on each request. Existing per-person-data apps
    are unchanged.
 
-## Stories (bounded; owners by role)
+## Stories (MVP, owner reminder 2026-12-09: KISS)
+
+Four stories. One starter (club) proves the pattern before it is copied.
+In the spirit of shapeware (owner, 2026-12-09): the first cut need not be
+perfect; it is shaped later to meet needs. Each story proves its behavior
+once; what is found later becomes a wish or a follow-up todo.
 
 | Story | Repo | What | Acceptance |
 |---|---|---|---|
-| S1 | yoke | `shaped.json` `"data": "app"`: one data dir per app shared by every principal's process (writes serialized by the app); default unchanged | console test: a visitor's POST is visible to the owner's process; a per-person app still isolates data |
-| S2 | yoke | Forward the caller's relationship on each proxied request (`X-Bashy-Relationship`, `X-Bashy-Principal`, `X-Bashy-Groups`), set only by the console and stripped from inbound requests | test: inbound spoofed headers are removed; each tier arrives as stamped |
-| S3 | bashy examples | Starters carry the facet blueprint: facets declared in `shaped.json` (visitor and owner active; member groups such as `admin` and `contractor` dormant unless the starter already uses them); routing by the console's relationship, with the passcode kept only for the standalone run; one per-facet access check; a dormant facet answers as the nearest active facet and names the wish that activates it | each starter's tests cover every active facet, and the dormant-facet answer; one test activates a dormant facet by a wish-sized change (a view and an access rule) with no other edits |
-| S4 | bashy examples | Each `.bsh` targets the console-hosted app by default (`bashy app show APP --json` for the mount; the paired session for identity), `--url` kept for standalone | CLI test through every verb against a console with fake principals |
-| S5 | bashy examples/today | Today contract: `GET /today.json` (and the matching `bashy APP today --json` verb) returns rows for the caller's facet `{id,title,count,next}`, none for a dormant facet; Today reads it for every installed app as the person | Today contract test with two apps and three facets, one dormant |
-| S6 | bashy kb | Update `create-a-shapeable-app-from-a-brief`: the facet blueprint as part of the bar (every facet declared, active ones built, dormant ones activatable by one wish), facets from the console instead of a passcode, `"data": "app"`, the Today contract, facet checks in the verify table; then validate it by building a new app from a brief by the page alone | a fresh agent builds an app by the page; active-facet checks pass; a second agent activates a dormant facet by one wish |
-| S7 | bashy | Typed shape tools on the local MCP profile, or a recorded decision that the run-command tool is enough (memory: CLI base, MCP free) | decision recorded; if tools, an MCP test shapes a starter end to end |
+| Y1 | yoke | Console: `shaped.json` `"data": "app"` runs one server process for the app with the app's one data directory, whoever calls (so writers are serialized by the app itself); each proxied request carries the caller's relationship (`X-Bashy-Relationship`, `X-Bashy-Principal`, `X-Bashy-Groups`), set only by the console, stripped from inbound requests. Default unchanged. | console tests: a visitor's POST reaches the owner's process; a per-person app still isolates data; spoofed inbound headers are removed; each tier arrives as stamped |
+| B1 | bashy | Club carries the facet blueprint: facets declared in `shaped.json` (visitor, owner active; member groups such as `admin` dormant, plus the curated visitor options of D2); routing by the console's relationship (passcode kept only for the standalone run); one per-facet access check; a dormant facet answers as the nearest active one and names the wish that activates it; `club.bsh` reaches the console-hosted app by default (`--url` for standalone). | club tests per active facet and for the dormant answer; one test activates the `admin` facet by a wish-sized change (a view and an access rule); CLI test through every verb against the console with fake principals |
+| B2 | bashy | Today contract: `bashy APP today --json` returns rows `{id,title,count,next}` for the caller's facet, none for a dormant facet; Today calls it for every installed app that has it. | Today contract test with two apps and three facets, one dormant |
+| B3 | bashy | Copy B1 and B2 to artisan, professional, storefront and household; update the kb page `create-a-shapeable-app-from-a-brief` (blueprint in the bar, facets from the console, `"data": "app"`, the Today verb); validate the page with a fresh agent building a new app from a brief. | each starter's tests per facet; a fresh agent's app passes the page's checks; page status validated |
 
-Dependencies: S2 before S3; S1 before S3 and S5; S3 and S4 before S6.
+Dependencies: Y1 before B1; B1 before B2 and B3.
 
-## Owner decisions needed
+Not in this sprint: typed MCP shape tools on the local profile. Decision: the
+CLI plus the generic run-command tool is the MCP surface (CLI base, MCP free);
+revisit only on a recorded need.
+
+## Owner decisions (settled)
 
 - **D1** Data model: shared app data as an opt-in field (proposed), or as the
   default for apps with a server.
@@ -114,9 +128,11 @@ Dependencies: S2 before S3; S1 before S3 and S5; S3 and S4 before S6.
 ## Compatibility, risks, rollback
 
 - `"data": "app"` is opt-in; existing shaped apps keep per-person data.
-- Shared data adds concurrent writers: the starters already save atomically
-  under one mutex per process; S1 must serialize writers across processes
-  (one process per app for shared-data apps, or a file lock).
+- Shared data, concurrent writers: a `"data": "app"` app runs one process,
+  and the starters already save atomically under one mutex.
+- One process means one version: a person's own shaped version of a
+  shared-data app is served only through its views until per-person
+  processes over shared data are needed; recorded as a follow-up, not built.
 - The relationship header is trusted only from the console; S2's stripping
   test is the security gate. A hub compromise must still not reach outposts:
   the header is set by the outpost's own console, never by the hub.
