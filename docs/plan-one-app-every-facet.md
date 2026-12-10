@@ -152,3 +152,30 @@ revisit only on a recorded need.
 Unit and console tests on the dev box (no containers). The end-to-end check
 (three fake principals through the console, sandbox fakes) runs on the gate
 host. No hosted change; nothing ships before the next release train.
+
+## Outcome (Sprint 823, 2026-12-09)
+
+All four stories accepted.
+
+| Story | Landed | What |
+|---|---|---|
+| Y1 | yoke 131464e7 | console: opt-in `"data": "app"` (one process over the owner's data dir); `X-Bashy-Facet`, `-Principal`, `-Circle`, `-Groups` on every proxied app request, inbound copies dropped |
+| B1 | bashy 56d0d089 | club: facet blueprint (`cmd/server/facets.json`), CRUD `/api/{kind}` per facet, dormant admin, curated visitor options, console-first command |
+| B2 | bashy 81f26173 | Today contract: `GET <mount>/today.json` rows per facet; Today reads every registered app |
+| B3 | bashy 0d4ac81b, 3541866e, 3925d7b7 | artisan (assistant), professional (contractor), storefront (clerk), household (sitter, private) follow club; kb recipe updated and validated |
+
+Validation: a fresh agent with no other context built a community-garden
+volunteer-shift app from a one-line brief using only the kb page
+`create-a-shapeable-app-from-a-brief`; every verification check passed and its
+findings were fixed the same day.
+
+Follow-ups (not in this sprint):
+- todo 02a0c1f8: the app registry ignores `BASHY_HOME`/`XDG_CONFIG_HOME`, so
+  tests cannot isolate a registration (the default-console-URL test step was
+  removed for that reason).
+- A person's own shaped version of an app with `"data": "app"` (one process
+  serves the owner's version for everyone).
+- Remote members reaching an owner's app (today: the local console's owner
+  and console-paired callers).
+- Visitor options beyond the starters' fixed filters (an option the owner
+  adds by data needs a matching filter in code today).
