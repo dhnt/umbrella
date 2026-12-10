@@ -8,6 +8,9 @@ priority: p1
 labels:
     - agents
 created: 2026-12-10T20:18:01.536091Z
+sprint: 834
+sprint_id: 2c495592-59b7-5067-8d84-1f7743735179
+sprint_title: 'Freehand on bashy: compatibility and a paired pilot against GNU bash'
 ---
 
 Source: study of github.com/microsoft/FreeHand, 2026-12-10; record in docs/ref-freehand-2026-12.md.

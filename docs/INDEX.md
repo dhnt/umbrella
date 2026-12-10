@@ -269,3 +269,5 @@
 - [eval-dhnt-positioning-sota-2026-12.md](eval-dhnt-positioning-sota-2026-12.md) — evaluation (Sprint 824 S10, 2026-12-10) of the assistant-as-UI, bashy-as-gateway, dhnt-lang/Bash# and shapeware positioning against the 2026 state of the art; advantages, shortcomings with remedies checked against delivered work, five follow-up todos
 - [ref-a2ui-adaptive-cards-2026-12.md](ref-a2ui-adaptive-cards-2026-12.md) — reference record (2026-12-10) of A2UI 1.0 and Adaptive Cards considered as a shapeware view format: what each is, why neither is adopted, what could be taken later; no story filed
 - [ref-freehand-2026-12.md](ref-freehand-2026-12.md) — reference record (2026-12-10) of Microsoft Freehand, a one-tool (bash) agent harness: how it uses the shell, the evidence and its limits, and its bearing on bashy; one story filed (todo e7e1a497)
+- [sprint-834-master-execution-plan.md](sprint-834-master-execution-plan.md) — Sprint 834 plan: Freehand on bashy, stories F1 to F5, budget, preflight findings
+- [sprint-834-report.md](sprint-834-report.md) — Sprint 834 running report: the Freehand Bash# app, offline and smoke results under GNU bash and bashy, open decisions

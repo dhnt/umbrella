@@ -1005,3 +1005,11 @@ Reference record of a discussion on 2026-12-10: whether bashy shapeware should a
 ## ref-freehand-2026-12.md
 
 Reference record of a study on 2026-12-10 of Microsoft Freehand, an agent harness that gives a frontier model one bash tool, a short descriptive prompt, a context file it manages itself and a meter. Covers exactly how the harness runs its shell, what the paper shows and where its evidence is thin, and the bearing on bashy: support for the one-shell thesis, the native Windows opening, the points that cut against a large MCP tool list and prescriptive guidance, and what Freehand lacks. One story was filed (todo e7e1a497, run Freehand with bashy as its bash); the benchmark sprint is proposed separately.
+
+## sprint-834-master-execution-plan.md
+
+Plan for Sprint 834 (owner go 2026-12-10): run the Freehand one-tool agent harness with bashy as its bash, first offline, then live, then a paired pilot against GNU bash; five stories, a 150 USD budget, hosts by role, and the preflight finding that the Bedrock account offers no frontier model.
+
+## sprint-834-report.md
+
+Running report for Sprint 834: the benchmark delivered as the Bash# app examples/freehand in bashy, identical offline results under GNU bash 5.3 and bashy on the macOS test host (2247 passed), six of six smoke tasks passing, the gaps found in the Bash# manifest fence, and the two open decisions (model, Linux venue).
