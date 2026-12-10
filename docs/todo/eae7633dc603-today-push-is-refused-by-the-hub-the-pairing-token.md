@@ -3,16 +3,19 @@ id: eae7633dc603
 kind: bug
 title: 'today push is refused by the hub: the pairing token has scope host, PUT /api/v1/content/today requires content:write'
 seq: 3898
-status: todo
+status: done
 priority: p0
 labels:
     - today
     - outpost
     - hub
 created: 2026-12-09T17:25:43.023218Z
+assignee: claude-opus5.5-s822
 sprint: 822
 sprint_id: c9b5c298-aab3-5908-9b31-96f5dabe548f
 sprint_title: Vendor assistants reach outpost tools (TaaS) and today push
+closed: 2026-12-10T04:36:27.205542Z
+closed_by: claude-opus5.5-s822
 ---
 
 Found 2026-12-09 on the dev box after installing bashy main cd12913 (rc.49 candidate) and running `bashy today install`. The one-minute today-push job runs, but every push gets 403 `{"code":"insufficient_scope","granted_scopes":["host"],"required_scope":"content:write"}`. The push sends the outpost pairing token (`examples/today/runner/engine.bsh` `pairedHub`, the pairing's cloudbox token). `bashy outpost check` reports everything ok (paired, online through the satellite), so the error's named fix does not fix it.
