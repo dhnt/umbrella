@@ -997,3 +997,7 @@ Audit of artisan, professional, storefront, household, club and today against th
 ## eval-dhnt-positioning-sota-2026-12.md
 
 Evaluation (Sprint 824 S10, 2026-12-10) of the dhnt/bashy positioning against the 2026 state of the art: the vendor assistant as the UI, bashy as the one tool and gateway to third parties, dhnt-lang sentences and Bash# as the shared language, shapeware as the shared method. The direction matches where the field converged (MCP Apps and A2UI views, CLI first with lazy MCP). What sets it apart is the shared vocabulary across vendors, shaping with independent contracts and undo, and owner decisions through a chain of command. The largest exposure is the "lethal trifecta" in one gateway process. Each remedy was checked against delivered work (MCP Apps card framework, CIMD and the shapeware Agent Skill already exist), and five open follow-ups were filed as todos.
+
+## ref-a2ui-adaptive-cards-2026-12.md
+
+Reference record of a discussion on 2026-12-10: whether bashy shapeware should adopt Google A2UI 1.0 or Microsoft Adaptive Cards as a view format. Describes both formats (messages, catalogs, hosts, state), gives the reasons neither is adopted (no new formats, no page script, static HTML checked by conform, the existing card, form and viewer data), and lists what could be taken later: an optional A2UI output for Gemini surfaces, the basic catalog component names, two card payload details. Not a plan; no todo was filed.
