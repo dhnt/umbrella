@@ -92,3 +92,18 @@ Gaps for the intent:
 For the benchmark this adds a measure, not an arm of its own: the same
 harness and tasks with and without the server, comparing results (must be
 identical) and time per call.
+
+Benefits named by the owner, 2026-12-10:
+- Separation: the AI tool need not run where the shell is. The model side
+  can run in the cloud and reach a local outpost through the tunnel.
+- Performance: no new process per command, so the start-up cost is paid
+  once.
+- It may serve the vendor assistant surfaces better (the desktop, chat and
+  small-screen ones) in their integration with an outpost: those surfaces
+  cannot run a local shell, and a call sent to one bashy instance on the
+  person's outpost is the same path for all of them.
+
+Constraints already decided that this must keep: the hub is an untrusted
+relay for anything that executes on a machine; calls arriving from chat
+pass the single gate (no PATH lookup, caps follow children, dry run before
+approval); consent stays with the person.
