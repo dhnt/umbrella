@@ -962,3 +962,7 @@ Validates the five starters and the kb page `create-a-shapeable-app-from-a-brief
 - the kb page overclaims.
 
 The plan reuses per-person versions, shaping scopes and relationship stamps. It proposes shared app data as an opt-in `shaped.json` field, a console-set relationship header, a facet blueprint in every app (all facets declared, the unused ones dormant and activated later by one wish), a `today.json` contract and a revised kb page. Seven stories await four owner decisions and a dedicated sprint. Proposal only.
+
+## starter-apps-ux-alignment.md
+
+Audit of artisan, professional, storefront, household, club and today against the owner's model of the dhnt experience: the vendor assistant is the UI and bashy is the only tool; every app is a tool offered as a service with owner/member facets and a producer/consumer perspective; data comes first and every operation is a CLI verb that is also an MCP tool; a view is composed on the fly; agents in a circle of owners delegate and escalate through the chain of command; new apps come from a brief. A matrix with file evidence shows the gaps: no conform contracts, REST-only operations, household parity, an undeclared perspective, views built on the fly only in today, a kb recipe that does not carry these to new apps, and owner decisions that do not reach the chain (the cross-owner approval route already exists). Stories S1–S7 close them; S5 reuses the desk viewer and S7 reuses `approve request --ref owner:ID`.
