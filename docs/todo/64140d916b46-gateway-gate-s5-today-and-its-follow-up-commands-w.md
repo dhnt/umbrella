@@ -3,16 +3,19 @@ id: 64140d916b46
 kind: bug
 title: 'Gateway gate S5: today and its follow-up commands work under the gate (atlas rows for bashy-owned verbs, read-only subcommands, today declares persist)'
 seq: 3910
-status: todo
+status: done
 priority: p0
 labels:
     - gateway
     - today
     - mcp
 created: 2026-12-09T21:12:32.296274Z
+assignee: claude-opus5.5-s822
 sprint: 822
 sprint_id: c9b5c298-aab3-5908-9b31-96f5dabe548f
 sprint_title: Vendor assistants reach outpost tools (TaaS) and today push
+closed: 2026-12-10T03:02:30.612047Z
+closed_by: claude-opus5.5-s822
 ---
 
 S5 of 87d3f426, found by the owner's check 2026-12-09 ("all today operations via CLI, so also via MCP"). Must land with the gate merge, or today regresses.

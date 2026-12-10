@@ -3,16 +3,19 @@ id: 4249de2d4525
 kind: feature
 title: 'Gateway gate S1: gateway calls run in a bashy subshell under a group cap, with no PATH'
 seq: 3903
-status: todo
+status: done
 priority: p0
 labels:
     - security
     - gateway
     - mcp
 created: 2026-12-09T19:31:05.600842Z
+assignee: claude-opus5.5-s822
 sprint: 822
 sprint_id: c9b5c298-aab3-5908-9b31-96f5dabe548f
 sprint_title: Vendor assistants reach outpost tools (TaaS) and today push
+closed: 2026-12-10T03:04:23.290776Z
+closed_by: claude-opus5.5-s822
 ---
 
 S1 of 87d3f426: gateway calls run in a bashy subshell under a group cap, with no PATH.

@@ -3,16 +3,19 @@ id: c8ada1591764
 kind: feature
 title: 'Gateway gate S2: the gateway cap follows every child process (environment-carried, checked at each bashy start, narrow only)'
 seq: 3904
-status: todo
+status: done
 priority: p0
 labels:
     - security
     - gateway
     - mcp
 created: 2026-12-09T19:31:06.184492Z
+assignee: claude-opus5.5-s822
 sprint: 822
 sprint_id: c9b5c298-aab3-5908-9b31-96f5dabe548f
 sprint_title: Vendor assistants reach outpost tools (TaaS) and today push
+closed: 2026-12-10T03:04:25.816799Z
+closed_by: claude-opus5.5-s822
 ---
 
 S2 of 87d3f426: the gateway cap follows every child process.

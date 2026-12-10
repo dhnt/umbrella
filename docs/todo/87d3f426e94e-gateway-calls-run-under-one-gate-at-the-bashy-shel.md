@@ -3,7 +3,7 @@ id: 87d3f426e94e
 kind: feature
 title: 'Gateway calls run under one gate at the bashy shell: subshell per call, cap follows child processes, no PATH, external tools only under contain, dry run before approval'
 seq: 3902
-status: todo
+status: done
 priority: p0
 labels:
     - security
@@ -11,9 +11,12 @@ labels:
     - mcp
     - outpost
 created: 2026-12-09T19:25:52.67348Z
+assignee: claude-opus5.5-s822
 sprint: 822
 sprint_id: c9b5c298-aab3-5908-9b31-96f5dabe548f
 sprint_title: Vendor assistants reach outpost tools (TaaS) and today push
+closed: 2026-12-10T03:02:39.202128Z
+closed_by: claude-opus5.5-s822
 ---
 
 Build the gate of docs/gating-model.md and docs/design-agent-identity-chain-taas.md section 5 for calls that reach an outpost through the gateway (vendor assistants via the dhnt connector; `bashy mcp serve --outpost`, sync and pull routes). Sprint 788 T5 (09cb1ed176e9), which would have built it, was cut on 2026-12-06; this story takes it up.

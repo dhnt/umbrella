@@ -3,16 +3,19 @@ id: 495b17f1ede7
 kind: feature
 title: 'Gateway gate S3: external tools from a gateway call run only under bashy contain in an owner-allowed workspace'
 seq: 3905
-status: todo
+status: done
 priority: p0
 labels:
     - security
     - gateway
     - mcp
 created: 2026-12-09T19:31:21.55648Z
+assignee: claude-opus5.5-s822
 sprint: 822
 sprint_id: c9b5c298-aab3-5908-9b31-96f5dabe548f
 sprint_title: Vendor assistants reach outpost tools (TaaS) and today push
+closed: 2026-12-10T03:04:28.911015Z
+closed_by: claude-opus5.5-s822
 ---
 
 S3 of 87d3f426: external tools from a gateway call run only under bashy contain.

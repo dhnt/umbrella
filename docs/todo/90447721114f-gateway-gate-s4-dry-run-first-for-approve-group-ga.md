@@ -3,16 +3,19 @@ id: 90447721114f
 kind: feature
 title: 'Gateway gate S4: dry run first for approve-group gateway calls; the approval binds to the plan digest'
 seq: 3906
-status: todo
+status: done
 priority: p0
 labels:
     - security
     - gateway
     - mcp
 created: 2026-12-09T19:31:22.19964Z
+assignee: claude-opus5.5-s822
 sprint: 822
 sprint_id: c9b5c298-aab3-5908-9b31-96f5dabe548f
 sprint_title: Vendor assistants reach outpost tools (TaaS) and today push
+closed: 2026-12-10T03:04:32.070832Z
+closed_by: claude-opus5.5-s822
 ---
 
 S4 of 87d3f426: dry run first, and the approval binds to the plan.
