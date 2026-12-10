@@ -937,6 +937,10 @@ Sprint 819 starts Bashy discovery with agents, the MCP Registry and local stores
 
 Draft execution plan for Sprint 819. Three work items with no feature stories: a front door check in which Claude, Codex, agy, Muse, OpenCode and ZCode start from the bare link, a store tracker and listing pack covering each tool's connector, plugin, add-on or MCP store, and a publication checklist on the release train. It lists what "see dhnt.io" must answer for Bashy, outpost, satellite and the hosted hub, with acceptance, risks and open owner decisions.
 
+## sprint-825-master-execution-plan.md
+
+Execution plan for Sprint 825, approved by the owner as option A of `design-autonomous-feedback-loop.md`. Goal: a person is asked only questions that have not been answered before, and a bug that comes back after its fix is raised again. Six stories: L1 (recurrence reopens the todo), L2 (precedent before asking), L3 (decisions written back as rules), L4 (one triage path), L5 (local defect intake), L8 (weekly loop measures). It records the orientation facts read from the code, the order, verification hosts, budget, risks and rollback. No autonomy level changes.
+
 ## design-autonomous-feedback-loop.md
 
 Evaluation and plan (2026-12-09) for the autonomous feedback loop that lets bashy tools, all shapeable apps, improve themselves without needless human involvement: request queues, triage, backlog, story, a recursive question/answer analysis grounded in facts, then act or escalate one level.
