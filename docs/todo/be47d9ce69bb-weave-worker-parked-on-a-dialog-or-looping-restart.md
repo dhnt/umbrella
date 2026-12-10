@@ -20,4 +20,4 @@ First step: verify the gap before any build. Inspect yoke pkg/weave/weave_autopi
 
 Smallest change: report the two signals (parked on a dialog, repeated call) as data on the run record, readable by any conductor. The response (restart once, then escalate) ships as a default skill-script a project can shape or switch off; the thresholds are data, not code.
 
-Guideline (owner, 2026-12-10): rod, not fish. bashy offers this as small verbs and plain data a project may use, extend or ignore. It enforces no form, schema or workflow on any project.
+Guideline (owner, 2026-12-10): rod, not fish. bashy offers this as small verbs and plain data a project may use, extend or ignore. It enforces no form, schema or workflow on any project. Every bashy feature and tool is self-contained, composable and optional: this one works alone, needs no other feature switched on, and nothing else depends on it.

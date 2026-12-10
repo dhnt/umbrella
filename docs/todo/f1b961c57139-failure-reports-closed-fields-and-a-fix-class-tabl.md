@@ -20,4 +20,4 @@ First step: verify the gap before any build. Inspect yoke pkg/feedback/feedback.
 
 Smallest change: a verb that turns a captured failure into a closed-field record, and a fix-class lookup kept as plain data that a project can extend or replace. bashy applies both to its own errors; no project has to adopt the fields or the classes. A release canary is a release-train item, not part of this story. Whether reporting is on by default is the owner's decision.
 
-Guideline (owner, 2026-12-10): rod, not fish. bashy offers this as small verbs and plain data a project may use, extend or ignore. It enforces no form, schema or workflow on any project.
+Guideline (owner, 2026-12-10): rod, not fish. bashy offers this as small verbs and plain data a project may use, extend or ignore. It enforces no form, schema or workflow on any project. Every bashy feature and tool is self-contained, composable and optional: this one works alone, needs no other feature switched on, and nothing else depends on it.
