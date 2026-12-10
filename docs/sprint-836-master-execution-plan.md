@@ -9,7 +9,11 @@ change after it. Todo `b9e5d7ea`.
 A manifest fence call (`~~~pyproject as py`, cargo, gomod, cmake, makefile,
 package) behaves like a command.
 
-## One story, in the sh engine (polyglot, lower, the Bash# interpreter path)
+## Stories
+
+The fence story is in the engine bashy builds against, the `bash` repository
+(polyglot, lower, the Bash# interpreter path). A second story, the
+`bashy serve --help` defect (todo `76350fae`), is in bashy.
 
 Written and expected, with a fence aliased `fh`:
 
@@ -40,3 +44,16 @@ bashy drops its workaround in a follow-up commit by the conductor.
   and the interpreter tests that cover fence calls).
 - Lands on sh main; the pin bump into bashy follows the pin rules and the
   release manager's timing.
+
+## Record, 2026-12-10
+
+- **Conductor error, with its cause.** The fence story was first dispatched
+  to the `sh` repository. The engine was relocated from `sh` to `bash`, and
+  bashy main requires `bash`; this was not checked against bashy's go.mod
+  before dispatch (the umbrella layout text still calls `sh` the engine).
+  Found when a bashy built with the candidate still showed the defect. The
+  work in `sh` (branch `review/s836-fence`, tests green, no new failure
+  against its base on the gate host: the same 97 venue failures by name) is
+  kept as reference only and is not merged. The story was redone from the
+  current head of `bash`, because the patch does not apply there.
+- **`bashy serve --help`:** delivered on bashy main `288fc7eb`.
