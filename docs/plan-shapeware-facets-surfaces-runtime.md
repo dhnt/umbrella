@@ -236,11 +236,13 @@ reports `disabled` with its root; an `unavailable` state names a fix.
 | B4 | Side panel for companion views, reusing `browser beside` | `extension/`, `copysheet.go` |
 | B5 | Wish on a site: the popup / panel Shape note produces a site shape through the existing route | `yoke/cmds/browser/shape.go` |
 | B6 | Privacy policy and store disclosure text; kb page | `yoke/docs/browser-extension-privacy.md`, `yoke/docs/chrome-web-store-listing.md` |
+| B7 | Share a site shape with a circle; a member adopts a copy, through the existing `bashy shape offer` / `adopt` path. Only declarative shape content crosses | `yoke/pkg/shape/`, `yoke/cmds/browser/` |
 
 Acceptance: on a fixture third-party site, a wish changes the page, the
 change survives a reload, `bashy shape state --url` reports it, the off
 switch removes it; a shapeware-enabled fixture shows only its own button; a
-sign-in fixture shows nothing. Chrome and Edge, on the gate host.
+sign-in fixture shows nothing; a shape offered to a circle is adopted by a
+member and unseen by a non-member. Chrome and Edge, on the gate host.
 
 ### Sprint C: the personal layer (yoke)
 
@@ -251,10 +253,13 @@ sign-in fixture shows nothing. Chrome and Edge, on the gate host.
 | C3 | Form sheet: map fields (existing `guard_field` classification) to profile values; click to fill | `yoke/pkg/browser/guard`, `sheets.go`, `yoke/pkg/social/profile_cmd.go` |
 | C4 | Auto-fill grant per site and data kind | `yoke/pkg/contacts/scope_cmd.go` |
 | C5 | Policy, disclosure and kb updates for stored data | `yoke/docs/` , `bashy/kb/defaults/pages/` |
+| C6 | Circle-sourced preferences (offer / adopt) and form values from per-circle profile cards, each value naming its source; the circle is the hard boundary; visit memory is never shared | `yoke/pkg/social/profile_cmd.go`, `yoke/pkg/contacts/scope_cmd.go` |
 
 Acceptance: a fixture form shows the sheet with only in-scope values; a
 secret field is never offered; without a grant nothing is filled on load;
-memory is empty for a site that was not turned on; forget removes it.
+memory is empty for a site that was not turned on; forget removes it; a
+circle's card value reaches a member's sheet with its source shown and
+never a non-member's.
 
 ## Non-goals
 
