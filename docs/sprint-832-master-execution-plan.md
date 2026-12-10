@@ -11,8 +11,10 @@ the front-door check) moves to Sprint 833, which runs after this release.
 - 4a389561 (coreutils GA39 regression) is in, worked in parallel with the release.
 - 26963b72 (403 insufficient_scope for pair-once outposts) is in, on the cloudbox train.
 - All open agent-facing applet flag p0s are in this sprint (goal R7).
-- The new licensed POSIX run (Profile D) runs in parallel with the releases;
-  the releases do not wait for it.
+- POSIX never blocks a release: the 4a389561 fix and the new licensed POSIX
+  run (Profile D) run in parallel. rc.50 and the cloudbox train are tagged
+  even with known POSIX bugs; those go in the release notes as known limits
+  and are fixed for the next release, which follows soon.
 - The dev box disk prune (546792e4) is done FIRST, before the POSIX run and the release.
 - Releases: bashy + outpost rc.50 and one cloudbox hosted train are authorized
   by this instruction. More releases follow after the shapeware features.
@@ -43,7 +45,8 @@ close on the same evidence. The four ps stories are one applet; one worker.
 2. In parallel: R1, R2, R3, R4, R5, R7, and the cloudbox fix 26963b72.
 3. R9 (POSIX Profile D) starts as soon as 4a389561 merges and R0 is done;
    runs in parallel with 4-5.
-4. R6: freeze rc.50 after R1-R5 and R7 merge; gates, QA on 3 OS (upgrade from
+4. R6: freeze rc.50 after R1, R3-R5, R7 and 1fb761a2 merge (4a389561 only if
+   already merged; never waited for); gates, QA on 3 OS (upgrade from
    rc.49 and rc.47), promote.
 5. R8: S7 on the rc.50 candidate (gate host recipe in b0e7c781).
 6. R10: cloudbox freeze, pre-release gate on the frozen commit (desktop-journey
@@ -72,4 +75,4 @@ Every story above closed with its own evidence; yoke crossvet passes for
 windows, linux, darwin and aix and its package suite is green; rc.50 is promoted
 after its gates (test-bash-gate 86/86 both modes) and QA on 3 OS; S7 is green by
 suite name on rc.50; the cloudbox train is deployed with its live checklist done;
-the Profile D run shows no new blockers vs s561 (it may finish after the release).
+the Profile D run and 4a389561 are tracked to closure but gate no release.
