@@ -59,17 +59,16 @@ with the model the account has.
   calling uv directly.
 - bashy defects found by Freehand so far: none.
 
+## Owner decisions, 2026-12-10
+
+- **Model:** the GLM model on Bedrock for F3 and F4. F3 shows its pass rate
+  on a few tasks first; if it passes almost nothing, stop and ask.
+- **Linux venue:** wait for the gate host until rc.50 is finished. No cloud
+  instance.
+
 ## Open
 
-- **Model for F4.** Bedrock refuses every Claude and GPT model for this
-  account; only the GLM model answers. Owner decision needed.
-- **Linux venue for F1 (Linux), F3 and F4.** Three routes were tried on
-  2026-12-10 and none is open: the gate host is busy with the release; the
-  cloud account is at its limit of three small Linux instances; the
-  automation credentials may start only GPU instance types elsewhere, which
-  this work does not need. No instance was started. One unused key pair
-  named for this sprint was created in the cloud account and could not be
-  removed with the automation credentials (no delete permission); its
-  private half was deleted, so it cannot be used. It costs nothing. Owner
-  decision needed: wait for the gate host, raise the instance limit or
-  retire an instance, or allow a plain instance type.
+- F1 on Linux, F3, F4 and F5 wait for the gate host to be free after rc.50.
+- One unused key pair named for this sprint is left in the cloud account;
+  the automation credentials cannot delete it. Its private half was
+  deleted, so it cannot be used, and it costs nothing.
