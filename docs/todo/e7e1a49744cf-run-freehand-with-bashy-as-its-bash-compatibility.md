@@ -21,3 +21,5 @@ Steps, smallest first:
 4. Later, separate story: native Windows, where Freehand refuses to start today because it requires a POSIX bash.
 
 The outcome is a list of bashy defects found by a real agent workload and one parity figure, not a leaderboard entry. Benchmark runs go on the test hosts, never the dev box. Guideline: self-contained and optional; nothing in bashy changes to accommodate the harness beyond fixing real defects.
+
+Owner, 2026-12-10: Bedrock is the preferred model route for these runs (AWS credits). Use a direct vendor API key only if the benchmark adapter cannot use Bedrock; confirm that in the setup step before the pilot spends money.
