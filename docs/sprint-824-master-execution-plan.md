@@ -101,3 +101,29 @@ Reuse what exists; build no new messaging or approval system.
 - The S6 new-app-from-brief run passes its own contract.
 - The S7 sandbox e2e passes: request → delegate → escalate → answer → receipt, with the answering agent standing in for the person.
 - Report the result of each story, with the evidence, on its sprint card.
+
+### S8: Rod not fish, dhnt sentences, third parties per tier (gap 8)
+Owner note (2026-12-10): bashy is not a closed system. People are spoken to
+in dhnt-lang, and third parties are reached through Bash# skill-scripts on
+each tier. Keep it small, with samples rather than features:
+- **Extend.** Each starter README gains a short "Add a verb" section: register
+  a skill-script with `bashy commands add`, shape it with `bashy shape`, and
+  keep it as data in the app. Use the existing registry; add no new mechanism.
+- **dhnt sentences.**
+  - A person-facing question from a starter (S7's owner decision) uses the P
+    question forms (`bashy approve request`).
+  - Owner verbs that people say often are proposed as sentence candidates
+    through the official list's process.
+  - No local word list is invented.
+- **Third party, one sample per tier, as Bash# fenced blocks.**
+  - Ship one runnable sample: club `announcement add --notify` sends through
+    an outside mail or chat tool. That tool is registered with bashy and
+    called from a Bash# fence, and the sandbox e2e uses a fake.
+  - A kb section maps the same pattern to the other tiers by naming the
+    existing bashy verbs: userland `commands add`, workplace `weave` and
+    `sprint`, sandbox `oci`, sphere `sphere`, cluster `kubectl` and `helm`,
+    cloud `aws`, `gcloud` and `azure`.
+- **Accept.**
+  - `conform` covers the sample with a fake tool.
+  - The kb recipe (S6) links to the section.
+  - No third-party package is called outside a Bash# fence.

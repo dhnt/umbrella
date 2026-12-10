@@ -23,6 +23,21 @@ dhnt experience, and lists the gaps that the alignment sprint closes.
 5. **New apps on the fly.** A new starter can be made from a brief quickly,
    using the kb recipe `create-a-shapeable-app-from-a-brief` and the shipped
    samples.
+6. **Open, not closed: the rod, not the fish.** bashy is a toolkit that grows,
+   not a fixed product. Any person or agent adds, shapes or replaces a command
+   by registering it (`bashy commands add`, CRUD on the command registry) and
+   shapes it with `bashy shape`. A starter is a sample to copy and extend.
+   It is not a sealed app.
+7. **People are spoken to in dhnt-lang.** When a person is involved, the
+   agent uses the common dhnt sentences: the fixed, numbered phrasebook, its
+   four question forms for a person (for example P1
+   `bashy approve request`), and words with a precise meaning. The official
+   list is `dhnt/dhnt` `sentences.md`, carried in kb
+   `dhnt-sentences-the-fixed-commands-agents-say`.
+8. **Third parties through Bash# skill-scripts, at every tier.** An outside
+   service or tool is reached only through a registered command whose
+   skill-script wraps it in a Bash# fenced block. That holds on every tier:
+   userland, workplace, sandbox, sphere, cluster and cloud.
 
 ## Matrix
 
@@ -45,6 +60,9 @@ means it does not; **n/a** means the principle does not apply. Paths are under
 | Owner decisions go through the chain | **gap** | **gap** | **gap** | **gap** | **gap** | ok (cross-owner approvals) |
 | Delegate a decision to a role facet | **gap** | **gap** | **gap** | **gap** | **gap** | n/a |
 | Tests | Go + CLI | Go + CLI | Go + CLI | Go + CLI | Go + CLI | Go + contract + acceptance |
+| Extend by registering a verb (rod not fish) | partial: kb route B registers with `commands add`; README never says how to add a verb | same | same | same | same | n/a |
+| Person-facing text and questions in dhnt sentences | **gap**: refusals are free text, no P-form question | same | same | same | same | partial (`today answer`) |
+| Third-party integration sample (Bash# fence, per tier) | **gap** | **gap** | **gap** (payment, pickup notice) | **gap** | **gap** (announcement to email or chat) | n/a |
 
 **Onboarding from "see dhnt.io".** This is already specified and outside the
 sprint. The kb page `use-dhnt-from-your-vendor-assistant` has the path for an
@@ -83,6 +101,7 @@ through the chain. A new app inherits only what its starter has.
 | 5 | Only `today` has an on-the-fly view; others need a fallback through the desk viewer | S5 |
 | 6 | The kb recipe and starter bar do not carry 1–5 and 7 to new apps | S6 |
 | 7 | Owner decisions and delegation do not go through the chain of command | S7 |
+| 8 | Starters do not show how to extend them (register a verb), how to speak to a person in dhnt sentences, or how to integrate a third party through a Bash# skill-script on a tier | S8 |
 
 The generic "views.json presenters" idea (todo `c0753c515485`) stays wontfix.
 S5 reuses the existing desk viewer (data, then schema, then template, then
