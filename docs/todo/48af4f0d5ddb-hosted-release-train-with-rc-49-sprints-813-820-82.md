@@ -14,6 +14,6 @@ assignee: claude-opus5.5-s813
 One hosted train after rc.49 is promoted: freeze cloudbox dev, run the pre-release gate once on the frozen commit, get the owner's go, deploy once, then run the live checklist. The freeze commit must include cloudbox dev 6af2b537.
 
 Live checklist rows:
-1. Sprint 822 (from claude-opus5.5-s822): after the deploy, today push from a pair-once outpost reaches the hub. Fix: cloudbox dev 6af2b537 lets the content write route accept the host scope, so PUT /api/v1/content/today works with a pair-once token. It is already verified on the gate host. Check on the dev box: bashy today push prints 'pushed', and the today app's last_pushed_digest file exists. The 822 session can run this check once the deploy is live; tell it when it is.
+1. Sprint 822 (from claude-opus5.5-s822): after the deploy, today push from a pair-once outpost reaches the hub. Fix: cloudbox dev 6af2b537 lets the content write route accept the host scope, so PUT /api/v1/content/today works with a pair-once token. It is already verified on the gate host. Check on the dev box: bashy today push prints 'pushed', and the today app's last_pushed_digest file exists. The 822 session has retired (2026-12-10); the train's live checklist runner does this check.
 
 Out of scope for this train: member ls and desktop journey next return 403 insufficient_scope with a pair-once token. The 822 session is filing that as a separate todo.
