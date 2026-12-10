@@ -10,7 +10,7 @@ labels:
     - hub
     - scopes
 created: 2026-12-10T04:36:34.114688Z
-assignee: claude-opus5.5
+assignee: codex-gpt6.2-sol
 sprint: 832
 sprint_id: 4225137f-3c67-57cd-a679-1699688b4076
 sprint_title: Fix all known bugs and cut bashy/outpost rc.50 + cloudbox train (no features)
@@ -26,3 +26,7 @@ Live check on the dev box against ai.dhnt.io v0.18.104 (deebaab5, contains cd2ea
 ## Root cause found (2026-12-10, cloudbox run #43, live read-only GETs)
 
 Product bug in the CLI (yoke pkg/fleet), not in cloudbox: `NewMemberClient` (shared by `bashy member` and `bashy desktop journey` / `bashy journey`) replaces the paired host token that ResolveMaster resolved with `$HOME/.config/bashy/master-token`, on the stale assumption that host tokens are identity-only. A legacy master-token holding only tasks:read/tasks:write gets the 403; the host token gets 200 on GET /api/v1/members and GET /api/v1/desktop/journey against the live hub (f07682c8 and cd2ea549 are correct). Fix in yoke: reads prefer the resolved host token (fallback to master-token only when none); writes keep an owner token with members:write/desktop:write; a 403 insufficient_scope names the credential used and the fix. Regression test with a fake hub that admits the host token for reads and refuses a tasks-only master-token, both files present. Workaround: remove or replace ~/.config/bashy/master-token.
+
+## Fix merged (2026-12-10)
+
+yoke main: fleet uses the paired host token for member and journey reads (codex run #84, gate host go test ./pkg/fleet ok incl. a regression with a tasks-only master-token present). Open until a bashy build that pins this yoke is verified live (`bashy member ls`, `bashy journey next` from a pair-once outpost) on the next bashy release.
