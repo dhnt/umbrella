@@ -3,15 +3,17 @@ id: 1c1ca93eb415
 kind: enhancement
 title: 'bashy skill: describe the runtime, move rituals and long sections to on-demand pages'
 seq: 4024
-status: assigned
+status: done
 priority: p2
 labels:
     - skill
 created: 2026-12-10T20:25:20.145179Z
-assignee: muse-wonder
+assignee: claude-fable5.2
 sprint: 835
 sprint_id: 1982f398-c952-5aa0-a90e-45c59bb55f4c
 sprint_title: 'Cut agent-facing overhead: hints, MCP tool list, skill text'
+closed: 2026-12-10T23:51:25.975241Z
+closed_by: claude-fable5.2
 ---
 
 Measured 2026-12-10: skills/bashy/SKILL.md is 23,976 bytes (about 6,000 tokens). Its frontmatter description, which every tool loads always, is about 1.1 KB and contains a routine: open every session with four commands, close with a fifth. The body repeats it ("If you remember three verbs from this page, remember those") and carries long sections on agent-ready sites, a person's apps and the browser that most tasks never need.
@@ -29,3 +31,5 @@ Evidence before shipping: compare the current and the trimmed skill on a small a
 Side finding for the dev box owner: the user-level instruction file still carries an old ycode block describing commands that the current ycode says are gone.
 
 Guideline (owner, 2026-12-10): the UNIX philosophy. Self-contained, composable, optional; bashy enforces no form on any project. Background: docs/ref-freehand-2026-12.md.
+
+Owner, 2026-12-10: ship on the tests alone; the model comparison was not run. Delivered on bashy main 8d21df4a.

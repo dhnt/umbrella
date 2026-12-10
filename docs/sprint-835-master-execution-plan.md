@@ -55,5 +55,7 @@ records the root cause before changing anything.
   host: 11 tools in 8,147 bytes with `--tools lean`; 70 in 83 KB by default
   there; 334 in 422 KB with `all`. Not yet verified: a view-bearing command
   showing its card on a vendor surface with the lean list.
-- K finished by the worker (SKILL.md 23,976 to 8,006 bytes; description
-  1,115 to 252 bytes) and held for the comparison.
+- K delivered, bashy `8d21df4a` (SKILL.md 23,976 to 8,138 bytes; description
+  1,115 to 252 bytes). Shipped on the tests alone by the owner's decision;
+  the model comparison was not run. One existing test failed on the rewrite
+  (a required line was missing) and the line was restored before landing.
