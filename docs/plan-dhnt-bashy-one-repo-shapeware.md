@@ -113,6 +113,26 @@ upstream.
      folder, on the person's go.
    - Do not "simplify" this by giving the copy a push remote. A story that
      would connect them is refused at review.
+
+   **One workflow for every user, the owner included** (owner,
+   2026-12-11). GitHub forks of a public repository are always public, so
+   a private fork is not possible. Each user has three places, each with
+   one job:
+   - **Private work: the copy in the user's bashy home.** Local only, never
+     pushed anywhere.
+   - **Private backup, optional: a private duplicate.** A new private
+     repository (not a fork), mirrored from dhnt/bashy, with dhnt/bashy as
+     its `upstream` remote. It backs up work in progress and carries it
+     across the user's own machines. GitHub opens no PR from it, because it
+     is outside the fork network; that is intended.
+   - **Public, PR branches only: the user's public fork of dhnt/bashy.**
+     The agent creates it at the first PR, on the person's go, and pushes to
+     it only the branch built from the reviewed diff. The branch is deleted
+     after merge or close.
+
+   The owner follows the same three places. PRs come from the owner's fork
+   too (not named `qiangli/bashy`, which is the CLI repo). The owner differs
+   only in being allowed to merge.
 5. **Evaluate PRs.** dhnt/bashy's agents treat a PR from anyone else as
    untrusted code and untrusted text:
    - Tests and verification run only in the sandbox on the gate host, with
@@ -129,7 +149,7 @@ upstream.
 7. **Engine contributions** (yoke, sh or bash, coreutils, internal/agentos)
    from outsiders use the request route (an issue) at first. The owner's
    agents do the code and the pin cascade.
-8. **The owner uses the same lane by default.** Direct push is kept for
+8. **The owner uses the same lane: PRs from the owner's fork.** Direct push is kept for
    releases and emergencies, so the evaluation path is always exercised.
 
 ## Non-goals
