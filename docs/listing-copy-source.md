@@ -7,22 +7,22 @@ so in that store's `README.md`. No store invents its own copy.
 
 Approved pitch (owner, 2026-12-08, in `docs/plan-bashy-discovery.md`):
 
-> **Bashy: your tools, apps and team, the same in every AI assistant.**
+> **dhnt bashy: your tools, apps and team, the same in every AI assistant.**
 
 ## Canonical fields
 
 | Field | Value |
 |---|---|
-| Name | Bashy |
+| Name | dhnt bashy (official form, all lowercase; "DHNT Bashy" only where a field forces title case; owner 2026-12-11). Technical ids stay `bashy` and `io.dhnt/bashy` |
 | Publisher | dhnt |
-| Subtitle (the pitch, carried in every listing) | Bashy: your tools, apps and team, the same in every AI assistant. |
-| Short description (≤100 characters, for the MCP Registry) | Bashy: your tools, apps and team, the same in every AI assistant. (public beta) |
+| Subtitle (the pitch, carried in every listing) | dhnt bashy: your tools, apps and team, the same in every AI assistant. |
+| Short description (≤100 characters, for the MCP Registry) | dhnt bashy: your tools, apps and team, the same in every AI assistant. (public beta) |
 | Beta note (every listing) | Public beta. |
 | Certification note (every listing) | No POSIX certification claim is made. |
 
 ## Description (long form, for store pages that allow it)
 
-Bashy: your tools, apps and team, the same in every AI assistant.
+dhnt bashy: your tools, apps and team, the same in every AI assistant.
 
 Install once and Claude, Codex, agy, Muse, OpenCode, ZCode and the rest
 all work with the same tools and the same shared work, on computers you
@@ -30,7 +30,7 @@ own. Switch assistants or use two, and nothing is lost. If something
 doesn't fit, ask for a change: only your version changes, and undo is
 one step.
 
-Every vendor's built-in tools stay with that vendor. Bashy is the part
+Every vendor's built-in tools stay with that vendor. dhnt bashy is the part
 that stays the same across them, which is the reason to install it from
 a listing. Software shaping is the reason to keep it.
 
@@ -52,7 +52,7 @@ Public beta. No POSIX certification claim is made.
   above is the approved wording.
 - The Sprint 772 hosted packages (`bashy/examples/vendor-gateway/plugin/`)
   are renamed to this source at submission time in story C: product name
-  Bashy, publisher dhnt, subtitle as above. Their checked-in files keep
+  dhnt bashy, publisher dhnt, subtitle as above. Their checked-in files keep
   the `bashy-shapeware` skill name, which is an internal skill
   identifier, not the listing name.
 - Bare link every listing points agents at: "see dhnt.io".
