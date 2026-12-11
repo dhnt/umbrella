@@ -3,12 +3,13 @@ id: ee5e0fc3f199
 kind: feature
 title: 'Parallel wishes on one base: approve rebases and re-verifies the later candidate, or refuses with cause and fix'
 seq: 4060
-status: todo
+status: assigned
 priority: p1
 labels:
     - shaping
     - team-space
 created: 2026-12-11T06:27:12.62204Z
+assignee: codex-gpt6-astra
 sprint: 837
 sprint_id: f5467ac6-d791-57fd-bfcf-f2cd3bff78f5
 sprint_title: 'Every shipped starter works as designed and advertised: start, create, shape, share, today (six starters, one evidence record)'

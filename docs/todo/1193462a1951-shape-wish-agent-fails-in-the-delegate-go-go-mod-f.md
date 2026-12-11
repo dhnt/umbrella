@@ -3,11 +3,12 @@ id: 1193462a1951
 kind: bug
 title: 'shape wish --agent fails in the delegate: ''go: go.mod file not found in current directory or any parent directory'' (agy, codex and claude routes alike)'
 seq: 647
-status: todo
+status: assigned
 priority: p2
 labels:
     - shaping
 created: 2026-11-23T05:52:50.367781Z
+assignee: claude-sonnet5.5
 sprint: 837
 sprint_id: f5467ac6-d791-57fd-bfcf-f2cd3bff78f5
 sprint_title: 'Every shipped starter works as designed and advertised: start, create, shape, share, today (six starters, one evidence record)'

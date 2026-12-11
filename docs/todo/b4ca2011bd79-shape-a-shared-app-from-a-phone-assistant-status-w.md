@@ -3,13 +3,14 @@ id: b4ca2011bd79
 kind: feature
 title: 'Shape a shared app from a phone assistant: status, wish and approve on the one dhnt connector seat (Duet, dots, minis)'
 seq: 4061
-status: todo
+status: assigned
 priority: p1
 labels:
     - shaping
     - team-space
     - gateway
 created: 2026-12-11T06:27:13.214882Z
+assignee: claude-sonnet5.5
 sprint: 837
 sprint_id: f5467ac6-d791-57fd-bfcf-f2cd3bff78f5
 sprint_title: 'Every shipped starter works as designed and advertised: start, create, shape, share, today (six starters, one evidence record)'
