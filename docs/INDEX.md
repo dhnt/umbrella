@@ -279,3 +279,4 @@
 - [sprint-840-master-execution-plan.md](sprint-840-master-execution-plan.md) — Sprint 840 plan: follow-up to 837; the typical team scenario as named rows in the hosted-starters runner, the member preview address, and the loose ends of the 837 evidence run
 - [legal/beta-privacy-notice.md](legal/beta-privacy-notice.md) — DRAFT beta privacy notice for ai.dhnt.io, from the hub's actual data flows (Sprint 839)
 - [legal/beta-terms.md](legal/beta-terms.md) — DRAFT beta terms of service for the hosted hub (Sprint 839)
+- [plan-dhnt-bashy-one-repo-shapeware.md](plan-dhnt-bashy-one-repo-shapeware.md) — plan (2026-12-11, awaiting owner go): dhnt/umbrella renamed to dhnt/bashy after a cleanup of cloudbox internals; bashy developed as shapeware by everyone, owner included: shape a copy, agent forks and opens a PR mapped to examples/ or optional/, agents evaluate in a sandbox and merge through the chain of command

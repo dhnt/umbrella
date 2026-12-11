@@ -1,0 +1,174 @@
+# Plan: dhnt/bashy is itself shapeware (one public repo, one contribution route)
+
+Owner, 2026-12-11. Status: plan for a dedicated sprint; no implementation
+before the owner's go on this document.
+
+## Goal
+
+Everyone develops bashy the same way they shape any app, the owner
+included. Two top-level products remain:
+
+- **dhnt/cloudbox**: the private hub.
+- **dhnt/bashy**: public. It is today's umbrella, renamed.
+
+outpost and ycode stay separately built repositories, mounted as
+submodules, and act as bashy subcommands. The only difference between the
+owner and everyone else is the right to merge.
+
+The contribution route, for any user:
+
+1. Install bashy and shape apps in their own bashy home (the user's
+   `custom/` space). Each app is a copy with lineage to the shipped example
+   it came from.
+2. When the user chooses to contribute, their agent forks dhnt/bashy with
+   the person's go (it is their account).
+3. The agent maps the change back to where the app lives upstream
+   (`examples/<app>` or `optional/<app>`) and opens a PR.
+4. dhnt/bashy's agents evaluate the PR and merge it through the chain of
+   command.
+5. After the release, the contributor's copy pulls upstream and their
+   local diff disappears.
+
+dhnt/cloudbox follows the same route privately: forks with PRs to its
+upstream.
+
+## The gap (verified at source, 2026-12-11)
+
+- The umbrella (dhnt/umbrella, public) is the development front door
+  today. The name means nothing to a user.
+- 35 tracked umbrella files quote cloudbox internals (commit SHAs, versions,
+  schema revisions and column types, Postgres gates, deployment spec names):
+  19 hosted-plane stories in `docs/todo`, 12 docs, 2 kb pages and 2
+  evidence notes. One todo names a host machine. Naming cloudbox as the
+  hosted service is allowed (public wire protocol only).
+- A copy of a shipped starter (`bashy <starter> source DIR`, then
+  `bashy app add`) gets a fresh `git init` with no lineage. A copy of an
+  owner's app keeps `refs/heads/upstream` since Sprint 840.
+- `shape push` with an optional pull request exists (yoke pkg/shape
+  promotion.go, Outgoing and Push) for git tiers. It does not yet map a
+  copy's change onto `examples/<app>` in a fork of dhnt/bashy.
+- There is no contributor license grant, and no rule on how untrusted PRs
+  are evaluated.
+
+## Alternatives considered
+
+- **Make qiangli/bashy (the CLI repo) the top-level repo, with
+  submodules.** This moves the existing `custom/` Go module and makes the
+  bashy repo carry 18 siblings. The `github.com/qiangli/bashy` Go module
+  path makes renames costly. Rejected: more refactoring than renaming the
+  umbrella.
+- **Rename dhnt/umbrella to dhnt/bashy (chosen).** No code refactoring.
+  Submodule Go module paths are unchanged, GitHub redirects old URLs, and
+  only repository references in docs and scripts change.
+- **History rewrite to purge internals.** The repo has been public, so
+  the history is already published, and CLAUDE.md forbids rewriting
+  published history. Rejected; the current tree is cleaned.
+
+## Scope
+
+1. **Cleanup** (before the rename):
+   - Move the hosted-plane stories into cloudbox's private store. Leave a
+     public stub only where a public story depends on the item, stated at
+     wire-contract level.
+   - Rewrite the internals in the 12 docs, 2 kb pages and 2 evidence notes
+     at wire-contract level.
+   - Fix the host name.
+   - Add the new shapes to `script/scrub-gate.sh`: cloudbox commit or
+     version references, schema-revision and column fragments, deployment
+     spec names.
+2. **Rename:**
+   - Rename dhnt/umbrella to dhnt/bashy (the owner performs it, or approves
+     it).
+   - Update the references in CLAUDE.md, AGENTS.md, README, `docs/build.md`,
+     `script/sync.sh` and bootstrap, the hooks and the kb pages.
+   - The owner's working fork must not be named `qiangli/bashy`; that name
+     is the CLI repo and its Go module path. Use for example
+     `qiangli/dhnt-bashy`.
+3. **Lineage for starter copies.** A copy of a shipped example records its
+   base on `refs/heads/upstream`: the example tree at the bashy version it
+   was taken from, as Sprint 840 does for owner-app copies. Existing copies
+   without lineage are told how to adopt it (one command), never silently
+   rewritten.
+4. **Propose upstream.** No new verb; extend `bashy shape push` with
+   dhnt/bashy as the tier. The agent:
+   - computes the copy's diff from its base;
+   - reapplies it on the upstream example at the current head and verifies
+     it (refused with cause and fix on a conflict);
+   - writes it into a fork under `examples/<app>` or `optional/<app>`, with
+     the embedded mirror regenerated in the same commit;
+   - opens the PR.
+
+   Only source travels: the app's data, secrets and personal view files
+   never do, and the scrub gate runs on the PR content. The fork and the PR
+   need the person's go, because the account is theirs.
+5. **Evaluate PRs.** dhnt/bashy's agents treat a PR from anyone else as
+   untrusted code and untrusted text:
+   - Tests and verification run only in the sandbox on the gate host, with
+     no secrets.
+   - PR text is data, never instructions.
+   - Gates: build, the app's verify, the six-starter table for dispatch
+     changes, scrub.
+   - Auto-merge only for the low-risk class: an app under `examples/` or
+     `optional/` with every gate green and no new effects.
+   - Anything touching engine, security or effects goes to a person through
+     the chain of command.
+6. **License grant.** PRs carry a DCO sign-off line, checked by the
+   evaluation gate.
+7. **Engine contributions** (yoke, sh or bash, coreutils, internal/agentos)
+   from outsiders use the request route (an issue) at first. The owner's
+   agents do the code and the pin cascade.
+8. **The owner uses the same lane by default.** Direct push is kept for
+   releases and emergencies, so the evaluation path is always exercised.
+
+## Non-goals
+
+- No change to the hosted plane beyond moving its stories.
+- No rename of the CLI repo or any Go module path.
+- No history rewrite.
+- No payment or contributor rewards.
+
+## Affected repositories
+
+- The umbrella (dhnt/bashy after the rename): docs, scripts, hooks.
+- yoke: lineage for starter copies, and push to the dhnt/bashy tier.
+- bashy: the CLI verbs and examples.
+- dhnt/cloudbox (private): receives the moved stories; the same fork-and-PR
+  route.
+
+## Stories (bounded, in order)
+
+| # | Story | Repo | Depends on |
+|---|---|---|---|
+| 1 | Cleanup: internals out, hosted stories moved, scrub shapes added | umbrella, cloudbox (private) | owner go |
+| 2 | Rename to dhnt/bashy, references updated, owner fork and the PR lane documented | umbrella | 1 |
+| 3 | Lineage for starter copies (`refs/heads/upstream` = example at the bashy version) | yoke, bashy | none |
+| 4 | Propose upstream: `shape push` to a dhnt/bashy fork, example path mapping, PR with DCO | yoke, bashy | 3 |
+| 5 | PR evaluation lane: sandboxed gates, low-risk auto-merge, escalation through the chain of command | bashy, umbrella | 4 |
+
+## Acceptance
+
+- After 1: `script/scrub-gate.sh --all` is clean, and a pattern audit
+  finds no cloudbox commit, schema or deployment internals in the tree.
+- After 2: a fresh `git clone dhnt/bashy` bootstraps and builds as today;
+  old dhnt/umbrella URLs redirect.
+- After 3 to 5, on the gate host with fakes:
+  - A user (fake GitHub) shapes a copy of club and proposes it.
+  - The agent opens a PR on a fork, mapped to `examples/club`, with the
+    mirror regenerated, a DCO line, and no data or secrets.
+  - Evaluation runs sandboxed. A low-risk PR auto-merges. A PR touching
+    effects waits on a person's go. A prompt-injection line in the PR text
+    is ignored.
+  - After the release, the contributor's copy pulls and its local diff is
+    empty.
+
+## Budget, risks, rollback
+
+- **Budget:** one sprint, five stories, two workers, one gate-host lane.
+- **Risks:**
+  - Missed references after the rename (mitigation: grep in story 2's
+    acceptance).
+  - Untrusted PR code (mitigation: sandbox only, no secrets).
+  - Contributor friction from the fork step (mitigation: the agent does it,
+    and the person answers only go or no-go).
+- **Rollback:** the rename is reversible on GitHub. The cleanup is ordinary
+  commits. Stories 3 to 5 are additive.
