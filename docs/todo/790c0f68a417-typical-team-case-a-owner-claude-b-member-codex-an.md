@@ -67,3 +67,5 @@ a) With an outpost: the member changes their local copy (the member's view), the
 b) Without an outpost or satellite (a member or guest on a phone): request only, to the owner.
 
 What ships today runs a member's wish on the owner's host and produces a candidate there. That is loop (b) reached from a laptop. Loop (a), a local copy shaped first and then promoted, is not built (see b1ad7a71). The rows of this story record what ships: rows 2 to 6 as loop (b), row 8 as the state of loop (a). Designing loop (a) belongs to the shapeware epic, not to this story.
+
+Data boundary (owner, same day): the member's copy carries the app, source and view; the shared data stays with the owner. To a member, the owner's app is two things: the initial app their copy starts from, and a backend service of data. Once a user changes anything, the app has its own lifecycle for that user.
