@@ -15,7 +15,7 @@ Create the owner minter once in the console (bashy browser; a cookie session is 
 
 ## Carry-over (2026-11-19, Sprint 672 ended)
 
-Blocked on the cloudbox release that carries tokens.scopes varchar(2000) (dev b84710c, SchemaRevision 32) and the bearer edit endpoint (dev 67276df); production v0.18.78 still has varchar(512), so a minter holding all 45 delegable scopes (608 chars) cannot be saved. A release needs the operator's go-ahead; candidate = origin/dev 8367640 (v0.18.78 + six commits). Before release: run the release e2e gate and TestPostgresMigrateWidensTokenScopes (CLOUDBOX_TEST_PG_DSN) on the Linux test host.
+Blocked on the cloudbox release that carries a schema change widening the stored token scopes and the bearer edit endpoint; production still stores too few characters, so a minter holding all 45 delegable scopes (608 chars) cannot be saved. A release needs the operator's go-ahead; candidate = a cloudbox dev candidate (the current hosted release + six commits). Before release: run the hosted release gates (release e2e and the scope-widening migration test) on the Linux test host.
 
 After release:
 1. Console (bashy browser): New token `owner-minter`, every scope except host:proxy:admin, Generate, pipe the value straight into vault secret `cloudbox-owner-minter`, Save; confirm with `bashy token list`.
@@ -23,4 +23,4 @@ After release:
 3. CLI: `bashy token create --name session-<host> --scope tasks:read,tasks:write,sprints:read,sprints:write --ttl 365d --to-secret cloudbox-session-<host>` (overwrites the vault value the binding CLOUDBOX_TOKEN already points at); verify `bashy sprint session status`; then `bashy token revoke <id of the console-made 2036 session token>`.
 4. Exercise `bashy token edit` once against production.
 
-Carried over (2026-11-20): Sprint 673 closed with M1 (cloudbox v0.18.79) and the header change (v0.18.80) delivered; K3 needs the operator at the browser (owner minter bootstrap via the console session + vault). Unlinked to the backlog; pick it up in a later operator-attended sprint. Prerequisites live: bearer PUT /api/v1/tokens/:id and tokens.scopes varchar(2000) since v0.18.79.
+Carried over (2026-11-20): Sprint 673 closed with M1 (a hosted release) and the header change (the next hosted release) delivered; K3 needs the operator at the browser (owner minter bootstrap via the console session + vault). Unlinked to the backlog; pick it up in a later operator-attended sprint. Prerequisites live: bearer PUT /api/v1/tokens/:id and the widened token scopes since the M1 hosted release.

@@ -39,6 +39,6 @@ Point a Squarespace-registered domain (ex-Google Domains) at the hosted front do
 `dig +short A <domain> @<authoritative ns>` then against two public resolvers (Google, Cloudflare): exactly the front-door addresses. TXT and MX unchanged. Squarespace changes were visible on public resolvers within a minute.
 
 ## Guardrails
-- Before the deploy, DNS to the front door is harmless: the domain is not served until the live app spec carries the domain + ingress at the release train; then TLS issues at once.
+- Before the deploy, DNS to the front door is harmless: the domain is not served until the hosted deployment carries the domain + ingress at the release train; then TLS issues at once.
 - Public repo: record the change on the story without IP addresses or account names.
 - `bashy browser eval` is blocked by Squarespace's CSP; use `extract`/`text`/`click`/`type`.

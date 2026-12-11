@@ -20,8 +20,8 @@ After d871ac00b808 a cloud caller is an operator only when Options.Operators nam
 
 ## Working rules (conductor, 2026-11-19)
 
-- Deadline: land on cloudbox dev (or outpost main) before Sprint 666 reports green; the next cloudbox build (v0.18.77) ships it and closes Sprint 641. No tag, release or deploy by the worker.
-- Disk and builds: the dev box was at 100% today. Run focused package tests only (the packages you touch); no full suites, no cache wipes, no module downloads you do not need. Cloudbox handlers/server/api tests are Linux-only: run them on the Windows test host WSL, claiming it by its bare registered resource name as shown by `bashy claim list` (never the host:<name> form; queue behind the holder; never force), per cloudbox docs/kb/pages/run-cloudbox-hub-unit-tests-from-a-non-linux-dev-box.md. Use `ssh -n`, print sha256 before copying files out, never kill mid-write.
-- Cloudbox schema: dev is at SchemaRevision 30. If you add a table take 31, add it to BOTH export lists, and regenerate schema goldens (default and -tags cloudbox_satellite) and all 4 route goldens on Linux.
-- Handler tests use TestMain's shared db.DB; never testutil.TwoUsers in internal/handlers (it swaps the global DB and breaks later tests).
+- Deadline: land on cloudbox dev (or outpost main) before Sprint 666 reports green; the next hosted release ships it and closes Sprint 641. No tag, release or deploy by the worker.
+- Disk and builds: the dev box was at 100% today. Run focused package tests only (the packages you touch); no full suites, no cache wipes, no module downloads you do not need. Cloudbox hub unit tests are Linux-only: run them on the Windows test host WSL, claiming it by its bare registered resource name as shown by `bashy claim list` (never the host:<name> form; queue behind the holder; never force), per the cloudbox runbook for hub unit tests from a non-Linux dev box. Use `ssh -n`, print sha256 before copying files out, never kill mid-write.
+- Cloudbox schema: a schema change takes the next revision, is added to both export lists, and regenerates the schema and route goldens (default and satellite builds) on Linux.
+- Hosted handler tests share one test database; never use a helper that swaps the global database there (it breaks later tests).
 - Commit trailers: Sprint #641, Story #<seq>, Story-ID, Agent = your assigned name. Root cause before any fix of a red test that was green.

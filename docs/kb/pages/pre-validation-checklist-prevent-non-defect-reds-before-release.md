@@ -12,13 +12,13 @@ tags:
     - gates
     - venue
 status: candidate
-evidence: 'session 2026-12-02 (rc.43/rc.44, cloudbox v0.18.87, Sprint 767): 25 reds classified'
+evidence: 'session 2026-12-02 (rc.43/rc.44, a hosted release, Sprint 767): 25 reds classified'
 source:
     tool: claude
 created: "2026-12-02T19:50:32Z"
 ---
 
-Most reds in a release or a multi-repo integration are not product defects. One session (2026-12-02: bashy rc.43/rc.44, cloudbox v0.18.87, Sprint 767) had 25 reds: 8 product defects and 17 that a check before the run would have prevented or explained (venue, hygiene, operator and integration errors). Run this list BEFORE spending a gate run. Automate every item marked [auto]; the rest are judgment.
+Most reds in a release or a multi-repo integration are not product defects. One session (2026-12-02: bashy rc.43/rc.44, a hosted release, Sprint 767) had 25 reds: 8 product defects and 17 that a check before the run would have prevented or explained (venue, hygiene, operator and integration errors). Run this list BEFORE spending a gate run. Automate every item marked [auto]; the rest are judgment.
 
 ## 1. Venue (the machine the gates run on)
 

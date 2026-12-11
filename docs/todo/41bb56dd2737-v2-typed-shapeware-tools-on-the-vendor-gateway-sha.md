@@ -26,9 +26,9 @@ Spec: docs/sprint-767-master-execution-plan.md (Sprint 767, backlog: owner revie
 
 ## Refresh and land, KISS (conductor, owner 2026-12-01: full fleet; the demo workflow works first)
 
-Prior work preserved on branches: cloudbox `s767-v2-typed-shape` (3 commits), bashy and yoke
+Prior work preserved on branches: a cloudbox branch (3 commits), bashy and yoke
 `s767-v2-typed-shape-tools`. Bring it onto current heads: cloudbox `origin/dev` (conflicts with K5
-`next_steps` in hub/internal/handlers/gateway_mcp.go and its test: keep both tool sets), yoke `main`, bashy
+`next_steps` in the hosted gateway MCP tool list and its test: keep both tool sets), yoke `main`, bashy
 `main` (bashy is frozen until the rc.42 tag: prepare the rebased bashy branch, do not push to main; the
 conductor merges it after the tag). Rebase only if trivial; otherwise redo from the old diff. Scope stays
 the typed shape tools with text preview; cards are V3, later. Hub tests on the gate host (Linux). Report
@@ -36,9 +36,9 @@ branch heads per repo.
 
 ## Landed (conductor, 2026-12-01)
 
-Hosted: merged with the other demo piece on `dev` at 7c0a9ff (V2 1168d0f, V7 7c0a9ff; two additive conflicts in
-the gateway constructor and the tool-count test, both sides kept). Gate host fresh run on 7c0a9ff: go vet clean;
-internal/handlers, internal/api, internal/server pass (handlers with Node 22; the three feed JS cross-checks fail
+Hosted: merged with the other demo piece on `dev` (V2 and V7; two additive conflicts in
+the gateway constructor and the tool-count test, both sides kept). Gate host fresh run on that hosted candidate: go vet clean;
+the hosted handlers, API and server packages pass (handlers with Node 22; the three feed JS cross-checks fail
 on Node 18 on dev too: venue, recorded as its own todo). yoke: main fast-forwarded to 4d839521. bashy (4a99d9d3, db7fb9ba) waits for the rc.42 tag. Live use follows the next cloudbox release train.
 ## Delivery evidence: refreshed onto current heads (2026-12-01, claude-fable5.2)
 

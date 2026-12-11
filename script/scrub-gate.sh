@@ -57,6 +57,14 @@ builtin_patterns=(
   '/Users/[A-Za-z0-9._-]+/'
   '/home/[A-Za-z0-9._-]+/'
   '[A-Za-z]:\\\\Users\\\\[A-Za-z0-9._-]+'
+  # internals of the private hosted control plane (cloudbox): public docs
+  # name it and its public wire protocol only (Sprint 843, story 31e0193a)
+  '[Cc]loudbox (origin/)?(dev|main) [0-9a-f]{7}'
+  '[Cc]loudbox@?[0-9a-f]{7,40}([^0-9a-f]|$)'
+  '[Cc]loudbox v0\.[0-9]+\.[0-9]+'
+  'Schema[R]evision'
+  '[Ss]chema revision [0-9]'
+  '\.do/app\.ya?ml'
 )
 
 local_patterns=()

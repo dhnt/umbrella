@@ -6,9 +6,8 @@ profile and the common 404. Authenticated screens are out of scope.
 
 ## Candidate
 
-- Base: hosted dev `d6865b7`. Fix: private branch `sprint/792-a2`, commit
-  `627a01d` (one file of chrome in `hub/internal/handlers/profile_pages.go`
-  plus its pinned test). Hosted source stays private; this note holds scrubbed
+- Base: a hosted dev candidate. Fix: a private branch with one change to the
+  profile page chrome plus its pinned test. Hosted source stays private; this note holds scrubbed
   results only.
 - Evidence kind: **fresh run on the dev box** against the exact page bytes
   rendered from the candidate source (the chrome, landing, 404 and a sample
@@ -17,8 +16,8 @@ profile and the common 404. Authenticated screens are out of scope.
 - Browser: Chrome for Testing 1243 (headless) driven by playwright-core 1.59.1;
   axe-core 4.11.4 with tags wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa.
   Harness sha256 prefix `b4bdef31bf09776c`. No assistive technology was run.
-- Linux type-check: `GOOS=linux GOARCH=arm64 go vet` of `internal/handlers`
-  and `internal/server` is clean. `go test` of those packages cannot compile on
+- Linux type-check: `GOOS=linux GOARCH=arm64 go vet` of the hosted
+  handlers and server packages is clean. `go test` of those packages cannot compile on
   the dev box (Linux-only k3s), so the pinned chrome test was **not run**; the
   gate-host run below supplies that result.
 

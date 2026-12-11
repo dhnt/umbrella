@@ -8,7 +8,7 @@ by role. Hosted-plane details stay in the private repository; only wire-level ve
 - **Sprint 767** (one world: vendor assistants as members' agents): every implementation story merged and closed.
   The sprint closes on automated evidence only (owner ruling below). Open: the consolidated verification (V8) and
   the automated V12 leg.
-- **cloudbox v0.18.87** deployed; satellites followed on their own.
+- **A hosted release** deployed; satellites followed on their own.
 - **bashy rc.43**: all gates green including the licensed POSIX gate (493/493, identical to baseline); published as
   a pre-release; clean-machine QA found that a fresh install never applies the default commands, so a fix candidate
   (C3) is in progress.

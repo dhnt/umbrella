@@ -2,7 +2,7 @@
 
 Operator ask (2026-11-19): the five desktop journey checks the operator verified by hand on 2026-11-19 must run end to end automatically, and later changes must not silently break them. Site-owner shaping (a wish that changes an app's source, as in the Hello World example) was never tested end to end either, and gets the same treatment. Releases wait for the gates.
 
-Primary goal: the desktop journey and site-owner shaping run end to end automatically on every affected change and gate the releases; cloudbox v0.18.78 (the always-available navigation) ships only after they pass.
+Primary goal: the desktop journey and site-owner shaping run end to end automatically on every affected change and gate the releases; the hosted release with the always-available navigation ships only after they pass.
 
 ## Stories
 
@@ -12,7 +12,7 @@ Primary goal: the desktop journey and site-owner shaping run end to end automati
 | S1 `0a10de8d63f2` part 1 | bashy | Hello World lifecycle smoke on the release binary, model-free: register → candidate → real checks → preview → approve → second principal unchanged → browser checkpoint → undo → submit; bashy release gate | claude-sonnet5.5 | test host |
 | S1 part 2 | bashy + fleet harness | two-host promotion round trip | after part 1 | fleet e2e harness |
 | H7a `8793e820356f` | bashy | one budget-capped real-agent Hello World run before each bashy release | after part 1 | test host |
-| Navigation `3fea91f32387` | hosted control plane | release v0.18.78 after J6 passes; verify live | conductor | release route |
+| Navigation `3fea91f32387` | hosted control plane | release the hosted navigation after J6 passes; verify live | conductor | release route |
 
 ## Rules
 
@@ -24,7 +24,7 @@ Primary goal: the desktop journey and site-owner shaping run end to end automati
 
 ## Acceptance
 
-J6 and S1 pass on the test host with evidence and a recorded deliberate-break failure; both gates are written into their release procedures; H7a has one recorded real-agent pass; v0.18.78 is released and the navigation is verified live.
+J6 and S1 pass on the test host with evidence and a recorded deliberate-break failure; both gates are written into their release procedures; H7a has one recorded real-agent pass; the hosted release is out and the navigation is verified live.
 
 ## Risks and rollback
 

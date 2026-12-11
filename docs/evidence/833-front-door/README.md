@@ -1,6 +1,6 @@
 # Sprint 833 item A: front-door rerun on v1.0.0-rc.50
 
-2026-12-10 · macOS dev box (owner decision: venue (c), the dev box with each tool's existing vendor login; no new OS users) · build under test: the published **v1.0.0-rc.50** (bashy `dda01aeb`) · hosted site still at cloudbox v0.18.104 copy (the pitch and channel fixes are merged on main, `bashy 3fc2f83f` and `cloudbox 44c746a7`, and ship with the next releases).
+2026-12-10 · macOS dev box (owner decision: venue (c), the dev box with each tool's existing vendor login; no new OS users) · build under test: the published **v1.0.0-rc.50** (bashy `dda01aeb`) · hosted site still at the previous hosted release copy (the pitch and channel fixes are merged on main, `bashy 3fc2f83f` and in the hosted candidate, and ship with the next releases).
 
 **Result: 2 of 6 clean passes (Claude Code, OpenCode); 3 not clean by construction (Codex, agy, Muse); 1 venue limitation (ZCode).** Every tool that ran stated the approved pitch exactly. The person's `~/.bashy/shims` were unchanged after every run (verified by mtime).
 

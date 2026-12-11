@@ -17,7 +17,7 @@ the system git (`/usr/bin/git`): the pure-Go `git` in the bashy shell lacks
 some flags (`checkout -q`, `bisect start -q`). An earlier comparison here ran
 the same revision every time because of that.
 
-## bashy rc.37 / cloudbox v0.18.75 (2026-11-16 .. 2026-11-17)
+## bashy rc.37 / a hosted release (2026-11-16 .. 2026-11-17)
 
 ### Product and test defects
 
@@ -34,9 +34,9 @@ the same revision every time because of that.
 | `TestAuditFileCarriesCostFields` (yoke `pkg/broker`) | `audit file: 1 priced, 0 unpriced; want 1 and 1`, only under load | load-dependent; 5/5 in isolation | The audit record is written after the response is sent; the test read the file once, right after the second response | test race | yoke `0b2ced9e` (re-read until both records; 10/10 runs pass) |
 | `TestSQLVerbsBothModes` (yoke `cmds/db`) | `TempDir RemoveAll cleanup: unlinkat …/sessions: directory not empty`, only under load | load-dependent; 5/5 in isolation | `db session stop` was answered before the owner wrote its final "ended" record, so whatever followed raced that write (a real `session list` too) | product defect | yoke `9c0598b2` (`stop` waits for "ended"; new `TestSessionStopWaitsForEnded` fails on the old code) |
 | `TestSeededBuiltinInternalAndCustomShareOneMachinery` (outpost `internal/agent/svcunit`) | `seeded unit "bashy-mcp" default Enabled=true, want false` | red from the first outpost pin of a yoke containing `514b209f` | yoke `514b209f` (Sprint 646 O0) made `bashy-mcp` default-on, as the gateway sync route needs; outpost's default-on golden was not updated | test defect | outpost `1c01a36` |
-| `TestStartupImportPublishesOnlyAfterVerification` (cloudbox `internal/server`, `-tags cloudbox_satellite`) | `unknown table "desktop_…"` | red since `243b8a0` (desktop tables added) | The desktop tables were missing from `export.KnownTables`, so satellite import and restore refused desktop rows (live in v0.18.73) | product defect | cloudbox `52d4d20`, then `9e54738` for the policy table |
-| `TestSchemaFingerprintGolden` (cloudbox `internal/db`, `-tags cloudbox_satellite`) | golden `26 …`, binary `27 …` | `670c64b` (G1b raised SchemaRevision, primary golden only) | The satellite golden was not regenerated with the revision bump | test defect | cloudbox `3bf20d3` |
-| `TestUndoStepsBackRepeatedly` (cloudbox `internal/desktop`, new) | a second undo re-applied the change the first removed | defect present since the desktop store landed in `243b8a0` | Undo restored `expected-1`, not the revision before the restored one | product defect | cloudbox `b56ad83` (test fails on the old code, passes on the new) |
+| `TestStartupImportPublishesOnlyAfterVerification` (cloudbox, satellite build) | an unknown desktop table | red since the desktop data was added | The desktop data was missing from the export list, so satellite import and restore refused desktop rows (live in an earlier hosted release) | product defect | cloudbox fix, then a second fix for the policy data |
+| `TestSchemaFingerprintGolden` (cloudbox, satellite build) | golden and binary disagree | G1b made a schema change and regenerated the primary golden only | The satellite golden was not regenerated with the schema change | test defect | cloudbox fix |
+| `TestUndoStepsBackRepeatedly` (cloudbox desktop store, new) | a second undo re-applied the change the first removed | defect present since the desktop store landed | Undo restored `expected-1`, not the revision before the restored one | product defect | cloudbox fix (test fails on the old code, passes on the new) |
 | `TestServeRoundTrip` (bashy `internal/agentos/session`) | `session never came up`, every in-image run | passes on the dev box (per-user TMPDIR) | The socket went into `os.TempDir()` = `/tmp`, owned by root; `Serve` rightly refuses a socket directory owned by another uid, and the test discarded the error. | test defect | bashy `78708960` |
 | `TestProvidersCLIAndMCPDiscovery` (bashy `internal/agentos`) | `provider "claude:plan" is unavailable: vendor CLI is not installed` | passes where the claude CLI is installed | The vendor route is offered only when its CLI is on PATH; the test assumed the host had it. | test defect | bashy `78708960` (stand-in on PATH) |
 | `TestFixtureTerminalControl/{timeout,cancel}` (bashy `tools/bash53suite`) | `fixture did not publish pid`, 2 of 2 full in-image runs | passes in isolation | The fixture was stopped after a fixed 100 ms and the test then required its pid files; under full-suite load the fixture shell had not written them yet. | test race | bashy `09c32548` |
@@ -63,7 +63,7 @@ If a `./cmds/db` failure recurs, capture `go test -v` output first.
 | bashy `internal/cli` TestVSCInteractiveAutoMonitorSurvivesGroupTTIN: backgrounded child never stopped | official build image with `--init` | podman-init starts its child with SIGTSTP/SIGTTIN/SIGTTOU blocked (SigBlk 0x380000); bashy, like bash, keeps an inherited mask, so a background terminal read got EIO instead of stopping | `run.sh` forks bashy from dash, which starts forked commands with an empty mask (bashy `09632b4b`; an exec in `0d043a45` kept the mask); removed with Sprint 653 R9 |
 | Bash 5.3 gate: `symlink external/bash-5.3 … permission denied` | gate with `GO=tools/bashy-build/go.sh` | the fixture fetch ran inside the container with the host checkout path | the gate host fetches the SHA-verified corpus with `FIXTURES_GO="bashy go"` (bashy `09632b4b`) |
 | every cloudbox package `[build failed]` with `no space left on device` | second Windows test host, podman machine | `/tmp` is a 3.9 GB tmpfs; the k3s dependency build fills it | set `GOTMPDIR` to a disk directory |
-| `internal/api`, `internal/handlers` and `internal/server` do not build | macOS dev box | they import k3s, which builds only on Linux | run them on a Linux venue |
+| the cloudbox API, handlers and server packages do not build | macOS dev box | they import k3s, which builds only on Linux | run them on a Linux venue |
 
 ## rc.37 candidate verdict (bashy `7d906572`, tag `v1.0.0-rc.37-dev`)
 

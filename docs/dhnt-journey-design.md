@@ -19,8 +19,8 @@ vision reached by one continuous path instead of a pitch deck.
 
 The code already routes this way: unauthenticated `/` is the landing, and a
 signed-in person lands at the portal root where the launcher renders their
-tiles, "Shared with me" included (`hub/internal/auth/auth_member.go:70-78`,
-`hub/internal/reserved/reserved.go:35`). What is missing is that **the desktop
+tiles, "Shared with me" included (the hosted member
+sign-in and the reserved launcher path). What is missing is that **the desktop
 is shapeable** and that **its tiles can be the person's own machines**.
 
 ## The eight laws
@@ -70,7 +70,7 @@ teaches nothing is a feature, not a rung.
 - **Unlocks:** an identity. Shaping requires one: a change belongs to someone
   and must be undoable by them, so **email plus OAuth2 is mandatory from the
   first real shape** — `google` and `github` exist today
-  (`hub/internal/auth/auth_user.go:124`).
+  in the hosted sign-in.
 
 ### Rung 1 — Shape your desktop (free, nothing installed)
 

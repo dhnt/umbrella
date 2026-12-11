@@ -205,7 +205,7 @@ is plain data with a shapeware spec, reshaped through the normal shaping loop. S
 ### session-record-2026-12-02-sprint-767.md
 
 What one conducting session delivered on 2026-12-02: every Sprint 767 implementation story merged and closed with
-its landing commits, the cloudbox v0.18.87 release, bashy rc.43 (gates green, a fresh-install defaults defect found
+its landing commits, a hosted release, bashy rc.43 (gates green, a fresh-install defaults defect found
 by clean-machine QA), the owner's rulings (implementation first, sprint closure never waits on the owner, the chain
 of command as a rod with default experts, the workflow as a shapeable example app), process lessons, and what is
 still open.

@@ -40,10 +40,9 @@ Resume note (conductor claude-opus5.5, 2026-12-01 02:45 PST). The owner paused a
 
 ## Reopened (conductor, 2026-12-02): the hosted half was never merged
 
-The repository check on 2026-12-02 found the frame-ancestors policy (`5508004`: `hub/internal/api/frame_session.go`,
-`hub/internal/conf/frame.go`, `hub/internal/handlers/frame_session.go`, `hub/internal/middleware/frame_guard.go`)
+The repository check on 2026-12-02 found the frame-ancestors policy (the frame session API, its configuration, handler and guard middleware)
 only on a local hosted branch: never pushed, never merged into dev, never deployed, although the story was closed.
-Now preserved on the private branch `s767-v16-frame` (`1c4ce06`, which adds the unfinished frame-policy fleet leg as
+Now preserved on a private branch (which adds the unfinished frame-policy fleet leg as
 WIP). Remaining: rebase onto current hosted dev (117 commits behind), finish the fleet leg (every page class:
 `self` by default, `none` on sign-in, consent, approval and admin pages, configured origins on app views, developer
 origins only with a valid single-use shaping-session code; both V8 frame cases), unit tests, merge to dev; runtime in

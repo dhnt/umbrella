@@ -25,7 +25,7 @@ first client that honors the whole convention.
   model; every fleet CLI can connect to a remote MCP server from a URL.
 - Already shipped and reused: the `site` template (bashy
   `examples/shaping/site`, S0/S0c), `github.com/dhnt/site` v0.1.0, the
-  hosted-plane public-page adapter (cloudbox v0.18.82), the discovery runner
+  hosted-plane public-page adapter (a hosted release), the discovery runner
   (`examples/shaping/discover`), `bashy mcp serve --transport http`
   (stateless Streamable HTTP at `/mcp`, outpost identity auth, tool
   profiles), the skills admission gate, the shape service.
@@ -119,7 +119,7 @@ Total as filed: 36 points; as proposed: 39.
 | # | Story | Repo | Vendor | Pts (filed → proposed) | Prio (filed → proposed) | Acceptance |
 |---|---|---|---|---|---|---|
 | A1 | Template: every announcement channel, `agent:` front matter and meta twin, `/AGENTS.md`, `/skill.md`, `/llms.txt` preamble, well-known files, Markdown-first for listed agent user agents, Accept tie-break by order, `site check` equivalence rule; regenerate `dhnt/site` v0.2.0. Core channels first (finding 5) | bashy `examples/shaping/site`, `dhnt/site` | agy | 5 | p1 | template tests green on the gate host; sample site and `dhnt/site` pass `site check`; `curl -I` shows `Link` and `Bashy-Shaped`; `/agents.txt` parses with A3b; the three representations agree on links, ids, revision and the block |
-| A2 | Hosted plane serves the convention for dhnt.io (paths, headers, serving rule; absorbs cloudbox 60b2b1007498; HTML ETag through the edge decided) **plus the `/mcp` same-origin proxy and `/.well-known/oauth-protected-resource`** (finding 4); one release; live verification | hosted plane | codex | 5 → 8 | p1 | every rule verified by `curl` through the live edge; `/mcp` proxied with the pages' auth to the owner's engine; existing routes unchanged; release per the cloudbox playbook with operator go |
+| A2 | Hosted plane serves the convention for dhnt.io (paths, headers, serving rule; absorbs a pending hosted change; HTML ETag through the edge decided) **plus the `/mcp` same-origin proxy and `/.well-known/oauth-protected-resource`** (finding 4); one release; live verification | hosted plane | codex | 5 → 8 | p1 | every rule verified by `curl` through the live edge; `/mcp` proxied with the pages' auth to the owner's engine; existing routes unchanged; release per the cloudbox playbook with operator go |
 | A3 | Site MCP endpoint, engine side: `bashy mcp serve` profile `site` (list_pages, read_page, cite; shape wish/verify/preview/approve/undo by the proxied principal's tier), the outpost app's same-origin `/mcp` proxy for companion sites, the server card from `site.json` (retitled, finding 3) | bashy, yoke, outpost, template | claude | 8 | p1 | Claude Code, Codex, Gemini CLI and OpenCode connect to `<origin>/mcp` of a companion or sample site from the URL in the agent block and call read_page and cite; a signed-in owner shapes through MCP, a member or anonymous caller is refused by name with the pages' tier rules; the engine behind the proxy is the owner's; the dhnt.io leg is verified in A5 |
 | A3b | bashy consumer: `site explore` (reads `/agents.txt` first, then header, relations, block), `site attach` (skill from the well-known index or `/skill.md` through the admission gate; `skills add` from a URL), `site cite`, `site shape`, `site recipe` (prints; runs only on an explicit flag in the sandbox, effects read,net, origin-bound), `fetch` surfaces the block | bashy, yoke | agy | 5 | p2 → p1 | script tests against the template fixture and against a site with none of the channels (graceful refusal) |
 | A4 | bashy identity to sites: stable user agent, optional RFC 9421 signed requests with the outpost key and a key directory; template-side verification; MCP auth as the primary signal; detection never gates content | bashy, outpost, template | claude | 5 | p2 | a signed `bashy fetch` is verified by the template server, an unsigned one is served the same content; cross-check: the A3 endpoint refuses an unauthenticated shape call |
@@ -153,7 +153,7 @@ make bashy the reference consumer. A5 makes the claim measurable.
   host; no full suites per commit (one run at the release gate).
 - A2 follows the cloudbox release playbook (unit suite in the container
   recipe, desktop-journey e2e with `BASHY_TAG` pinned to the latest promoted
-  release, tag, host release script, App Platform spec with tags only,
+  release, tag, host release script, the hosted deployment with tags only,
   satellites, live smoke) and needs the operator's go for the tag and deploy.
 - Evidence: `docs/sprint-697-evidence.md`, wire-level only; hosts by role;
   no hosted-plane internals.

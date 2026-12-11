@@ -27,18 +27,15 @@ whole machine:
 
 ## What changed (per repository)
 
-- **hosted** (private, branch `s771-share-apps` off dev `3aa9782`, commit
-  `065a331`, not pushed; the conductor pulls): `hub/internal/handlers/host_elevate.go`,
-  `hub/internal/api/host_shares.go`, `hub/internal/handlers/v1_ssh.go`,
-  `hub/internal/handlers/v1_hosts.go` (`sharedBuiltins`), tests
-  `host_elevate_share_test.go`, the two `CanReach` tests and the one
-  `canReachHost` test that asserted the host-wide gate (now assert the
-  refusal), `docs/v1-sharing.md`. The console bundle is untouched (no
+- **hosted** (private branch off a hosted dev candidate, not pushed; the
+  conductor pulls): host elevation, host shares, the SSH and hosts routes
+  (the shared built-ins), their tests, including the tests that asserted the
+  host-wide gate (now assert the refusal), and the sharing doc. The console bundle is untouched (no
   `ui.zip` rebuild needed).
 - **Gate evidence** (2026-12-02, the Linux test host's WSL lane, go1.27.4,
-  exact commit `065a331` staged by `git archive`): `go vet ./...` clean;
-  `go test -count=1 -short` ok for `internal/api` (173 s), `internal/server`
-  (152 s), `internal/middleware`, `internal/grant`; `internal/handlers`
+  exact candidate staged by `git archive`): `go vet ./...` clean;
+  `go test -count=1 -short` ok for the API (173 s), server (152 s),
+  middleware and grant packages; the handlers package
   passes every test except the three feed JS cross-checks
   (`TestFeedComposeSignJS_CrossCheck`, `TestFeedGroupCrypt_CrossCheck`,
   `TestFeedViewerJS_CrossCheck`), which fail on that host on any commit with

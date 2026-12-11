@@ -1,6 +1,6 @@
 # Hosted MCP connector: clean-client first call (Sprint 839)
 
-2026-12-10/11, dev box, OpenCode v2.4.1 with a scratch HOME and only docs/listings/opencode/opencode.json (remote https://ai.dhnt.io/mcp). OAuth: `opencode mcp auth bashy` -> ai.dhnt.io /authorize -> /cloud/signin (return path kept in cloudbox_login_next) -> GitHub sign-in with the owner's personal (non-admin) account -> consent -> 'Connected to bashy'. Server: cloudbox v0.18.105.
+2026-12-10/11, dev box, OpenCode v2.4.1 with a scratch HOME and only docs/listings/opencode/opencode.json (remote https://ai.dhnt.io/mcp). OAuth: `opencode mcp auth bashy` -> ai.dhnt.io /authorize -> /cloud/signin (return path kept in cloudbox_login_next) -> GitHub sign-in with the owner's personal (non-admin) account -> consent -> 'Connected to bashy'. Server: the current hosted release.
 
 First call: `opencode run --model opencode/big-pickle` asked for server_info/list_tools; finished in 66 s; result below (host names redacted to roles).
 

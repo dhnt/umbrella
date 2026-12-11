@@ -160,7 +160,7 @@ shaping at all.
 |---|---|---|
 | **A — the showcase site** (ai.dhnt.io) | a shaped app, source in its own repo, built by the verifier per principal | **yes** — this is the MVP's home |
 | **B — apps on the owner's own host** behind outpost | registered shaped apps on that person's console | **yes**, and app membership is `manage` |
-| **C — the hosted SPAs**: periscope launcher (`/periscope/`), cloudbox console (`/cloudbox/`) | prebuilt bundles embedded in the private hub binary (`hub/web/dist/ui`, `hub/internal/server/routes_spa.go`); the namespace is locked in `hub/internal/reserved/reserved.go` | **no, not in this MVP.** No source tree here, no per-viewer preference store and no tile-layout entity exist in the hub today |
+| **C — the hosted SPAs**: periscope launcher (`/periscope/`), cloudbox console (`/cloudbox/`) | prebuilt bundles embedded in the private hub binary; the namespace is reserved by the hub | **no, not in this MVP.** No source tree here, no per-viewer preference store and no tile-layout entity exist in the hub today |
 
 That third row is the load-bearing finding. "Personalize the periscope tile
 layout" cannot be a shaping candidate: there is nothing for the engine to build.
