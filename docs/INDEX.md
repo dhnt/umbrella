@@ -273,3 +273,4 @@
 - [sprint-834-report.md](sprint-834-report.md) — Sprint 834 running report: the Freehand Bash# app, offline and smoke results under GNU bash and bashy, open decisions
 - [sprint-835-master-execution-plan.md](sprint-835-master-execution-plan.md) — Sprint 835 plan: cut agent-facing overhead (hints, MCP tool list, skill text), three stories in bashy
 - [sprint-836-master-execution-plan.md](sprint-836-master-execution-plan.md) — Sprint 836 plan: Bash# manifest fence calls behave like commands (arguments, statement calls, streamed output, status), one story in sh
+- [sprint-837-master-execution-plan.md](sprint-837-master-execution-plan.md) — Sprint 837 plan: every shipped starter works as designed (start, create, shape, share, today) and the typical team of three group-shapes one starter from laptops and phones; ten stories, four goals
