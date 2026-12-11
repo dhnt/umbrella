@@ -3,7 +3,7 @@ id: 790c0f68a417
 kind: test
 title: 'Typical team case: A (owner, Claude), B (member, Codex and dots), C (member, agy and Gemini), each on a laptop and a phone, group-shape one starter app from A''s team space'
 seq: 4058
-status: todo
+status: assigned
 priority: p0
 labels:
     - shaping
@@ -11,6 +11,7 @@ labels:
     - starters
     - team-space
 created: 2026-12-11T06:21:47.846204Z
+assignee: muse-wonder
 sprint: 840
 sprint_id: 42ec1208-34cc-56ef-b213-4955c13dc4f0
 sprint_title: 'Team shaping across vendors: the typical team (A owner, B and C members, one vendor each) group-shapes one starter app, row by row'
@@ -69,3 +70,15 @@ b) Without an outpost or satellite (a member or guest on a phone): request only,
 What ships today runs a member's wish on the owner's host and produces a candidate there. That is loop (b) reached from a laptop. Loop (a), a local copy shaped first and then promoted, is not built (see b1ad7a71). The rows of this story record what ships: rows 2 to 6 as loop (b), row 8 as the state of loop (a). Designing loop (a) belongs to the shapeware epic, not to this story.
 
 Data boundary (owner, same day): the member's copy carries the app, source and view; the shared data stays with the owner. To a member, the owner's app is two things: the initial app their copy starts from, and a backend service of data. Once a user changes anything, the app has its own lifecycle for that user.
+
+## Sprint 840 run, part 1 (gate host, bashy 983cca28 on 525d4a47, fakes; evidence /srv/s840/team-a)
+
+Six-starter table green (runner rc=0, 682 s, "PASS hosted starters across vendors"). Team rows: team/1-setup PASS; team/2a-wish-B (codex) PASS; team/2b-wish-C (agy) PASS; team/2c-owner-shapes (claude) PASS; team/3-parallel REFUSED with cause and fix (C's candidate is stale after B went live: "another change went live after this candidate was made ... make the same wish again on the live version"; B's change stays live, nothing overwritten); team/5a-outsider PASS (read 403, wish 401); team/5b-edit-scope PASS (C's wish became a request).
+
+Finding on team/5a: the outsider's read refusal is HTTP 403 with an empty body, so no cause and no fix. Root cause (read at source): outpost internal/agent/apps.go, ProxyTo rule 1 (require_login) answered a signed-in caller whom no host grant admits with c.AbortWithStatus(403) and no body. Classified product defect (outpost). Fix: the body names the cause (not admitted to the app on this host) and the fix (ask the owner for an invitation, then `bashy member invitations` and `bashy member accept`). The wish's 401 is the site MCP sign-in challenge (challengeSiteMCP), protocol-correct, unchanged.
+
+## Sprint 840 run, candidate 1 (gate host /srv/s840/cand1: bashy 8aafccd7, yoke 9ee8734e, outpost badeeac8; fakes)
+
+Six-starter table green (65 sub-results PASS or not applicable). Rows: 1, 2a, 2b, 2c PASS; 3 REFUSED with cause and fix; 4-phones PASS by the gateway unit tests on the same candidate (TestGatewayShapeToolsListed, TestGatewayShapeTierAndGate, TestGatewayShapeRouteRules, TestGatewayShapeLedgerNamesClient, TestGatewayMemberShapeListView, TestGatewayMemberApproveFilesOwnerRequest: the designed guest result, a guest's wish may become a request and a guest's approve is a request on the owner's queue); 5a PASS, refusal now names cause and fix (outpost badeeac8); 5b PASS; 9-nothing-rendered PASS (rendered=0).
+- team/6 RED, test defect: the row stopped only the owner's console while the app's site MCP process kept answering, so it was not "owner offline"; its nothing-lost check also counted a request filed during the outage. Round 2: stop the whole owner side, compare only what existed before.
+- team/7 RED: one product defect, `bashy shape autonomy APP LEVEL --json` printed text (set form ignored --json; fixed, bashy 8c621c75, unit test added); two test defects, MCP JSON-RPC over the streamable-HTTP transport (text/event-stream) counted as non-JSON. Round 2 fixes the classification.
