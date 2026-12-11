@@ -3,11 +3,12 @@ id: 26dc9d080e3a
 kind: test
 title: starter-gate visitor row registers a relative bashy as its non-Go shaping gate; the verifier refuses it (visitor_triage_candidate red, pre-existing since rc.49)
 seq: 4047
-status: todo
+status: assigned
 priority: p1
 labels:
     - release
 created: 2026-12-11T03:00:08.020239Z
+assignee: codex-gpt6.2-astra
 sprint: 832
 sprint_id: 4225137f-3c67-57cd-a679-1699688b4076
 sprint_title: Fix all known bugs and cut bashy/outpost rc.50 + cloudbox train (no features)

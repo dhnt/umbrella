@@ -3,15 +3,18 @@ id: 0924dc0c641f
 kind: bug
 title: 'tool install rewrites a running managed binary in place (text file busy): matrix-chat re-setup and collaboration-e2e red on rc.49 and rc.50'
 seq: 4046
-status: todo
+status: done
 priority: p1
 labels:
     - linux
     - release
 created: 2026-12-11T01:38:51.663967Z
+assignee: claude-opus5.5-s832
 sprint: 832
 sprint_id: 4225137f-3c67-57cd-a679-1699688b4076
 sprint_title: Fix all known bugs and cut bashy/outpost rc.50 + cloudbox train (no features)
+closed: 2026-12-11T02:28:35.36205Z
+closed_by: claude-opus5.5-s832
 ---
 
 Pre-existing (also red on rc.49); found by the Sprint 832 S7 collaboration-e2e run (story b0e7c781). Not an rc.50 regression.

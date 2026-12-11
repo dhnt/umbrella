@@ -3,17 +3,18 @@ id: 26963b722917
 kind: bug
 title: member and desktop verbs get 403 insufficient_scope from a pair-once outpost token
 seq: 3929
-status: assigned
+status: done
 priority: p1
 labels:
     - gateway
     - hub
     - scopes
 created: 2026-12-10T04:36:34.114688Z
-assignee: codex-gpt6.2-sol
+assignee: claude-opus5.5-s832
 sprint: 832
 sprint_id: 4225137f-3c67-57cd-a679-1699688b4076
 sprint_title: Fix all known bugs and cut bashy/outpost rc.50 + cloudbox train (no features)
+closed: 2026-12-10T23:35:25.628153Z
 closed_by: claude-opus5.5-s832
 ---
 
