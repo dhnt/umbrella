@@ -58,3 +58,42 @@ Candidate: promoted v1.0.0-rc.50 (bashy dda01aeb, yoke fe9fafeb, coreutils d00c2
 | collaboration | BLOCKED: "signed tuwunel is not installed locally; no downloads in this gate" | n/a | **venue**: the browser runner is fixed (be9b532f); the gate host needs the signed tuwunel binary installed for the test user |
 
 S7 cannot be accepted on rc.50: group-shaping and circle-chat regressed against rc.49 in the same venue. Next: root-cause both by bisecting the pins on the gate host; install signed tuwunel in the venue; rerun starter-gate main rows with a valid rc.49 control (a real umbrella checkout at the rc.49 pins, not symlinks).
+
+## rc.51 candidate, final S7 table, 2026-12-10 (Sprint 832)
+
+Candidate under test:
+- bashy branch review/s832-rc51: be342b93, which is main 38f423ec plus the bbb5fdd8 pin bump plus the 26dc9d08 test fix. Its starter-gate visitor row was re-checked at 706ea021.
+- yoke 218f93fc (includes the 6ff6d72c read-after-send fix), ycode e0d10ef, coreutils d00c23ef, bash 9b47c19e, outpost c52662e8.
+
+Venue: the gate host, the S7 test user, fakes only. Starter-gate ran as the container lane from a real umbrella checkout at these pins, with go.work active and no replaces. Evidence directories on the gate host:
+- /srv/s832-rc51: rc.51 candidate lane
+- /srv/s832-main and /srv/s832-fix: main 38f423ec and the fix-branch runs
+- /srv/s832-bis: 5ec8b72f^ visitor runs, collaboration on yoke 9bd09068, verifier diagnosis
+- /srv/s832-ctl49 and /srv/s832-s7: rc.49 control and rc.50 S7
+
+"Fresh" means run on the candidate in this pass. "Reused" means passing evidence whose inputs this candidate does not change.
+
+| Suite / row | Result | Run | Evidence / cause |
+|---|---|---|---|
+| group-shaping | PASS, 78 ok | reused, at 38f423ec | The later bashy 604e34c8 is limited to bashy's own adapter re-entry under a pinned entry, and is covered by TestShapeSlotPinnedEntryAdapterReentryWithoutRetainedRelease. The rc.50 regression 9b3d9d30 is fixed by 38f423ec. |
+| circle-chat | PASS, 43/43 | fresh, at be342b93 | The rc.50 regression 6ff6d72c is fixed by yoke 218f93fc. |
+| collaboration | PASS (Matrix real signed service, whiteboard, brainstorm, concurrent isolation, idempotent setup) | fresh, at 38f423ec + yoke 9bd09068 (33 s) | The signed tuwunel 1.9.4-bashy.2 is installed for the test user through `bashy tool install`; its sha256 matches the pinned asset. Matrix was red on rc.49, rc.50 and main: tool install truncated the running binary ("text file busy"), pre-existing product defect 0924dc0c, fixed by yoke 9bd09068. Venue preconditions: GOWORK=off, and the desk kit/chart modules in the local module proxy. |
+| contact-card | PASS | reused, rc.50 (inputs unchanged) | /srv/s832-s7 |
+| taas, taas-t1t2, taas-ledger | PASS | reused, rc.50 (inputs unchanged) | /srv/s832-s7 |
+| starter-gate: recipe-solo, recipe-solo-no-owner-delegation | PASS | fresh, be342b93 | The owner_approval FAIL inside no-owner-delegation is that negative's expected outcome; rc.50's "owner_approval red" was this misread. |
+| starter-gate: harness_question (main, recipe-aoc, recipe-owner-admin) | PASS | fresh, be342b93 | Red on rc.50 and main: the steward seat was fenced ("owner-genie holds the seat") and the harness did not ask. Cause: 6ff6d72c (yoke 0cd6d220, read right after send). Confirmed fixed first on the yoke fix branch d64bcf5e. `gpt5.6-sol` is a fixture name for the gate's in-process model server; no live model is called. |
+| starter-gate: dispatch_zero_model / start-cap | PASS | fresh, be342b93 | Same cause, 6ff6d72c. |
+| starter-gate: visitor_triage_candidate (recipe-visitor-aoc) | PASS at 706ea021 (per the conductor's run); FAIL at be342b93 | fresh | Two pre-existing layers were hidden behind earlier failures on rc.49 and rc.50. (1) The test registered a relative `bashy` as the non-Go shaping gate; test defect 26dc9d08, fixed by be342b93. Bisect: same detail at 5ec8b72f^ with 0af4f700, so not the 9b3d9d30 owner-line work. (2) The site build check exits 126, "retained released control plane unavailable for this selected image" (shape_slot.go); product p0 d3e96886, fixed by 604e34c8 in 706ea021. Verifier evidence: /srv/s832-bis/diag. |
+| starter-gate: visitor_resolved | known limit in rc.51 | n/a | Product gap a6a64fe1, release-next. |
+| starter-gate: recipe-visitor-aoc-questions-off | PASS | fresh, be342b93 | |
+| starter-gate negatives: start-cap, no-approval, no-owner-delegation, no-identity | PASS (each gate verdict FAIL confirmed as required) | fresh, be342b93 | On rc.50 and main these failed "for an unrelated reason", the 6ff6d72c fencing; no-approval on rc.50 also hit a sum.golang.org stream error at build (venue flake). |
+| starter-gate answering-on (opt-in): harness_question_answering_on, answering-no-delegation | FAIL | fresh, be342b93 | Opt-in coverage outside the landing verdict (landing verdict PASS; overall FAIL only through this). harness_question_answering_on times out; answering-no-delegation reports "missing refusal and forwarding evidence". Also red on rc.50; never reached on rc.49. **Not classified in this pass.** |
+
+rc.49 control: an assembled umbrella at the rc.49 pins with a real go.work (/srv/s832-ctl49). It never reaches these starter-gate rows: recipe-aoc stops at `request`, on the chat-read bug fixed in rc.50 (1fb761a2). The rows were therefore root-caused directly on main and the fix branches, not against rc.49.
+
+Venue incidents:
+- The WSL lane rebooted at 17:46 and killed one control run.
+- After that, rootless podman needed `podman system migrate`.
+- Another gate job shares /srv/s832-rc51 for its steps.out. It did not touch the lane's tree or log.
+
+Nothing is accepted here.
