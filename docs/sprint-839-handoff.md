@@ -18,6 +18,7 @@ Claude plugin directory notes:
 - Auto-publish is off: each new commit on `dhnt/claude-plugins` main is scanned (about every 6 hours) and waits for the owner to click Publish.
 - A commit that changed the listing name (displayName) to "dhnt bashy" was refused by the directory's automatic policy check: a live plugin keeps its name unless a manual appeal is granted. The owner chose to keep "Bashy" as an accepted alias for now; the next commit restores displayName "Bashy" with "dhnt bashy" leading the description. Once its scan passes, it waits for the owner's Publish click.
 - The Claude GitHub app on the dhnt organization has access to `dhnt/claude-plugins` only. Keep it that way.
+- Appeal pending (sent 2026-12-11): later versions were refused by automatic checks. Any README wording change is refused because the README has code blocks, and the README's local-install line counts as an undeclared server. The owner appealed version 6da1dd5, which removes that line and leads the descriptions with "dhnt bashy". **Do not push to `dhnt/claude-plugins` until Anthropic decides**: a new version closes the appeal. The live version (6d22df5) keeps working meanwhile.
 
 ## Waiting on vendors
 
