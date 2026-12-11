@@ -43,3 +43,18 @@ Candidate: bashy 92fb232f (promoted v1.0.0-rc.49), yoke 131464e7, coreutils 2daa
 | taas (x3) | not run to a verdict | venue: GROUP_SHAPING_BIN needs a prebuilt `adapter-llm` too; third venue attempt, stopped per the three-failures rule |
 
 Evidence on the gate host: /srv/s813-s7c8, /srv/s813-s7c9, /srv/s813-s7c10. Next: fix 1fb761a2 in yoke with a master-mode fake test, root-cause the team-triage todo show failure, fix the collaboration suite, add adapter-llm to the taas venue, then rerun S7 on the next candidate (rc.50).
+
+## rc.50 run, 2026-12-10 (Sprint 832): RED on two product regressions
+
+Candidate: promoted v1.0.0-rc.50 (bashy dda01aeb, yoke fe9fafeb, coreutils d00c23ef, outpost c52662e, ycode 2391c750); gate host, test user, venue /srv/s675/umb, image localhost/s7-e2e-base:rc49, fakes only. Evidence: /srv/s832-s7 on the gate host (steps.out lists every step). Controls ran in the same venue with rc.49 (bashy 92fb232f, yoke 131464e7, coreutils 2daaaa06, ycode 2366c883) in an umbrella-shaped worktree tree.
+
+| Suite | rc.50 | rc.49 control | Classification |
+|---|---|---|---|
+| group-shaping | FAIL: the owner's `shape status` lists no candidate after a member's wish | PASS | **product regression**, p0 todo 9b3d9d30 |
+| circle-chat | FAIL (26 cases: direct chat, shared meet, git chat/meet P2/P3, late joiner, unseated sender) | PASS (383 s) | **product regression**, p0 todo 6ff6d72c |
+| contact-card | PASS (145 s) | (not needed) | green |
+| taas, taas-t1t2, taas-ledger | PASS (33/34/34 s) after the venue fix of 035f16d2 | (not needed) | green |
+| starter-gate (container) | FAIL; admin_asks_contractor now PASS (1fb761a2 fixed). Still red: harness_question (harness did not ask / timed out, live model gpt5.6-sol), visitor_triage_candidate, owner_approval, dispatch_zero_model; negatives no-approval, no-identity, no-owner-delegation, start-cap, answering-no-delegation | negatives fail identically (pre-existing / by design per the rc.49 record); main rows did not run in the control (the gate requires the umbrella go.work active; the control tree symlinks it) | negatives pre-existing; the main-row reds are **unclassified** (no valid control) |
+| collaboration | BLOCKED: "signed tuwunel is not installed locally; no downloads in this gate" | n/a | **venue**: the browser runner is fixed (be9b532f); the gate host needs the signed tuwunel binary installed for the test user |
+
+S7 cannot be accepted on rc.50: group-shaping and circle-chat regressed against rc.49 in the same venue. Next: root-cause both by bisecting the pins on the gate host; install signed tuwunel in the venue; rerun starter-gate main rows with a valid rc.49 control (a real umbrella checkout at the rc.49 pins, not symlinks).
