@@ -22,12 +22,13 @@ Owner scenario, 2026-12-10: the typical team, three people, one vendor each. Eac
 |---|---|---|---|
 | A | owner: hosts the app, owns the member list, approves | Claude Code | Claude Duet |
 | B | member of A's group, shape scope | Codex | dots |
-| C | member of A's group, shape scope | agy | Gemini |
+| C | member of A's group, shape scope | agy | Gemini minis |
 
 ## State when filed (from records, no fresh run)
 
 - Laptop route: proven with fakes. tests/group-shaping-e2e passes a member's wish through the outpost and the app's site MCP to a candidate the owner approves; Sprint 803 T3 ran three accounts in one room. One member agent stub (Codex) only.
 - Phone assistant route: the gateway seat carries chat, room and room card tools. Shaping from the phone assistant needs the app's site MCP URL as a remote connector; no test covers it, and vendor plans differ. The phone browser's wish box (member with edit scope) is the other route.
+- Stories filed for the gaps (owner, same day): ee5e0fc3 parallel wishes, b4ca2011 shaping from a phone assistant, and the minis catalog entry.
 - Not built or not proven: two people on two outposts shaping one item (b1ad7a71, X2); rebase and re-verify of parallel candidates on approve; a common live view (only the wisher's tab reloads); the hosted /teamspace route on the live site (release-train item of Sprint 803).
 - A starter as the shared app also meets d98c51b2 and a6a64fe1 (this sprint, G1).
 
@@ -38,7 +39,7 @@ One evidence record on the gate host, fakes only, three accounts A, B and C as i
 1. Setup by the form-a-team-space runbook as written, by an agent, no person present.
 2. B files a wish from the laptop through Codex and C through agy; A, through Claude Code, sees each candidate and approves; A, B and C each read the new version. A also shapes the app directly as owner.
 3. B and C wish on the same base at the same time: the second is rebased and re-verified, or refused with the cause and the fix. Never a silent overwrite.
-4. From the phones: B (dots) and C (Gemini) each file a wish, and A (Duet) approves one, on the gateway seat: each passes, or is refused with the cause and the fix (the route that works). The record says which, per person.
+4. From the phones: B (dots) and C (minis) each file a wish, and A (Duet) approves one, on the gateway seat: each passes, or is refused with the cause and the fix (the route that works). The record says which, per person.
 5. A fourth account outside A's group is refused; with C's scope lowered to edit, C gets the request route.
 6. A's laptop offline: B and C get a stated cause, nothing lost.
 
