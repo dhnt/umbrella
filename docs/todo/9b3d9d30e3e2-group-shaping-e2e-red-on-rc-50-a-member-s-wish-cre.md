@@ -3,7 +3,7 @@ id: 9b3d9d30e3e2
 kind: bug
 title: 'group-shaping-e2e red on rc.50: a member''s wish creates a candidate the owner''s ''shape status'' does not list (regression vs rc.49)'
 seq: 4043
-status: todo
+status: done
 priority: p0
 labels:
     - shaping
@@ -52,3 +52,27 @@ Open decision, needed before a product fix (fix attempt 1 = ccf48a6c, partial):
     This changes the website starter's documented --principal contract for existing deployments.
 (c) Revert 5ec8b72f/e64320d1 and re-solve S11 another way.
 No pin bump, no release. main is unchanged.
+
+## Fix (2026-12-10, conductor decision: option a)
+
+bashy main 38f423ec (on top of ccf48a6c). The host owner line applies only when the console
+serves the app. That is read from how outpost routes it: either no outpost entry (only the
+console shows the app), or an entry on the console's port (webconsole.DefaultPort, or the
+console's own "apps" entry) at the app's mount /<app>, which is how the hosted starters publish
+(`outpost apps add APP --url http://127.0.0.1:22749/APP`). The site MCP and the owner's local
+CLI use the same rule. A self-served app (`outpost apps add NAME --port`, as the shapeable
+website) keeps the owner's own line on both sides.
+Tests: TestOutpostConsoleServed, TestSiteShapeSelfServedKeepsOwnerLine,
+TestShapeLocalSelfServedOwnerLine (mirrors sandbox.py:161/:358). The console-served cases
+(TestSiteShapeTargetsTheHostOwnerLine, TestSiteShapeHostOwnerRule, gateway,
+TestShapeLocalOwnerReadsTheHostOwnerLine) are unchanged.
+
+Gate host, same venue as the bisect (evidence /srv/s832-s7/fix2.out, gs-38f423ec.log,
+uf-/ut-38f423ec.out):
+- group-shaping-e2e at 38f423ec: PASS, rc=0, 78 ok (same as the last green, d1e71c86).
+- Focused shape/site/gateway tests: PASS.
+- `go test -timeout 30m ./internal/agentos`: one failure, TestMCPCircleStorageRepairs. This is a
+  pre-existing flake, not this change: on main dd0ae160 (before the fix) it failed 1 of 3 runs,
+  and at 38f423ec it passed 3 of 3. It wants "address check failed" but sometimes gets
+  "[hub-storage-unreachable] credential check failed". Tracked separately; not fixed here.
+No pin bump, no release (rc.51 picks this up).
