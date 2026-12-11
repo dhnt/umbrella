@@ -312,9 +312,22 @@ Reuse, in this order, before anything is built:
 | pull from upstream | not built: taking a later upstream version into a changed copy |
 | the API the fork calls | the app's operations as data (R8.1); they need a version a copy can be checked against |
 
-App source is already kept under git by the shape store; fork, pull and
-merge of source use git itself. What ships at Sprint 837 is the request
-loop, also for members on laptops. The fork loop is the gap.
+Owner decision (2026-12-11): for now the git workflow is used as is.
+Software shaping uses git itself for managing version changes and for
+upstream sync; it does not build a second mechanism beside it.
+
+Checked at source the same day (yoke `pkg/shape`): an app's source is
+already a git repository, a candidate is a commit, and the service already
+has the fork-side operations: `Incoming` and `Pull` (what the upstream has
+that this copy lacks, and taking it), `Outgoing` and `Push` (verified local
+changes not yet upstream, sent with an optional pull request), and
+`PullSource` and `PushPatch` for a caller on another host. The fork loop is
+therefore mostly wiring and automation of what exists: point a member's
+copy at the owner's copy as its upstream, and have the member's agent run
+these steps.
+
+What ships at Sprint 837 is the request loop, also for members on laptops.
+The fork loop is the gap.
 
 Smallest first step (one story, to be planned in Sprint A or after it):
 one member, one starter-made app, on two outposts. The member creates a

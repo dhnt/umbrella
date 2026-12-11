@@ -40,3 +40,9 @@ Gate host, fakes only, two outposts, owner on one vendor's agent stub and member
 ## Owner note, 2026-12-11: automated
 
 The whole flow should be and can be automated. Taking a copy, keeping it current and, later, promotion run with no step by a person: the member's agent pulls when the owner's copy has a new version, without being asked, and a test finishes with no person present. A person is asked only go or no-go, and only where consent is theirs to give. Added row for the acceptance: after the owner's copy gets a new version, the member's copy is current (or refused with the cause and the fix) with no request from the member.
+
+## Owner decision, 2026-12-11: git as is
+
+For now the workflow uses git as is: git manages version changes and upstream sync. No second mechanism.
+
+Inspection finding, same day (yoke pkg/shape, read at source, nothing run): an app's source is already a git repository and a candidate is a commit. The service already has Incoming and Pull (what the upstream has that this copy lacks, and taking it), Outgoing and Push (verified local changes not yet upstream, with an optional pull request), and PullSource and PushPatch for a caller on another host. So this story is mostly wiring and automation: the member's copy gets the owner's copy as its git upstream over the existing member route, and the member's agent runs take, pull and verify without being asked. Still to confirm before any build: that Pull reapplies local changes and re-verifies as step 4 requires; that the member route can serve the owner's repository to a member's outpost; and how the copy's operations reach the owner's data.
