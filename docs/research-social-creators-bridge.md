@@ -56,19 +56,49 @@ not recorded here.
 - any metadata about a person's apps on their card. Card lookup today is by
   id or email only (`/api/v1/profiles/{id}`, `?email=`).
 
+## Access policy: official API first, then the browser add-on
+
+Owner, 2026-12-11. Few sites offer or maintain an official API, so dhnt and
+bashy reach social network data, and any other site's data, by two routes
+in this order:
+
+1. **The official API**, where one exists and the person can get access,
+   with the person's own credentials (as `google youtube-upload` does).
+2. **Otherwise, the bashy browser add-on** in the person's own logged-in
+   browser (`bashy browser --mode live`, the live hub and extension in
+   `yoke/pkg/browser/live`). This is the route `founder-bootcamp` already
+   uses for funding, patent and company sites. The person logs in, and the
+   agent navigates, reads and fills. The person handles CAPTCHAs and
+   uploads, and clicks the final submit or post. The working lessons are
+   in the kb page `social-follow-sessions-agent-prepares-the-page-human-clicks`.
+
+What the add-on route covers:
+- reading the person's own posts, their own metrics and the comments on
+  their own posts;
+- filling a post or a form from an approved draft;
+- copying the resulting post URL back into the submission record.
+
+It acts only as that person, in their own session, and only with their go.
+It never does bulk collection of other people's data, and never engagement
+automation (see Boundaries).
+
+Each target record names its route: `api`, `browser` or `email`. A record
+whose official route needs app review stays on `browser` until that access
+is granted.
+
 ## Network integration matrix
 
 The routes come from `apps/starters.yaml` (verified 2026-12-03, due for
 recheck by 2027-01-02).
 
-| Network | Where the home link goes | Official route (record) | Without the route |
+| Network | Where the home link goes | Official route (record) | Until then: browser add-on |
 |---|---|---|---|
 | YouTube | channel links, description | `api`, access `account`: Data API with the creator's own project (`youtube-upload` ships) | n/a |
-| Instagram | bio link | `api`, access `account`: Instagram API with Instagram Login, professional accounts | hand-off: the person posts |
-| Facebook | Page about, post | `api`, access `review`: Graph API after app review | hand-off |
-| LinkedIn | profile featured, post | `api`, access `review`: permissions vary by product | hand-off |
-| TikTok | bio link | `api`, access `review`: Display API; posting needs an audit (unconfirmed) | hand-off |
-| Community blog portal | post footer, profile | none known | hand-off: the person posts |
+| Instagram | bio link | `api`, access `account`: Instagram API with Instagram Login, professional accounts | add-on fills the post, the person posts |
+| Facebook | Page about, post | `api`, access `review`: Graph API after app review | add-on |
+| LinkedIn | profile featured, post | `api`, access `review`: permissions vary by product | add-on |
+| TikTok | bio link | `api`, access `review`: Display API; posting needs an audit (unconfirmed) | add-on |
+| Community blog portal | post footer, profile | none known | add-on fills the post, the person posts |
 
 Records still to add: community blog portals (generic), Threads, Bluesky,
 Substack. Each new network is one record. No network ever needs a new verb.
@@ -87,8 +117,8 @@ Three pieces, none of them specific to a network:
    own analytics and tracks nobody across sites.
 3. **One fan-out step.** One work becomes a draft for every network record.
    Each draft goes out through the official route when the record allows it
-   and the creator gives an explicit go. Otherwise it goes by hand-off and
-   the person clicks.
+   and the creator gives an explicit go. Otherwise the browser add-on fills
+   the post in the creator's own browser and the creator clicks post.
 
 Software shaping gives each side something the networks cannot:
 
@@ -154,7 +184,8 @@ the person decides at each go:
    (`dir:`, `dir:PATH@host`, `drive:`).
 2. **Targets as data.** One record per destination holds its requirements
    (fields, word limits, attachments), the deadline, the route (`api`,
-   `email`, or `handoff` to a portal where the person clicks) and the terms.
+   `email`, or `browser`, where the add-on fills the portal in the person's
+   own browser and the person submits) and the terms.
    A network record is one target kind. Adding a destination means adding a
    record.
 3. **Fan out.** One draft per target, made from a pinned source revision.
@@ -197,8 +228,9 @@ bytes stay where they are now.
 2. **A query API (public wire contract).** Search public cards by name, id,
    network handle, topic, app kind, or `updated` since. Handles are
    self-claimed. A handle counts as verified when the creator puts the card
-   link in their network bio and their own agent checks it. The hub never
-   scrapes a network.
+   link in their network bio, and their own agent checks the bio through the
+   official API or the browser add-on in the creator's own browser. The hub
+   itself never reads a network.
 3. **CLI first.** Publish and search are verbs with `--json`, so they work
    as MCP tools for any vendor's assistant. Artisan and the submissions app
    republish the index when works or posts change.
@@ -260,8 +292,11 @@ sprint.
    - The social networks pack (TikTok, Instagram, Facebook, LinkedIn,
      YouTube and a community blog portal), with `artisan share WORK` running
      the generic fan-out over it. It writes per-network drafts, each with a
-     link back to the home, and a hand-off URL. It posts nothing except
-     through the existing YouTube route.
+     link back to the home. Each draft is delivered by the record's route.
+     Where a network has a usable official API, that route is used (today
+     only YouTube's). Everywhere else the browser add-on fills the post in
+     the creator's own browser and the creator clicks post. The resulting
+     post URL is recorded.
    - The funding pack, a dogfood for the owner's applications. The public
      repo holds no private funder data.
    - Acceptance: `--json` output, a test per network record, and no network
