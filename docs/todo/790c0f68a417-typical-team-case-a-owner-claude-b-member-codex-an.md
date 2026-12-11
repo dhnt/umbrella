@@ -58,3 +58,12 @@ b) Data and view are separate, or separable: only data travels across vendors, t
 9. Nothing rendered travels: what crosses between the three hosts and the gateway in rows 2 to 8 is data (tool results, candidates, requests), never one person's rendered page. The record names what crossed.
 
 If row 8 cannot be done with what ships (per-person view shaping on an owner's shared app), it is recorded red with the cause; it is the designed behaviour, so it is a gap to file, not a row to drop.
+
+## Owner direction, 2026-12-11
+
+Each user has their own copy of the app, on their own outpost; the owner's copy is the upstream. The same workflow holds for bashy and the hosted services, with a different upstream. Shaping is one of two different feedback loops:
+
+a) With an outpost: the member changes their local copy (the member's view), then promotes changes to the upstream, the owner's copy, where the owner approves.
+b) Without an outpost or satellite (a member or guest on a phone): request only, to the owner.
+
+What ships today runs a member's wish on the owner's host and produces a candidate there. That is loop (b) reached from a laptop. Loop (a), a local copy shaped first and then promoted, is not built (see b1ad7a71). The rows of this story record what ships: rows 2 to 6 as loop (b), row 8 as the state of loop (a). Designing loop (a) belongs to the shapeware epic, not to this story.
