@@ -3,15 +3,18 @@ id: 8b5d3b6c0ece
 kind: bug
 title: starter-gate visitor row registers a bare go build that skips the starter's generated frontend asset; a script build cannot pass the pinned verifier (visitor_triage_candidate on rc.51 after d3e96886)
 seq: 4050
-status: todo
+status: done
 priority: p0
 labels:
     - release
     - shaping
 created: 2026-12-11T04:22:37.176787Z
+assignee: claude-opus5.5-s832
 sprint: 832
 sprint_id: 4225137f-3c67-57cd-a679-1699688b4076
 sprint_title: Fix all known bugs and cut bashy/outpost rc.50 + cloudbox train (no features)
+closed: 2026-12-11T05:00:44.516053Z
+closed_by: claude-opus5.5-s832
 ---
 
 Found while verifying d3e96886 (bashy 604e34c8) on the gate host, 2026-12-10. With the 126 fixed, starter-gate recipe-visitor-aoc still fails at visitor_triage_candidate: host-principal build check 'cmd/riverside/pages.go:13:12: pattern assets/app.js: no matching files found' (evidence /srv/s832-d3e9/sg2-evidence.json.recipe-visitor-aoc.json.verify-evidence).

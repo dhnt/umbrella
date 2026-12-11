@@ -3,15 +3,17 @@ id: 26dc9d080e3a
 kind: test
 title: starter-gate visitor row registers a relative bashy as its non-Go shaping gate; the verifier refuses it (visitor_triage_candidate red, pre-existing since rc.49)
 seq: 4047
-status: assigned
+status: done
 priority: p1
 labels:
     - release
 created: 2026-12-11T03:00:08.020239Z
-assignee: codex-gpt6.2-astra
+assignee: claude-opus5.5-s832
 sprint: 832
 sprint_id: 4225137f-3c67-57cd-a679-1699688b4076
 sprint_title: Fix all known bugs and cut bashy/outpost rc.50 + cloudbox train (no features)
+closed: 2026-12-11T05:00:46.380311Z
+closed_by: claude-opus5.5-s832
 ---
 
 Pre-existing test defect, found by the Sprint 832 S7 classification (story b0e7c781). It is not an rc.50 regression; on rc.49 the row was masked because the run stopped earlier at visitor_question.

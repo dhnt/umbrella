@@ -3,15 +3,18 @@ id: d3e968866294
 kind: bug
 title: 'shape verify of a site candidate under the host principal fails its build check: bashy exits 126 ''retained released control plane unavailable for this selected image'' (starter-gate visitor_triage_candidate on rc.51)'
 seq: 4048
-status: todo
+status: done
 priority: p0
 labels:
     - release
     - linux
 created: 2026-12-11T04:01:47.876169Z
+assignee: claude-opus5.5-s832
 sprint: 832
 sprint_id: 4225137f-3c67-57cd-a679-1699688b4076
 sprint_title: Fix all known bugs and cut bashy/outpost rc.50 + cloudbox train (no features)
+closed: 2026-12-11T05:00:42.704289Z
+closed_by: claude-opus5.5-s832
 ---
 
 Found by the Sprint 832 S7 classification (story b0e7c781) on the rc.51 candidate: bashy be342b93, yoke 218f93fc, ycode e0d10ef.
