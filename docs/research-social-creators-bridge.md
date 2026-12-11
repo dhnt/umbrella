@@ -220,6 +220,9 @@ bytes stay where they are now.
    the hub never pulls it. For each app it lists the id, starter kind,
    title, `schema`, the agent-document URL on the outpost or satellite, the
    view `options` and facets offered to visitors, topics and `updated`. It
+   For a published app (R10 in `plan-shapeware-facets-surfaces-runtime.md`)
+   it adds domain, region or locality, institution, audience, license and
+   display-only `terms`. It
    also lists a bounded set of recent works, each with title, kind, topics,
    date and `posts[]` as `{network, url}`. Step 5 of the workflow writes
    `posts[]` back. The index is opt-in and uses the card's existing
