@@ -69,3 +69,9 @@ Where a copy's data comes from is the app's choice, declared in the app's manife
 The owner's data is never copied to a member's outpost. A member's shaping cannot change the mode; a pull that changes it says so (step 5).
 
 Sprint 840 builds the declaration with `upstream` for club and `own` as a mode a copy can declare (it is the local `$DATA`, as today), with a row each. `merge` is declared and refused with its cause and fix until a later story builds it.
+
+## Build and gate record, Sprint 840 (gate host, fakes)
+
+Built: yoke run 93 (take a copy, pull with reapply and verify, automatic; c7d72d96 lineage), run 94 (per-app data control: upstream relay, own, merge refused), bashy run 153 (club upstream data mode), run 155 (`bashy shape pull APP` for a copy; copy rows in tests/hosted-starters-e2e), club declares `copy.data: upstream` with the pin cascade (bashy 7bf57872). Yoke unit tests green on the gate host at each step (pkg/shape/..., pkg/fleet, pkg/webconsole).
+
+Candidate 4 (/srv/s840/cand4): every copy row RED from copy/1-take: B's `bashy app add ... --source http://127.0.0.1:PORT/app/created-club` reached shape_pull as "caller anonymous". Root cause: the outpost honours X-Periscope-User only on hub ingress, recognised by X-Forwarded-Prefix; the loopback (fake-hub) form of the owner-app route sent the identity without the prefix, so the outpost treated it as a local loopback hit and stamped no identity. Product defect in yoke pkg/fleet (test-route path only; the https member-credential path is unaffected). Fixed in yoke 1870a683 (the loopback route sends X-Forwarded-Prefix /app/APP with the identity, as the hub and the e2e stubs do); cascaded (ycode c447a17a, bashy ebf27fd1); candidate 6 gating.
