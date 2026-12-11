@@ -3,12 +3,13 @@ id: a6a64fe1678c
 kind: bug
 title: shape approve cannot activate the first shaped candidate of a source-registered CLI app (no recorded release identity; activation guard refuses)
 seq: 4053
-status: todo
+status: assigned
 priority: p0
 labels:
     - release-next
     - shaping
 created: 2026-12-11T05:00:02.47083Z
+assignee: codex-gpt6-astra
 sprint: 837
 sprint_id: f5467ac6-d791-57fd-bfcf-f2cd3bff78f5
 sprint_title: 'Every shipped starter works as designed and advertised: start, create, shape, share, today (six starters, one evidence record)'

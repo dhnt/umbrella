@@ -3,16 +3,18 @@ id: 0ba84dee7a92
 kind: feature
 title: 'Connect catalog: add Gemini minis beside Duet and dots (recipe per surface, vendor sources, fake-gateway check)'
 seq: 4062
-status: assigned
+status: done
 priority: p2
 labels:
     - gateway
     - vendor
 created: 2026-12-11T06:27:31.662568Z
-assignee: claude-sonnet5.5
+assignee: claude-fable5.2-s837
 sprint: 837
 sprint_id: f5467ac6-d791-57fd-bfcf-f2cd3bff78f5
 sprint_title: 'Every shipped starter works as designed and advertised: start, create, shape, share, today (six starters, one evidence record)'
+closed: 2026-12-11T06:37:48.275184Z
+closed_by: claude-fable5.2-s837
 ---
 
 Sprint 837, from the typical team case (790c0f68): C's phone assistant is Gemini minis. Google announced the Gemini agent and its minis on 2026-12-09 (personal and team minis in preview, web and mobile, MCP connectors on some plans). bashy's connect catalog has gemini and spark entries and none for minis, so `bashy connect --gateway minis` and the tailoring by client name have nothing to go on.
