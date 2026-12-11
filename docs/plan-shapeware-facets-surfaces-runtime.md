@@ -293,6 +293,14 @@ workflow is invented here.
    for yourself, pull what is new. Promotion to the upstream is the rare
    case and is built last. No step of the common path may depend on it.
 
+8. **Agents run it, automatically.** For the initial release, using the
+   owner's app is frictionless. Behind the scenes the machinery is the pull
+   request process, done by agents: taking a copy, pulling a new upstream
+   version when there is one, reapplying and verifying local changes, and
+   later opening and reviewing a promotion. None of it waits for a person
+   to type, fetch or merge. A person answers go or no-go, only where the
+   consent is theirs.
+
 Reuse, in this order, before anything is built:
 
 | Git workflow | Already in the stack |

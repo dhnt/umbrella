@@ -36,3 +36,7 @@ No new verb unless an existing one cannot carry the step. If the inspection show
 ## Acceptance
 
 Gate host, fakes only, two outposts, owner on one vendor's agent stub and member on another's, the app a shipped starter created by the owner. Named rows in tests/hosted-starters-e2e: take a copy (one request); run it with the owner's data; shape it locally (owner's copy and data unchanged, nothing on the owner's queue); pull into an unchanged copy; pull into a changed copy; pull refused with cause and fix when verification fails; non-member refused. Every operation also answers as JSON over the CLI. Each red row gets a root cause before any fix.
+
+## Owner note, 2026-12-11: automated
+
+The whole flow should be and can be automated. Taking a copy, keeping it current and, later, promotion run with no step by a person: the member's agent pulls when the owner's copy has a new version, without being asked, and a test finishes with no person present. A person is asked only go or no-go, and only where consent is theirs to give. Added row for the acceptance: after the owner's copy gets a new version, the member's copy is current (or refused with the cause and the fix) with no request from the member.
