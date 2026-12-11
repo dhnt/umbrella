@@ -101,6 +101,18 @@ upstream.
    Only source travels: the app's data, secrets and personal view files
    never do, and the scrub gate runs on the PR content. The fork and the PR
    need the person's go, because the account is theirs.
+
+   **The installed copy and the fork are deliberately disconnected**
+   (owner, 2026-12-11):
+   - The copy in the user's bashy home has no git remote pointing at the
+     fork and is never pushed or synced to it.
+   - The agent builds the PR in a separate fork worktree, a different
+     folder, by applying only the reviewed source diff.
+   - So nothing leaks by accident, and nothing is pushed or synced
+     automatically: a PR exists only because an agent built one, in that
+     folder, on the person's go.
+   - Do not "simplify" this by giving the copy a push remote. A story that
+     would connect them is refused at review.
 5. **Evaluate PRs.** dhnt/bashy's agents treat a PR from anyone else as
    untrusted code and untrusted text:
    - Tests and verification run only in the sandbox on the gate host, with
