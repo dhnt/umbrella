@@ -1,12 +1,12 @@
 # dhnt beta privacy notice (DRAFT for owner review)
 
-Status: draft written 2026-12-11 from the hosted hub's actual data flows (inventory on Sprint 839, story 792149ec). Not reviewed by a lawyer. Items marked **[OWNER]** need a decision before this goes live at https://ai.dhnt.io/privacy.
+Status: owner-approved 2026-12-11 (Sprint 839, story 792149ec), written from the hosted hub's actual data flows; not reviewed by a lawyer (formal review after funding). Publishes at https://ai.dhnt.io/privacy.
 
 ---
 
 # Privacy notice (public beta)
 
-Last updated: [OWNER: date of publication]
+Last updated: 2026-12-11
 
 dhnt (DHNT Inc., "we") runs the hosted hub at ai.dhnt.io that connects your computers, your AI assistants and the people you work with. Bashy and Outpost, the programs you install, run on your own computers; your files and secrets stay there. This notice explains what the hosted hub collects, why, who else handles it, and what you can do about it. dhnt is a public beta: things change, and we will update this notice when they do.
 
@@ -20,7 +20,7 @@ dhnt (DHNT Inc., "we") runs the hosted hub at ai.dhnt.io that connects your comp
 
 **Things you create through the hub.** Requests and "wishes" you send to shape an app, tasks and their notes, feed posts' headlines and links (not the full post), which posts you read or follow, reports you file, and feedback, including a redacted error sample when something fails.
 
-**Messages.** Chat and meet messages between different computers or people are stored in storage you choose and own, such as your own private GitHub repository. [OWNER: confirm] While a message is on its way, a copy of up to 8 KB may be held in a delivery buffer for up to 7 days and is deleted once every recipient has received it.
+**Messages.** Chat and meet messages between different computers or people are stored in storage you choose and own, such as your own private GitHub repository. While a message is on its way, a copy of up to 8 KB may be held in a delivery buffer for up to 7 days and is deleted once every recipient has received it.
 
 **AI requests.** When an assistant asks the hub for an AI model, the hub sends the request to one of your own computers that can serve it. If none can, and you have added your own OpenAI key, the hub forwards the request, including the prompt, to OpenAI under your key; you can turn this off with the privacy setting. We keep usage counts (who, which model, how many tokens), not the prompts.
 
@@ -34,26 +34,26 @@ To sign you in and keep your account secure; to connect your computers, assistan
 
 ## Who else handles it
 
-- **DigitalOcean** hosts the hub and its database (United States). [OWNER: confirm region list]
+- **DigitalOcean** hosts the hub and its database in the United States.
 - **Cloudflare** sits in front of the hub for security and delivery.
 - **Mailgun** sends invitation emails and alerts about your computers.
-- **Amazon Web Services** holds the short-lived message delivery buffer. [OWNER: confirm it is enabled in production]
+- **Amazon Web Services** holds the short-lived message delivery buffer.
 - **GitHub, Google and LinkedIn** handle sign-in; GitHub also holds message history in your own repository when you choose it.
 - **OpenAI**, only when you have added your own key and no computer of yours can serve the request.
-- **Google Fonts**: our web pages load fonts from Google, which sees your IP address. [OWNER: or self-host the fonts and drop this line]
+- **Google Fonts**: our web pages load fonts from Google, which sees your IP address.
 - **Satellites**: when you sign in to a dhnt satellite run by someone else, we share your email, name, GitHub username and picture with that satellite so it can sign you in.
 
 ## How long we keep it
 
-Account and membership data: while your account exists. Disconnected computers: removed 7 days after you delete them. Feed index entries: 30 days. Message delivery copies: until delivered, at most 7 days. Security logs, usage counts and server logs: [OWNER: set a period, e.g. 12 months; the service does not yet delete them automatically].
+Account and membership data: while your account exists. Disconnected computers: removed 7 days after you delete them. Feed index entries: 30 days. Message delivery copies: until delivered, at most 7 days. Security logs, usage counts and server logs: 12 months.
 
 ## Your choices and rights
 
-You can remove members, computers and shares, and delete your own security log entries, at any time. To get a copy of your data, correct it, or delete your account and everything tied to it, email [OWNER: privacy@dhnt.io (create the alias) or another address]; during the beta we handle these requests by hand, within 30 days. Depending on where you live (for example in the EU, the UK or California) you may have further rights, including to object or to complain to your data protection authority.
+You can remove members, computers and shares, and delete your own security log entries, at any time. To get a copy of your data, correct it, or delete your account and everything tied to it, email privacy@mg.dhnt.io; during the beta we handle these requests by hand, within 30 days. Depending on where you live (for example in the EU, the UK or California) you may have further rights, including to object or to complain to your data protection authority.
 
 ## Children
 
-dhnt is not for children under 16 [OWNER: 13 or 16], and we do not knowingly collect their data.
+dhnt is not for children under 16, and we do not knowingly collect their data.
 
 ## Security
 
@@ -61,4 +61,4 @@ Passwords are never stored; stored keys and tokens are encrypted; connections ar
 
 ## Changes and contact
 
-We will post changes here and update the date above. Questions: [OWNER: contact address]. DHNT Inc., [OWNER: postal address].
+We will post changes here and update the date above. Questions: privacy@mg.dhnt.io. dhnt is DHNT Inc., a Delaware corporation.

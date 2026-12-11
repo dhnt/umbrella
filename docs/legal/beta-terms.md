@@ -1,12 +1,12 @@
 # dhnt beta terms of service (DRAFT for owner review)
 
-Status: draft written 2026-12-11 for the public beta (Sprint 839, story 792149ec). Not reviewed by a lawyer; formal terms follow after funding (legal Sprint 509). Items marked **[OWNER]** need a decision before this goes live at https://ai.dhnt.io/terms.
+Status: owner-approved 2026-12-11 (Sprint 839, story 792149ec); not reviewed by a lawyer (formal terms after funding, legal Sprint 509). Publishes at https://ai.dhnt.io/terms.
 
 ---
 
 # Terms of service (public beta)
 
-Last updated: [OWNER: date of publication]
+Last updated: 2026-12-11
 
 These terms cover the hosted dhnt service at ai.dhnt.io (the "hub") and dhnt satellites run by DHNT Inc. ("dhnt", "we"). The programs you install (Bashy, Outpost) come with their own open-source licences; these terms do not change those licences. By signing in you agree to these terms and to our privacy notice (https://ai.dhnt.io/privacy).
 
@@ -16,7 +16,7 @@ The service is a public beta, offered free of charge, for trying dhnt and giving
 
 ## 2. Your account
 
-Sign in with an account you control and keep it secure. You are responsible for what happens under your account, including what your AI assistants and the computers you pair do through it. You must be at least 16 [OWNER: 13 or 16] years old. Tell us if you think your account has been misused.
+Sign in with an account you control and keep it secure. You are responsible for what happens under your account, including what your AI assistants and the computers you pair do through it. You must be at least 16 years old. Tell us if you think your account has been misused.
 
 ## 3. Your computers and the people you invite
 
@@ -42,26 +42,34 @@ What you create, send or store stays yours. You give us only the permission we n
 
 dhnt connects to services we do not run: GitHub, Google, LinkedIn, AI providers, cloud providers, and the AI assistants you use. We are not responsible for them; their own terms apply.
 
-## 7. No warranty
+## 7. Free, and at your own risk
 
-The service is provided "as is" and "as available", without warranties of any kind, to the extent the law allows.
+The beta is free. You use it at your own peril and entirely at your own risk. It is provided "as is" and "as available", without warranties of any kind, express or implied, including fitness for a purpose, availability and that it is free of errors, to the fullest extent the law allows.
 
-## 8. Limit of liability
+## 8. No liability
 
-To the extent the law allows, dhnt is not liable for any indirect, incidental or consequential damages, or for lost data, profits or business. Our total liability for any claim about the beta is limited to US$100. [OWNER: confirm the amount]
+To the fullest extent the law allows, dhnt and its people are not liable for any damages or losses of any kind arising from the beta or your use of it, including lost data, lost profits, and direct, indirect, incidental or consequential damages. Where the law does not allow this exclusion, dhnt's total liability is limited to the amount you paid dhnt for the service in the twelve months before the claim, which for the free beta is zero.
 
-## 9. Ending
+## 9. Your responsibility
+
+You are responsible for claims, losses and costs that arise from your misuse of the service or your breach of these terms, and you agree to cover dhnt for them.
+
+## 10. Ending
 
 You can stop using the service at any time and ask us to delete your account (see the privacy notice). We may end the beta, or your access, with or without notice.
 
-## 10. Changes
+## 11. Changes
 
 We may change these terms; we will post the new version here with a new date. If you keep using the service after a change, the new terms apply.
 
-## 11. Law
+## 12. Law
 
-These terms are governed by the laws of [OWNER: state, e.g. Delaware or California], USA, without regard to its conflict-of-law rules.
+These terms are governed by the laws of the State of Delaware, USA, without regard to its conflict-of-law rules.
+
+## 13. Disputes: individually, not as a class
+
+Any dispute about the beta is resolved individually. You and dhnt each agree not to bring or join a claim as a plaintiff or class member in any class, collective or representative action, to the extent the law allows. Claims go to the state or federal courts in Delaware, or to a small-claims court where you live if your claim qualifies there.
 
 ## Contact
 
-[OWNER: contact address]. DHNT Inc., [OWNER: postal address].
+privacy@mg.dhnt.io. dhnt is DHNT Inc., a Delaware corporation.
