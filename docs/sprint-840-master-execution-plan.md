@@ -25,12 +25,13 @@ scenario is not yet a set of named rows in a runner:
 | G1 the typical team, row by row | `790c0f68` the scenario | bashy tests |
 | G2 a member is never handed an address they cannot open | `87336fb2` preview through the mount (owner decision first) | bashy, yoke |
 | G3 loose ends of the 837 evidence run | `ab71b8da` skipped defaults named, wording, run time, toolchain message | bashy tests, bashy |
+| G4 the common path: a member's own copy of the owner's app | `1c8c417e` take a copy, run it with the owner's data, shape it locally, pull behind the scenes (shapeware plan R9) | yoke, bashy |
 
 Non-goals: no new starter, no new verifier, no change to the membership
-model, no hosted change, no real accounts or live vendor apps. Per-person
-view shaping on an owner's shared app (row 8) is tested as designed; if it
-cannot be done with what ships, the row is recorded red with the cause and a
-story is filed. It is not built in this sprint without the owner's go.
+model, no hosted change, no real accounts or live vendor apps, and no
+promotion of a member's change from their own copy to the owner (the rare
+case, a later story). Row 8 of the team scenario (a member's own view) is
+delivered by G4.
 
 ## The typical team
 
@@ -59,6 +60,12 @@ owner's queue. The phone rows record that as the designed result.
    correct the "registered from the source pin" wording when the copy is
    the embedded one, and cut the table's run time where rows repeat setup.
 
+4. `1c8c417e` starts with an inspection of what can be reused (create from
+   a starter, git for source, the member route, verify). The owner added it
+   on 2026-12-11: for the initial release, using the owner's app is
+   frictionless, and the pull request machinery runs behind the scenes, done
+   by agents. It is the largest story here; if the inspection shows a new
+   wire message or a hosted change, the finding goes to the owner first.
 ## Venue and worker rules
 
 As Sprint 837: the dev box edits and conducts; workers run in clean weave
