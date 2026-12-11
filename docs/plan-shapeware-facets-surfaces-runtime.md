@@ -300,6 +300,24 @@ workflow is invented here.
    later opening and reviewing a promotion. None of it waits for a person
    to type, fetch or merge. A person answers go or no-go, only where the
    consent is theirs.
+9. **Data control is the app's choice.** Each app declares where a copy's
+   data comes from. There is no single rule. In a shop, a copy always reads
+   and writes the original site's data (catalogue, stock, orders). In a
+   personal finance app, each copy keeps its own data and pulls only the
+   app. Some apps merge both: shared data from the owner plus the member's
+   own records next to it. The app's author declares this in the app's
+   manifest, and a member's shaping cannot change it. Modes:
+   - `upstream`: every data operation goes to the owner's app over the
+     member route. Nothing is copied. This is a club, a shop or a team board.
+   - `own`: the copy keeps its own data on the member's outpost. Only source
+     and view come from the owner. This is personal finance or a diary.
+   - `merge`: reads combine the owner's shared data with the member's own
+     data, and the app names which records are whose. Writes to shared
+     records go to the owner; writes to the member's own records stay local.
+   The owner's data is never copied to a member's outpost in any mode. A
+   pull never changes the mode; a new upstream version that changes it says
+   so, as a change to the operations a copy uses (item 7, story 1c8c417e
+   step 5).
 
 Reuse, in this order, before anything is built:
 

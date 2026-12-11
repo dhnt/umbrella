@@ -3,9 +3,10 @@ id: 1c8c417ebb3a
 kind: feature
 title: 'Common path: a member takes their own copy of the owner''s app, runs it and shapes it for themselves, with the owner''s data, in one step done by their agent (clone and run; pull behind the scenes)'
 seq: 4097
-status: todo
+status: assigned
 priority: p1
 created: 2026-12-11T17:06:00.237959Z
+assignee: codex-gpt6.2-sol
 sprint: 840
 sprint_id: 42ec1208-34cc-56ef-b213-4955c13dc4f0
 sprint_title: 'Team shaping across vendors: the typical team (A owner, B and C members, one vendor each) group-shapes one starter app, row by row'
@@ -46,3 +47,25 @@ The whole flow should be and can be automated. Taking a copy, keeping it current
 For now the workflow uses git as is: git manages version changes and upstream sync. No second mechanism.
 
 Inspection finding, same day (yoke pkg/shape, read at source, nothing run): an app's source is already a git repository and a candidate is a commit. The service already has Incoming and Pull (what the upstream has that this copy lacks, and taking it), Outgoing and Push (verified local changes not yet upstream, with an optional pull request), and PullSource and PushPatch for a caller on another host. So this story is mostly wiring and automation: the member's copy gets the owner's copy as its git upstream over the existing member route, and the member's agent runs take, pull and verify without being asked. Still to confirm before any build: that Pull reapplies local changes and re-verifies as step 4 requires; that the member route can serve the owner's repository to a member's outpost; and how the copy's operations reach the owner's data.
+
+## Inspection findings, Sprint 840 conductor, 2026-12-11 (read at source, nothing run)
+
+a) Pull does not reapply or re-verify. `Service.Pull` (yoke pkg/shape/promotion.go) accepts only `refs/heads/shape-submit/*` and tags, refuses the upstream default branch, and checks the fetched commit out into a temporary directory. The CLI passes that path to `wish --from`, which goes to `Service.Import`. Import copies the whole tree over the active base as one candidate, so a changed copy loses the member's changes. Verify runs only through the normal candidate path. Missing: a three-way reapply of the copy's local commits onto the new upstream version, an automatic verify, and "stay on the working version, with the cause and the fix" when verify fails. All of this is yoke code; no wire change.
+
+b) Partly. The existing `shape_pull` site MCP tool (`PullSource`, transfer.go) is already reachable by a member with shape scope through the owner's outpost app proxy. Membership is checked on the owner's outpost (outpost grants.go, apps.go; mcp_site.go). It returns a snapshot of the active version's files (8 MiB cap), not git history. Lineage is still possible with git as is: the member's copy keeps each fetched snapshot as a commit on an upstream branch (the vendor-branch pattern), and the previous snapshot is the merge base. `bashy app add --source DIR` currently runs a fresh `git init` with unrelated history, so take-a-copy must create that branch itself. The member-side client accepts only `offer-NAME` app URLs (yoke pkg/fleet/satellite_exchange.go, ParseSatelliteAppBase) and needs widening to `/matrix/h/HOST/app/APP`. No new wire message. Hosted side: the route is the same one a member's wish to the owner's site MCP already uses; the hub's handling of it was not read (private).
+
+c) Partly. Every shipped starter declares `"data":"app"` in shaped.json, so the owner's console serves the app from the owner's data directory to every caller (yoke pkg/webconsole/shaped.go, appData). A member's HTTP requests through the owner's app route therefore already reach the shared data. However, each starter's server renders its HTML pages from its local `$DATA` directory (club cmd/server: GET /, /organizer) and also exposes the JSON operations (/api/{kind}, /club.json, /today.json). A copy running on the member's outpost would render from the member's own, empty `$DATA`. Reaching the owner's data from a local copy needs a data contract that does not exist today: either the copy's server reads and writes through the owner's JSON operations (a starter and console change across all six starters), or the copy's view is rendered on the client from the owner's operations. This is a design decision about the starter contract, taken to the owner before any build.
+
+## Owner decision, 2026-12-11 (asked by the Sprint 840 conductor)
+
+Club first. The console starts a copy's server with the owner's app route; the copy reads and writes the shared data through the owner's JSON operations over the member route. Built for club in Sprint 840 (the team scenario's app); the other five starters follow in a later story.
+
+## Owner direction, 2026-12-11: data control per app
+
+Where a copy's data comes from is the app's choice, declared in the app's manifest (shaped.json), not one rule for all apps. A shop always uses the original site's data; a personal finance app keeps the member's own data and pulls only the app; some apps merge both. Modes (shapeware plan R9 item 9):
+- `upstream`: every data operation goes to the owner's app over the member route; nothing is copied (club, shop, team board).
+- `own`: the copy keeps its own data on the member's outpost; only source and view come from the owner (personal finance, diary).
+- `merge`: reads combine the owner's shared data with the member's own; writes to shared records go to the owner, writes to own records stay local.
+The owner's data is never copied to a member's outpost. A member's shaping cannot change the mode; a pull that changes it says so (step 5).
+
+Sprint 840 builds the declaration with `upstream` for club and `own` as a mode a copy can declare (it is the local `$DATA`, as today), with a row each. `merge` is declared and refused with its cause and fix until a later story builds it.
