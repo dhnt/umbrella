@@ -52,6 +52,43 @@ with a pipeline), each checked by the app.
 Cost: a few cents. This also confirms the Bedrock route works for Freehand
 with the model the account has.
 
+### F3, benchmark setup, the gate host: done
+
+`bashy freehand bench` (bashy main `bcae2167`). Harbor 0.28 with a private
+docker client on the podman socket; no system package changed. The reference
+agent solves one task (reward 1.0). One Terminal-Bench 2.1 task with the
+Bedrock GLM model passes under both shells; the shell seen inside the
+container is recorded per trial (GNU bash 5.2.15; bashy 1.0.0-rc.50).
+Deviation from the plan: the registry offers Terminal-Bench 2.1 sets, not
+Terminal-Bench 4.
+
+### F4, pilot: first set done, second set running
+
+Set 1, ten systems-and-security tasks, one run each, the Bedrock GLM model:
+
+| Outcome | Count | Tasks |
+|---|---|---|
+| pass under both | 3 | nginx-request-logging, sanitize-git-repo, vulnerable-secret |
+| pass under GNU bash, fail under bashy | 1 | openssl-selfsigned-cert |
+| fail under GNU bash, pass under bashy | 2 | compile-compcert, configure-git-webserver |
+| fail under both | 4 | filter-js-from-html, model-extraction-relu-logits, qemu-alpine-ssh, qemu-startup |
+
+GNU bash 4 of 10, bashy 5 of 10.
+
+Set 2, ten code-debugging tasks: the host restarted mid-run (Windows Update,
+a planned restart at 01:45 UTC on 2026-12-11; environment, not the runs).
+Eight GNU bash results survived. The bashy arm and a fresh GNU bash arm were
+restarted as detached services.
+
+### F5, classification, set 1
+
+- openssl-selfsigned-cert (passes under GNU bash, fails under bashy): **noise,
+  not the shell.** Five of six checks pass in both arms. The sixth wants the
+  expiry date as YYYY-MM-DD from a verification script the model writes. In
+  the bashy arm the model's script fell back to printing OpenSSL's raw
+  `notAfter=` line; in the GNU bash arm the model formatted the date. No
+  command exited non-zero in either arm.
+
 ## Defects and gaps found
 
 - In the new app, both fixed the same day with the cause recorded in the
@@ -62,7 +99,8 @@ with the model the account has.
   until the tool exits, and a failed call ends the script without a status.
   The app works around it by asking the fence for its project folder and
   calling uv directly.
-- bashy defects found by Freehand so far: none.
+- bashy defects found by Freehand so far: none (offline suites, smoke, and
+  the first ten pilot tasks).
 
 ## Owner decisions, 2026-12-10
 
