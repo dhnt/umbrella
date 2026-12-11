@@ -355,6 +355,86 @@ change into the changed copy, or is refused with the cause and the fix.
 Promoting a change to the owner comes after, as its own story. No new verb is added unless an existing one
 cannot carry the step.
 
+### R10. Published apps: a developer's app is the upstream for many owners
+
+Owner direction (2026-12-11). This is the developer's side of shaping. A
+developer, often someone with expert knowledge of a field or a place,
+publishes a shapeable app that strangers can take. Examples are a college
+application tracker for Bay Area high schoolers, or one for a single named
+high school, a recruiter pipeline, or a grant tracker. The developer
+maintains the app and the data it relies on, so users need no custom
+shaping. The developer decides how to earn from it: by time-based access,
+or free with paid in-person consultancy. dhnt stays out of payment.
+
+This is R9 with a different upstream. The developer owns the upstream app
+and acts from the producer perspective. Each user owns their own copy, and
+each person shapes their own view. dhnt's own starters are the case where
+dhnt is the publisher. Nothing here is a new workflow. The work is to make
+the R9 loop hold between a developer and many members who were not
+invited one by one.
+
+1. **Membership at scale, joined by the member.** The owner prefers
+   membership, so the developer keeps a list of all users. A published app
+   lets a person join it themselves as a member. Invitation-based
+   membership stays as it is.
+2. **Identity: the hybrid (owner decision, 2026-12-11).**
+   - **Invited members keep email.** The owner typed that email to send
+     the invitation, so nothing new is exposed. Nothing migrates.
+   - **Self-joined members of a published app appear to the owner as a
+     display name and a per-owner alias.** The alias is derived from the
+     pair (owner, member), like OIDC pairwise subject identifiers: stable
+     for one owner, different for every owner. Two developers cannot match
+     their user lists, harvest addresses or reason about a person's
+     identity across apps. The hub keeps the real email, as it does today.
+   - **Email by consent.** A member can choose to share their email with
+     one owner, for example to book a consultation. The choice is per owner
+     and can be revoked.
+   - **Reaching members.** An owner reaches an alias through the hub,
+     which relays the notice to the member's own inbox and Today, with rate
+     limits. The developer can contact every user without holding the
+     list.
+   - **Grants.** Audience grants (circles AND (groups OR emails)) also
+     match an alias.
+
+   This extends the site's existing `visitor:<pseudonym>` principal. It does
+   not replace email.
+3. **Data the developer maintains.** A published app usually declares the
+   R9 `merge` mode. The developer maintains the shared data: deadlines,
+   requirements, prompts and target packs (`research-social-creators-bridge.md`,
+   one source with many submissions). Each user's own records stay on their
+   outpost. New shared data arrives through pull, behind the scenes, so
+   "pull from upstream" (not built; Sprint 840 G4) is a prerequisite.
+4. **Trust, the first priority.** A stranger's app runs on the user's own
+   machine.
+   - **Signed releases.** The publisher signs releases with their card key,
+     and a copy refuses to pull a release whose signature fails.
+   - **Effects.** The app declares its effects in its shaping contract
+     (network, files, credentials). A pull that widens the effects waits
+     for the user's go and is never applied silently.
+   - **Sandbox.** A user may run an unknown publisher's app in the
+     existing sandbox.
+5. **Terms are display only.** The manifest carries a `terms` block:
+   license, a price as text, the developer's own checkout URL and a
+   consultancy URL, such as the developer's `professional` starter.
+   - **Paid access.** The developer takes payment off-platform and then
+     grants access by alias. Time-limited access needs an expiry on app
+     access grants. Profile write grants already have one; app audience
+     grants show none at source, so verify and add it.
+   - **What the developer sells.** Code that runs on a user's machine
+     cannot be metered. The developer's lever is the maintained upstream
+     data and their expertise, and the publishing guide says so.
+6. **Discovery.** Published apps appear in the cross-network directory
+   index (Sprint 841, story 6) with these fields: domain, region or
+   locality, institution, audience, license and terms. Any vendor's
+   assistant can then find "a college tracker for X High School" with an
+   ordinary search.
+7. **The request loop.** A user's wish reaches the developer as a request.
+   The developer shapes it and releases it, and every copy pulls it. The
+   requests a developer receives show what their users want.
+
+The hub side of items 1, 2 and 5 is a hosted-plane story. Its public face
+is a wire contract for the alias principal, self-join and the notice relay.
+
 ## Sprints
 
 Three sprints, in order, each small enough to redo: A is Sprint 828, B is
