@@ -25,3 +25,7 @@ The source text is R8 of docs/plan-shapeware-facets-surfaces-runtime.md (umbrell
 Also for this epic: the shape-state document (story A1) reports for the caller whether a personal view shape is available on this app, since "each member shapes their own view" depends on it. If per-member personal view shaping of an owner's shared app does not exist yet (it ships for visitors of owner-enabled sites), say so in the state as unavailable with the cause, and file the gap.
 
 Acceptance: the four R8 checks run in the hosted-starters e2e for at least one starter and pass or are recorded red with a root cause; conform contracts of all six starters carry the assertions and pass on the test host; shape lint has the rule with a test per case.
+
+## Owner direction, 2026-12-11: fork and upstream
+
+The plan now carries R9 (docs/plan-shapeware-facets-surfaces-runtime.md): every user's copy of an app is a fork on their own outpost and the owner's copy is the upstream, as with a hosted git repository (fork, run, pull request, pull). To a member the upstream is the initial app and a backend service of data. Two loops are kept apart: the fork loop (shape locally, promote, pull) and the request loop (no outpost: request to the owner). The specs this story edits state R9 beside R8, with the reuse table, and add no new workflow. What ships at Sprint 837 is the request loop; the fork loop's smallest first step is named in R9 and is a separate story to plan, not part of this one.

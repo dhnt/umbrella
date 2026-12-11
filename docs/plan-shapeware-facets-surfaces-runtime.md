@@ -251,6 +251,64 @@ Where it is written down for builders: the starter bar in the kb page
 and `bashy shape lint`. Those three follow this requirement (umbrella todo
 filed with it); this section is the source.
 
+### R9. Every copy is a fork; the owner's copy is the upstream
+
+Owner direction (2026-12-11). The model is the one developers already use
+with a hosted git repository: fork it, run your fork, open a pull request
+for what is worth sharing, pull what is new from upstream. Shapeware applies
+that workflow to every running app, for every user, as the app runs. No new
+workflow is invented here.
+
+1. **Whose copy.** Each user has their own copy of the app on their own
+   outpost. The owner's copy is the upstream. The same holds for bashy and
+   for the hosted services, with a different upstream.
+2. **What the upstream is to a member.** Two things: the initial app the
+   member's copy starts from, and a backend service of data. The member's
+   copy carries the app, source and view. The shared data stays with the
+   owner and is read and written through the app's operations (R8.1).
+3. **A copy has its own lifecycle.** Once a user changes anything, their
+   copy has its own versions, verification, approval and undo, as any
+   shaped app has today.
+4. **Two feedback loops, kept apart.**
+   - *Fork loop (the user has an outpost or satellite):* shape the local
+     copy, which is that user's view; promote what is worth sharing to the
+     upstream as a candidate on the owner's approval line; take what is new
+     from the upstream into the local copy.
+   - *Request loop (no outpost: a member or guest on a phone):* a request
+     to the owner, nothing else. The owner's host does the work.
+5. **Remote preview is part of the owner's copy.** A member who promotes or
+   requests a change can open the owner's candidate preview through the
+   owner's outpost, with access checked there. That is using the owner's
+   app from elsewhere. It is not a rendered page relayed for display
+   (R8.3 stands).
+6. **The hub hosts none of it.** The hosted services stay coordination,
+   directory and ledger: who owns which app, who is a member, where the
+   upstream is. App source, artifacts and data live on outposts,
+   satellites and services the user owns.
+
+Reuse, in this order, before anything is built:
+
+| Git workflow | Already in the stack |
+|---|---|
+| fork | create an app from a starter; the owner's app takes the starter's place as the source |
+| run and change your fork | wish, verify, preview, approve, undo on the local copy |
+| pull request | a wish that becomes a candidate on the owner's host; the request on the owner's queue |
+| review and merge | the owner's approve; redo of a stale candidate on the live version |
+| pull from upstream | not built: taking a later upstream version into a changed copy |
+| the API the fork calls | the app's operations as data (R8.1); they need a version a copy can be checked against |
+
+App source is already kept under git by the shape store; fork, pull and
+merge of source use git itself. What ships at Sprint 837 is the request
+loop, also for members on laptops. The fork loop is the gap.
+
+Smallest first step (one story, to be planned in Sprint A or after it):
+one member, one starter-made app, on two outposts. The member creates a
+copy from the owner's app, shapes it locally with the shared data still
+read from the owner, promotes one change as a candidate the owner approves,
+and pulls one later upstream change into the changed copy, or is refused
+with the cause and the fix. No new verb is added unless an existing one
+cannot carry the step.
+
 ## Sprints
 
 Three sprints, in order, each small enough to redo: A is Sprint 828, B is
@@ -372,7 +430,7 @@ agent (2026-12-10). Decided so far, all on the conservative side:
 
 ## Verification
 
-Every sprint in this plan also runs the four data-and-view checks of R8 on what it delivers.
+Every sprint in this plan also runs the four data-and-view checks of R8 on what it delivers. A story that touches a member's copy of an owner's app names which loop of R9 it serves, the fork loop or the request loop.
 
 - Sprint A: Go unit tests in `yoke/pkg/webconsole` and `yoke/pkg/shape`;
   the starters' `contract.bsh` and `shape-lint`; `bashy shape state --json`
