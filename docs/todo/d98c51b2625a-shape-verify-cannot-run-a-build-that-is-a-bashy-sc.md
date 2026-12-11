@@ -9,6 +9,9 @@ labels:
     - release-next
     - shaping
 created: 2026-12-11T04:24:56.882885Z
+sprint: 837
+sprint_id: f5467ac6-d791-57fd-bfcf-f2cd3bff78f5
+sprint_title: 'Every shipped starter works as designed and advertised: start, create, shape, share, today (six starters, one evidence record)'
 ---
 
 Found in Sprint 832 (stories d3e96886, 8b5d3b6c) on the gate host, 2026-12-10. Ships in the next release; not touched now.

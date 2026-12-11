@@ -9,6 +9,9 @@ labels:
     - showcase
     - starter
 created: 2026-12-05T02:17:32.380281Z
+sprint: 837
+sprint_id: f5467ac6-d791-57fd-bfcf-f2cd3bff78f5
+sprint_title: 'Every shipped starter works as designed and advertised: start, create, shape, share, today (six starters, one evidence record)'
 ---
 
 Owner, 2026-12-09: the influencer of the agentic era is the artisan, in Dan Koe's sense. An artisan is a craft-led creator whose audience comes from their body of work and taste, not from attention or brand deals, who sells their own offers and owns their stack. This todo, first filed for a one-person creator shop (podcaster, YouTuber, TikToker, vlogger), is rescoped as the artisan starter: the starter app for that breed of influencer.
