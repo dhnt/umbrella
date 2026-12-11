@@ -46,3 +46,15 @@ One evidence record on the gate host, fakes only, three accounts A, B and C as i
 6. A's laptop offline: B and C get a stated cause, nothing lost.
 
 Each red row gets a root cause before any fix. Rows that stay red are named in the release notes and in the form-a-team-space page as known limits. Reuse tests/group-shaping-e2e and tests/hosted-starters-e2e; no new verifier. Real accounts and live vendor apps are post go-live.
+
+## Owner notes, 2026-12-10 (later)
+
+a) Full shaping needs an outpost: a member (on an outpost) shapes fully; a guest (on a phone) gets limited shaping. That is intended and is what story b4ca2011 delivered (a guest's wish may become a request; a guest's approve is a request on the owner's queue). The phone rows record this as the designed result, not as a known limit.
+
+b) Data and view are separate, or separable: only data travels across vendors, team members and outposts, and each member shapes their own view. Rows added for it:
+
+7. Data without a view: for the shared app, every operation A, B and C use is answered as JSON over the CLI and so over MCP, with no HTML involved, through each person's own vendor stub.
+8. Same data, own view: B shapes B's own view of the shared app (a personal shape). C's view and A's view are unchanged, the shared data is unchanged, and no approval by A was needed. A change by B to the shared data or shared behaviour still goes to A's approval line.
+9. Nothing rendered travels: what crosses between the three hosts and the gateway in rows 2 to 8 is data (tool results, candidates, requests), never one person's rendered page. The record names what crossed.
+
+If row 8 cannot be done with what ships (per-person view shaping on an owner's shared app), it is recorded red with the cause; it is the designed behaviour, so it is a gap to file, not a row to drop.
