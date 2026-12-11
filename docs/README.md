@@ -937,6 +937,10 @@ Sprint 819 starts Bashy discovery with agents, the MCP Registry and local stores
 
 Draft execution plan for Sprint 819. Three work items with no feature stories: a front door check in which Claude, Codex, agy, Muse, OpenCode and ZCode start from the bare link, a store tracker and listing pack covering each tool's connector, plugin, add-on or MCP store, and a publication checklist on the release train. It lists what "see dhnt.io" must answer for Bashy, outpost, satellite and the hosted hub, with acceptance, risks and open owner decisions.
 
+## sprint-839-handoff.md
+
+Handoff for future managers of Sprint 839 (agent store distribution), written 2026-12-11 when the sprint was left open on vendor queues. It lists what is live (MCP Registry, Claude Code marketplace, Claude plugin directory, privacy and terms), what waits on vendors (OpenCode PR, Gemini Connected Apps waitlist), the held stores with their stories, the open work, the owner's name rule (official form "dhnt bashy", all lowercase) and one owner-only item.
+
 ## sprint-825-master-execution-plan.md
 
 Execution plan for Sprint 825, approved by the owner as option A of `design-autonomous-feedback-loop.md`. Goal: a person is asked only questions that have not been answered before, and a bug that comes back after its fix is raised again. Six stories: L1 (recurrence reopens the todo), L2 (precedent before asking), L3 (decisions written back as rules), L4 (one triage path), L5 (local defect intake), L8 (weekly loop measures). It records the orientation facts read from the code, the order, verification hosts, budget, risks and rollback. No autonomy level changes.
