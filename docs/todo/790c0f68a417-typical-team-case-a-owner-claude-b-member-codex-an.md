@@ -1,0 +1,45 @@
+---
+id: 790c0f68a417
+kind: test
+title: 'Typical team case: A (owner, Claude), B (member, Codex and dots), C (member, agy and Gemini), each on a laptop and a phone, group-shape one starter app from A''s team space'
+seq: 4058
+status: todo
+priority: p0
+labels:
+    - shaping
+    - release
+    - starters
+    - team-space
+created: 2026-12-11T06:21:47.846204Z
+sprint: 837
+sprint_id: f5467ac6-d791-57fd-bfcf-f2cd3bff78f5
+sprint_title: 'Every shipped starter works as designed and advertised: start, create, shape, share, today (six starters, one evidence record)'
+---
+
+Owner scenario, 2026-12-10: the typical team, three people, one vendor each. Each has one laptop with bashy and a paired outpost, and a phone with the same vendor's assistant. A owns the team space (niwota.info/teamspace/A/GROUP); B and C are members of A's group. Can they group-shape the same app?
+
+| Person | Role | Laptop agent | Phone assistant |
+|---|---|---|---|
+| A | owner: hosts the app, owns the member list, approves | Claude Code | Claude Duet |
+| B | member of A's group, shape scope | Codex | dots |
+| C | member of A's group, shape scope | agy | Gemini |
+
+## State when filed (from records, no fresh run)
+
+- Laptop route: proven with fakes. tests/group-shaping-e2e passes a member's wish through the outpost and the app's site MCP to a candidate the owner approves; Sprint 803 T3 ran three accounts in one room. One member agent stub (Codex) only.
+- Phone assistant route: the gateway seat carries chat, room and room card tools. Shaping from the phone assistant needs the app's site MCP URL as a remote connector; no test covers it, and vendor plans differ. The phone browser's wish box (member with edit scope) is the other route.
+- Not built or not proven: two people on two outposts shaping one item (b1ad7a71, X2); rebase and re-verify of parallel candidates on approve; a common live view (only the wisher's tab reloads); the hosted /teamspace route on the live site (release-train item of Sprint 803).
+- A starter as the shared app also meets d98c51b2 and a6a64fe1 (this sprint, G1).
+
+## Acceptance
+
+One evidence record on the gate host, fakes only, three accounts A, B and C as in the table (vendor stubs named for each tool), the app a shipped starter created by A and linked from A's team space:
+
+1. Setup by the form-a-team-space runbook as written, by an agent, no person present.
+2. B files a wish from the laptop through Codex and C through agy; A, through Claude Code, sees each candidate and approves; A, B and C each read the new version. A also shapes the app directly as owner.
+3. B and C wish on the same base at the same time: the second is rebased and re-verified, or refused with the cause and the fix. Never a silent overwrite.
+4. From the phones: B (dots) and C (Gemini) each file a wish, and A (Duet) approves one, on the gateway seat: each passes, or is refused with the cause and the fix (the route that works). The record says which, per person.
+5. A fourth account outside A's group is refused; with C's scope lowered to edit, C gets the request route.
+6. A's laptop offline: B and C get a stated cause, nothing lost.
+
+Each red row gets a root cause before any fix. Rows that stay red are named in the release notes and in the form-a-team-space page as known limits. Reuse tests/group-shaping-e2e and tests/hosted-starters-e2e; no new verifier. Real accounts and live vendor apps are post go-live.
