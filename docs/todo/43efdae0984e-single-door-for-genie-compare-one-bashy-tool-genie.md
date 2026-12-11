@@ -107,3 +107,15 @@ Constraints already decided that this must keep: the hub is an untrusted
 relay for anything that executes on a machine; calls arriving from chat
 pass the single gate (no PATH lookup, caps follow children, dry run before
 approval); consent stays with the person.
+
+## Result, single-tool arm, 2026-12-10
+
+genie (one tool, `bashy`) on the Bedrock GLM model, the agent-bench `l2`
+pack, one run a task, on the gate host: 39 of 40 points over 20 tasks; 19
+tasks at full marks, one with partial credit. The malformed tool name seen
+in the earlier smoke run (todo `47474d24`) did not recur.
+
+Not done: the many-tools arm on the same tasks and model (the comparison
+this story asks for), the Freehand arm, and the alias arm (X read as
+`bashy X`). Until the many-tools arm runs there is no comparison, only one
+side of it.
