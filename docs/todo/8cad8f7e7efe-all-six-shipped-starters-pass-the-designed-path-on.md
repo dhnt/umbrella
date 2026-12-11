@@ -3,13 +3,14 @@ id: 8cad8f7e7efe
 kind: test
 title: 'All six shipped starters pass the designed path on the release candidate: start, create, shape, share, today (one evidence record, a named row per starter per step)'
 seq: 4057
-status: todo
+status: assigned
 priority: p0
 labels:
     - shaping
     - release
     - starters
 created: 2026-12-11T06:08:12.496567Z
+assignee: codex-gpt6-astra
 sprint: 837
 sprint_id: f5467ac6-d791-57fd-bfcf-f2cd3bff78f5
 sprint_title: 'Every shipped starter works as designed and advertised: start, create, shape, share, today (six starters, one evidence record)'

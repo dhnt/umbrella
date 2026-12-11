@@ -3,17 +3,19 @@ id: b4ca2011bd79
 kind: feature
 title: 'Shape a shared app from a phone assistant: status, wish and approve on the one dhnt connector seat (Duet, dots, minis)'
 seq: 4061
-status: assigned
+status: done
 priority: p1
 labels:
     - shaping
     - team-space
     - gateway
 created: 2026-12-11T06:27:13.214882Z
-assignee: claude-sonnet5.5
+assignee: claude-fable5.2-s837
 sprint: 837
 sprint_id: f5467ac6-d791-57fd-bfcf-f2cd3bff78f5
 sprint_title: 'Every shipped starter works as designed and advertised: start, create, shape, share, today (six starters, one evidence record)'
+closed: 2026-12-11T07:37:27.579173Z
+closed_by: claude-fable5.2-s837
 ---
 
 Sprint 837, from the typical team case (790c0f68, row 4). B (dots) and C (Gemini minis) want to file a wish on A's team app from the phone assistant, and A (Claude Duet) wants to see and approve a candidate. Today the gateway seat of a phone assistant carries chat, room and room card tools only. The app's site MCP (shape_wish, shape_approve and the rest) is reachable from a laptop through the member's outpost; from a phone it needs the app's own MCP URL added as a remote connector, which no test covers and vendor plans restrict.
