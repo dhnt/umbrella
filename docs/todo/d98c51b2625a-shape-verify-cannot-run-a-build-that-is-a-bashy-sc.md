@@ -3,12 +3,13 @@ id: d98c51b2625a
 kind: bug
 title: shape verify cannot run a build that is a bashy script (pinned checker + fresh home without retained release -> 126)
 seq: 4051
-status: todo
+status: assigned
 priority: p0
 labels:
     - release-next
     - shaping
 created: 2026-12-11T04:24:56.882885Z
+assignee: codex-gpt6-sol
 sprint: 837
 sprint_id: f5467ac6-d791-57fd-bfcf-f2cd3bff78f5
 sprint_title: 'Every shipped starter works as designed and advertised: start, create, shape, share, today (six starters, one evidence record)'

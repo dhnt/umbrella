@@ -24,6 +24,8 @@ Owner scenario, 2026-12-10: the typical team, three people, one vendor each. Eac
 | B | member of A's group, shape scope | Codex | dots |
 | C | member of A's group, shape scope | agy | Gemini minis |
 
+Owner, same day: Google's Gemini agent and minis with Workspace cover much the same ground inside one vendor; cross-vendor support is bashy's differentiator. So the mixed-vendor rows are the point of this story: a pass with one vendor's stub in every seat does not count.
+
 ## State when filed (from records, no fresh run)
 
 - Laptop route: proven with fakes. tests/group-shaping-e2e passes a member's wish through the outpost and the app's site MCP to a candidate the owner approves; Sprint 803 T3 ran three accounts in one room. One member agent stub (Codex) only.
