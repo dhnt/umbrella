@@ -395,6 +395,9 @@ invited one by one.
      list.
    - **Grants.** Audience grants (circles AND (groups OR emails)) also
      match an alias.
+   - **What revoking does.** Revoking consent stops future disclosure. It
+     cannot take an email back from an owner who already has it. The
+     consent prompt and the publishing guide both say so.
 
    This extends the site's existing `visitor:<pseudonym>` principal. It does
    not replace email.
@@ -404,6 +407,14 @@ invited one by one.
    one source with many submissions). Each user's own records stay on their
    outpost. New shared data arrives through pull, behind the scenes, so
    "pull from upstream" (not built; Sprint 840 G4) is a prerequisite.
+   - **Hosting the shared data (owner, 2026-12-11).** One developer's
+     laptop or outpost cannot serve thousands of copies. The developer
+     hosts the shared data on a third-party service they choose and own:
+     a git host, cloud storage or a CDN. Copies read it from there as
+     signed data. Neither the developer's outpost nor the dhnt hub serves
+     it, which is the same thin-hub rule as everywhere else. Only what is
+     truly live, such as a consultation request, goes to the developer
+     directly.
 4. **Trust, the first priority.** A stranger's app runs on the user's own
    machine.
    - **Signed releases.** The publisher signs releases with their card key,
@@ -428,7 +439,26 @@ invited one by one.
    locality, institution, audience, license and terms. Any vendor's
    assistant can then find "a college tracker for X High School" with an
    ordinary search.
-7. **The request loop.** A user's wish reaches the developer as a request.
+7. **Official listing, abuse and takedown (owner, 2026-12-11).** Anyone
+   may publish, but an **official listing** in the directory is a
+   screened service, as freelancer marketplaces do it.
+   - **Entry.** A listing comes by invitation, or by screening as a paid
+     service: identity and handle verification, a review of the app's
+     declared effects and terms, and an agreement to the listing terms.
+     The fee and the screening criteria are the owner's to set.
+   - **Directory results.** They mark each app as officially listed or
+     not. An unlisted app still works for people who take it directly by
+     its link.
+   - **Report and delist.** Anyone can report an app or a handle. A
+     listed app found harmful is delisted, and copies that pull from it
+     are told why. Delisting never deletes a user's copy or data.
+   - **Key loss or rotation.** A publisher who loses their signing key,
+     or rotates it, re-binds the new key to their card through the
+     screening path. Copies accept releases under the new key only after
+     the change appears in the directory.
+   - **Abuse limits.** Self-join and the notice relay keep the rate
+     limits from item 2.
+8. **The request loop.** A user's wish reaches the developer as a request.
    The developer shapes it and releases it, and every copy pulls it. The
    requests a developer receives show what their users want.
 

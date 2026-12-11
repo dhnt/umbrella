@@ -82,16 +82,32 @@ It acts only as that person, in their own session, and only with their go.
 It never does bulk collection of other people's data, and never engagement
 automation (see Boundaries).
 
-Each target record names its route: `api`, `browser` or `email`. A record
-whose official route needs app review stays on `browser` until that access
-is granted.
+**Sites whose terms forbid automation (owner, 2026-12-11).** Some networks'
+terms forbid automated access, including Meta, LinkedIn and TikTok, and
+breaking those terms can cost the creator their account. For such a site,
+the add-on does not fill or read the page. Instead, the network record
+documents the restriction, citing its terms, and the route is the
+side-by-side data sheet:
+- the original site opens next to a prepared sheet
+  (`bashy browser copysheet`, which ships today), with one Copy button per
+  field;
+- the person copies each value as is, pastes it and submits;
+- the agent records the post URL that the person gives back.
+
+The person does all the typing and submitting, which keeps within the
+site's policy.
+
+Each target record names its route: `api`, `browser`, `sheet` or `email`,
+and states its basis in the site's terms. A record whose official route
+needs app review uses `browser` until that access is granted, or `sheet`
+if the terms forbid automation.
 
 ## Network integration matrix
 
 The routes come from `apps/starters.yaml` (verified 2026-12-03, due for
 recheck by 2027-01-02).
 
-| Network | Where the home link goes | Official route (record) | Until then: browser add-on |
+| Network | Where the home link goes | Official route (record) | Until then: browser add-on, or the sheet where terms forbid automation (story 1 verifies each) |
 |---|---|---|---|
 | YouTube | channel links, description | `api`, access `account`: Data API with the creator's own project (`youtube-upload` ships) | n/a |
 | Instagram | bio link | `api`, access `account`: Instagram API with Instagram Login, professional accounts | add-on fills the post, the person posts |
@@ -287,6 +303,8 @@ sprint.
    name: "submissions"; agents settle the verb names. It has no per-domain
    code: target kinds are data packs, and every step is a CLI verb with
    `--json`.
+   - Checkpoint: the reuse check comes back as a short written finding
+     for the owner to review before any new app is built.
    - Acceptance: a conform contract and a cli_test through all five steps
      with a fake target.
    - Acceptance: no network calls in the tests, and every submission waits

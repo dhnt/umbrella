@@ -11,3 +11,5 @@ sprint_title: 'Published apps: a developer''s app is the upstream for many owner
 ---
 
 R10 whole. One scenario, three data rows (college tracker for one named school, recruiter pipeline, grant tracker): developer publishes signed app with a data pack and terms; a user finds it in the directory, self-joins, takes a copy, adds own records; developer updates data and the copy pulls; the user's wish reaches the developer; the user books a consult via the developer's professional starter; an effect-widening pull is held for go. Venue per worker rules (no containers on the dev box). Spec: docs/plan-shapeware-facets-surfaces-runtime.md R10.
+
+Amended 2026-12-11 (owner review): each domain's data pack is hosted on a fake third-party store (not the developer's outpost). The run adds an official-listing row: a listed app shows as listed, a reported app is delisted, and the copy keeps working with its data intact and is told why.
