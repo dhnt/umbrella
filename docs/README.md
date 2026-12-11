@@ -1026,6 +1026,10 @@ Plan for Sprint 836 (owner go 2026-12-10): one story in the sh engine so a Bash#
 
 Plan for Sprint 837 (owner request 2026-12-10): make every shipped starter work as designed and advertised. Ten stories under four goals: fix the shaping blockers in verify and first activation, confirm the storefront and artisan starters ship in the binary, pass all six starters through start, create, shape, share and today on one frozen candidate, and prove the typical team (an owner and two members, one vendor each, a laptop and a phone) group-shaping one starter from a team space, including parallel wishes and shaping from a phone assistant. Tests and e2e run on the gate host with fakes; the shapeware epic starts after it.
 
+## sprint-840-master-execution-plan.md
+
+Plan for Sprint 840 (owner request 2026-12-11): the follow-up to Sprint 837. Three goals: the typical team scenario (an owner and two members, one vendor each) as named rows in the hosted-starters runner, including parallel wishes, the owner offline and the data and view rows; a member never handed a preview address they cannot open, after the owner decides what a remote member gets; and the loose ends of the 837 evidence run. Tests and e2e run on the gate host with fakes; no new verifier or starter.
+
 ## legal/beta-privacy-notice.md and legal/beta-terms.md
 
 Plain-language drafts of the public-beta privacy notice and terms of service for the hosted hub, written on 2026-12-11 from an inventory of what the hub actually collects, stores and shares. Owner-review drafts (items marked [OWNER] are open decisions); formal attorney review follows after funding.

@@ -274,5 +274,6 @@
 - [sprint-835-master-execution-plan.md](sprint-835-master-execution-plan.md) — Sprint 835 plan: cut agent-facing overhead (hints, MCP tool list, skill text), three stories in bashy
 - [sprint-836-master-execution-plan.md](sprint-836-master-execution-plan.md) — Sprint 836 plan: Bash# manifest fence calls behave like commands (arguments, statement calls, streamed output, status), one story in sh
 - [sprint-837-master-execution-plan.md](sprint-837-master-execution-plan.md) — Sprint 837 plan: every shipped starter works as designed (start, create, shape, share, today) and the typical team of three group-shapes one starter from laptops and phones; ten stories, four goals
+- [sprint-840-master-execution-plan.md](sprint-840-master-execution-plan.md) — Sprint 840 plan: follow-up to 837; the typical team scenario as named rows in the hosted-starters runner, the member preview address, and the loose ends of the 837 evidence run
 - [legal/beta-privacy-notice.md](legal/beta-privacy-notice.md) — DRAFT beta privacy notice for ai.dhnt.io, from the hub's actual data flows (Sprint 839)
 - [legal/beta-terms.md](legal/beta-terms.md) — DRAFT beta terms of service for the hosted hub (Sprint 839)
