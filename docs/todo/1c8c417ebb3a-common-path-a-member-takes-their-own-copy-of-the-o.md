@@ -3,13 +3,15 @@ id: 1c8c417ebb3a
 kind: feature
 title: 'Common path: a member takes their own copy of the owner''s app, runs it and shapes it for themselves, with the owner''s data, in one step done by their agent (clone and run; pull behind the scenes)'
 seq: 4097
-status: assigned
+status: done
 priority: p1
 created: 2026-12-11T17:06:00.237959Z
-assignee: codex-gpt6.2-sol
+assignee: claude-opus5.5-s840
 sprint: 840
 sprint_id: 42ec1208-34cc-56ef-b213-4955c13dc4f0
 sprint_title: 'Team shaping across vendors: the typical team (A owner, B and C members, one vendor each) group-shapes one starter app, row by row'
+closed: 2026-12-11T20:46:38.784575Z
+closed_by: claude-opus5.5-s840
 ---
 
 Owner direction, 2026-12-11 (shapeware plan R9, docs/plan-shapeware-facets-surfaces-runtime.md). Most users of a shared app only take a copy and use it, as most users of a hosted git repository only clone and run. For the initial release, using the owner's app must be frictionless. Behind the scenes the machinery is the pull request process, all done by agents: the person never fetches, merges or resolves anything, and answers only go or no-go.

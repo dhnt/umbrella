@@ -3,7 +3,7 @@ id: 790c0f68a417
 kind: test
 title: 'Typical team case: A (owner, Claude), B (member, Codex and dots), C (member, agy and Gemini), each on a laptop and a phone, group-shape one starter app from A''s team space'
 seq: 4058
-status: assigned
+status: done
 priority: p0
 labels:
     - shaping
@@ -11,10 +11,12 @@ labels:
     - starters
     - team-space
 created: 2026-12-11T06:21:47.846204Z
-assignee: muse-wonder
+assignee: claude-opus5.5-s840
 sprint: 840
 sprint_id: 42ec1208-34cc-56ef-b213-4955c13dc4f0
 sprint_title: 'Team shaping across vendors: the typical team (A owner, B and C members, one vendor each) group-shapes one starter app, row by row'
+closed: 2026-12-11T20:46:35.770534Z
+closed_by: claude-opus5.5-s840
 ---
 
 Owner scenario, 2026-12-10: the typical team, three people, one vendor each. Each has one laptop with bashy and a paired outpost, and a phone with the same vendor's assistant. A owns the team space (niwota.info/teamspace/A/GROUP); B and C are members of A's group. Can they group-shape the same app?

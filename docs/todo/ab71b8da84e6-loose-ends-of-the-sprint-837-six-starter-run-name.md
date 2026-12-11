@@ -3,13 +3,15 @@ id: ab71b8da84e6
 kind: task
 title: 'Loose ends of the Sprint 837 six-starter run: name the default commands skipped offline, correct the ''registered from the source pin'' wording, cut the table''s run time'
 seq: 4096
-status: assigned
+status: done
 priority: p2
 created: 2026-12-11T16:33:09.060719Z
-assignee: muse-wonder
+assignee: claude-opus5.5-s840
 sprint: 840
 sprint_id: 42ec1208-34cc-56ef-b213-4955c13dc4f0
 sprint_title: 'Team shaping across vendors: the typical team (A owner, B and C members, one vendor each) group-shapes one starter app, row by row'
+closed: 2026-12-11T20:46:44.95157Z
+closed_by: claude-opus5.5-s840
 ---
 
 Left open when Sprint 837 closed (evidence /srv/s837/final7 on the gate host, bashy 525d4a47).
