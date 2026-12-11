@@ -3,14 +3,17 @@ id: e7e1a49744cf
 kind: feature
 title: 'Run Freehand with bashy as its bash: compatibility first, then a paired benchmark against GNU bash'
 seq: 4022
-status: todo
+status: done
 priority: p1
 labels:
     - agents
 created: 2026-12-10T20:18:01.536091Z
+assignee: claude-fable5.2
 sprint: 834
 sprint_id: 2c495592-59b7-5067-8d84-1f7743735179
 sprint_title: 'Freehand on bashy: compatibility and a paired pilot against GNU bash'
+closed: 2026-12-11T03:51:19.663458Z
+closed_by: claude-fable5.2
 ---
 
 Source: study of github.com/microsoft/FreeHand, 2026-12-10; record in docs/ref-freehand-2026-12.md.
