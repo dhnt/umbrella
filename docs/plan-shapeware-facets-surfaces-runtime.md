@@ -435,6 +435,77 @@ invited one by one.
 The hub side of items 1, 2 and 5 is a hosted-plane story. Its public face
 is a wire contract for the alias principal, self-join and the notice relay.
 
+### R11. Variants are owner-named facets
+
+Owner, 2026-12-11: an app can come in variants: a public version, a
+members-only version, gold and silver, or whatever names the owner or
+developer chooses. The app shapes itself to the caller's identity as the
+owner's app knows it. The design is the conductor's, by the owner's leave.
+
+What exists. The owner's console stamps every request with the caller's
+relationship: owner, member, account, visitor or anonymous. For a member it
+also stamps the circle and the groups the owner defined (`X-Bashy-Facet`,
+`X-Bashy-Circle`, `X-Bashy-Groups`). It strips any such header a caller
+sends. Each starter maps that to facets it names in `cmd/server/facets.json`.
+In club, `owner` matches `owner`, `admin` matches `member:admin`, `member`
+matches `member` and `visitor` matches `*`. Each facet carries per-record
+rights (`can`), a `status` (active or dormant) and a `fallback`. The app
+reports `you.facet` and `you.can` in its JSON. The gap: each starter does
+the matching in its own code (club `facets.go`), and nothing checks that a
+facet's group exists.
+
+1. **One term.** A variant is a facet whose name the owner chose. No
+   "tier" or "variant" concept is added beside it (R1). The names are the
+   owner's; the platform never interprets them.
+2. **Declared, not coded.** `facets.json` at the app root becomes a shared
+   format, `dhnt.facets/v1`. It is an ordered list, and the first match wins.
+   Each entry has `name`, `when`, `can`, `status` and an optional
+   `fallback`. The `when` grammar is `owner`, `member`, `member:GROUP`,
+   `circle:NAME`, `account` and `*`. The owner's console evaluates the list
+   and stamps the resulting app facet next to the relationship (one more
+   console-to-app header, never accepted inbound). Any app, and every
+   vendor's agent, then gets variants without code. Club's matcher becomes
+   the reference test, not a copy each app keeps.
+3. **Enforced where the data lives.** Rights are decided on the owner's app
+   and nowhere else. A member's copy (R9, data mode `upstream`) reaches the
+   owner's data through the relay with the member's own identity. The
+   copy's own facet file cannot widen anything, so a silver member's copy
+   cannot make itself gold. A copy in data mode `own` keeps its own
+   variants for its own data.
+4. **A facet changes rights and the view, not the app.** One app and one
+   source. The view reads `you.facet` and `you.can` to show or hide
+   sections and operations; there is no separate app per variant. The
+   owner shapes the view of every facet. A member shapes only the view of
+   their own copy (R9). A preview (R9 item 5) can be asked for as a named
+   facet by the owner, so the owner sees what gold and public see before
+   approving.
+5. **Public and members-only are the `*` row.** With a `*` facet (say
+   `public`), outsiders get that variant. Without one, outsiders are
+   refused with the cause and the fix, as the outpost does since Sprint 840
+   (not admitted, then how to be invited). A limited `teaser` facet gives
+   outsiders a sample.
+6. **Dormant until the owner switches it on.** A declared facet with
+   `status: dormant` falls back, so a developer can ship gold before any
+   owner sells it. The owner activates it as a shaping change, approved
+   like any other.
+7. **Checked.** `shape-lint` refuses three things:
+   - a `member:GROUP` naming a group the owner does not have;
+   - an active facet with no `can`;
+   - a facet that falls back to itself.
+
+   The conformance judge (conform) runs its pass once per active facet,
+   against the app's JSON, and reports per facet.
+8. **How a caller gets into a facet is not this item.** Being in `gold` is
+   membership in the owner's `gold` group: the owner adds the member, or
+   (R10 item 5) grants access by alias after an off-platform payment.
+   Facets only read the group. Expiry is the grant's, as R10 item 5 says.
+
+Reuse: relationship stamping and groups (yoke pkg/webconsole app_facet.go),
+host grants (outpost grants.go), club `facets.json` and `facets.go`, the
+starters' `you.facet` JSON, shape-lint, conform. New: the shared
+`dhnt.facets/v1` reader evaluated by the console, one stamped header, and
+the lint and conform checks.
+
 ## Sprints
 
 Three sprints, in order, each small enough to redo: A is Sprint 828, B is
