@@ -3,17 +3,19 @@ id: 8cad8f7e7efe
 kind: test
 title: 'All six shipped starters pass the designed path on the release candidate: start, create, shape, share, today (one evidence record, a named row per starter per step)'
 seq: 4057
-status: assigned
+status: done
 priority: p0
 labels:
     - shaping
     - release
     - starters
 created: 2026-12-11T06:08:12.496567Z
-assignee: codex-gpt6-astra
+assignee: claude-fable5.2-s837
 sprint: 837
 sprint_id: f5467ac6-d791-57fd-bfcf-f2cd3bff78f5
 sprint_title: 'Every shipped starter works as designed and advertised: start, create, shape, share, today (six starters, one evidence record)'
+closed: 2026-12-11T11:09:54.81599Z
+closed_by: claude-fable5.2-s837
 ---
 
 Owner request 2026-12-10: a bashy user who starts a shipped starter must not find it broken. Today the six starters (today, artisan, professional, storefront, household, club) work as apps, but the whole designed path is proven for none of them on the current candidate: hosted-starters-e2e covers only club and professional (Sprint 824 candidate), and the Riverside Bikes starter gate is red past the visitor row.
