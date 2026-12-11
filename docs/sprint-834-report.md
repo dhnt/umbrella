@@ -62,7 +62,7 @@ container is recorded per trial (GNU bash 5.2.15; bashy 1.0.0-rc.50).
 Deviation from the plan: the registry offers Terminal-Bench 2.1 sets, not
 Terminal-Bench 4.
 
-### F4, pilot: first set done, second set running
+### F4, pilot: done, 20 tasks under each shell
 
 Set 1, ten systems-and-security tasks, one run each, the Bedrock GLM model:
 
@@ -75,12 +75,34 @@ Set 1, ten systems-and-security tasks, one run each, the Bedrock GLM model:
 
 GNU bash 4 of 10, bashy 5 of 10.
 
-Set 2, ten code-debugging tasks: the host restarted mid-run (Windows Update,
+Set 2, ten code-debugging tasks. The host restarted mid-run (Windows Update,
 a planned restart at 01:45 UTC on 2026-12-11; environment, not the runs).
-Eight GNU bash results survived. The bashy arm and a fresh GNU bash arm were
-restarted as detached services.
+Eight GNU bash results survived; both arms were then run in full as detached
+services. The table pairs the two full arms:
 
-### F5, classification, set 1
+| Outcome | Count | Tasks |
+|---|---|---|
+| pass under both | 1 | pypi-server |
+| pass under GNU bash, fail under bashy | 0 | |
+| fail under GNU bash, pass under bashy | 1 | schemelike-metacircular-eval |
+| fail under both | 8 | circuit-fibsqrt, kv-store-grpc, merge-diff-arc-agi-task, path-tracing, regex-chess, torch-pipeline-parallelism, torch-tensor-parallelism, write-compressor |
+
+GNU bash 1 of 10, bashy 2 of 10.
+
+**Both sets: GNU bash 5 of 20, bashy 7 of 20.** One task of 20 passed under
+GNU bash and failed under bashy, and it is classified as noise below. With
+one run a task the difference between the arms is within run-to-run noise:
+kv-store-grpc passed in the interrupted GNU bash arm and failed in the full
+one, with the shell unchanged. The figure supports "no worse", not "better".
+
+Tokens, all pilot runs including the interrupted arm: 60.7 million input
+(25.7 million of them cached), 0.65 million output. The harness prints a
+cost of about 408 USD, but it prices every token at its built-in frontier
+rate (10 USD a million input, 50 output), not the Bedrock rate for this
+model. The real charge had not reached the billing report when this was
+written; it is the figure to check against the 150 USD budget.
+
+### F5, classification
 
 - openssl-selfsigned-cert (passes under GNU bash, fails under bashy): **noise,
   not the shell.** Five of six checks pass in both arms. The sixth wants the
@@ -88,6 +110,14 @@ restarted as detached services.
   the bashy arm the model's script fell back to printing OpenSSL's raw
   `notAfter=` line; in the GNU bash arm the model formatted the date. No
   command exited non-zero in either arm.
+- kv-store-grpc (passed in the interrupted GNU bash arm, failed in the full
+  GNU bash arm and under bashy): **noise, not the shell.** The check fails
+  the same way in both arms: the model's proto file has no `value` field.
+- Commands the model asked for and did not find, set 2: `xxd`, `ps`,
+  `pgrep`, `pip`, `pip3`, `git`, `file` under bashy; `ps` and `file` under
+  GNU bash. They are absent from the task images, not refused by the shell.
+  No syntax error, refused flag or unsupported-feature message appears in
+  any bashy log of set 2.
 
 ## Defects and gaps found
 
@@ -99,8 +129,8 @@ restarted as detached services.
   until the tool exits, and a failed call ends the script without a status.
   The app works around it by asking the fence for its project folder and
   calling uv directly.
-- bashy defects found by Freehand so far: none (offline suites, smoke, and
-  the first ten pilot tasks).
+- bashy defects found by Freehand: none (offline suites, smoke, and the 20
+  pilot tasks).
 
 ## Owner decisions, 2026-12-10
 
@@ -111,7 +141,10 @@ restarted as detached services.
 
 ## Open
 
-- F1 on Linux, F3, F4 and F5 wait for the gate host to be free after rc.50.
+- Real Bedrock charge for the pilot, once the billing report shows it.
+- The pilot used Terminal-Bench 2.1 sets and one model. A frontier model
+  and three rounds a task would be needed for a figure that separates the
+  shells from noise; that is the full benchmark, which needs its own go.
 - One unused key pair named for this sprint is left in the cloud account;
   the automation credentials cannot delete it. Its private half was
   deleted, so it cannot be used, and it costs nothing.
