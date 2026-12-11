@@ -205,6 +205,52 @@ draws on, and its test proves it: the data came from the outpost, a value or
 shape crossed a circle under a scope rule, or a second vendor's assistant
 read the same state.
 
+### R8. Data and view are separate; only data travels
+
+Owner requirement (2026-12-10): data and view are separate, or separable, so
+that only data travels across vendors, team members and outposts, and each
+member shapes their own view.
+
+1. **Every operation yields data.** Each thing an app does is a CLI verb
+   with `--json` (so MCP comes with it) or a JSON endpoint. Nothing is
+   possible only through a page. This is already in the starter bar; it is
+   now a rule of shapeware, not only of the starters.
+2. **A view is a layer over the data, on the receiving side.** A page, a
+   card in an assistant's chat and a `show-app` rendering are views. The
+   view a person sees is drawn where they are, by their own agent tool or
+   their own shaped page, from the data it received.
+3. **What crosses a boundary is data.** Between two outposts, through the
+   gateway, and between two vendors' assistants, the payload is the tool's
+   structured result, a candidate, a request or a declarative shape. One
+   person's rendered page is never sent for another person to display. A
+   card through the gateway is the receiving side's view of relayed data.
+4. **Each member shapes their own view.** A member's change to their own
+   view does not change another member's view or the shared data, and
+   needs no one's approval (shape state `personal`, R2). A change to the
+   shared data or the shared behaviour goes to the owner's approval line.
+5. **A shared shape is an offer.** A member's shaped view can be offered to
+   others (R7.2); it reaches them as a declarative shape that each person
+   adopts or declines, never as a view applied to them.
+6. **Full shaping needs an outpost.** A member on an outpost shapes fully.
+   A guest on a phone gets limited shaping: a wish or an approval from the
+   phone can become a request on the owner's queue. That is the design,
+   not a gap.
+
+Checks every shapeware app and every story in this plan can be held to:
+
+- the app's data is readable as JSON with no view involved, through at
+  least two vendors' assistants;
+- two members see the same data through different views;
+- a personal view shape by one member leaves the other member's view and
+  the shared data unchanged;
+- the record of a cross-host or gateway call shows data crossing, with no
+  rendered markup in the payload.
+
+Where it is written down for builders: the starter bar in the kb page
+`create-a-shapeable-app-from-a-brief`, each starter's `spec/CONTRACT.md`,
+and `bashy shape lint`. Those three follow this requirement (umbrella todo
+filed with it); this section is the source.
+
 ## Sprints
 
 Three sprints, in order, each small enough to redo: A is Sprint 828, B is
@@ -325,6 +371,8 @@ agent (2026-12-10). Decided so far, all on the conservative side:
   optional key, so no migration.
 
 ## Verification
+
+Every sprint in this plan also runs the four data-and-view checks of R8 on what it delivers.
 
 - Sprint A: Go unit tests in `yoke/pkg/webconsole` and `yoke/pkg/shape`;
   the starters' `contract.bsh` and `shape-lint`; `bashy shape state --json`
