@@ -16,7 +16,7 @@ below that say "done" are ready to close then.
 
 Claude plugin directory notes:
 - Auto-publish is off: each new commit on `dhnt/claude-plugins` main is scanned (about every 6 hours) and waits for the owner to click Publish.
-- The commit that renames the listing to "dhnt bashy" is the next version waiting for that click.
+- A commit that changed the listing name (displayName) to "dhnt bashy" was refused by the directory's automatic policy check: a live plugin keeps its name unless a manual appeal is granted. The owner chose to keep "Bashy" as an accepted alias for now; the next commit restores displayName "Bashy" with "dhnt bashy" leading the description. Once its scan passes, it waits for the owner's Publish click.
 - The Claude GitHub app on the dhnt organization has access to `dhnt/claude-plugins` only. Keep it that way.
 
 ## Waiting on vendors
@@ -51,7 +51,7 @@ Claude plugin directory notes:
 
 ## Name rule (owner, 2026-12-11)
 
-- The official name is **dhnt bashy**, all lowercase, following Unix. dhnt avoids letter case and plurals, which are a burden for non-native English speakers.
+- The official name is **dhnt bashy**, all lowercase, following Unix. Other forms (Bashy, DHNT Bashy) are accepted for now; a live store listing named "Bashy" keeps it as an alias. dhnt avoids letter case and plurals, which are a burden for non-native English speakers.
 - Write "DHNT Bashy" only where a field forces title case.
 - Technical identifiers stay `bashy` and `io.dhnt/bashy`.
 
