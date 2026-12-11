@@ -286,6 +286,13 @@ workflow is invented here.
    upstream is. App source, artifacts and data live on outposts,
    satellites and services the user owns.
 
+7. **Most users only clone and run.** As with a hosted git repository,
+   most people take a copy and use it; a small fraction ever send a change
+   back. An app built generally enough needs no contribution from its
+   users. So the order of importance is: take a copy and run it, shape it
+   for yourself, pull what is new. Promotion to the upstream is the rare
+   case and is built last. No step of the common path may depend on it.
+
 Reuse, in this order, before anything is built:
 
 | Git workflow | Already in the stack |
@@ -303,10 +310,10 @@ loop, also for members on laptops. The fork loop is the gap.
 
 Smallest first step (one story, to be planned in Sprint A or after it):
 one member, one starter-made app, on two outposts. The member creates a
-copy from the owner's app, shapes it locally with the shared data still
-read from the owner, promotes one change as a candidate the owner approves,
-and pulls one later upstream change into the changed copy, or is refused
-with the cause and the fix. No new verb is added unless an existing one
+copy from the owner's app and runs it unchanged, shapes it locally with
+the shared data still read from the owner, and pulls one later upstream
+change into the changed copy, or is refused with the cause and the fix.
+Promoting a change to the owner comes after, as its own story. No new verb is added unless an existing one
 cannot carry the step.
 
 ## Sprints
