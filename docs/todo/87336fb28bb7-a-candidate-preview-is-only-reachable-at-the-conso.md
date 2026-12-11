@@ -15,3 +15,10 @@ sprint_title: 'Team shaping across vendors: the typical team (A owner, B and C m
 ---
 
 Found by the Sprint 837 six-starter run on the gate host, 2026-12-11 (evidence /srv/s837/hse/evidence-001908.log, sub-result preview-through-mount for artisan, club, household, professional, storefront). shape_preview returns url http://127.0.0.1:22749/shape/APP/preview/ID/ (the console's loopback address). Requested there by the owner on the host, the preview serves the candidate's pages and JSON (preview=PASS in all five shape rows). Requested through the outpost front mount (/app/apps/shape/APP/preview/ID/), root and JSON both answer 404 page not found. A member's assistant gets the same loopback URL from shape_preview and cannot use it from another machine. To decide with the owner before any fix: is a member meant to preview a candidate remotely (the member may call shape_preview today), or is preview an on-host step? Under the owner's rule that only data travels and each member renders their own view, the member-side answer may be the candidate's data and diff, not the owner's rendered preview. Either way the tool should not hand a member an address they cannot open: return a reachable address, or say that preview is on the host and name what the member can call instead (shape_show, the diff).
+
+## Owner direction, 2026-12-11
+
+The question is whose copy of the app. Two separate things, not alternatives:
+
+1. The owner's app, on the owner's outpost (most use cases). A member who proposes a change to it needs a remote preview of the owner's candidate. So this story is to implement the remote preview: an address a member can open through the owner's outpost, with the member's access checked there. The hub stays a coordination and directory service and hosts none of it.
+2. A member's own view of the owner's app. Each member shapes their own version. That design is open and is explored with the shapeware epic (story 790c0f68 row 8 records what ships today); it is not part of this story.
