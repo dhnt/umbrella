@@ -42,6 +42,7 @@ It only goes down. Sprint 227 produces the first inventory.
 | cosign and the signed runners | pinned downloads | cosign builds from Go source in the closure | L2 → L3 |
 | nfpm, govulncheck | Go modules, pinned versions | in the closure as modules (L2), then L3 with the rest | L2 |
 | Vulnerability database | fetched at scan time | a dated snapshot in the closure; refreshed by a deliberate preload | L2 |
+| pnpm and Node to build zcode's CLI from pinned source (yoke c8a9608e) | package manager with a frozen lockfile | vendor its dependencies as source, or a Z.ai CLI binary | L2 → L3 |
 | node and pnpm (meet SPA rebuild) | toolchain download and package manager | vendor the SPA's JavaScript dependencies as source; build with a pinned bundler; no package manager | L2 → L3 |
 
 ### Creating and shaping apps
@@ -74,6 +75,7 @@ It only goes down. Sprint 227 produces the first inventory.
    shaped today builds sealed.
 8. **Models in the closure.** The offline profile's models pinned and held
    in the artifact store; genie runs on them sealed.
+10. **Vendor agent tools without a package manager** (zcode first).
 9. **The meet SPA without a package manager.** Vendored sources and a
    pinned bundler.
 
