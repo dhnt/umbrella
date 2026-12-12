@@ -1056,4 +1056,4 @@ The rc.52 release plan: three stories (security bumps with an empty vuln-ignore,
 
 ## plan-shape-bashy-from-vendor-assistants.md
 
-How bashy itself is shaped from every front end on the one Sprint 845 route: always-on vendor assistants and desktop apps reach the outpost through MCP and act as the person's requester, reviewer and approver while the outpost does the work; five gaps to close; an always-on assistant fits the supervisor role now and the sprint-manager role as a hybrid in which it makes the decisions and the outpost runs the loop.
+Shaping bashy itself from vendor assistants, desktop apps and the browser on the Sprint 845 route: the route, five bashy-specific gaps, rounds and acceptance (Sprint 846). Surfaces and the fleet steering contract live in design-agent-ui-portal.md.

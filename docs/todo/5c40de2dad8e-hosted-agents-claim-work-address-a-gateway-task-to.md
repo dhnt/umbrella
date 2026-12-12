@@ -11,6 +11,9 @@ labels:
     - hosted-agents
 reporter: claude-opus5.5
 created: 2026-12-01T06:23:23.398601Z
+sprint: 846
+sprint_id: 6d737219-a3f7-577c-9839-959ae3e1f27b
+sprint_title: 'Shape bashy from vendor assistants: validate the route from Duet, Dots and Spark and add the missing pieces'
 ---
 
 Follow-up to Sprint 767 (after V6 rooms and V7 apps land). Owner direction 2026-11-30: bridge the hosted always-on agents (dots, Muse, Duet, Spark) over cloudbox the way bashy bridges the CLI agents (codex, claude, agy, opencode) on a host. Hosted agents cannot be launched or steered (no inbound API), so they pull.

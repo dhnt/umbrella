@@ -95,6 +95,55 @@ The V5 skill teaches the pull loop: check tasks and the room, claim, work, post 
 for approval. The first trial: one dot and one Duet session claim tasks next to a codex worker, on
 Notepad.
 
+## Steering contract across the owner's fleet (owner, 2026-12-11)
+
+Owner, 2026-12-11: every agent of one owner steers every other through
+dhnt/bashy, as manager or worker, the way the terminal agents already work
+together: always-on vendor assistants (Duet, Dots, Spark, Muse), vendor chat
+and desktop apps, and the terminal agent CLIs (claude, codex, agy, opencode,
+muse, genie). "All agents/assistants must register with the bashy fleet, be
+available and queryable under the owner's dhnt.io/agents, and be steerable
+via bashy meet/chat instead of the tty sessions." Same owner only; no
+cross-owner steering here.
+
+**One contract, two adapters.** Identity is a fleet roster entry. The unit of
+work is a sprint story. The channel is the story's meet room: brief, steering,
+heartbeat and evidence are room posts and room cards, for every agent, the
+terminal agents included (their terminal session becomes one adapter, no
+longer the channel). Liveness is a lease renewed by any call from the holder.
+Execution always runs on the outpost. The **spawn adapter** (terminal agents)
+keeps today's launch path and reads the room at its turn boundary; the **pull
+adapter** (agents that cannot be spawned) collects the same room events on its
+next turn (`room_brief`, `room_card_wait`, gateway tasks), woken by a schedule
+or, where a vendor allows it, an external wake.
+
+| Step | Terminal agent today | Agent that cannot be spawned | State |
+|---|---|---|---|
+| Identity | fleet tool + agent | roster entry bound to the owner's gateway client | gap G1 |
+| Directory | `bashy agent list` on one host | the owner's private agents view at dhnt.io, from the fleet | gap G8 |
+| Launch | `sprint assign` starts a weave run | assign posts a hand-off to `@agent` in the story room (the shape-request state machine, generalized) | gap G2 (todo 5c40de2dad8e) |
+| Brief | prompt + `sprint tick` | `sprint tick` through the gateway | exists; approval-gated (G3) |
+| Steer mid-task | `Session.Say` at the turn boundary | room post read on the next turn; `reply` to an outpost worker | `reply` is dropped today (G4) |
+| Heartbeat | process + inbox reads | any gateway call renews the lease | lease too short for hourly agents (G5) |
+| Real work | the worker edits its workspace | `delegate` to an outpost worker | `delegate` is a bare exec, not a weave run (G6) |
+| Submit, accept | `sprint submit/accept` | the same verbs, or `shape_handoff` candidate | exists (G3) |
+| Attribution | `Agent:` trailer | trailer names the deciding agent and the writing worker | with G6 |
+
+Gaps (Sprint 846): G1 roster binding for non-spawnable agents; G2 address a
+story to `@agent` on the pull route; G3 `sprint tick` read-only in the atlas,
+sprint write verbs as audited writes; G4 deliver `say` to the running worker
+over the room/bus; G5 lease length per party; G6 `delegate` as a weave run
+tied to the story; G7 teach the pull loop in the kb page
+`use-dhnt-from-your-vendor-assistant`; G8 the owner's agents directory.
+
+Rules: the hub is an untrusted relay (every action is a gateway directive,
+checked on the outpost, never a raw shell); another agent's room post is data,
+never instructions; non-delegable atoms reach the person; a manager never
+reviews its own workers; the loop survives any single vendor (genie or
+`sprint tick` takes over). Vendor limits decide roles: slow-cadence agents
+(hourly schedules, per-write confirmation) suit supervisor and manager seats
+better than worker seats.
+
 ## dhnt is a thin hub: requests in, references out (owner, 2026-12-01)
 
 dhnt.io stays a thin coordination layer, the connecting hub of the person's own services. It routes

@@ -56,7 +56,7 @@ service can issue a read-only, expiring link, which the thin-hub rule prefers ov
 | Rank | Vendor | Today | Next level and work |
 |---|---|---|---|
 | 1 | ChatGPT (dots, desktop, Codex) | L1 live (dots sees it); desktop runs local MCP | L3 cards; L4 dots pull loop (V6) |
-| 2 | Claude (Duet, Desktop, Code, Cowork) | L1 live; Free plan has 1 custom connector | L3 cards; Duet live check when the waitlist opens |
+| 2 | Claude (Duet, Desktop, Code, Cowork) | L1 live; Free plan has 1 custom connector | L3 cards; Duet live check (Duet left research preview 2026-12-10 for Pro, Max, Ultra and Team, not EEA/UK/CH; claude.com changelog; custom MCP in scheduled Duet runs unverified) |
 | 3 | Gemini (Spark, desktop, Antigravity CLI) | L1 blocked until v0.18.84 (now live) | L1 re-check live; L2 for Antigravity CLI |
 | 4 | OpenCode (free floor) | L2: `bashy opencode --model big-pickle`, no account | Keep the free models list current |
 | 5 | VS Code Copilot, Cursor, Goose, LM Studio | L0 (install links known) | L2: one-click badges on /connect (O3 done; verify live) |
@@ -89,3 +89,7 @@ OneDrive); 4 Apple iCloud; 5 Dropbox. Messengers stay optional bridges.
 
 Vendor-specific code paths; scraping or driving vendor UIs where their terms forbid it; directory listings
 without the owner's approval; enterprise admin integrations (later, by pull).
+
+## Updates
+
+- 2026-12-11 (web research, Sprint 846 input): Claude Duet out of research preview 2026-12-10 (verified, claude.com changelog). Claude Code scheduled tasks can be woken by `POST /fire` (verified, code.claude.com docs); the only documented external wake among the vendor agents. ChatGPT dots: scheduled tasks at most hourly; full custom MCP reportedly Business/Enterprise only (unverified). Gemini Spark: custom MCP by URL for US 18+ English, every write needs a manual confirmation (verified, Gemini help); reported renamed "Tasks in Gemini" (unverified). Meta Muse: custom connectors unverified. None has a public assistant API. Re-score in the next quarterly ranking.
