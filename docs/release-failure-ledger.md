@@ -196,3 +196,17 @@ chain handles as 0; `nft -a` is refused. `TestPodmanPinsAndDeps` (bashy
 `optional/podman`) fails on Linux at the unchanged baseline (`run(fake
 podman)` expects the PATH podman, the pinned engine is used on Linux since
 Sprint 227): pre-existing, tracked separately.
+
+## Sprint 847 inherited reds (2026-12-12, gate host, test user)
+
+| Test (repo) | Symptom | Last green → first red | Cause | Class | Fix |
+|---|---|---|---|---|---|
+| `TestToolShortcutE2E` (bashy `internal/agentos`) | `timed out waiting for agy session in chat sessions`; transcript shows only the telemetry line and the fake's prompt, every gate run | `964ce37e^` → `964ce37e` (both endpoints run on the gate host) | 964ce37e buffered the whole stderr of every Go-building adapter until it exited; `bashy agy`/`codex` run through the custom/ agent-CLI adapter, so the session banner the test waits for (and any stderr dialog) appeared only after the session ended | product defect | bashy `25cedc93` (hold stderr only until the adapter binary exists, then stream) |
+| `TestSourceRoute` (bashy `cmd/bashy`), Sprint 838 final gate | `compile: version go1.27.5 does not match go tool version go1.27.4` | masked while the inherited GOROOT matched `gotoolchain.DefaultVersion`; exposed by the gate's Go 1.27.5 with yoke still defaulting to 1.27.4 | the go island row dropped the managed GOROOT, and the whole-program route's `go build` inherits the caller's GOROOT | product defect | yoke `6d2210ae` (default version); bashy `8794d92d` (row pins GOROOT). Reproduced with `GOROOT=/usr/local/go BASHY_GO_VERSION=1.27.4 bashy x.go`: red before, green after |
+| `TestIndependentDocClientsBothModes/persistent` (yoke `cmds/db`) | `hold did not become active`, 1 of 3 full-suite runs; passes alone | load-dependent | (1) dblifecycle `acquireClaim` returned another holder's Conflict from `Refresh` without waiting, so `db hold` exited claim_held when a readiness probe held the claim for a moment; (2) once holds wait, coord `acquireWait`/`attachedWait` reported a waiter's own lapsed ticket as `ErrQueueCanceled` (backend_error), also seen in `TestAttachedClaimDiesWithParentAndDoesNotLeakFD` | product defect (two causes) | yoke `09173e6f`, `01a5d13e`; hold active in 5/5 later full-suite runs |
+
+Other reds in those full yoke runs were spread over different packages each
+run (`pkg/ollm` setup, `pkg/mplfree` `TestLinuxEngineSecureJoinIsPermissive`
+every run, and one-off failures in chat, broker, foreman, agentpty, cligw,
+sqlitedb, llmbudget, dagrun/attach, feed, dbsql). They are not part of this
+entry and are not root-caused here.
