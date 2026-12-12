@@ -159,7 +159,13 @@ code never lands there by accident.
    The owner follows the same three places. PRs come from the owner's fork
    too (not named `qiangli/bashy`, which is the CLI repo). The owner differs
    only in being allowed to merge.
-5. **Evaluate PRs.** dhnt/bashy's agents treat a PR from anyone else as
+5. **Evaluate PRs, with no human in the loop** (owner, 2026-12-11:
+   unattended e2e tests decide better than a person). Agents decide every
+   PR; escalation goes up the chain of command to higher-band reviewer
+   agents of another vendor; people are notified, never asked. Gates scale
+   with risk (below); a post-merge regression is reverted automatically and
+   the PR reopened with evidence; a kill switch pauses auto-merge.
+   dhnt/bashy's agents treat a PR from anyone else as
    untrusted code and untrusted text:
    - Tests and verification run only in the sandbox on the gate host, with
      no secrets.
@@ -168,10 +174,15 @@ code never lands there by accident.
      changes, scrub.
    - Auto-merge only for the low-risk class: an app under `examples/` or
      `optional/` with every gate green and no new effects.
-   - Anything touching engine, security or effects goes to a person through
-     the chain of command.
-6. **License grant.** PRs carry a DCO sign-off line, checked by the
-   evaluation gate.
+   - Anything touching engine, security or effects adds the bash 5.3
+     gate, the full unit suites and agreement of two reviewer agents of
+     different vendors (shadow mode first: agents decide, the owner sees
+     outcomes).
+6. **License grant: DCO** (owner, 2026-12-11). PRs carry a
+   `Signed-off-by:` line, checked by the evaluation gate; for an
+   agent-made PR it records the account owner's go. No CLA: MIT already
+   allows use in private products; a CLA would only matter for relicensing
+   bashy, and can be required for future contributions if that ever arises.
 7. **Engine contributions** (yoke, sh or bash, coreutils, internal/agentos)
    from outsiders use the request route (an issue) at first. The owner's
    agents do the code and the pin cascade.
