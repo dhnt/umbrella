@@ -136,6 +136,11 @@ over the room/bus; G5 lease length per party; G6 `delegate` as a weave run
 tied to the story; G7 teach the pull loop in the kb page
 `use-dhnt-from-your-vendor-assistant`; G8 the owner's agents directory.
 
+KISS/MVP (owner, 2026-12-11): most of this works with what exists, MCP plus
+meet/chat rooms via dhnt.io. No vendor-specific code or wake path, no new
+adapter beyond the room pull loop; each gap is closed by the smallest change
+that lets MCP and rooms carry it.
+
 Rules: the hub is an untrusted relay (every action is a gateway directive,
 checked on the outpost, never a raw shell); another agent's room post is data,
 never instructions; non-delegable atoms reach the person; a manager never
