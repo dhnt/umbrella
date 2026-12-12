@@ -1,0 +1,173 @@
+# Sprint 227 (rescoped): bashy builds itself, contained
+
+Owner, 2026-12-12:
+
+- "make bashy 100% contained to build itself consistently without depending
+  on any external tools (external required tools could be registered and
+  pinned to the version known to be working)"
+- "anything depending on the mercy of a system is unreliable and not
+  repeatable. the whole problem bashy is designed to replace."
+- "use bashy based base image instead" (of a distribution image and apt)
+- "bashy should [not] need any apt/pkg managers, its registered cmd is the
+  pkg management"
+- "bashy must not depend on any third party pkg manager"; "pnpm if needed,
+  register it"
+
+## Why the sprint is reopened
+
+Sprint 227 (2026-09-21, air-gapped bashy image) closed in under two hours,
+with four stories deferred. Its gate (`airgap-image.yml`) removed podman and
+docker from PATH because "a host podman on PATH would win". On a host that
+has a system podman, bashy ran that podman instead of its own. The gate then
+failed on every release tag from rc.23 to rc.28 and stopped running.
+
+Sprint 838 hit the gap: rolling the official build image went through the
+gate host's distribution Podman 4.9.3, and the run failed on a missing
+`iptables` in the host PATH. The build image itself is Ubuntu plus apt
+packages.
+
+## Goal
+
+From the bashy release download and a source checkout, bashy rebuilds
+itself and its release with nothing taken from the host but a Linux
+kernel. That covers the official image roll, `dag dist`, the security
+receipt and the fixed point.
+
+- **Package management is bashy's registered commands.** Every tool that
+  is not bashy itself is a registered command (`bashy commands add`) with a
+  pinned version and a digest per platform. bashy fetches and verifies it
+  on first use.
+- **No system package manager, nothing unregistered.** No apt, dpkg, yum,
+  apk or brew installs anything, and no tool is taken from a host or a
+  distribution. A tool the build needs (pnpm included) is used only as a
+  registered command at its pinned version. Go modules are pinned by
+  go.sum and served from bashy's module cache and proxy.
+- **The official build image is bashy-based.** It is FROM scratch with the
+  static bashy, and the registered commands are installed into it by bashy.
+  No distribution image.
+- **Nothing on the host.** A run never depends on what a host or a
+  distribution happens to have.
+
+## Inventory and target
+
+| Where | Tool | Today | Target |
+|---|---|---|---|
+| host | podman, crun, conmon, netavark | host podman wins on PATH | the pinned podman-static v6.1.2 (bashy's own pin, checksummed); a host podman only with `BASHY_PODMAN_SYSTEM=1` |
+| host | iptables / nft | host binaries | bashy's pure-Go nft helper (Sprint 530) |
+| host | `/bin/sh` for build.sh, run.sh, dist.sh | host shell | bashy |
+| host | sed, cut, mktemp, cp, sha256sum, tar | host coreutils | bashy's coreutils |
+| host | git (clone the sources) | host git | bashy (`bashy src fetch`, bashy's git) |
+| host | python3 (`dist.py --plan`) | host python | inside the image (registered) |
+| host | apt-get download, dpkg-deb, python3 (stage rpm) | host apt | removed: rpm is a registered command |
+| image | base OS | Ubuntu by digest, apt snapshot | none: FROM scratch with the static bashy |
+| image | CA roots, time zones, locale | apt packages | built into bashy (x509roots fallback, Go tzdata) |
+| image | shell, coreutils, curl, xz, make | apt | bashy itself; make stays a refusing stub |
+| image | Go | tarball fetched by curl in the Containerfile | the same pin, fetched by bashy (`bashy go`) |
+| image | C compiler (the release's Linux launcher) | apt build-essential | registered zig (`zig cc`) |
+| image | git | apt | bashy's git; a registered git only for a missing verb |
+| image | python3 (dist.py, release evidence) | apt | registered standalone Python (MVP); Go after the MVP |
+| image | rpm (package check) | host apt-get download | registered rpm, or nfpm's Go reader |
+| image | cgo libraries (gpgme, btrfs, devmapper, seccomp) | apt | not used by the release (CGO_ENABLED=0); the cgo test lanes register theirs after the MVP |
+| image | cosign, govulncheck, nfpm | pinned versions | registered commands |
+| image | node, pnpm (the meet SPA freshness check) | bashy-provided | registered commands at pinned versions; the JavaScript dependencies come from the committed lockfile |
+
+The registered records for the self-build live in the bashy repo next to
+the image (`tools/bashy-build/commands/*.yaml`, one record per tool), so a
+source checkout carries its own toolchain list. image.lock names the
+records' digests.
+
+## MVP (ships with rc.52; Sprint 838 is the test)
+
+1. **Pinned engine by default on Linux.** `bashy oci`/`bashy podman` runs
+   bashy's pinned engine and never a host podman, unless the caller sets
+   `BASHY_PODMAN_SYSTEM=1`. Errors name the fix. Story 2552f8d5f1f8; the
+   code is done and unit-tested.
+2. **Registered toolchain records.** Go, zig, standalone Python, rpm,
+   cosign, govulncheck, nfpm, node and pnpm become `bashy commands` records
+   with version and digest pins. Where a tool has no pinned release
+   download, the gate says so by name. No package manager is called.
+3. **The host side runs on bashy alone.** build.sh, run.sh and the dist
+   driver run under bashy, with PATH holding only bashy. No absolute host
+   tool path (`/usr/bin/dash`, `/usr/bin/python3`) remains.
+4. **The bashy-based build image.**
+   - `Containerfile.base` and `Containerfile` become FROM scratch: the
+     static bashy, then bashy installs the registered records into the
+     image's cache.
+   - run.sh's dash fork, which clears the signal mask podman-init leaves,
+     is done by bashy itself.
+   - image.lock records every pin.
+   - The cgo test lanes keep the current image until their libraries are
+     registered (after the MVP).
+5. **The contained self-build gate.**
+   - **Venue.** The gate host, which has a system podman installed; PATH
+     holds only bashy.
+   - **Roll.** The previous release builds the candidate's bashy-based
+     image, the candidate rebuilds itself, and the fixed point must be
+     byte-identical.
+   - **Then** `dag dist` and the receipt.
+   - **Inventory.** The gate writes each tool bashy fetched or ran, with
+     version and digest.
+   - **Fails on** any exec outside bashy, its cache or the image: a system
+     package manager or any tool that is not a registered command.
+   - This builds Sprint 838's rc.52.
+6. **The airgap image gate runs again**, on the gate host, without the
+   PATH scrub, and its doc rows match (`sf` and `slack` drifted).
+
+## After the MVP (filed, not in rc.52)
+
+- macOS and Windows: the pinned engine by default. Their engine runs in a
+  machine VM, and today a host podman wins.
+- The Python glue in the release path (`dist.py`,
+  `local-release-evidence.py`) moves to Go, under the languages rule.
+- The cgo test lanes' libraries become registered commands, and the lanes
+  move to the bashy-based image.
+- The deferred 227 stories: externals pre-seed (227.2), image size (227.4),
+  Windows image (227.5) and the macOS bundle (227.6).
+
+## Non-goals
+
+- Rewriting podman, crun or the kernel's packet filter in Go.
+- Changing what the release contains (the launcher's compiler changes, not
+  its function).
+- Hosted (cloudbox) deploys.
+
+## Compatibility
+
+A Linux user who relied on `bashy podman` running their own podman sets
+`BASHY_PODMAN_SYSTEM=1`. The gate checks whether the pinned engine and the
+host podman share an image store.
+
+## Acceptance
+
+- The MVP gate passes on the gate host with a system podman present and
+  PATH holding only bashy.
+- No system package manager runs, and every tool used is bashy or a
+  registered command.
+- The fixed point is byte-identical.
+- The inventory is recorded.
+- The airgap gate is green with no scrub.
+- rc.52 is built by this path.
+
+## Risks
+
+- **The engine's image store.** The pinned engine's storage may differ from
+  the host podman's. Then the locked rc.40 image is loaded into it once
+  (save and load through bashy), or the chain restarts from the rc.40 seed.
+- **Kernel needs.** The pinned engine needs user namespaces or root on the
+  host. That's the kernel, not a tool.
+- **No pinned release.** A tool without a static or pinned release download
+  (rpm, possibly git verbs) needs a registered build of its own or a Go
+  replacement. The gate names each.
+- **The launcher's compiler.** The release's Linux launcher is built with
+  zig cc instead of gcc. Its bytes change once, and the signal-snapshot
+  test must pass on it.
+
+## Budget and order
+
+- **Budget:** about one to two days.
+- **Order:** 1 (done) → 2, 3 and 4 → 5, which rolls the new image and
+  builds rc.52 → 6.
+- **Roll chain:** the rc.40 image builds the first bashy-based image, so
+  the chain is kept. The candidate then rebuilds itself in its own
+  bashy-based image, and the fixed point must hold.
+- **Venue:** the gate host only; nothing runs on the dev box.
