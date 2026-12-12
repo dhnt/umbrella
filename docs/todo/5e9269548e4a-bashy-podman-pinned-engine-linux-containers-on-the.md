@@ -3,16 +3,19 @@ id: 5e9269548e4a
 kind: bug
 title: 'bashy podman (pinned engine, Linux): containers on the default bridge network have no outbound traffic on a WSL2 host'
 seq: 4170
-status: todo
+status: done
 priority: p0
 labels:
     - bashy
     - oci
     - network
 created: 2026-12-12T13:54:41.134848Z
+assignee: claude-opus5.5-s838
 sprint: 847
 sprint_id: 11c7a64d-b824-508e-9e0c-bfde8db7e5e7
 sprint_title: 'Inherited test failures: bash Bash# Go-interop suite and bashy pre-existing reds, all green'
+closed: 2026-12-12T17:07:21.770862Z
+closed_by: claude-opus5.5-s838
 ---
 
 Found 2026-12-12 (Sprint 227) on the gate host (WSL2 Ubuntu 24.04, root), bashy 79649476, pinned podman-static v6.1.2 with netavark and bashy's nft helper: from a bridge-network container, curl to a public IP times out, DNS via the host's resolver (WSL's 10.255.255.254) and via 1.1.1.1 both time out. The container's resolv.conf copies the host's. Sprint 530's live proof (default-bridge wget to the Go proxy) evidently does not hold here.
