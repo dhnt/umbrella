@@ -202,7 +202,7 @@ code never lands there by accident.
 | 3 | Lineage for starter copies (`refs/heads/upstream` = example at the bashy version) | yoke, bashy | none |
 | 4 | Propose upstream: `shape push` to a dhnt/bashy fork, example path mapping, PR with DCO | yoke, bashy | 3 |
 | 5 | PR evaluation lane: sandboxed gates, low-risk auto-merge, escalation through the chain of command | bashy, umbrella | 4 |
-| 6 | The user's own repos in `src`: `src fetch NAME --from URL` (a flag, no new verb) tracks a repo the user declares, pristine = its default-branch tip with the user's own credentials, marked private: never a candidate for step 4, and anything filed from it (PR, todo, issue) is restated generically and scrubbed with the user's private patterns | yoke, bashy | none |
+| 6 | The user's own repos in `src`: `src fetch NAME --from URL|DIR` (a flag, no new verb) makes a real clone (owner decision: no symlink, no worktree; a local checkout only seeds it, the upstream remote is the real one) of a repo the user declares, pristine = its default-branch tip with the user's own credentials, marked private: never a candidate for step 4, and anything filed from it (PR, todo, issue) is restated generically and scrubbed with the user's private patterns | yoke, bashy | none |
 
 ## Acceptance
 
