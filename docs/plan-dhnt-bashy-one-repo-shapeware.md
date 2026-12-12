@@ -17,9 +17,14 @@ owner and everyone else is the right to merge.
 
 The contribution route, for any user:
 
-1. Install bashy and shape apps in their own bashy home (the user's
-   `custom/` space). Each app is a copy with lineage to the shipped example
-   it came from.
+1. Install bashy and shape apps in their own bashy home, under
+   `$BASHY_HOME/src/<name>` (owner decision, 2026-12-11; this replaces the
+   earlier "custom/ space" wording: `custom/` in the bashy repo is the
+   adapter mechanism module and holds no apps). Every app is a `bashy src`
+   tree: a pristine branch at its upstream (a shipped example, bashy's own
+   repos, or the user's own repo such as dhnt/cloudbox) and the user's local
+   branch on top. A user's apps are thereby part of their bashy, with no
+   folder or mechanism of their own.
 2. When the user chooses to contribute, their agent forks dhnt/bashy with
    the person's go (it is their account).
 3. The agent maps the change back to where the app lives upstream
@@ -29,8 +34,24 @@ The contribution route, for any user:
 5. After the release, the contributor's copy pulls upstream and their
    local diff disappears.
 
-dhnt/cloudbox follows the same route privately: forks with PRs to its
-upstream.
+dhnt/cloudbox follows the same route privately: the owner shapes it as
+`$BASHY_HOME/src/cloudbox` (pristine = dhnt/cloudbox) with bashy as the
+tool, and proposes changes to its private upstream. A bashy defect found
+while shaping cloudbox is shaped in `$BASHY_HOME/src/<bashy repo>` (local
+branch, gated local `src pr`) and proposed to dhnt/bashy through step 3,
+restated generically, never built from the cloudbox tree.
+
+### One mechanism: `bashy src` (verified at source, 2026-12-11)
+
+`bashy src` already provides the copy, lineage and local review:
+`src fetch` (pristine at the release commit), `src branch`, `src status` /
+`src diff --base pristine`, `src pr open --test CMD` / `src pr merge`
+(gated local PRs), `src patch export`, `src upgrade <repo> <commit>`
+(rebase local onto a new release; the local diff empties once upstream
+has the change), `src history` / `preview` / `undo`. The plan builds on it
+and adds no new mechanism. One gap: `src fetch` refuses any repo outside
+its OSS allowlist (`yoke/pkg/src/repos.go`), by design, so proprietary
+code never lands there by accident.
 
 ## The gap (verified at source, 2026-12-11)
 
@@ -82,20 +103,25 @@ upstream.
    - Update the references in CLAUDE.md, AGENTS.md, README, `docs/build.md`,
      `script/sync.sh` and bootstrap, the hooks and the kb pages.
    - The owner's working fork must not be named `qiangli/bashy`; that name
-     is the CLI repo and its Go module path. Use for example
-     `qiangli/dhnt-bashy`.
+     is the CLI repo and its Go module path. The owner's is
+     `qiangli/bashy-public` (public fork, PR branches only); the private
+     duplicate is `qiangli/bashy-private`.
 3. **Lineage for starter copies.** A copy of a shipped example records its
    base on `refs/heads/upstream`: the example tree at the bashy version it
    was taken from, as Sprint 840 does for owner-app copies. Existing copies
    without lineage are told how to adopt it (one command), never silently
    rewritten.
 4. **Propose upstream.** No new verb; extend `bashy shape push` with
-   dhnt/bashy as the tier. The agent:
-   - computes the copy's diff from its base;
+   dhnt/bashy as the tier. Its input is the local `src` PR
+   (`src patch export`), for any src tree with a dhnt/bashy upstream: a
+   shipped example or one of bashy's own repos. The agent:
+   - takes the reviewed patch of the copy against its pristine base;
    - reapplies it on the upstream example at the current head and verifies
      it (refused with cause and fix on a conflict);
-   - writes it into a fork under `examples/<app>` or `optional/<app>`, with
-     the embedded mirror regenerated in the same commit;
+   - writes it into a fork, in a separate folder: under `examples/<app>`
+     or `optional/<app>` with the embedded mirror regenerated in the same
+     commit, or into the owning module repo (yoke, bashy, ...) whose
+     evaluation runs the pin cascade;
    - opens the PR.
 
    Only source travels: the app's data, secrets and personal view files
@@ -176,6 +202,7 @@ upstream.
 | 3 | Lineage for starter copies (`refs/heads/upstream` = example at the bashy version) | yoke, bashy | none |
 | 4 | Propose upstream: `shape push` to a dhnt/bashy fork, example path mapping, PR with DCO | yoke, bashy | 3 |
 | 5 | PR evaluation lane: sandboxed gates, low-risk auto-merge, escalation through the chain of command | bashy, umbrella | 4 |
+| 6 | The user's own repos in `src`: `src fetch NAME --from URL` (a flag, no new verb) tracks a repo the user declares, pristine = its default-branch tip with the user's own credentials, marked private: never a candidate for step 4, and anything filed from it (PR, todo, issue) is restated generically and scrubbed with the user's private patterns | yoke, bashy | none |
 
 ## Acceptance
 

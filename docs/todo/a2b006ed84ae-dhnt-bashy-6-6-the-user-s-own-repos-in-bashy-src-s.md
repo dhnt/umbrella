@@ -1,0 +1,17 @@
+---
+id: a2b006ed84ae
+kind: feature
+title: 'dhnt/bashy 6/6: the user''s own repos in bashy src (src fetch NAME --from URL), marked private; cloudbox shaped as $BASHY_HOME/src/cloudbox'
+seq: 4133
+status: todo
+priority: p1
+labels:
+    - src
+    - shapeware
+created: 2026-12-12T02:09:58.478521Z
+sprint: 845
+sprint_id: 59d54cbd-44d3-5c99-815b-5d98839f51fa
+sprint_title: 'dhnt/bashy: rename the umbrella and set bashy up for software shaping (one contribution route for everyone)'
+---
+
+Owner decision 2026-12-11: every user app lives in $BASHY_HOME/src/<name> as a bashy src tree (pristine = upstream, local = the user's shaping); custom/ in the bashy repo is the adapter mechanism and holds no apps. Gap verified at source: src fetch refuses anything outside the OSS allowlist (yoke/pkg/src/repos.go), by design. Change, smallest form: a --from URL flag on src fetch (no new verb) records a user-declared repo; pristine = its default-branch tip fetched with the user's own git credentials; src upgrade moves it. The record marks it private: shape push (story 4) refuses it as a source for a dhnt/bashy PR, and any PR, todo or issue filed from a private tree is restated generically and scrubbed with the user's .scrub-patterns.local. Names that collide with a shipped app or an OSS sibling are refused with cause and fix. Acceptance on the gate host with a fake private remote: fetch, branch, local src pr with --test, upgrade after the remote moves (local diff kept, then emptied once upstream has it), and a refused propose-upstream naming the private source. Pilot: cloudbox as $BASHY_HOME/src/cloudbox.
