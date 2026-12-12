@@ -3,12 +3,13 @@ id: bb7625d2fa89
 kind: feature
 title: 'S849.1 layout: bashy src uses \$BASHY_HOME/src/<host>/<org>/<repo> (the Go module path); the stack and today land there with no manual step'
 seq: 4166
-status: todo
+status: assigned
 priority: p1
 labels:
     - bashy
     - dogfood
 created: 2026-12-12T13:34:12.000888Z
+assignee: codex-gpt6-sol
 sprint: 849
 sprint_id: d83a4089-d9d7-5f17-a6cd-e48d72922079
 sprint_title: 'Dogfood layout: the dev box is set up like every bashy user after release; bashy shapes itself and each user shapes their own today'
