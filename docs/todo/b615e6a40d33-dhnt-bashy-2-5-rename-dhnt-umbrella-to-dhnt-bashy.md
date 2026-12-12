@@ -12,3 +12,7 @@ sprint_title: 'dhnt/bashy: rename the umbrella and set bashy up for software sha
 ---
 
 Plan: docs/plan-dhnt-bashy-one-repo-shapeware.md (owner direction 2026-12-11; awaiting the owner's go on the plan before any implementation). Scope, dependencies and acceptance for this story are in the plan's Scope and Stories sections.
+
+## Closed, Sprint 845 (2026-12-11)
+
+GitHub rename dhnt/umbrella -> dhnt/bashy (old URLs redirect, clone and ls-remote checked); umbrella b91db936 (README clone URL and contributing route, CLAUDE.md, plan); submodule doc links: coreutils ae1451ac, yoke 301f3d29, bashsharp e8326606, bashy b1060d16 (`git grep dhnt/umbrella` in those repos: 0). Historical umbrella records keep the old name by design. Gate host: fresh clone of dhnt/bashy bootstraps (68 s) and builds standalone and in the workspace. Owner forks in openaide: openaide/dhnt-bashy, openaide/bashy.
