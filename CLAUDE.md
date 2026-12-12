@@ -68,7 +68,8 @@ A fix with no recorded root cause is not accepted. Findings that motivated
 this rule: `docs/bash53-gate-79-86-findings.md`.
 
 Guidance for Claude Code and other agentic tools (Codex, OpenCode, ycode) in
-`dhnt/umbrella`: a thin git superproject that mounts every **open-source**
+`dhnt/bashy` (renamed from `dhnt/umbrella` in Sprint 845; old URLs
+redirect): a thin git superproject that mounts every **open-source**
 `dhnt` project as a flat sibling submodule. The root `go.work` selects live
 siblings for development; each project's versioned dependencies also support
 independent builds with `GOWORK=off`. `AGENTS.md` is a
@@ -237,7 +238,8 @@ Do not silently expand scope or weaken verification to finish sooner.
 **`dhnt`** (spoken *dahenito*) is the canonical name of the whole — system +
 language, all code/wire/repo/org identifiers. **Tessaro** (`tessaro.sh`) is
 the hosted front door (portal, pooled-LLM gateway). **"The umbrella"** is
-this repo. Subproject names are unchanged.
+this repo (published as `dhnt/bashy`; "umbrella" stays the informal name
+for the superproject, to tell it apart from the `bashy` CLI submodule). Subproject names are unchanged.
 
 Vision: *a language + a system for turning the computers you already own
 into one coherent, self-hostable, agent-operable mesh — pooled LLMs and

@@ -1,4 +1,4 @@
-# umbrella — the open-source `dhnt` stack, one clone
+# dhnt/bashy — the open-source `dhnt` stack, one clone
 
 **Bashy: your tools, apps and team, the same in every AI assistant.**
 Bashy is in public beta. Start at [dhnt.io](https://dhnt.io/).
@@ -9,9 +9,9 @@ flat sibling submodule, so each project's `replace github.com/qiangli/<X> =>
 `Makefile`. Clone it anywhere, no credentials needed.
 
 ```bash
-git clone https://github.com/dhnt/umbrella.git
-cd umbrella && script/bootstrap.sh       # hydrates the submodules at their pins
-cd bashy && go build ./...               # or any other subproject, from its root
+git clone https://github.com/dhnt/bashy.git
+cd bashy && script/bootstrap.sh          # hydrates the submodules at their pins
+cd bashy && go build ./...               # the bashy submodule, or any other subproject
 ```
 
 **dhnt** (spoken *dahenito*) is a language + a system for turning the
@@ -62,3 +62,28 @@ The theme across all of it is software shaping:
 
 Each subproject carries its own license (all OSI-approved). The umbrella's
 own files: MIT.
+
+## Contributing: one route for everyone
+
+dhnt/bashy is itself shapeware, and everyone (maintainers included)
+contributes the same way. Your agent does the steps; you answer go or no-go.
+
+1. **Shape in your bashy home.** Every app you work on is a `bashy src`
+   tree at `$BASHY_HOME/src/<name>`: a pristine branch at its upstream and
+   your local branch on top. Prove a change with a gated local PR
+   (`bashy src pr open <repo> <branch> --test CMD`).
+2. **Propose it upstream.** With your go, your agent builds a branch from
+   the reviewed patch in a separate folder of your public fork of
+   dhnt/bashy and opens a pull request. Your bashy home has no push remote
+   to the fork; nothing is pushed or synced on its own.
+3. **Sign off.** Each commit carries a DCO line (`Signed-off-by:`), which
+   certifies you have the right to submit it under the project's license.
+4. **Agents evaluate and merge.** The PR is treated as untrusted code and
+   text: its gates run sandboxed with no secrets, scaled to what it
+   touches, and agents decide through the chain of command.
+5. **Pull the release.** After the release, `bashy src upgrade` moves your
+   tree forward and your local diff for that change disappears.
+
+Your own private apps live in `$BASHY_HOME/src` too and never leave it.
+Optionally keep a private duplicate repository (not a fork) of dhnt/bashy
+for backup across your machines; GitHub opens no PR from it, by design.

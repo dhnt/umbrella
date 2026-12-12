@@ -1,7 +1,8 @@
 # Plan: dhnt/bashy is itself shapeware (one public repo, one contribution route)
 
-Owner, 2026-12-11. Status: plan for a dedicated sprint; no implementation
-before the owner's go on this document.
+Owner, 2026-12-11. Status: owner's go 2026-12-11; Sprint 845 in progress.
+The GitHub rename dhnt/umbrella -> dhnt/bashy was done 2026-12-11 (old
+URLs redirect; the owner's public fork follows).
 
 ## Goal
 
