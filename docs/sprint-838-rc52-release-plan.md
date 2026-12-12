@@ -34,3 +34,21 @@ No tests, containers or VMs on the dev box. Root cause before any fix. A yoke
 change takes the full pin cascade. Every local gate green before the release
 tag; GitHub builds the release once. Hosted (cloudbox) deploys stay on the
 release train: G2 is merged and verified, not deployed per sprint.
+
+## Final gate findings (root causes, 2026-12-12)
+
+Found by the full gate on the gate host as the non-root test user; each was
+reproduced at both bisect endpoints before the fix.
+
+| Failure | Cause | Class | Fix |
+|---|---|---|---|
+| bash `TestLexicalValuesCompiledArtifact` (`y := x / 2`) | Sprint 763 `ccbf4c2` made integer division integral in the interpreter only; the compiled runtime kept the exact rational and failed the int narrowing | product | bash `c5a3398` |
+| bashy `TestSelfInstallDefaultsOfflineRegistersEmbeddedClub` | `self install` inside a bashy script inherited its `BASHY_SCRIPT_PATH`, defeating the embedded-defaults fallback | product | bashy `53a895b8` |
+| bashsharp `cmd/bsh` build, then `TestProductGoByteIdenticalToGoReference` | the go1.27.5 bump missed one test file, and the nested `cmd/bsh` module still pinned bash `9b47c19`, whose reference productgo requires go1.27.4 | change defect (Sprint 838) | bashsharp `1643de8`, `bd34ece` |
+| bashy `TestYAMLAgentFenceCompilerRunner`; ycode `TestInvalidToolCallIsDeniedNotFatal`, `TestHeadlessOneShotAssembledPromptInstructsActingNotAsking` | the tests point HOME at a TempDir; a real Go child (the bashy adapter build) writes Go's read-only module cache under it, so TempDir cleanup fails. Timing-dependent in ycode (only when the build reaches module extraction inside the test) | test | ycode `d1a8cc3`, bashy `52bfaf81` |
+| yoke `TestPromptReachesSteadyCeilingOverLongHistory` (`meter busy`) | foreman tests used the account's LLM budget meter, whose lock is shared with every package of a parallel test run (5 s wait) | test | yoke `ec001597` |
+
+Inherited reds ship as known limits and are fixed in Sprint 847 (owner
+decision): the bash interp Bash# Go-interop failures and the 30-minute
+package timeout, `TestToolShortcutE2E`, `TestForeignErrorOptInGeneratedShape`,
+the `TestConcurrencyScheduleMatrix` flake and the yoke doc-client flake.
