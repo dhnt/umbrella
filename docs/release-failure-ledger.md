@@ -210,3 +210,31 @@ run (`pkg/ollm` setup, `pkg/mplfree` `TestLinuxEngineSecureJoinIsPermissive`
 every run, and one-off failures in chat, broker, foreman, agentpty, cligw,
 sqlitedb, llmbudget, dagrun/attach, feed, dbsql). They are not part of this
 entry and are not root-caused here.
+
+## bash inherited test-full reds (Sprint 847, 2026-12-12)
+
+Venue for every row: the gate host, the test user, go1.27.5, `-tags full`.
+The sh `21e9dd7f` "migration(A): restore reviewed frozen tree" dropped
+reviewed Sprint 557 repairs made in sh on 2026-11-01/02 (sh `ba1870e1`
+green, `21e9dd7f` red). bash `1d71872` imported that tree. Each repair is
+replayed in bash as its own commit.
+
+| Test (repo) | Symptom | Last green → first red | Cause | Class | Fix |
+|---|---|---|---|---|---|
+| S319 unsafe ×2, `TestS374ImportedSliceHeaderLiteralInShortDeclaration`, `TestGoSourceUnsafeSliceView{Allocator,Bytes,Refusals}` (bash `interp`) | `BASHPP-EASSIGN-MISMATCH: cannot use native *T as unsafe.Pointer` | sh `6791d15e` → `49489078`; repaired `e8ace498`; lost again `ba1870e1` → `21e9dd7f` | the generic imported-type check ran before the unsafe.Pointer route | product | bash `1693a34` |
+| `TestGoSourceBridgeReflectRefusals/allocsperrun` (bash `interp`) | count printed, refusal missing | `ba1870e1` → `21e9dd7f` (fix sh `b6b0d090`) | a callback lifetime proof admitted testing.AllocsPerRun | product | bash `ad9a66a` |
+| `TestGoSourceBridgeSliceRetainedRefusal` (bash `interp`) | runs as native Go, test expects old refusal | `ba1870e1` → `21e9dd7f` (test fix sh `b6b0d090`) | stale expectation after Sprint 374 shared-view Reverse | test | bash `06a5079` |
+| `TestGoTypesParserCheckNativeEquivalence` (bash `interp`) | `nil-miss` | sh `fd63e914` red → `6c5220fd` green; `ba1870e1` → `21e9dd7f` | a worker zero interface's Interface identity was overwritten by the source alias | product | bash `bf17de8` |
+| `TestGoSourceLaunchBodilessCalleesThreeModes/{mutex_unlock,waitgroup_done}_method_value` (bash `interp`) | `unsupported resident sync operation get` | as above (`6c5220fd`) | resident sync method values were not bound | product | bash `e07af55` |
+| `TestForeignErrorOptInGeneratedShape/execution` (bash `lower`) | generated source lacks `Call(foreignProgram.Context,"fail")` | sh `52e71801` → `8a1cd328` | Sprint 562 wraps the context in `polyglot.WithCallerDir`; the test was not updated | test | bash `2807f81` |
+| `TestConcurrencyScheduleMatrix` (bash `interp`) | `goroutine leak` of 5-minute-old `forwardSignalsWithReport` goroutines, only in the full run | sh `28ba52f6` fixed; `ba1870e1` → `21e9dd7f` | the leak baseline was keyed by a header that includes the elapsed wait | test (flake) | bash `32e161d` (0/400 standalone failures before the fix; reproduced 1/1 in the full run) |
+| package `interp` (bash) | `panic: test timed out after 30m0s` | bash `6e51a19` (dag forwarder kept DAG.md's plain `go test`; 30m had been a per-test-process budget in `scripts/test-full.sh`) | 2583 mostly serial tests: 2673 s alone, 1940 s in the full run, slowest test 60 s, no hang | test harness, measured | bash `d6aa17f` (90m package budget) |
+
+Evidence. Per-failure runs used the same commits before a rebase onto
+bash `18c4d77` (base `c5a3398`, an unrelated shebang fix): the 10 named
+interp tests in CGO_ENABLED=1 and 0, the lower endpoints, matrix ×400, and
+interp alone, 2673 s, 2533 pass and 30 skip (foreign toolchains absent).
+Fresh run on the pushed head `32e161d`: the exact DAG.md `test-full` body,
+`go test -mod=readonly -count=1 -tags full -timeout=90m ./...` plus
+`cmd/...`, exit 0 in 2144 s. interp ok in 2111 s, lower ok in 869 s, every
+package ok.
