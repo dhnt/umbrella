@@ -3,11 +3,12 @@ id: 12ca60b6be5a
 kind: enhancement
 title: 'Release deploy preflight: refuse a hosted deploy when a required secret or setting is missing from the target app'
 seq: 4101
-status: todo
+status: assigned
 priority: p2
 labels:
     - release
 created: 2026-12-11T18:14:07.852457Z
+assignee: claude-fable5.2
 sprint: 838
 sprint_id: 6b83289e-71d4-55cc-bc5d-b6ac241ab697
 sprint_title: 'Tag/release change rc.52: Go 1.27.5 and patched dependencies, rc.51 advisory waivers removed, deploy preflight for required settings'
