@@ -22,6 +22,16 @@ Scope (owner, 2026-12-12): "only need a self contained air gapped
 environment for building bashy/dhnt stack itself, no need for general tool
 for all apps for this sprint". Order: "prioritize, kiss/mvp".
 
+## North star: "The Independence Day"
+
+Owner, 2026-12-12: "the ultimate ideal state for dhnt/bashy is when a self
+contained and closed system where new apps are created/shaped without any
+additional external tool (or even source) 100% independence from other
+systems/packages/modules (whatever)". This sprint is the first step (no
+host and no live network); the next steps are a pinned closure held as
+source that bashy rebuilds itself. The contained gate's inventory of
+non-bashy inputs is the measure: it only goes down.
+
 ## Priorities
 
 - **P0 (ships rc.52):** the pinned engine by default (done); the host side
@@ -31,7 +41,16 @@ for all apps for this sprint". Order: "prioritize, kiss/mvp".
   bashy's git, `tools/pkglist` for deb and rpm, no pnpm in the release
   path); Sprint 838's image roll, dist and receipt through `bashy oci`; the
   gate records every pin and digest.
-- **P1 (next):** the build running offline (air-gapped) from warm caches.
+- **Air-gapped is P0 (owner, 2026-12-12: "why need outbound networking?
+  the whole point is self contained/airgapped").** One preload step on the
+  host (`bashy self bootstrap` into the artifact store, plus the pinned Go
+  and Python tarballs and the dist tools) is the only network use; the
+  image roll, the fixed point, dist and the receipt all run with
+  `--network=none` (`BASHY_BUILD_OFFLINE=1`, the store mounted, modules
+  from bashy's loopback proxy). First bootstrap: Go 1.27.5 and 1,764
+  modules in about a minute. Still to add to the closure: nfpm,
+  govulncheck with a vulnerability database snapshot, cosign and the
+  signed runners.
 - **Later:** the rest of this plan (other platforms, Python to Go, cgo
   lanes, deferred 227 stories).
 

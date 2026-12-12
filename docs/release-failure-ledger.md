@@ -180,3 +180,19 @@ every module in `go list -m all`, and about 380 modules per scope are never
 downloaded by a build (bashy 383/1068, outpost 276/786, yoke 369/895). First
 time this step ran. Class: release tooling defect. Publication is deferred
 to the release-pipeline work in Sprint 677; no tooling fix in this attempt.
+
+## bashy podman pinned engine, default-bridge egress (Sprint 847, 2026-12-12)
+
+| Test (repo) | Symptom | Last green → first red | Cause | Class | Fix |
+|---|---|---|---|---|---|
+| default-bridge egress, `bashy podman run` (bashy `optional/podman`, story 5e9269548e4a) | on the gate host (WSL2 Ubuntu 24.04, root) curl to a public IP and DNS (WSL's DNS proxy, public resolvers) time out from a default-network container; named networks work | Sprint 530 live proof green on a host without a second engine → red on the gate host once a distro podman (CNI backend) had left its bridge `cni-podman0` up on 10.88.0.0/16 | The pinned engine's default network takes podman's compiled-in 10.88.0.0/16 on `podman0`. With the CNI bridge on the same range the host has two equal routes; the first (`cni-podman0`) wins, so replies to the container leave through the wrong bridge after un-masquerade. Not the nft helper: netavark called bashy's nft, the forward/masquerade rules were programmed, ip_forward=1, and a named network (or the default network moved to a free range) had egress, DNS, `-p` port maps. | environment collision exposing a product gap (the engine config bashy writes never checked host routes) | bashy `b190d8b7`: the written containers.conf sets `default_subnet` to the first free 10.87..10.80/16 when 10.88.0.0/16 is routed elsewhere, keeping whatever range `podman0` already carries |
+
+Side findings, not causes, left for follow-up: bashy's nft lists `ip saddr`
+matches in the inet table without the `meta nfproto ipv4` dependency (host
+nft renders them as raw `@nh` payloads; an IPv6 packet could match them);
+netavark's base rules appear twice in `inet netavark` (its existence check
+does not recognise bashy's `nft -j list` output); `nft -j list` reports
+chain handles as 0; `nft -a` is refused. `TestPodmanPinsAndDeps` (bashy
+`optional/podman`) fails on Linux at the unchanged baseline (`run(fake
+podman)` expects the PATH podman, the pinned engine is used on Linux since
+Sprint 227): pre-existing, tracked separately.
