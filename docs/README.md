@@ -1049,3 +1049,7 @@ Owner direction (2026-12-11): bashy is itself shapeware, and everyone develops i
 - records the gap found at source: 35 tracked files quote cloudbox internals, starter copies have no lineage, and there is no PR route mapped to examples or optional, no contributor licence grant and no rule for untrusted PRs;
 - chooses renaming the umbrella over restructuring the CLI repo;
 - defines five bounded stories: cleanup and scrub shapes, the rename and the owner's fork, lineage for starter copies, propose upstream through the existing `shape push` with a DCO line, and a sandboxed PR evaluation lane with low-risk auto-merge and escalation through the chain of command.
+
+## sprint-838-rc52-release-plan.md
+
+The rc.52 release plan: three stories (security bumps with an empty vuln-ignore, a hosted deploy preflight, one yoke test root cause), one pin cascade, gates on the gate host, one GitHub build, tier smoke, promote. Overrides the deferral until the shapeware epic, on the owner's go.

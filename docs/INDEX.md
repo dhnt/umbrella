@@ -280,3 +280,4 @@
 - [legal/beta-privacy-notice.md](legal/beta-privacy-notice.md) — DRAFT beta privacy notice for ai.dhnt.io, from the hub's actual data flows (Sprint 839)
 - [legal/beta-terms.md](legal/beta-terms.md) — DRAFT beta terms of service for the hosted hub (Sprint 839)
 - [plan-dhnt-bashy-one-repo-shapeware.md](plan-dhnt-bashy-one-repo-shapeware.md) — plan (2026-12-11, go given, Sprint 845): dhnt/umbrella renamed to dhnt/bashy after a cleanup of cloudbox internals; bashy developed as shapeware by everyone, owner included: shape a copy, agent forks and opens a PR mapped to examples/ or optional/, agents evaluate in a sandbox and merge through the chain of command
+- [sprint-838-rc52-release-plan.md](sprint-838-rc52-release-plan.md) — Sprint 838 rc.52 release plan (owner go 2026-12-11): Go 1.27.5 + patched modules, deploy preflight, yoke test fix
