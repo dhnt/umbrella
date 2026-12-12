@@ -19,3 +19,5 @@ After stories 1-3 and 31e0193a: umbrella pins = origin heads; tag the umbrella b
 ## Closed, Sprint 843 (2026-12-11)
 
 Freeze: umbrella 11146e03 pins every submodule at its default-branch head (19 checked against origin); cloudbox main = dev = 83ab3350; tags baseline-2026-12-11 on the umbrella and on cloudbox. Owner direction 2026-12-11: this baseline is where bashy and cloudbox start being developed through the software-shaping workflow (dogfooding).
+
+Tag position (Sprint 844, f24a0d7d): `baseline-2026-12-11` is an annotated tag (object 221252546) on umbrella commit d0c3c1c12. The umbrella commits after it are docs only (`git diff --name-only baseline-2026-12-11 main` lists nothing outside docs/): board story updates, auto-filed feedback reports and the Sprint 844 filing. The published tag was not moved; its gitlinks are the baseline pins.

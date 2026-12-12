@@ -15,3 +15,7 @@ sprint_title: 'Baseline follow-ups: pre-existing gate-host failures and conducti
 ---
 
 The tag points at 221252546; the two later umbrella commits (a2591aea board story updates, da4d62e9 feedback reports) are docs only. The published tag was not moved. Acceptance: one line in the Sprint 843 evidence (caeb2375) stating this, so a later reader does not mistake the gap for missing pins.
+
+## Closed, Sprint 844 (2026-12-11)
+
+Recorded on caeb2375: annotated tag object 221252546 peels to d0c3c1c12; every later umbrella commit touches docs/ only (checked with git diff --name-only against main). Tag not moved.
