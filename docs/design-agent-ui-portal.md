@@ -106,6 +106,18 @@ available and queryable under the owner's dhnt.io/agents, and be steerable
 via bashy meet/chat instead of the tty sessions." Same owner only; no
 cross-owner steering here.
 
+**The path (owner, 2026-12-11; design left to the conductor).** On one host
+it already works: agent A → `bashy chat` → agent B. Across hosts: agent A on
+host X → MCP (dhnt.io) → host Y → `herald` → `chat` → agent B. Both ends
+exist: `bashy chat` steers a local session (`chat.Session.Say` is the one
+control surface), and `yoke/pkg/herald` already makes an agent that is not on
+this host an ordinary fleet binding (a fleet Model with `provider: a2a`,
+reached as `herald:NAME` in meet, weave and foreman, no new registry). So a
+remote agent's identity is a herald binding, not a new kind, and the only new
+piece is the hop between the two ends. Vendor assistants are MCP clients, not
+servers: they steer by calling the connector, and when they are the worker
+they pull (tasks and rooms) on their next turn.
+
 **One contract, two adapters.** Identity is a fleet roster entry. The unit of
 work is a sprint story. The channel is the story's meet room: brief, steering,
 heartbeat and evidence are room posts and room cards, for every agent, the
@@ -129,7 +141,7 @@ or, where a vendor allows it, an external wake.
 | Submit, accept | `sprint submit/accept` | the same verbs, or `shape_handoff` candidate | exists (G3) |
 | Attribution | `Agent:` trailer | trailer names the deciding agent and the writing worker | with G6 |
 
-Gaps (Sprint 846): G1 roster binding for non-spawnable agents; G2 address a
+Gaps (Sprint 846): G1 identity: a herald binding for a remote agent, and a roster binding to the owner's gateway client for a vendor assistant (no new tool kind); G2 address a
 story to `@agent` on the pull route; G3 `sprint tick` read-only in the atlas,
 sprint write verbs as audited writes; G4 deliver `say` to the running worker
 over the room/bus; G5 lease length per party; G6 `delegate` as a weave run
