@@ -12,6 +12,9 @@ Owner, 2026-12-12:
   pkg management"
 - "bashy must not depend on any third party pkg manager"; "pnpm if needed,
   register it"
+- "I could [not] stress enough, never use/depend on third party pkg
+  manager; it breaks and contradict the feature of bashy" (this supersedes
+  "pnpm if needed, register it")
 - "bash command registration is the machinery for extending beyond
   cloudbox/dhnt/bashy to custom apps"
 
@@ -22,13 +25,13 @@ for all apps for this sprint". Order: "prioritize, kiss/mvp".
 ## Priorities
 
 - **P0 (ships rc.52):** the pinned engine by default (done); the host side
-  of the self-build runs on bashy alone, with PATH holding only bashy;
-  Sprint 838's image roll, dist and receipt go through `bashy oci`; the gate
-  records the engine and image digests. The build image stays as locked
-  today (digest, apt snapshot, checksummed Go) until P1.
-- **P1 (next):** the bashy-based FROM-scratch build image, its toolchains
-  pinned in bashy's source, and the build running offline (air-gapped) from
-  warm caches.
+  of the self-build runs on bashy alone, with PATH holding only bashy (done:
+  run.sh through bashy, rpm lists in Go); the bashy-based FROM-scratch build
+  image with no package manager inside (pinned Go and Python binaries,
+  bashy's git, `tools/pkglist` for deb and rpm, no pnpm in the release
+  path); Sprint 838's image roll, dist and receipt through `bashy oci`; the
+  gate records every pin and digest.
+- **P1 (next):** the build running offline (air-gapped) from warm caches.
 - **Later:** the rest of this plan (other platforms, Python to Go, cgo
   lanes, deferred 227 stories).
 
@@ -37,6 +40,17 @@ Probe, 2026-12-12, gate host, PATH holding only a bashy built from
 ran the pinned Podman 6.1.2 (netavark, its own crun, bashy's nft helper),
 used the same image store (it sees the locked rc.40 builder) and ran a
 bridge-network container.
+
+## Status (2026-12-12)
+
+Done and pushed: the pinned engine by default on Linux (bashy 92abf874);
+run.sh through bashy (8a6ec353); rpm and deb file lists in Go
+(`tools/pkglist`, 5b4cad4b and 79649476); the FROM-scratch bashy-based
+build image with pinned Go and static Python, dist on bashy's git, and the
+image-side scripts on bashy fetch, jq, sha256sum, gzip and git (79649476);
+yoke 3cbc477a: `fetch -o` byte-exact, native `submodule update`, and
+`rev-parse REV:PATH` resolving the path (it used to answer REV's commit).
+Running: the contained roll on the gate host.
 
 ## Why the sprint is reopened
 
@@ -67,8 +81,9 @@ receipt and the fixed point.
   beyond cloudbox/dhnt/bashy, and is not used by the self-build.
 - **No system package manager, nothing unpinned.** No apt, dpkg, yum,
   apk or brew installs anything, and no tool is taken from a host or a
-  distribution. A tool the build needs (pnpm included) is used only at
-  the version bashy pins. Go modules are pinned by
+  distribution. No third-party package manager is used at all, pinned or
+  not: no pnpm, npm, pip or uv either. A tool the build needs is a pinned
+  binary bashy fetches and verifies, or Go. Go modules are pinned by
   go.sum and served from bashy's module cache and proxy.
 - **The official build image is bashy-based.** It is FROM scratch with the
   static bashy, and bashy fetches its pinned toolchain into it.
@@ -97,7 +112,7 @@ receipt and the fixed point.
 | image | rpm (package check) | host apt-get download | `tools/pkglist` (Go, done) |
 | image | cgo libraries (gpgme, btrfs, devmapper, seccomp) | apt | not used by the release (CGO_ENABLED=0); the cgo test lanes get pinned libraries after the MVP |
 | image | cosign, govulncheck, nfpm | pinned versions | pinned in bashy (unchanged) |
-| image | node, pnpm (the meet SPA freshness check) | bashy-provided | pinned by bashy; the JavaScript dependencies come from the committed lockfile |
+| image | node, pnpm (the meet SPA freshness check) | pnpm install, then a rebuild | out of the release path: the release embeds the tracked SPA bundle. Rebuilding the SPA without a package manager is a later story |
 
 The self-build's pins live in bashy's source (binmgr pin tables and
 tools/bashy-build/image.lock), so a source checkout carries its own
@@ -110,7 +125,7 @@ toolchain list.
    `BASHY_PODMAN_SYSTEM=1`. Errors name the fix. Story 2552f8d5f1f8; the
    code is done and unit-tested.
 2. **Pinned toolchain.** Go, zig, standalone Python, cosign, govulncheck,
-   nfpm, node and pnpm are pinned in bashy's source by version and digest;
+   nfpm are pinned in bashy's source by version and digest;
    the rpm reader is Go (`tools/pkglist`, done). Where a tool has no pinned release
    download, the gate says so by name. No package manager is called.
 3. **The host side runs on bashy alone.** build.sh, run.sh and the dist
