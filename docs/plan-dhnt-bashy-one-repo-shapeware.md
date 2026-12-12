@@ -103,10 +103,18 @@ code never lands there by accident.
      it).
    - Update the references in CLAUDE.md, AGENTS.md, README, `docs/build.md`,
      `script/sync.sh` and bootstrap, the hooks and the kb pages.
-   - The owner's working fork must not be named `qiangli/bashy`; that name
-     is the CLI repo and its Go module path. The owner's is
-     `qiangli/bashy-public` (public fork, PR branches only); the private
-     duplicate is `qiangli/bashy-private`.
+   - A PR goes to the repo that OWNS the changed path, from a fork of that
+     repo: superproject files (docs, todos, scripts, pins) to dhnt/bashy;
+     the bashy command, `examples/` and `optional/` to qiangli/bashy; engine
+     code to qiangli/yoke, qiangli/bash, qiangli/coreutils and so on.
+     GitHub does not fork a personal-account repo into the same account, so
+     the owner's development forks live in a separate organization
+     (owner, 2026-12-11): `openaide/dhnt-bashy` (fork of dhnt/bashy) and
+     `openaide/bashy` (fork of qiangli/bashy), plus `openaide/<repo>` for a
+     module repo when its first PR needs one. Each is recorded as that
+     repo's `fork` tier (`bashy src upstream set --tier fork REPO URL`).
+     They carry PR branches only. The owner's private duplicate stays
+     `qiangli/bashy-private`.
 3. **Lineage for starter copies.** A copy of a shipped example records its
    base on `refs/heads/upstream`: the example tree at the bashy version it
    was taken from, as Sprint 840 does for owner-app copies. Existing copies
