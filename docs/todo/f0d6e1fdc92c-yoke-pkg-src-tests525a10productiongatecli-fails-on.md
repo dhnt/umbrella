@@ -9,6 +9,9 @@ labels:
     - src
     - test
 created: 2026-12-12T02:36:49.986769Z
+sprint: 838
+sprint_id: 6b83289e-71d4-55cc-bc5d-b6ac241ab697
+sprint_title: 'Tag/release change rc.52: Go 1.27.5 and patched dependencies, rc.51 advisory waivers removed, deploy preflight for required settings'
 ---
 
 Found by the Sprint 845 conductor (G2 gate), 2026-12-11. Gate host, test user, no tty, GOWORK=off CGO_ENABLED=0, go test ./pkg/src/... at yoke main d72148db: cli_gate_test.go:134: restore CLI = "", src: restore refused: not every required check passed. Pre-existing (not caused by Sprint 845). Not classified yet: check the last green record of this test and whether a required check depends on the host (tool on PATH, network, locale) before touching code.
