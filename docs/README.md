@@ -1053,3 +1053,7 @@ Owner direction (2026-12-11): bashy is itself shapeware, and everyone develops i
 ## sprint-838-rc52-release-plan.md
 
 The rc.52 release plan: three stories (security bumps with an empty vuln-ignore, a hosted deploy preflight, one yoke test root cause), one pin cascade, gates on the gate host, one GitHub build, tier smoke, promote. Overrides the deferral until the shapeware epic, on the owner's go.
+
+## plan-shape-bashy-from-vendor-assistants.md
+
+How bashy itself is shaped from every front end on the one Sprint 845 route: always-on vendor assistants and desktop apps reach the outpost through MCP and act as the person's requester, reviewer and approver while the outpost does the work; five gaps to close; an always-on assistant fits the supervisor role now and the sprint-manager role as a hybrid in which it makes the decisions and the outpost runs the loop.
