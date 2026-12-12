@@ -3,13 +3,14 @@ id: 590b9a52c496
 kind: feature
 title: 'zcode is the GLM tool: install and run zcode (Z.ai/GLM), GLM bindings default to zcode; opencode repositioned for general use and local models'
 seq: 4185
-status: todo
+status: assigned
 priority: p1
 labels:
     - fleet
     - zcode
     - opencode
 created: 2026-12-12T14:39:40.262848Z
+assignee: codex-gpt6-sol
 sprint: 847
 sprint_id: 11c7a64d-b824-508e-9e0c-bfde8db7e5e7
 sprint_title: 'Inherited test failures: bash Bash# Go-interop suite and bashy pre-existing reds, all green'
